@@ -558,8 +558,15 @@ export default function ServicesPage() {
             {/* Left Column: Porto-Style Staggered Overlapping Cards */}
             <div className="lg:col-span-6 relative pb-10 sm:pb-12 lg:pb-0">
               <div className="relative w-full max-w-lg mx-auto lg:max-w-none">
-                <div className="absolute -top-6 -left-6 w-36 h-36 bg-[#ffd000]/10 rounded-full blur-2xl pointer-events-none" />
-                <div className="absolute -bottom-6 -right-6 w-44 h-44 bg-[#3482b9]/10 rounded-full blur-2xl pointer-events-none" />
+                {/* Porto Official Puzzle and Dots Background Image */}
+                <div className="absolute -top-16 -left-20 sm:-left-24 w-[380px] sm:w-[480px] h-[380px] sm:h-[480px] pointer-events-none z-0 opacity-80 select-none">
+                  <Image
+                    src="/puzzle-and-dots.png"
+                    alt="Puzzle and dots background"
+                    fill
+                    className="object-contain object-left-top"
+                  />
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
                   {/* Card 1: Turnkey Consulting */}
