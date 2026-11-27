@@ -1501,7 +1501,7 @@ export default function Home() {
                 title: "How to Use HRMS AI Timesheet to Reduce Rework & Improve Accuracy",
                 date: "18 Feb 2026",
                 slug: "how-to-use-hrms-ai-timesheet-to-reduce-employee-rework-and-improve-accuracy",
-                image: "https://www.miracle-cloudtechnology.com/wp-content/uploads/2026/06/crm.jpeg",
+                image: "/crm.png",
                 description: "Rework is one of the biggest hidden productivity killers in organizations. Discover how AI timesheet validation catches mistakes early."
               },
               {
@@ -1515,7 +1515,7 @@ export default function Home() {
                 title: "Deliver 24/7 Customer Service Using Intelligent Copilot Agents",
                 date: "10 Jan 2026",
                 slug: "how-to-deliver-24-7-customer-service-using-intelligent-copilot-agents",
-                image: "https://www.miracle-cloudtechnology.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-29-at-12.26.13-PM-thegem-post-thumb-large.jpeg",
+                image: "/ai.png",
                 description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common customer questions."
               }
             ].map((post, idx) => (
