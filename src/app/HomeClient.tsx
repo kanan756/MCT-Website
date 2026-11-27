@@ -1305,44 +1305,16 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 4.5 FEATURED CASE STUDIES (Exact 3-Column Porto Match)         */}
+      {/* 4.5 FEATURED CASE STUDIES (Exact Porto Match)                  */}
       {/* ============================================================== */}
       <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
 
-          {/* Top Filter Buttons aligned above the right cards */}
-          <div className="flex justify-end mb-8">
-            <div className="flex flex-wrap gap-3">
-              {[
-                { label: "CLOUD SERVICES", id: "CLOUD" },
-                { label: "TECH SUPPORT", id: "SUPPORT" },
-                { label: "DATA SECURITY", id: "SECURITY" },
-                { label: "SOFTWARE DEV", id: "DEV" }
-              ].map((cat, idx) => {
-                const isActive = activeCaseTab === cat.id;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActiveCaseTab(activeCaseTab === cat.id ? "ALL" : cat.id)}
-                    className={`px-6 py-3 border text-xs font-bold uppercase tracking-wider transition-all duration-200 font-['Montserrat',sans-serif] cursor-pointer ${
-                      isActive
-                        ? "border-[#0042a5] bg-[#0042a5] text-white shadow-xs"
-                        : "border-slate-200 bg-white text-slate-800 hover:border-slate-400"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 3-Column Horizontal Grid: Col 1 = Text | Col 2 = Card 1 | Col 3 = Card 2 */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-8 items-start mb-16">
+          {/* 3-Column Grid: Column 1 holds the full Text content starting in line with Tabs */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-start mb-16">
             
-            {/* Column 1: Left Text Block */}
-            <div className="space-y-6 pt-2 pr-0 lg:pr-4">
+            {/* Column 1: Left Text Block (Aligned level with the filter tabs) */}
+            <div className="space-y-6 pr-0 lg:pr-4">
               <ScrollReveal direction="up" delay={50}>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block font-['Montserrat',sans-serif]">
                   CASE STUDIES
@@ -1361,7 +1333,7 @@ export default function Home() {
               <ScrollReveal direction="up" delay={350}>
                 <Link
                   href="/case-studies"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#0042a5] hover:text-[#3482b9] group transition-colors pt-2 font-['Montserrat',sans-serif]"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#0042a5] hover:text-[#3482b9] group transition-colors pt-1 font-['Montserrat',sans-serif]"
                 >
                   <span>Find Out More</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -1369,63 +1341,95 @@ export default function Home() {
               </ScrollReveal>
             </div>
 
-            {/* Column 2: PORTO MASTER CASE Card */}
-            <ScrollReveal direction="up" delay={200}>
-              <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group h-full flex flex-col justify-between">
-                <div>
-                  <div className="p-6 pb-0 sm:p-7 sm:pb-0">
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
-                      <Image
-                        src="/solutions-perspective.jpg"
-                        alt="Porto Master Case"
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  </div>
-                  <div className="p-6 sm:p-7 space-y-3">
-                    <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
-                      <Link href="/case-studies/uae-e-invoicing-integration-dynamics-365-business-central">
-                        PORTO MASTER CASE
-                      </Link>
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                      Delivering tailored enterprise solutions, automated cryptographic validation, and structured architectural roadmaps with zero statutory filing penalties.
-                    </p>
-                  </div>
-                </div>
+            {/* Column 2 & 3 wrapper: Tabs on top + Cards directly underneath */}
+            <div className="lg:col-span-2 space-y-8">
+              {/* Category Filter Tabs placed at the exact same top row level as the left header */}
+              <div className="flex flex-wrap gap-2.5 sm:gap-3 justify-start lg:justify-end">
+                {[
+                  { label: "CLOUD SERVICES", id: "CLOUD" },
+                  { label: "TECH SUPPORT", id: "SUPPORT" },
+                  { label: "DATA SECURITY", id: "SECURITY" },
+                  { label: "SOFTWARE DEV", id: "DEV" }
+                ].map((cat, idx) => {
+                  const isActive = activeCaseTab === cat.id;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveCaseTab(activeCaseTab === cat.id ? "ALL" : cat.id)}
+                      className={`px-5 sm:px-6 py-2.5 sm:py-3 border text-xs font-bold uppercase tracking-wider transition-all duration-200 font-['Montserrat',sans-serif] cursor-pointer ${
+                        isActive
+                          ? "border-[#0042a5] bg-[#0042a5] text-white shadow-xs"
+                          : "border-slate-200 bg-white text-slate-800 hover:border-slate-400"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
               </div>
-            </ScrollReveal>
 
-            {/* Column 3: OKLER SUCCESS CASE Card */}
-            <ScrollReveal direction="up" delay={350}>
-              <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group h-full flex flex-col justify-between">
-                <div>
-                  <div className="p-6 pb-0 sm:p-7 sm:pb-0">
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
-                      <Image
-                        src="/The MCT IT Solutions Culture.png"
-                        alt="Okler Success Case"
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
+              {/* 2 White Boxed Case Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Card 1: PORTO MASTER CASE */}
+                <ScrollReveal direction="up" delay={200}>
+                  <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group h-full flex flex-col justify-between">
+                    <div>
+                      <div className="p-6 pb-0 sm:p-7 sm:pb-0">
+                        <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
+                          <Image
+                            src="/solutions-perspective.jpg"
+                            alt="Porto Master Case"
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </div>
+                      </div>
+                      <div className="p-6 sm:p-7 space-y-3">
+                        <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
+                          <Link href="/case-studies/uae-e-invoicing-integration-dynamics-365-business-central">
+                            PORTO MASTER CASE
+                          </Link>
+                        </h3>
+                        <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          Delivering tailored enterprise solutions, automated cryptographic validation, and structured architectural roadmaps with zero statutory filing penalties.
+                        </p>
+                      </div>
                     </div>
                   </div>
-                  <div className="p-6 sm:p-7 space-y-3">
-                    <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
-                      <Link href="/case-studies/pet-import-service-and-delivery-management">
-                        OKLER SUCCESS CASE
-                      </Link>
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                      Unifying fragmented multi-agency operations with customized mobile apps, automated milestone tracking, and real-time operational traceability.
-                    </p>
+                </ScrollReveal>
+
+                {/* Card 2: OKLER SUCCESS CASE */}
+                <ScrollReveal direction="up" delay={350}>
+                  <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group h-full flex flex-col justify-between">
+                    <div>
+                      <div className="p-6 pb-0 sm:p-7 sm:pb-0">
+                        <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
+                          <Image
+                            src="/The MCT IT Solutions Culture.png"
+                            alt="Okler Success Case"
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </div>
+                      </div>
+                      <div className="p-6 sm:p-7 space-y-3">
+                        <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
+                          <Link href="/case-studies/pet-import-service-and-delivery-management">
+                            OKLER SUCCESS CASE
+                          </Link>
+                        </h3>
+                        <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          Unifying fragmented multi-agency operations with customized mobile apps, automated milestone tracking, and real-time operational traceability.
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
               </div>
-            </ScrollReveal>
+            </div>
 
           </div>
 
