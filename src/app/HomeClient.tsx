@@ -238,135 +238,101 @@ export default function Home() {
   return (
     <div id="page" className="flex flex-col w-full bg-[#fbfcfd] text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white">
 
-      {/* 1. HERO / BANNER SECTION - CLEAN SPLIT HERO LAYOUT */}
-      <section className="relative w-full py-16 sm:py-20 lg:py-28 text-white overflow-hidden border-b-4 border-[#3482b9] bg-[#0b1b3d]">
-        {/* Background Image with Dark Professional Gradient Overlay */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/bg-home.png"
-            alt="Microsoft Dynamics 365 Architecture Background"
-            fill
-            priority
-            className="object-cover object-center opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b3d] via-[#0b1b3d]/90 to-[#0b1b3d]/70" />
-          <div className="absolute inset-0 bg-[radial-gradient(#3482b9_1px,transparent_1px)] [background-size:28px_28px] opacity-20 pointer-events-none" />
-        </div>
+      {/* 1. HERO / BANNER SECTION - EXACT PORTO IT SERVICES JIGSAW CUTOUT HERO */}
+      <section className="relative w-full overflow-hidden bg-[#0053ce] border-b-4 border-[#3482b9]">
+        <div className="porto-hero-svg-wrapper relative w-full">
+          {/* SVG with background image & precision jigsaw puzzle mask path */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 481.54166 222.25"
+            preserveAspectRatio="xMidYMid slice"
+            className="w-full h-[620px] sm:h-[700px] lg:h-[820px] object-cover pointer-events-none"
+            style={{
+              backgroundImage: "url(/solutions-perspective.jpg)",
+              backgroundSize: "cover",
+              backgroundPosition: "center"
+            }}
+          >
+            <g transform="translate(0,-74.749984)">
+              {/* Primary Blue Backdrop with Puzzle Cutout revealing the image underneath */}
+              <path
+                fill="#0053ce"
+                fillOpacity="0.88"
+                strokeWidth="0.26458332"
+                d="M -37.41942,65.027063 V 297.04648 h 555.625 V 65.027063 Z m 385.24418,26.073343 c 5.16568,-0.06559 10.30682,1.828283 14.17588,5.697327 l 22.51077,22.510767 c 2.81369,2.8137 7.10706,1.33438 7.86464,-2.23708 2.21908,-6.43973 5.15977,-13.60111 8.76741,-17.208757 10.10198,-10.101963 25.7768,-10.300582 35.62522,-0.452167 9.84843,9.848414 9.64978,25.523244 -0.45217,35.625204 -3.60765,3.60766 -10.76936,6.54852 -17.20929,8.76743 -3.57201,0.75699 -4.34764,5.75355 -2.23655,7.86463 l 29.54549,29.54549 c 7.73808,7.73808 7.57481,20.56352 -0.36227,28.50058 l -17.31727,17.31729 c -4.32922,4.32922 -12.15765,3.7166 -14.93552,-1.94717 -2.07338,-4.96117 -4.86992,-9.19938 -6.98047,-11.3099 -9.8484,-9.84841 -25.52375,-9.64979 -35.62572,0.45217 -10.10177,10.10177 -10.3006,25.77732 -0.45218,35.62573 2.11053,2.11053 6.34937,4.90595 11.30941,6.98045 4.94276,3.49888 6.27689,10.60629 1.94767,14.93552 l -17.31729,17.31729 c -7.93724,7.93726 -20.76249,8.09984 -28.50057,0.36174 l -84.41553,-84.41552 c -7.7381,-7.7381 -7.57482,-20.56301 0.36225,-28.50007 l 79.37139,-79.371375 v -5.16e-4 c 3.96862,-3.968627 9.15901,-5.993473 14.3247,-6.059063 z"
+              />
+              {/* Bottom White Cutout Path */}
+              <path
+                fill="#ffffff"
+                fillOpacity="1"
+                stroke="none"
+                d="m 314.90636,266.1817 0.0512,0.0512 h 71.61114 v 0 c -23.89724,-0.003 -47.7139,0.007 -71.61114,0 z m 71.66229,0.0512 c 0,0 -0.0376,2.36455 -1.54522,4.09644 -5.94783,6.83282 -18.34141,18.62228 -18.34141,18.62228 -7.93727,7.93727 -20.76199,8.23348 -28.50007,0.49537 L 314.95751,266.23286 H -43.089358 v 31.34279 H 521.98518 v -31.34279 z"
+              />
+            </g>
+          </svg>
 
-        {/* Ambient Brand Glows */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#3482b9]/20 rounded-full blur-[140px] pointer-events-none z-0" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#5ba6db]/10 rounded-full blur-[120px] pointer-events-none z-0" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            
-            {/* Left Content Column: Strong Corporate Headline & Value Proposition */}
-            <div className="lg:col-span-7 text-left space-y-6">
-              
-              {/* Strategic Badge */}
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] border border-[#3482b9]/40 text-xs sm:text-sm font-bold tracking-wider text-slate-100 uppercase backdrop-blur-md shadow-md shadow-[#3482b9]/10">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#3482b9] animate-pulse" />
-                <span>Enterprise Microsoft Cloud &amp; ERP Consulting</span>
-              </div>
-
-              {/* Strong Corporate Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-black text-white leading-[1.12] tracking-tight font-['Montserrat',sans-serif]">
-                Architecting Resilient Enterprise Solutions on{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5ba6db] via-[#3482b9] to-sky-200">
-                  Microsoft Dynamics 365
-                </span>
-              </h1>
-
-              {/* Concise Business Value Proposition */}
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal font-['Source_Sans_3',sans-serif]">
-                We help high-growth organizations and global enterprises unify finance, customer engagement, and business workflows through tailored Dynamics 365, Business Central, and Power Platform implementations.
-              </p>
-
-              {/* Primary & Secondary CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href="/services"
-                  className="group inline-flex items-center gap-3 bg-[#3482b9] hover:bg-[#1f6595] text-white px-7 py-4 rounded-xl font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-[#3482b9]/30 transition-all hover:scale-105 font-['Montserrat',sans-serif]"
-                >
-                  <span>Explore Our Services</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white px-7 py-4 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase transition-all backdrop-blur-md font-['Montserrat',sans-serif]"
-                >
-                  <Users className="w-4 h-4 text-[#5ba6db]" />
-                  <span>Talk to Our Experts</span>
-                </Link>
-              </div>
-
-              {/* Trust Indicators / Quick Metrics */}
-              <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg">
-                <div>
-                  <div className="text-xl sm:text-2xl font-black text-white font-mono">10+</div>
-                  <div className="text-[11px] text-slate-400 font-medium">Years Experience</div>
+          {/* Foreground Hero Content: Left aligned overlay matching Porto layout */}
+          <div className="absolute inset-0 flex items-center z-10 pointer-events-none">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-auto">
+              <div className="max-w-2xl text-left space-y-6">
+                
+                {/* Badge */}
+                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-bold tracking-wider text-white uppercase backdrop-blur-md shadow-lg">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sky-300 animate-pulse" />
+                  <span>Enterprise Microsoft Cloud &amp; ERP Consulting</span>
                 </div>
-                <div>
-                  <div className="text-xl sm:text-2xl font-black text-[#5ba6db] font-mono">50+</div>
-                  <div className="text-[11px] text-slate-400 font-medium">Global Clients</div>
+
+                {/* Porto Bold Capitalized Headline */}
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight font-['Montserrat',sans-serif] uppercase drop-shadow-md">
+                  Are You Looking For Superior{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-200 via-white to-sky-300">
+                    Dynamics 365 &amp; Tech IT
+                  </span>{" "}
+                  Support?
+                </h1>
+
+                {/* Supporting Text */}
+                <p className="text-base sm:text-lg lg:text-xl text-blue-100/90 leading-relaxed font-normal font-['Source_Sans_3',sans-serif] max-w-xl">
+                  We provide <strong>affordable</strong>, highly responsive <strong>Microsoft Dynamics 365, Business Central &amp; Power Platform</strong> implementations and 24/7 SLA support for growing enterprises.
+                </p>
+
+                {/* CTAs */}
+                <div className="flex flex-wrap items-center gap-4 pt-3">
+                  <Link
+                    href="/services"
+                    className="group inline-flex items-center gap-3 bg-white text-[#0053ce] hover:bg-slate-100 px-8 py-4 rounded-xl font-black text-xs sm:text-sm tracking-wider uppercase shadow-2xl transition-all hover:scale-105 font-['Montserrat',sans-serif]"
+                  >
+                    <span>Get Started Now</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#0053ce]" />
+                  </Link>
+
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 bg-[#0053ce]/40 hover:bg-[#0053ce]/70 border-2 border-white/40 text-white px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase transition-all backdrop-blur-md font-['Montserrat',sans-serif]"
+                  >
+                    <Users className="w-4 h-4 text-sky-200" />
+                    <span>Talk to Our Experts</span>
+                  </Link>
                 </div>
-                <div>
-                  <div className="text-xl sm:text-2xl font-black text-emerald-400 font-mono">&lt; 4h</div>
-                  <div className="text-[11px] text-slate-400 font-medium">Severity 1 SLA</div>
-                </div>
-              </div>
 
-            </div>
-
-            {/* Right Split Column: Porto-Inspired Geometrical Mask Visual */}
-            <div className="lg:col-span-5 w-full flex items-center justify-center">
-              <div className="relative w-full max-w-md lg:max-w-none">
-                {/* Porto Soft Blob Mask Container */}
-                <div className="relative rounded-[40px] p-2 bg-gradient-to-tr from-[#3482b9]/40 via-white/10 to-[#5ba6db]/30 backdrop-blur-md border border-white/20 shadow-2xl">
-                  <div className="relative h-[380px] sm:h-[440px] w-full rounded-[32px] overflow-hidden bg-slate-900">
-                    <Image
-                      src="/solutions-perspective.jpg"
-                      alt="MCT IT Consulting & Engineering"
-                      fill
-                      priority
-                      className="object-cover object-center scale-105 hover:scale-110 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/90 via-[#0b1b3d]/20 to-transparent" />
-                    
-                    {/* Porto Floating Experience Badge */}
-                    <div className="absolute top-5 right-5 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-white/60 flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3482b9] to-[#1f6595] text-white flex items-center justify-center font-black text-base shadow-md">
-                        10+
-                      </div>
-                      <div className="text-left">
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Years</div>
-                        <div className="text-xs font-black text-slate-800">IT Excellence</div>
-                      </div>
-                    </div>
-
-                    {/* Porto Floating Bottom Tech Card */}
-                    <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-white/60 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#3482b9] flex items-center justify-center">
-                          <ShieldCheck className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-black text-slate-900">Enterprise Certified</div>
-                          <div className="text-[11px] text-slate-500">Microsoft Cloud Partner</div>
-                        </div>
-                      </div>
-                      <Link
-                        href="/contact"
-                        className="px-3.5 py-1.5 rounded-lg bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs font-bold transition shadow-sm"
-                      >
-                        Get Support &rarr;
-                      </Link>
-                    </div>
+                {/* Quick Trust Indicators */}
+                <div className="pt-4 border-t border-white/20 grid grid-cols-3 gap-4 max-w-md">
+                  <div>
+                    <div className="text-xl sm:text-2xl font-black text-white font-mono">10+</div>
+                    <div className="text-[11px] text-blue-200 font-medium">Years Experience</div>
+                  </div>
+                  <div>
+                    <div className="text-xl sm:text-2xl font-black text-sky-200 font-mono">50+</div>
+                    <div className="text-[11px] text-blue-200 font-medium">Global Clients</div>
+                  </div>
+                  <div>
+                    <div className="text-xl sm:text-2xl font-black text-emerald-300 font-mono">&lt; 4h</div>
+                    <div className="text-[11px] text-blue-200 font-medium">P0/P1 SLA</div>
                   </div>
                 </div>
+
               </div>
             </div>
-
           </div>
         </div>
       </section>
