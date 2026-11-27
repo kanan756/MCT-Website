@@ -1449,14 +1449,15 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 4.8 THE MCT BLOG (Porto-Style 3 Dark Gradient Image Cards)     */}
+      {/* 4.8 THE PORTO BLOG (Exact Porto Blog Design from Screenshot)   */}
       {/* ============================================================== */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-gray-100">
+      <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          {/* Centered Header */}
+          <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
             <ScrollReveal direction="up" delay={50}>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#3482b9] block font-['Montserrat',sans-serif]">
-                Our Blog
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block font-['Montserrat',sans-serif]">
+                RESOURCES
               </span>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={150}>
@@ -1466,44 +1467,52 @@ export default function Home() {
             </ScrollReveal>
           </div>
 
+          {/* 3 Full-Bleed Clean Cards with Dark Gradient Overlay Inside the Image */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                title: "How to Use HRMS AI Timesheet to Reduce Rework & Improve Accuracy",
-                date: "18 Feb 2026",
-                slug: "how-to-use-hrms-ai-timesheet-to-reduce-employee-rework-and-improve-accuracy",
-                image: "/crm.png",
-                description: "Rework is one of the biggest hidden productivity killers in organizations. Discover how AI timesheet validation catches mistakes early."
-              },
-              {
-                title: "How to Ensure GDPR Compliance with Dynamics CRM",
-                date: "15 Jan 2026",
-                slug: "how-to-ensure-gdpr-compliance-with-dynamics-crm",
-                image: "/blog-business-central.jpg",
-                description: "Turn compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance."
-              },
-              {
-                title: "Deliver 24/7 Customer Service Using Intelligent Copilot Agents",
-                date: "10 Jan 2026",
+                title: "How To Deliver 24/7 Service With Intelligent Copilot Agents",
+                date: "FEBRUARY 4, 2026",
+                comments: "3 COMMENTS",
+                author: "JOHN DOE",
                 slug: "how-to-deliver-24-7-customer-service-using-intelligent-copilot-agents",
-                image: "/ai.png",
-                description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common customer questions."
+                image: "/solutions-perspective.jpg",
+                description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common enterprise questions seamlessly."
+              },
+              {
+                title: "How To Use HRMS AI Timesheet To Reduce Rework & Boost Accuracy",
+                date: "FEBRUARY 4, 2026",
+                comments: "3 COMMENTS",
+                author: "JOHN DOE",
+                slug: "how-to-use-hrms-ai-timesheet-to-reduce-employee-rework-and-improve-accuracy",
+                image: "/The MCT IT Solutions Culture.png",
+                description: "Rework is one of the biggest hidden productivity killers in modern organizations. Discover how AI timesheet validation catches mistakes early."
+              },
+              {
+                title: "How To Ensure Full GDPR Compliance With Dynamics CRM",
+                date: "FEBRUARY 4, 2026",
+                comments: "3 COMMENTS",
+                author: "JOHN DOE",
+                slug: "how-to-ensure-gdpr-compliance-with-dynamics-crm",
+                image: "/aboutsusbanner.png",
+                description: "Turn statutory compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance."
               }
             ].map((post, idx) => (
               <ScrollReveal key={idx} direction="up" delay={idx * 150 + 100}>
-                <div className="bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between overflow-hidden">
+                <div className="bg-transparent group flex flex-col justify-between">
                   <div>
-                    {/* Image with dark gradient overlay and title embedded at bottom of image like Porto */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-800">
+                    {/* Full aspect image with dark gradient overlay and white bold title at bottom */}
+                    <div className="relative aspect-[16/12] w-full overflow-hidden bg-slate-900 shadow-sm">
                       <Image
                         src={post.image}
                         alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-95"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-90"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-5 sm:p-6">
-                        <h3 className="text-white font-bold text-base leading-snug group-hover:text-sky-300 transition-colors font-['Montserrat',sans-serif]">
+                      {/* Dark overlay with white text embedded at bottom of image */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-6 sm:p-7">
+                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif] group-hover:text-sky-300 transition-colors">
                           <Link href={`/blogs/${post.slug}`}>
                             {post.title}
                           </Link>
@@ -1511,23 +1520,26 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Post metadata and short summary */}
-                    <div className="p-6 space-y-3">
-                      <div className="text-[11px] font-bold text-[#3482b9] uppercase tracking-wider font-mono">
-                        {post.date}
+                    {/* Metadata: DATE | COMMENTS | AUTHOR */}
+                    <div className="pt-5 pb-3">
+                      <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-['Montserrat',sans-serif]">
+                        {post.date} &nbsp;|&nbsp; {post.comments} &nbsp;|&nbsp; {post.author}
                       </div>
-                      <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif] line-clamp-3">
-                        {post.description}
-                      </p>
                     </div>
+
+                    {/* Description Paragraph */}
+                    <p className="text-slate-500 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif] mb-4">
+                      {post.description}
+                    </p>
                   </div>
 
-                  <div className="px-6 pb-6 pt-1">
+                  {/* Read More... link */}
+                  <div>
                     <Link
                       href={`/blogs/${post.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-[#3482b9] uppercase tracking-wider transition-colors font-['Montserrat',sans-serif]"
+                      className="inline-block text-xs font-bold text-[#0042a5] hover:text-[#3482b9] underline transition-colors font-['Montserrat',sans-serif]"
                     >
-                      <span>Read More...</span>
+                      Read More...
                     </Link>
                   </div>
                 </div>
