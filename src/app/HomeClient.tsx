@@ -1449,7 +1449,7 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 4.8 THE PORTO BLOG (Seamless Side-by-Side Images & Text)       */}
+      {/* 4.8 THE PORTO BLOG (Exact Porto Staggered Overlaid Cards)      */}
       {/* ============================================================== */}
       <section className="w-full py-24 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1467,8 +1467,8 @@ export default function Home() {
             </ScrollReveal>
           </div>
 
-          {/* 3 Seamless Side-by-Side Cards: Images touch each other with 0 gap, padding applied only to text */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-slate-100/60 shadow-[0_10px_35px_rgba(0,0,0,0.04)]">
+          {/* 3 Seamless Side-by-Side Cards: Middle card extends taller and drops lower */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 items-start">
             {[
               {
                 title: "How To Deliver 24/7 Customer Service Using Intelligent Copilot Agents",
@@ -1477,7 +1477,8 @@ export default function Home() {
                 author: "JOHN DOE",
                 slug: "how-to-deliver-24-7-customer-service-using-intelligent-copilot-agents",
                 image: "/solutions-perspective.jpg",
-                description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common customer questions seamlessly."
+                description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common customer questions seamlessly.",
+                isCenter: false
               },
               {
                 title: "How To Use HRMS AI Timesheet To Reduce Employee Rework & Improve Accuracy",
@@ -1486,7 +1487,8 @@ export default function Home() {
                 author: "JOHN DOE",
                 slug: "how-to-use-hrms-ai-timesheet-to-reduce-employee-rework-and-improve-accuracy",
                 image: "/The MCT IT Solutions Culture.png",
-                description: "Rework is one of the biggest hidden productivity killers in modern organizations. Discover how AI timesheet validation catches mistakes early."
+                description: "Rework is one of the biggest hidden productivity killers in modern organizations. Discover how AI timesheet validation catches mistakes early.",
+                isCenter: true // Middle card is taller and drops down exactly like Porto
               },
               {
                 title: "How To Ensure Statutory GDPR Compliance With Microsoft Dynamics CRM",
@@ -1495,24 +1497,30 @@ export default function Home() {
                 author: "JOHN DOE",
                 slug: "how-to-ensure-gdpr-compliance-with-dynamics-crm",
                 image: "/aboutsusbanner.png",
-                description: "Turn compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance."
+                description: "Turn compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance.",
+                isCenter: false
               }
             ].map((post, idx) => (
               <ScrollReveal key={idx} direction="up" delay={idx * 120 + 80}>
-                <div className="bg-white group flex flex-col justify-between h-full border-r border-slate-100 last:border-r-0">
+                <div className="bg-white group flex flex-col justify-between h-full">
                   <div>
-                    {/* Full-bleed seamless image (touching left and right with NO gap) */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-900">
+                    {/* Full-bleed seamless image: center card is aspect-[16/14] taller and drops down */}
+                    <div className={`relative w-full overflow-hidden bg-[#0b1b3d] shadow-sm ${
+                      post.isCenter ? "aspect-[16/14] md:aspect-[16/14]" : "aspect-[16/11]"
+                    }`}>
                       <Image
                         src={post.image}
                         alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-75 contrast-105"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-75 contrast-110"
                       />
-                      {/* Dark overlay with white text embedded at bottom of image */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/95 via-[#0b1b3d]/50 to-transparent flex flex-col justify-end p-6 sm:p-7">
-                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif] group-hover:text-[#5ba6db] transition-colors">
+                      {/* Deep dark tint overlay across the entire image just like Porto reference */}
+                      <div className="absolute inset-0 bg-[#0b1b3d]/60 group-hover:bg-[#0b1b3d]/45 transition-colors" />
+
+                      {/* Dark gradient to ensure white text pops clearly at the bottom */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 sm:p-7">
+                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif] group-hover:text-sky-300 transition-colors">
                           <Link href={`/blogs/${post.slug}`}>
                             {post.title}
                           </Link>
@@ -1520,8 +1528,8 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Metadata & Paragraph with inner comfortable padding */}
-                    <div className="p-6 sm:p-7 pt-5 pb-3">
+                    {/* Metadata & Paragraph */}
+                    <div className="pt-6 pb-3 pr-4 sm:pr-6">
                       <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-['Montserrat',sans-serif] mb-3">
                         {post.date} &nbsp;|&nbsp; {post.comments} &nbsp;|&nbsp; {post.author}
                       </div>
