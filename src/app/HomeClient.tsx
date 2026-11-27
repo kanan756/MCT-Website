@@ -391,6 +391,44 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
+      {/* 1.1 TRUSTED BY ENTERPRISES - INFINITE CLIENT LOGO MARQUEE     */}
+      {/* ============================================================== */}
+      <section className="w-full py-12 bg-slate-50 border-y border-slate-200/80 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-6">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
+            TRUSTED BY FORWARD-THINKING ENTERPRISES WORLDWIDE
+          </span>
+        </div>
+
+        {/* Marquee Container with Gradient Fade Edges */}
+        <div className="relative w-full overflow-hidden py-2">
+          {/* Left and right fade overlays */}
+          <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-32 bg-gradient-to-r from-slate-50 via-slate-50/80 to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-32 bg-gradient-to-l from-slate-50 via-slate-50/80 to-transparent z-10 pointer-events-none" />
+
+          {/* Marquee Track */}
+          <div className="animate-marquee flex items-center gap-3 sm:gap-4">
+            {[...clientLogos, ...clientLogos].map((client, idx) => (
+              <div
+                key={idx}
+                className="group relative flex items-center justify-center w-36 sm:w-44 md:w-48 h-20 sm:h-24 px-2 py-1 bg-transparent rounded-xl shadow-none transition-all duration-300 shrink-0"
+              >
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <Image
+                    src={client.src}
+                    alt={client.alt}
+                    width={200}
+                    height={90}
+                    className="max-h-16 sm:max-h-20 max-w-[150px] sm:max-w-[170px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
       {/* 1.2 COMPANY INTRODUCTION (Porto Staggered Overlapping Cards)    */}
       {/* ============================================================== */}
       <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
@@ -1576,45 +1614,6 @@ export default function Home() {
             </Link>
           </div>
 
-        </div>
-      </section>
-
-      {/* 8. OUR CLIENTS - INFINITE MARQUEE */}
-      <section className="w-full py-20 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
-            PORTFOLIO
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight uppercase font-['Montserrat',sans-serif]">
-            Our Clients
-          </h2>
-        </div>
-
-        {/* Marquee Container with Gradient Fade Edges */}
-        <div className="relative w-full overflow-hidden py-4">
-          {/* Left and right fade overlays */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-32 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-32 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
-
-          {/* Marquee Track */}
-          <div className="animate-marquee flex items-center gap-3 sm:gap-4 py-2">
-            {[...clientLogos, ...clientLogos].map((client, idx) => (
-              <div
-                key={idx}
-                className="group relative flex items-center justify-center w-40 sm:w-48 md:w-52 h-28 sm:h-32 px-2 py-2 bg-transparent rounded-xl shadow-none transition-all duration-300 shrink-0"
-              >
-                <div className="relative w-full h-full flex items-center justify-center">
-                  <Image
-                    src={client.src}
-                    alt={client.alt}
-                    width={220}
-                    height={110}
-                    className="max-h-24 sm:max-h-28 max-w-[170px] sm:max-w-[190px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-110"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
