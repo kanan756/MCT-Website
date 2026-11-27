@@ -409,56 +409,60 @@ export default function Home() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
                   
                   {/* Card 1: IT Consulting (Elevated higher) */}
-                  <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:-translate-y-4">
-                    <div className="relative h-44 w-full overflow-hidden bg-slate-100">
-                      <Image
-                        src="/solutions-perspective.jpg"
-                        alt="IT Consulting & Enterprise Architecture"
-                        fill
-                        sizes="(max-width: 640px) 100vw, 240px"
-                        className="object-cover object-center hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="p-5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="porto-accent-bar" />
-                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
-                            IT Consulting
-                          </h4>
+                  <ScrollReveal direction="up" delay={150} duration={700}>
+                    <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:-translate-y-4">
+                      <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                        <Image
+                          src="/solutions-perspective.jpg"
+                          alt="IT Consulting & Enterprise Architecture"
+                          fill
+                          sizes="(max-width: 640px) 100vw, 240px"
+                          className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="porto-accent-bar" />
+                            <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
+                              IT Consulting
+                            </h4>
+                          </div>
+                          <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                            End-to-end Microsoft Dynamics 365 and Business Central roadmaps, fit-gap analysis, and risk-free miniature POCs.
+                          </p>
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
-                          End-to-end Microsoft Dynamics 365 and Business Central roadmaps, fit-gap analysis, and risk-free miniature POCs.
-                        </p>
                       </div>
                     </div>
-                  </div>
+                  </ScrollReveal>
 
                   {/* Card 2: IT Support (Staggered lower) */}
-                  <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:translate-y-6">
-                    <div className="relative h-44 w-full overflow-hidden bg-slate-900">
-                      <Image
-                        src="/serviceweprovide.png"
-                        alt="IT Support & 24/7 Managed Operations"
-                        fill
-                        sizes="(max-width: 640px) 100vw, 240px"
-                        className="object-cover object-center hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="p-5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="porto-accent-bar" />
-                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
-                            IT Support
-                          </h4>
+                  <ScrollReveal direction="up" delay={300} duration={700}>
+                    <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:translate-y-6">
+                      <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                        <Image
+                          src="/serviceweprovide.png"
+                          alt="IT Support & 24/7 Managed Operations"
+                          fill
+                          sizes="(max-width: 640px) 100vw, 240px"
+                          className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="porto-accent-bar" />
+                            <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
+                              IT Support
+                            </h4>
+                          </div>
+                          <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                            Guaranteed P0/P1 emergency response within 2–4 hours with proactive telemetry health monitoring and SLA pod coverage.
+                          </p>
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
-                          Guaranteed P0/P1 emergency response within 2–4 hours with proactive telemetry health monitoring and SLA pod coverage.
-                        </p>
                       </div>
                     </div>
-                  </div>
+                  </ScrollReveal>
 
                 </div>
 
@@ -467,50 +471,58 @@ export default function Home() {
 
             {/* Right Column: Strategic Text Content */}
             <div className="lg:col-span-6 space-y-5">
-              <div>
+              <ScrollReveal direction="up" delay={100} duration={650}>
                 <span className="text-xs font-extrabold uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-full border border-sky-100 inline-block font-['Montserrat',sans-serif]">
                   Who We Are
                 </span>
-              </div>
+              </ScrollReveal>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight tracking-tight font-['Montserrat',sans-serif]">
-                We focus on bringing value and solving business challenges through modern IT services and solutions
-              </h2>
+              <ScrollReveal direction="up" delay={200} duration={700}>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight tracking-tight font-['Montserrat',sans-serif]">
+                  We focus on bringing value and solving business challenges through modern IT services and solutions
+                </h2>
+              </ScrollReveal>
 
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
-                MCT IT Solutions Pvt Ltd is a specialized Microsoft technology partner delivering end-to-end consulting, customization, system integration, and 24/7 managed support. We architect robust enterprise workflows across <strong>Microsoft Dynamics 365, Business Central, and the Power Platform</strong>, turning fragmented processes into unified, revenue-generating operations.
-              </p>
+              <ScrollReveal direction="up" delay={300} duration={700}>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  MCT IT Solutions Pvt Ltd is a specialized Microsoft technology partner delivering end-to-end consulting, customization, system integration, and 24/7 managed support. We architect robust enterprise workflows across <strong>Microsoft Dynamics 365, Business Central, and the Power Platform</strong>, turning fragmented processes into unified, revenue-generating operations.
+                </p>
+              </ScrollReveal>
 
               {/* Concise "What We Do" Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                {[
-                  { title: "Consulting & Fit-Gap", desc: "Business process mapping and architectural roadmaps." },
-                  { title: "Turnkey Implementation", desc: "Clean configuration of Dynamics 365 CE and Business Central." },
-                  { title: "Custom AppSource Modules", desc: "Tailored AL extensions and proprietary CRM add-ons." },
-                  { title: "SLA Managed Support", desc: "Guaranteed P0/P1 emergency triage and telemetry monitoring." }
-                ].map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <div className="flex items-center gap-2 text-xs font-bold text-slate-900 mb-1 font-['Montserrat',sans-serif]">
-                      <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
-                      <span>{item.title}</span>
+              <ScrollReveal direction="up" delay={400} duration={750}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  {[
+                    { title: "Consulting & Fit-Gap", desc: "Business process mapping and architectural roadmaps." },
+                    { title: "Turnkey Implementation", desc: "Clean configuration of Dynamics 365 CE and Business Central." },
+                    { title: "Custom AppSource Modules", desc: "Tailored AL extensions and proprietary CRM add-ons." },
+                    { title: "SLA Managed Support", desc: "Guaranteed P0/P1 emergency triage and telemetry monitoring." }
+                  ].map((item, idx) => (
+                    <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900 mb-1 font-['Montserrat',sans-serif]">
+                        <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
+                        <span>{item.title}</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 leading-normal pl-6 font-['Source_Sans_3',sans-serif]">
+                        {item.desc}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-slate-600 leading-normal pl-6 font-['Source_Sans_3',sans-serif]">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              </ScrollReveal>
 
               {/* "Find Out More" Link */}
-              <div className="pt-3">
-                <Link
-                  href="/about"
-                  className="group inline-flex items-center gap-2 text-sm font-extrabold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors"
-                >
-                  <span>Find Out More</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-                </Link>
-              </div>
+              <ScrollReveal direction="up" delay={500} duration={750}>
+                <div className="pt-3">
+                  <Link
+                    href="/about"
+                    className="group inline-flex items-center gap-2 text-sm font-extrabold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors"
+                  >
+                    <span>Find Out More</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+                  </Link>
+                </div>
+              </ScrollReveal>
 
             </div>
 
@@ -744,66 +756,69 @@ export default function Home() {
       <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fbfcfd] via-white to-slate-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
 
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs font-['Montserrat',sans-serif]">
-              <span className="w-2 h-2 rounded-full bg-[#3482b9] animate-pulse" />
-              <span>Full-Spectrum Microsoft Stack</span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight uppercase font-['Montserrat',sans-serif]">
-              Our Core Services
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-['Source_Sans_3',sans-serif]">
-              Enterprise-grade implementations, custom engineering, and continuous SLA support across Microsoft Dynamics 365, Business Central, and cloud ecosystems.
-            </p>
-          </div>
+          <ScrollReveal direction="up" delay={100} duration={650}>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs font-['Montserrat',sans-serif]">
+                <span className="w-2 h-2 rounded-full bg-[#3482b9] animate-pulse" />
+                <span>Full-Spectrum Microsoft Stack</span>
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight uppercase font-['Montserrat',sans-serif]">
+                Our Core Services
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-['Source_Sans_3',sans-serif]">
+                Enterprise-grade implementations, custom engineering, and continuous SLA support across Microsoft Dynamics 365, Business Central, and cloud ecosystems.
+              </p>
+            </div>
+          </ScrollReveal>
 
           {/* Clean, Uniform 6-Card Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {uniformServices.map((service, idx) => {
               const Icon = service.icon;
               return (
-                <div
-                  key={idx}
-                  className="porto-service-card group relative p-8 rounded-3xl bg-white border border-slate-200/90 hover:border-[#3482b9] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-2"
-                >
-                  <div>
-                    {/* Header: Icon + Badge */}
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="porto-service-icon-box w-14 h-14 rounded-2xl bg-sky-50 text-[#3482b9] flex items-center justify-center transition-all duration-300 shadow-sm p-3.5">
-                        <Icon className="w-7 h-7" />
+                <ScrollReveal key={idx} direction="up" delay={idx * 100} duration={650}>
+                  <div
+                    className="porto-service-card group relative p-8 rounded-3xl bg-white border border-slate-200/90 hover:border-[#3482b9] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-2 h-full"
+                  >
+                    <div>
+                      {/* Header: Icon + Badge */}
+                      <div className="flex items-center justify-between mb-6">
+                        <div className="porto-service-icon-box w-14 h-14 rounded-2xl bg-sky-50 text-[#3482b9] flex items-center justify-center transition-all duration-300 shadow-sm p-3.5">
+                          <Icon className="w-7 h-7" />
+                        </div>
+                        <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider font-mono bg-slate-100 text-slate-600 group-hover:bg-[#3482b9]/10 group-hover:text-[#3482b9] transition-colors">
+                          {service.badge}
+                        </span>
                       </div>
-                      <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider font-mono bg-slate-100 text-slate-600 group-hover:bg-[#3482b9]/10 group-hover:text-[#3482b9] transition-colors">
-                        {service.badge}
+
+                      <div className="text-[11px] font-bold text-[#3482b9] uppercase tracking-wider font-['Montserrat',sans-serif] mb-1">
+                        {service.subtitle}
+                      </div>
+
+                      <h3 className="text-xl font-black text-slate-900 group-hover:text-[#3482b9] transition-colors tracking-tight mb-3 font-['Montserrat',sans-serif]">
+                        {service.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] mb-6">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    {/* Consistent "Learn More" Button */}
+                    <div className="pt-5 border-t border-slate-100 flex items-center justify-between">
+                      <Link
+                        href={service.link}
+                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0b1b3d] group-hover:text-[#3482b9] transition-colors uppercase tracking-wider font-['Montserrat',sans-serif]"
+                      >
+                        <span>Learn More</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+                      </Link>
+                      <span className="font-mono text-xs font-bold text-slate-300 group-hover:text-[#3482b9] transition-colors">
+                        0{idx + 1}
                       </span>
                     </div>
-
-                    <div className="text-[11px] font-bold text-[#3482b9] uppercase tracking-wider font-['Montserrat',sans-serif] mb-1">
-                      {service.subtitle}
-                    </div>
-
-                    <h3 className="text-xl font-black text-slate-900 group-hover:text-[#3482b9] transition-colors tracking-tight mb-3 font-['Montserrat',sans-serif]">
-                      {service.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] mb-6">
-                      {service.description}
-                    </p>
                   </div>
-
-                  {/* Consistent "Learn More" Button */}
-                  <div className="pt-5 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      href={service.link}
-                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0b1b3d] group-hover:text-[#3482b9] transition-colors uppercase tracking-wider font-['Montserrat',sans-serif]"
-                    >
-                      <span>Learn More</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-                    </Link>
-                    <span className="font-mono text-xs font-bold text-slate-300 group-hover:text-[#3482b9] transition-colors">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
