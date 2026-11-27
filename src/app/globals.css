@@ -134,30 +134,38 @@ body {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background-color: #0b1b3d;
+  background-color: #0b2246;
 }
 
 .porto-hero-svg-wrapper > svg {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 600px;
+  min-height: 620px;
   background-size: cover;
   background-position: center;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .porto-hero-svg-wrapper > svg {
     background-attachment: fixed;
-    min-height: 720px;
+    min-height: 740px;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .porto-hero-svg-wrapper > svg {
+    width: 175%;
+    margin-left: -37.5%;
+    min-height: 650px;
   }
 }
 
 @media (max-width: 767px) {
   .porto-hero-svg-wrapper > svg {
-    width: 250%;
-    margin-left: -75%;
-    min-height: 580px;
+    width: 280%;
+    margin-left: -90%;
+    min-height: 680px;
   }
 }
 

@@ -239,14 +239,14 @@ export default function Home() {
     <div id="page" className="flex flex-col w-full bg-[#fbfcfd] text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white">
 
       {/* 1. HERO / BANNER SECTION - EXACT PORTO IT SERVICES JIGSAW CUTOUT HERO */}
-      <section className="relative w-full overflow-hidden bg-[#0053ce] border-b-4 border-[#3482b9]">
+      <section className="relative w-full overflow-hidden bg-[#0053ce] border-b-4 border-[#1f6595]">
         <div className="porto-hero-svg-wrapper relative w-full">
           {/* SVG with background image & precision jigsaw puzzle mask path */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 481.54166 222.25"
             preserveAspectRatio="xMidYMid slice"
-            className="w-full h-[620px] sm:h-[700px] lg:h-[820px] object-cover pointer-events-none"
+            className="w-full h-[660px] sm:h-[700px] md:h-[740px] lg:h-[820px] object-cover pointer-events-none"
             style={{
               backgroundImage: "url(/solutions-perspective.jpg)",
               backgroundSize: "cover",
@@ -254,10 +254,10 @@ export default function Home() {
             }}
           >
             <g transform="translate(0,-74.749984)">
-              {/* Primary Blue Backdrop with Puzzle Cutout revealing the image underneath */}
+              {/* Primary MCT Royal Blue (#0053ce / #004dc2) with Puzzle Cutout revealing the tech visual underneath */}
               <path
                 fill="#0053ce"
-                fillOpacity="0.88"
+                fillOpacity="0.86"
                 strokeWidth="0.26458332"
                 d="M -37.41942,65.027063 V 297.04648 h 555.625 V 65.027063 Z m 385.24418,26.073343 c 5.16568,-0.06559 10.30682,1.828283 14.17588,5.697327 l 22.51077,22.510767 c 2.81369,2.8137 7.10706,1.33438 7.86464,-2.23708 2.21908,-6.43973 5.15977,-13.60111 8.76741,-17.208757 10.10198,-10.101963 25.7768,-10.300582 35.62522,-0.452167 9.84843,9.848414 9.64978,25.523244 -0.45217,35.625204 -3.60765,3.60766 -10.76936,6.54852 -17.20929,8.76743 -3.57201,0.75699 -4.34764,5.75355 -2.23655,7.86463 l 29.54549,29.54549 c 7.73808,7.73808 7.57481,20.56352 -0.36227,28.50058 l -17.31727,17.31729 c -4.32922,4.32922 -12.15765,3.7166 -14.93552,-1.94717 -2.07338,-4.96117 -4.86992,-9.19938 -6.98047,-11.3099 -9.8484,-9.84841 -25.52375,-9.64979 -35.62572,0.45217 -10.10177,10.10177 -10.3006,25.77732 -0.45218,35.62573 2.11053,2.11053 6.34937,4.90595 11.30941,6.98045 4.94276,3.49888 6.27689,10.60629 1.94767,14.93552 l -17.31729,17.31729 c -7.93724,7.93726 -20.76249,8.09984 -28.50057,0.36174 l -84.41553,-84.41552 c -7.7381,-7.7381 -7.57482,-20.56301 0.36225,-28.50007 l 79.37139,-79.371375 v -5.16e-4 c 3.96862,-3.968627 9.15901,-5.993473 14.3247,-6.059063 z"
               />
@@ -271,19 +271,19 @@ export default function Home() {
             </g>
           </svg>
 
-          {/* Foreground Hero Content: Left aligned overlay matching Porto layout */}
-          <div className="absolute inset-0 flex items-center z-10 pointer-events-none">
+          {/* Foreground Hero Content: Fully responsive across mobile, tablet, and desktop */}
+          <div className="absolute inset-0 flex items-center z-10 pointer-events-none py-10 sm:py-12 md:py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-auto">
-              <div className="max-w-2xl text-left space-y-6">
+              <div className="max-w-2xl text-left space-y-4 sm:space-y-6">
                 
                 {/* Badge */}
-                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-bold tracking-wider text-white uppercase backdrop-blur-md shadow-lg">
-                  <span className="w-2.5 h-2.5 rounded-full bg-sky-300 animate-pulse" />
+                <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/15 border border-white/30 text-[10px] sm:text-xs md:text-sm font-bold tracking-wider text-white uppercase backdrop-blur-md shadow-lg">
+                  <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-sky-300 animate-pulse" />
                   <span>Enterprise Microsoft Cloud &amp; ERP Consulting</span>
                 </div>
 
-                {/* Porto Bold Capitalized Headline */}
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight font-['Montserrat',sans-serif] uppercase drop-shadow-md">
+                {/* Porto Bold Capitalized Headline with MCT Brand Colors */}
+                <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight font-['Montserrat',sans-serif] uppercase drop-shadow-md">
                   Are You Looking For Superior{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-200 via-white to-sky-300">
                     Dynamics 365 &amp; Tech IT
@@ -292,15 +292,15 @@ export default function Home() {
                 </h1>
 
                 {/* Supporting Text */}
-                <p className="text-base sm:text-lg lg:text-xl text-blue-100/90 leading-relaxed font-normal font-['Source_Sans_3',sans-serif] max-w-xl">
-                  We provide <strong>affordable</strong>, highly responsive <strong>Microsoft Dynamics 365, Business Central &amp; Power Platform</strong> implementations and 24/7 SLA support for growing enterprises.
+                <p className="text-xs sm:text-base md:text-lg text-blue-100 leading-relaxed font-normal font-['Source_Sans_3',sans-serif] max-w-xl">
+                  We provide <strong className="text-white font-bold">affordable</strong>, highly responsive <strong className="text-white font-bold">Microsoft Dynamics 365, Business Central &amp; Power Platform</strong> implementations and 24/7 SLA support for growing enterprises.
                 </p>
 
                 {/* CTAs */}
-                <div className="flex flex-wrap items-center gap-4 pt-3">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
                   <Link
                     href="/services"
-                    className="group inline-flex items-center gap-3 bg-white text-[#0053ce] hover:bg-slate-100 px-8 py-4 rounded-xl font-black text-xs sm:text-sm tracking-wider uppercase shadow-2xl transition-all hover:scale-105 font-['Montserrat',sans-serif]"
+                    className="group inline-flex items-center gap-2 sm:gap-3 bg-white text-[#0053ce] hover:bg-slate-100 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-black text-xs sm:text-sm tracking-wider uppercase shadow-2xl transition-all hover:scale-105 font-['Montserrat',sans-serif]"
                   >
                     <span>Get Started Now</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#0053ce]" />
@@ -308,26 +308,26 @@ export default function Home() {
 
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-[#0053ce]/40 hover:bg-[#0053ce]/70 border-2 border-white/40 text-white px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase transition-all backdrop-blur-md font-['Montserrat',sans-serif]"
+                    className="inline-flex items-center gap-2 bg-[#0053ce]/50 hover:bg-[#0053ce]/80 border-2 border-white/50 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase transition-all backdrop-blur-md font-['Montserrat',sans-serif]"
                   >
                     <Users className="w-4 h-4 text-sky-200" />
                     <span>Talk to Our Experts</span>
                   </Link>
                 </div>
 
-                {/* Quick Trust Indicators */}
-                <div className="pt-4 border-t border-white/20 grid grid-cols-3 gap-4 max-w-md">
-                  <div>
-                    <div className="text-xl sm:text-2xl font-black text-white font-mono">10+</div>
-                    <div className="text-[11px] text-blue-200 font-medium">Years Experience</div>
+                {/* Responsive Trust Indicators: 10+ Years, 50+ Global Clients, < 4h P0/P1 SLA */}
+                <div className="pt-3 sm:pt-4 border-t border-white/20 grid grid-cols-3 gap-2 sm:gap-4 max-w-sm sm:max-w-md">
+                  <div className="text-left">
+                    <div className="text-lg sm:text-2xl md:text-3xl font-black text-white font-mono tracking-tight">10+</div>
+                    <div className="text-[10px] sm:text-xs text-blue-100 font-semibold tracking-wide">Years Experience</div>
                   </div>
-                  <div>
-                    <div className="text-xl sm:text-2xl font-black text-sky-200 font-mono">50+</div>
-                    <div className="text-[11px] text-blue-200 font-medium">Global Clients</div>
+                  <div className="text-left border-l border-white/15 pl-2 sm:pl-4">
+                    <div className="text-lg sm:text-2xl md:text-3xl font-black text-white font-mono tracking-tight">50+</div>
+                    <div className="text-[10px] sm:text-xs text-blue-100 font-semibold tracking-wide">Global Clients</div>
                   </div>
-                  <div>
-                    <div className="text-xl sm:text-2xl font-black text-emerald-300 font-mono">&lt; 4h</div>
-                    <div className="text-[11px] text-blue-200 font-medium">P0/P1 SLA</div>
+                  <div className="text-left border-l border-white/15 pl-2 sm:pl-4">
+                    <div className="text-lg sm:text-2xl md:text-3xl font-black text-[#5ba6db] bg-white/10 px-2 py-0.5 rounded-md inline-block font-mono tracking-tight border border-white/20">&lt; 4h</div>
+                    <div className="text-[10px] sm:text-xs text-blue-100 font-semibold tracking-wide mt-0.5">P0/P1 SLA</div>
                   </div>
                 </div>
 
