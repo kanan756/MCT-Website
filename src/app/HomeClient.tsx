@@ -1449,10 +1449,10 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 4.8 THE PORTO BLOG (Exact Porto Blog Design from Screenshot)   */}
+      {/* 4.8 THE PORTO BLOG (Seamless Side-by-Side Images & Text)       */}
       {/* ============================================================== */}
-      <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto">
+      <section className="w-full py-24 bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Header */}
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
             <ScrollReveal direction="up" delay={50}>
@@ -1467,8 +1467,8 @@ export default function Home() {
             </ScrollReveal>
           </div>
 
-          {/* 3 Full-Bleed Clean Cards with Dark Gradient Overlay Inside the Image */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          {/* 3 Seamless Side-by-Side Cards: Images touch each other with 0 gap, padding applied only to text */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-slate-100/60 shadow-[0_10px_35px_rgba(0,0,0,0.04)]">
             {[
               {
                 title: "How To Deliver 24/7 Customer Service Using Intelligent Copilot Agents",
@@ -1498,10 +1498,10 @@ export default function Home() {
                 description: "Turn compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance."
               }
             ].map((post, idx) => (
-              <ScrollReveal key={idx} direction="up" delay={idx * 150 + 100}>
-                <div className="bg-transparent group flex flex-col justify-between">
+              <ScrollReveal key={idx} direction="up" delay={idx * 120 + 80}>
+                <div className="bg-white group flex flex-col justify-between h-full border-r border-slate-100 last:border-r-0">
                   <div>
-                    {/* Full aspect image with dark blue/black overlay and bold white title inside */}
+                    {/* Full-bleed seamless image (touching left and right with NO gap) */}
                     <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-900">
                       <Image
                         src={post.image}
@@ -1520,27 +1520,23 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Metadata: DATE | COMMENTS | AUTHOR */}
-                    <div className="pt-5 pb-3">
-                      <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-['Montserrat',sans-serif]">
+                    {/* Metadata & Paragraph with inner comfortable padding */}
+                    <div className="p-6 sm:p-7 pt-5 pb-3">
+                      <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-['Montserrat',sans-serif] mb-3">
                         {post.date} &nbsp;|&nbsp; {post.comments} &nbsp;|&nbsp; {post.author}
                       </div>
+
+                      <p className="text-slate-500 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif] mb-4 line-clamp-3">
+                        {post.description}
+                      </p>
+
+                      <Link
+                        href={`/blogs/${post.slug}`}
+                        className="inline-block text-xs font-bold text-[#0042a5] hover:text-[#3482b9] underline transition-colors font-['Montserrat',sans-serif]"
+                      >
+                        Read More...
+                      </Link>
                     </div>
-
-                    {/* Description Paragraph */}
-                    <p className="text-slate-500 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif] mb-4 line-clamp-3">
-                      {post.description}
-                    </p>
-                  </div>
-
-                  {/* Read More... link */}
-                  <div>
-                    <Link
-                      href={`/blogs/${post.slug}`}
-                      className="inline-block text-xs font-bold text-[#0042a5] hover:text-[#3482b9] underline transition-colors font-['Montserrat',sans-serif]"
-                    >
-                      Read More...
-                    </Link>
                   </div>
                 </div>
               </ScrollReveal>
