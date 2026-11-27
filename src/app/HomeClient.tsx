@@ -489,24 +489,78 @@ export default function Home() {
 
               <ScrollReveal direction="up" delay={200} duration={700}>
                 <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-slate-900 leading-[1.2] font-['Montserrat',sans-serif]">
-                  We focus on bringing value and solving business challenges through modern IT services and solutions
+                  Empowering Enterprises with High-Impact Microsoft Cloud &amp; ERP Solutions
                 </h2>
               </ScrollReveal>
 
               <ScrollReveal direction="up" delay={300} duration={700}>
                 <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
-                  MCT IT Solutions Pvt Ltd is a specialized Microsoft technology partner delivering end-to-end consulting, customization, system integration, and 24/7 managed support. We architect robust enterprise workflows across <strong>Microsoft Dynamics 365, Business Central, and the Power Platform</strong>, turning fragmented processes into unified, revenue-generating operations.
+                  MCT IT Solutions Pvt Ltd is a specialized Microsoft technology partner delivering end-to-end consulting, customization, system integration, and 24/7 managed support. We architect robust enterprise workflows across Microsoft Dynamics 365, Business Central, and the Power Platform, turning fragmented processes into unified, revenue-generating operations.
                 </p>
               </ScrollReveal>
 
-              {/* Find Out More Link */}
-              <ScrollReveal direction="up" delay={400} duration={700}>
+              {/* What We Do 4 Capabilities Grid */}
+              <ScrollReveal direction="up" delay={350} duration={700}>
                 <div className="pt-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3 font-['Montserrat',sans-serif]">
+                    What We Do
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="p-3.5 bg-slate-50 border border-slate-100">
+                      <div className="text-xs font-bold text-slate-900 font-['Montserrat',sans-serif] mb-1">
+                        Consulting &amp; Fit-Gap
+                      </div>
+                      <div className="text-[11px] text-slate-500 leading-snug font-['Source_Sans_3',sans-serif]">
+                        Business process mapping and architectural roadmaps.
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 bg-slate-50 border border-slate-100">
+                      <div className="text-xs font-bold text-slate-900 font-['Montserrat',sans-serif] mb-1">
+                        Turnkey Implementation
+                      </div>
+                      <div className="text-[11px] text-slate-500 leading-snug font-['Source_Sans_3',sans-serif]">
+                        Clean configuration of Dynamics 365 CE and Business Central.
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 bg-slate-50 border border-slate-100">
+                      <div className="text-xs font-bold text-slate-900 font-['Montserrat',sans-serif] mb-1">
+                        Custom AppSource Modules
+                      </div>
+                      <div className="text-[11px] text-slate-500 leading-snug font-['Source_Sans_3',sans-serif]">
+                        Tailored AL extensions and proprietary CRM add-ons.
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 bg-slate-50 border border-slate-100">
+                      <div className="text-xs font-bold text-slate-900 font-['Montserrat',sans-serif] mb-1">
+                        SLA Managed Support
+                      </div>
+                      <div className="text-[11px] text-slate-500 leading-snug font-['Source_Sans_3',sans-serif]">
+                        Guaranteed P0/P1 emergency triage and telemetry monitoring.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+
+              {/* Action Links */}
+              <ScrollReveal direction="up" delay={400} duration={700}>
+                <div className="pt-2 flex flex-wrap items-center gap-4">
                   <Link
                     href="/about"
                     className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0042a5] hover:text-[#3482b9] uppercase tracking-wider group transition-colors font-['Montserrat',sans-serif]"
                   >
-                    <span>Find Out More</span>
+                    <span>Learn About Us</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                  <span className="text-slate-300">|</span>
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-[#0042a5] uppercase tracking-wider group transition-colors font-['Montserrat',sans-serif]"
+                  >
+                    <span>View All Capabilities</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
