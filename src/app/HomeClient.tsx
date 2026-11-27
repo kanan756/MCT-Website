@@ -744,11 +744,35 @@ export default function Home() {
           <ScrollReveal direction="up" delay={100} duration={650}>
             <div className="text-center max-w-3xl mx-auto mb-16">
               <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
-                OUR SERVICES
+                SERVICES
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-4 tracking-tight font-['Montserrat',sans-serif]">
                 World-Class Solutions for your Business
               </h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif] max-w-2xl mx-auto">
+                We specialize in Microsoft Dynamics 365 modules like Sales, Customer Service and Customer insight with expertise in Business Central and Power Platform.
+              </p>
+
+              {/* Exact 8 Service Capabilities Pills */}
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-6">
+                {[
+                  "CONSULTING",
+                  "IMPLEMENTATION",
+                  "INTEGRATION",
+                  "SUPPORT",
+                  "DEVELOPMENT",
+                  "MIGRATION",
+                  "POWER PLATFORM",
+                  "ANALYTICS"
+                ].map((cap, i) => (
+                  <span
+                    key={i}
+                    className="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0042a5] bg-sky-50 border border-[#0042a5]/20 font-['Montserrat',sans-serif]"
+                  >
+                    {cap}
+                  </span>
+                ))}
+              </div>
             </div>
           </ScrollReveal>
 
@@ -1546,6 +1570,63 @@ export default function Home() {
                 <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
                   CleanMail Pro is an easy-to-use email validation tool that integrates directly with Microsoft Dynamics 365. It automatically checks and removes invalid email addresses from your lists, helping you improve email deliverability and reduce bounce rates. With real-time validation and seamless integration, CleanMail Pro ensures your email campaigns are more effective, saving you time and improving marketing results.
                 </p>
+              </ScrollReveal>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 6. THE TEAM BEHIND EXCEPTIONAL DIGITAL EXPERIENCES - PORTO STYLE */}
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#0b1b3d] text-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            <div className="lg:col-span-7 space-y-6">
+              <ScrollReveal direction="up" delay={50}>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#5ba6db] block font-['Montserrat',sans-serif]">
+                  ABOUT OUR EXPERTS
+                </span>
+              </ScrollReveal>
+
+              <ScrollReveal direction="up" delay={150}>
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight font-['Montserrat',sans-serif]">
+                  The Team Behind Exceptional Digital Experiences
+                </h2>
+              </ScrollReveal>
+
+              <ScrollReveal direction="up" delay={250}>
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  MCT IT Solutions Pvt Ltd is an innovative and rapidly growing company, founded by experienced industry experts. We specialize in providing cutting-edge CRM and ERP solutions through Microsoft Dynamics 365, Business Central, and the Power Platform. Our dedicated team is the cornerstone of our success, driven by a passion for delivering impactful, transformative solutions that empower businesses to excel. With a focus on innovation and client success, we are committed to driving digital transformation and unlocking new opportunities across industries.
+                </p>
+              </ScrollReveal>
+
+              <ScrollReveal direction="up" delay={350}>
+                <div className="pt-2">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#0042a5] hover:bg-[#3482b9] text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md font-['Montserrat',sans-serif]"
+                  >
+                    <span>Become Our Client</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </ScrollReveal>
+            </div>
+
+            <div className="lg:col-span-5">
+              <ScrollReveal direction="left" duration={800}>
+                <div className="relative shadow-2xl border border-white/10 overflow-hidden">
+                  <div className="relative w-full h-[360px] sm:h-[400px]">
+                    <Image
+                      src="/The MCT IT Solutions Culture.png"
+                      alt="The Team Behind Exceptional Digital Experiences"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                </div>
               </ScrollReveal>
             </div>
 
