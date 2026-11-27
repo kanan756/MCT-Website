@@ -35,8 +35,12 @@ export default function Home() {
     }
   ];
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
+  const [slideMounted, setSlideMounted] = useState(false);
 
   useEffect(() => {
+    // Trigger entrance animation for the first slide immediately on mount
+    setSlideMounted(true);
+
     const heroTimer = setInterval(() => {
       setCurrentHeroSlide((prev) => (prev + 1) % heroSlides.length);
     }, 4500);
@@ -314,9 +318,12 @@ export default function Home() {
                   </span>
                 </div>
 
-                {/* Animated Text Slider: Bottom-to-Top Text Reveal Animation */}
+                {/* Animated Text Slider: Bottom-to-Top Text Reveal Animation on Mount & Slide Change */}
                 <div className="min-h-[140px] sm:min-h-[170px] md:min-h-[190px] flex flex-col justify-center overflow-hidden">
-                  <div key={`slide-content-${currentHeroSlide}`} className="animate-fade-in-up">
+                  <div
+                    key={`hero-slide-${currentHeroSlide}-${slideMounted}`}
+                    className="animate-fade-in-up"
+                  >
                     <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.12] tracking-tight font-['Montserrat',sans-serif] uppercase [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">
                       {heroSlides[currentHeroSlide].heading}
                     </h1>
