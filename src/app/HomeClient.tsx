@@ -529,51 +529,47 @@ export default function Home() {
 
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#3482b9]/40 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#5ba6db] mb-4 backdrop-blur-md">
-              <Sparkles className="w-4 h-4 text-[#3482b9]" />
-              <span>Engineered for Reliability &amp; Speed</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight uppercase tracking-tight">
-              Why Forward-Thinking Enterprises <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5ba6db] via-[#3482b9] to-sky-200">
-                Choose MCT IT Solutions
-              </span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5ba6db] block mb-2 font-['Montserrat',sans-serif]">
+              OUR COMMITMENT
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight uppercase tracking-tight font-['Montserrat',sans-serif]">
+              Why Forward-Thinking Enterprises Choose MCT
             </h2>
-            <p className="mt-4 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed font-normal">
+            <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
               Eliminate software delivery risks, cut procurement delays, and secure high-availability support for your mission-critical Microsoft Dynamics 365 environments.
             </p>
           </div>
 
-          {/* 3 High-Impact Cards */}
+          {/* 3 High-Impact Cards - Porto Sharp Edge & Minimalist Styling */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
 
             {/* USP 1: Rapid Prototype & Miniature POC */}
-            <div className="group relative rounded-3xl bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 hover:border-[#3482b9]/60 p-8 sm:p-9 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(52,130,185,0.25)] backdrop-blur-xl">
+            <div className="group relative bg-[#0d224d]/80 hover:bg-[#112a5e] border border-white/10 hover:border-[#3482b9] p-8 sm:p-9 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl">
               <div>
                 {/* Tech number & metric pill */}
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3482b9]/25 to-white/5 border border-white/15 flex items-center justify-center text-[#5ba6db] group-hover:bg-[#3482b9] group-hover:text-white transition-all duration-300 shadow-md">
+                    <div className="w-12 h-12 bg-[#3482b9]/20 border border-[#3482b9]/40 flex items-center justify-center text-[#5ba6db] group-hover:bg-[#3482b9] group-hover:text-white transition-all duration-300">
                       <Rocket className="w-6 h-6" />
                     </div>
                     <span className="font-mono text-xs font-bold text-slate-400">
                       001
                     </span>
                   </div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-950/70 border border-emerald-500/40 px-3 py-1 rounded-full">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 border border-emerald-500/40 px-2.5 py-0.5">
                     5–7 Day Turnaround
                   </span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-3 tracking-tight font-['Montserrat',sans-serif]">
+                <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 tracking-tight font-['Montserrat',sans-serif]">
                   Miniature POC Before Contract
                 </h3>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
                   Don’t commit your enterprise budget blindly. We build working, interactive miniature prototypes of your critical workflows first—validating architecture and eliminating financial surprises before formal kickoff.
                 </p>
 
-                <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 pb-6 border-b border-white/10 font-medium">
+                <ul className="space-y-2.5 text-xs text-slate-300 pb-6 border-b border-white/10 font-medium">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
                     <span>Real working demo with test data</span>
@@ -592,7 +588,7 @@ export default function Home() {
               <div className="pt-6 flex items-center justify-between">
                 <Link
                   href="/contact?type=poc"
-                  className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#5ba6db] group-hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5ba6db] group-hover:text-white transition-colors font-['Montserrat',sans-serif]"
                 >
                   <span>Request a 5-Day POC</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
@@ -602,32 +598,32 @@ export default function Home() {
             </div>
 
             {/* USP 2: Industry-Leading Turnaround Time (TAT) */}
-            <div className="group relative rounded-3xl bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 hover:border-[#3482b9]/60 p-8 sm:p-9 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(52,130,185,0.25)] backdrop-blur-xl">
+            <div className="group relative bg-[#0d224d]/80 hover:bg-[#112a5e] border border-white/10 hover:border-[#3482b9] p-8 sm:p-9 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl">
               <div>
                 {/* Tech number & metric pill */}
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3482b9]/25 to-white/5 border border-white/15 flex items-center justify-center text-[#5ba6db] group-hover:bg-[#3482b9] group-hover:text-white transition-all duration-300 shadow-md">
+                    <div className="w-12 h-12 bg-[#3482b9]/20 border border-[#3482b9]/40 flex items-center justify-center text-[#5ba6db] group-hover:bg-[#3482b9] group-hover:text-white transition-all duration-300">
                       <Clock className="w-6 h-6" />
                     </div>
                     <span className="font-mono text-xs font-bold text-slate-400">
                       002
                     </span>
                   </div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#5ba6db] bg-[#3482b9]/20 border border-[#3482b9]/40 px-3 py-1 rounded-full">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#5ba6db] border border-[#3482b9]/40 px-2.5 py-0.5">
                     2x Faster Delivery
                   </span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-3 tracking-tight font-['Montserrat',sans-serif]">
+                <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 tracking-tight font-['Montserrat',sans-serif]">
                   Unmatched Turnaround Time (TAT)
                 </h3>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
                   By leveraging proven reusable AL extensions, pre-built API connectors, and agile Microsoft-certified pods, we ship customizations and ERP migrations in weeks rather than dragging on for quarters.
                 </p>
 
-                <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 pb-6 border-b border-white/10 font-medium">
+                <ul className="space-y-2.5 text-xs text-slate-300 pb-6 border-b border-white/10 font-medium">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
                     <span>Pre-engineered AppSource modules</span>
@@ -646,7 +642,7 @@ export default function Home() {
               <div className="pt-6 flex items-center justify-between">
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#5ba6db] group-hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5ba6db] group-hover:text-white transition-colors font-['Montserrat',sans-serif]"
                 >
                   <span>Explore Sprint Velocity</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
@@ -656,32 +652,32 @@ export default function Home() {
             </div>
 
             {/* USP 3: P0 & P1 Rapid Response within a Few Hours */}
-            <div className="group relative rounded-3xl bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 hover:border-[#3482b9]/60 p-8 sm:p-9 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(52,130,185,0.25)] backdrop-blur-xl">
+            <div className="group relative bg-[#0d224d]/80 hover:bg-[#112a5e] border border-white/10 hover:border-[#3482b9] p-8 sm:p-9 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl">
               <div>
                 {/* Tech number & metric pill */}
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3482b9]/25 to-white/5 border border-white/15 flex items-center justify-center text-[#5ba6db] group-hover:bg-[#3482b9] group-hover:text-white transition-all duration-300 shadow-md">
+                    <div className="w-12 h-12 bg-[#3482b9]/20 border border-[#3482b9]/40 flex items-center justify-center text-[#5ba6db] group-hover:bg-[#3482b9] group-hover:text-white transition-all duration-300">
                       <ShieldCheck className="w-6 h-6" />
                     </div>
                     <span className="font-mono text-xs font-bold text-slate-400">
                       003
                     </span>
                   </div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 bg-amber-950/70 border border-amber-500/40 px-3 py-1 rounded-full">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300 border border-amber-500/40 px-2.5 py-0.5">
                     P0 / P1 &lt; 2-4 Hours
                   </span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-3 tracking-tight font-['Montserrat',sans-serif]">
+                <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 tracking-tight font-['Montserrat',sans-serif]">
                   P0 / P1 Rapid Response SLA
                 </h3>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
                   When billing breaks, integrations stall, or an ERP sync halts, you can’t afford generic 48-hour help desks. Our technical escalation engineers respond to P0 and P1 severity incidents within hours with live triage.
                 </p>
 
-                <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 pb-6 border-b border-white/10 font-medium">
+                <ul className="space-y-2.5 text-xs text-slate-300 pb-6 border-b border-white/10 font-medium">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
                     <span>Guaranteed rapid engineer assignment</span>
@@ -700,7 +696,7 @@ export default function Home() {
               <div className="pt-6 flex items-center justify-between">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#5ba6db] group-hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5ba6db] group-hover:text-white transition-colors font-['Montserrat',sans-serif]"
                 >
                   <span>View Support Protocols</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
@@ -712,13 +708,13 @@ export default function Home() {
           </div>
 
           {/* Bottom Trust Assurance Banner */}
-          <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-md">
+          <div className="mt-12 p-6 sm:p-8 bg-white/[0.04] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-center md:text-left">
-              <div className="w-12 h-12 rounded-xl bg-[#3482b9]/20 text-[#5ba6db] flex items-center justify-center shrink-0 hidden sm:flex">
+              <div className="w-12 h-12 bg-[#3482b9]/20 text-[#5ba6db] flex items-center justify-center shrink-0 hidden sm:flex">
                 <Flame className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-base sm:text-lg font-black text-white font-['Montserrat',sans-serif]">
+                <h4 className="text-base sm:text-lg font-bold text-white font-['Montserrat',sans-serif]">
                   Have an urgent requirement or need an architectural review?
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-300 font-['Source_Sans_3',sans-serif]">
@@ -729,7 +725,7 @@ export default function Home() {
 
             <Link
               href="/contact?type=poc"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#3482b9] hover:bg-[#1f6595] text-white font-black text-xs uppercase tracking-wider transition-all duration-300 shadow-md hover:scale-105 shrink-0"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#0042a5] hover:bg-[#3482b9] text-white font-bold text-xs uppercase tracking-wider transition-colors shrink-0 font-['Montserrat',sans-serif]"
             >
               <span>Get Started in 24 Hours</span>
               <ArrowRight className="w-4 h-4" />
@@ -747,10 +743,10 @@ export default function Home() {
 
           <ScrollReveal direction="up" delay={100} duration={650}>
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#3482b9] block mb-2 font-['Montserrat',sans-serif]">
-                Our Services
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
+                OUR SERVICES
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight font-['Montserrat',sans-serif]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-4 tracking-tight font-['Montserrat',sans-serif]">
                 World-Class Solutions for your Business
               </h2>
             </div>
@@ -787,24 +783,24 @@ export default function Home() {
               const SrvIcon = srv.icon;
               return (
                 <ScrollReveal key={idx} direction="up" delay={idx * 120} duration={700}>
-                  <div className="group flex flex-col items-center justify-between h-full p-6 rounded-2xl hover:bg-slate-50 transition-all duration-300">
+                  <div className="group flex flex-col items-center justify-between h-full p-6 transition-all duration-300">
                     <div className="flex flex-col items-center">
-                      <div className="w-18 h-18 mb-6 flex items-center justify-center text-[#3482b9] group-hover:scale-110 transition-transform duration-300">
+                      <div className="w-16 h-16 mb-5 flex items-center justify-center text-[#0042a5] group-hover:scale-110 transition-transform duration-300">
                         <SrvIcon className="w-12 h-12 stroke-[1.8]" />
                       </div>
 
-                      <h3 className="text-xl font-black text-[#0b1b3d] group-hover:text-[#3482b9] transition-colors mb-3 font-['Montserrat',sans-serif]">
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#0042a5] transition-colors mb-3 font-['Montserrat',sans-serif]">
                         {srv.title}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] mb-6">
+                      <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif] mb-6">
                         {srv.desc}
                       </p>
                     </div>
 
                     <Link
                       href={srv.link}
-                      className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#3482b9] hover:text-[#1f6595] transition-colors font-['Montserrat',sans-serif]"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0042a5] hover:text-[#3482b9] transition-colors font-['Montserrat',sans-serif]"
                     >
                       <span>Read More</span>
                       <span className="font-bold">+</span>
@@ -836,17 +832,17 @@ export default function Home() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <ScrollReveal direction="up" delay={50} duration={650}>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#3482b9] block mb-2 font-['Montserrat',sans-serif]">
-                Our Process
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
+                OUR PROCESS
               </span>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={150} duration={650}>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight font-['Montserrat',sans-serif]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-4 tracking-tight font-['Montserrat',sans-serif]">
                 How We Deliver Results
               </h2>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={250} duration={650}>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif]">
                 A proven three-phase delivery framework ensuring architectural fit, rapid sprint milestones, and enterprise cutover.
               </p>
             </ScrollReveal>
@@ -857,13 +853,13 @@ export default function Home() {
             {/* Step 1: Brainstorm */}
             <ScrollReveal direction="up" delay={150} duration={700}>
               <div className="group flex flex-col items-center">
-                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#3482b9] text-[#3482b9] group-hover:bg-[#3482b9] group-hover:text-white flex items-center justify-center font-black text-2xl mb-5 shadow-sm transition-all duration-300">
+                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#0042a5] text-[#0042a5] group-hover:bg-[#0042a5] group-hover:text-white flex items-center justify-center font-bold text-2xl mb-5 shadow-xs transition-all duration-300">
                   1
                 </div>
-                <h4 className="text-sm font-black uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
+                <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
                   1. Brainstorm
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
                   Comprehensive fit-gap analysis, architectural scoping, and 5-day miniature POC prototyping before contract execution.
                 </p>
               </div>
@@ -872,13 +868,13 @@ export default function Home() {
             {/* Step 2: Development */}
             <ScrollReveal direction="up" delay={300} duration={700}>
               <div className="group flex flex-col items-center">
-                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#3482b9] text-[#3482b9] group-hover:bg-[#3482b9] group-hover:text-white flex items-center justify-center font-black text-2xl mb-5 shadow-sm transition-all duration-300">
+                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#0042a5] text-[#0042a5] group-hover:bg-[#0042a5] group-hover:text-white flex items-center justify-center font-bold text-2xl mb-5 shadow-xs transition-all duration-300">
                   2
                 </div>
-                <h4 className="text-sm font-black uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
+                <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
                   2. Development
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
                   Iterative sprint releases leveraging pre-built AL extensions, API connectors, automated regression QA, and client feedback.
                 </p>
               </div>
@@ -887,13 +883,13 @@ export default function Home() {
             {/* Step 3: Delivery */}
             <ScrollReveal direction="up" delay={450} duration={700}>
               <div className="group flex flex-col items-center">
-                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#3482b9] text-[#3482b9] group-hover:bg-[#3482b9] group-hover:text-white flex items-center justify-center font-black text-2xl mb-5 shadow-sm transition-all duration-300">
+                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#0042a5] text-[#0042a5] group-hover:bg-[#0042a5] group-hover:text-white flex items-center justify-center font-bold text-2xl mb-5 shadow-xs transition-all duration-300">
                   3
                 </div>
-                <h4 className="text-sm font-black uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
+                <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
                   3. Delivery
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
                   Zero-downtime cutover, end-user enablement, and guaranteed P0/P1 emergency response SLAs with telemetry monitoring.
                 </p>
               </div>
@@ -909,10 +905,10 @@ export default function Home() {
       <section className="w-full py-14 px-4 sm:px-6 lg:px-8 bg-[#0b1b3d] text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
           <div className="text-center lg:text-left space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#5ba6db] font-['Montserrat',sans-serif]">
-              Let&apos;s Get In Touch
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#5ba6db] font-['Montserrat',sans-serif]">
+              LET&apos;S GET IN TOUCH
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight font-['Montserrat',sans-serif]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-['Montserrat',sans-serif]">
               Let&apos;s Talk About Your Enterprise IT &amp; Dynamics 365 Needs
             </h2>
             <p className="text-slate-300 text-sm max-w-2xl font-['Source_Sans_3',sans-serif]">
@@ -921,7 +917,7 @@ export default function Home() {
           </div>
           <Link
             href="/contact"
-            className="group px-8 py-4 rounded-xl bg-gradient-to-r from-[#3482b9] to-[#1f6595] hover:from-[#1f6595] hover:to-[#0b1b3d] text-white font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-[#3482b9]/30 transition-all hover:scale-105 inline-flex items-center gap-3 shrink-0 font-['Montserrat',sans-serif] border border-white/20"
+            className="group px-8 py-4 bg-[#0042a5] hover:bg-[#3482b9] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-colors inline-flex items-center gap-3 shrink-0 font-['Montserrat',sans-serif]"
           >
             <span>Get Started Now</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
@@ -930,37 +926,36 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 2.2 STRUCTURED TECHNOLOGY EXPERTISE TILES (Homepage 04 Req)     */}
+      {/* 2.2 STRUCTURED TECHNOLOGY EXPERTISE TILES                      */}
       {/* ============================================================== */}
       <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm font-['Montserrat',sans-serif]">
-              <Layers className="w-3.5 h-3.5" />
-              <span>Technology Ecosystem</span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
+              TECHNOLOGY ECOSYSTEM
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight mb-4 tracking-tight uppercase font-['Montserrat',sans-serif]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-4 tracking-tight uppercase font-['Montserrat',sans-serif]">
               Grouped Technology Expertise
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
               MCT delivers certified engineering across three clear technology pillars — ensuring resilient architecture from front-office customer engagement to backend enterprise ERP and secure cloud integrations.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Category 1: Business Applications */}
-            <div className="p-8 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-[#3482b9] transition-all duration-300 flex flex-col justify-between hover:shadow-xl group">
+            <div className="p-8 bg-white border border-slate-200 hover:border-[#0042a5] shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="w-13 h-13 rounded-2xl bg-[#0b1b3d] text-[#5ba6db] flex items-center justify-center mb-6 shadow-sm">
+                <div className="w-12 h-12 bg-[#0b1b3d] text-[#5ba6db] flex items-center justify-center mb-6">
                   <Laptop className="w-6 h-6" />
                 </div>
-                <div className="text-xs font-bold text-[#3482b9] uppercase tracking-wider mb-1 font-['Montserrat',sans-serif]">
+                <div className="text-[11px] font-bold text-[#0042a5] uppercase tracking-wider mb-1 font-['Montserrat',sans-serif]">
                   Pillar 01
                 </div>
-                <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
+                <h3 className="text-lg font-bold text-slate-900 mb-3 font-['Montserrat',sans-serif]">
                   Business Applications
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
                   Unified enterprise CRM and ERP platforms delivering real-time fiscal control, inventory visibility, and high-conversion customer engagement.
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
@@ -972,31 +967,31 @@ export default function Home() {
                     "Financial Management",
                     "Supply Chain & Lot Tracking"
                   ].map((item, i) => (
-                    <span key={i} className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 shadow-2xs">
+                    <span key={i} className="text-xs font-medium px-2.5 py-1 bg-slate-50 border border-slate-200 text-slate-700">
                       {item}
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-500">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
                 <span className="font-['Montserrat',sans-serif]">Dynamics 365 &amp; Business Central</span>
-                <CheckCircle2 className="w-4 h-4 text-[#3482b9]" />
+                <CheckCircle2 className="w-4 h-4 text-[#0042a5]" />
               </div>
             </div>
 
             {/* Category 2: Automation & AI */}
-            <div className="p-8 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-[#3482b9] transition-all duration-300 flex flex-col justify-between hover:shadow-xl group">
+            <div className="p-8 bg-white border border-slate-200 hover:border-[#0042a5] shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="w-13 h-13 rounded-2xl bg-[#3482b9] text-white flex items-center justify-center mb-6 shadow-sm">
+                <div className="w-12 h-12 bg-[#0042a5] text-white flex items-center justify-center mb-6">
                   <Zap className="w-6 h-6" />
                 </div>
-                <div className="text-xs font-bold text-[#3482b9] uppercase tracking-wider mb-1 font-['Montserrat',sans-serif]">
+                <div className="text-[11px] font-bold text-[#0042a5] uppercase tracking-wider mb-1 font-['Montserrat',sans-serif]">
                   Pillar 02
                 </div>
-                <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
+                <h3 className="text-lg font-bold text-slate-900 mb-3 font-['Montserrat',sans-serif]">
                   Automation &amp; AI
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
                   Accelerating operational throughput with low-code process digitization, intelligent document parsing, and enterprise Copilot AI agents.
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
@@ -1008,31 +1003,31 @@ export default function Home() {
                     "Power Pages Secure Portals",
                     "Power BI Executive Analytics"
                   ].map((item, i) => (
-                    <span key={i} className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 shadow-2xs">
+                    <span key={i} className="text-xs font-medium px-2.5 py-1 bg-slate-50 border border-slate-200 text-slate-700">
                       {item}
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-500">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
                 <span className="font-['Montserrat',sans-serif]">Power Platform &amp; Copilot Studio</span>
-                <CheckCircle2 className="w-4 h-4 text-[#3482b9]" />
+                <CheckCircle2 className="w-4 h-4 text-[#0042a5]" />
               </div>
             </div>
 
             {/* Category 3: Cloud & Integration */}
-            <div className="p-8 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-[#3482b9] transition-all duration-300 flex flex-col justify-between hover:shadow-xl group">
+            <div className="p-8 bg-white border border-slate-200 hover:border-[#0042a5] shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="w-13 h-13 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-6 shadow-sm">
+                <div className="w-12 h-12 bg-emerald-600 text-white flex items-center justify-center mb-6">
                   <Cloud className="w-6 h-6" />
                 </div>
-                <div className="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1 font-['Montserrat',sans-serif]">
+                <div className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider mb-1 font-['Montserrat',sans-serif]">
                   Pillar 03
                 </div>
-                <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
+                <h3 className="text-lg font-bold text-slate-900 mb-3 font-['Montserrat',sans-serif]">
                   Cloud &amp; Integration
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
                   Connecting core Microsoft systems with custom enterprise applications, third-party payment gateways, tax authorities, and cloud services.
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
@@ -1044,13 +1039,13 @@ export default function Home() {
                     "Custom React / Node.js Apps",
                     "Mobile Endpoints (iOS & Android)"
                   ].map((item, i) => (
-                    <span key={i} className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 shadow-2xs">
+                    <span key={i} className="text-xs font-medium px-2.5 py-1 bg-slate-50 border border-slate-200 text-slate-700">
                       {item}
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-500">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
                 <span className="font-['Montserrat',sans-serif]">Azure, Microsoft 365 &amp; APIs</span>
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               </div>
@@ -1061,57 +1056,47 @@ export default function Home() {
 
 
 
-      {/* 3. WHY US? - MODERN HIGH-TECH REDESIGN */}
-      <section className="w-full py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#0b1b3d] via-[#0d224d] to-[#081530] text-white relative overflow-hidden">
-        {/* Ambient Glows */}
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#3482b9]/15 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 right-10 w-80 h-80 bg-[#e74c3c]/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-
+      {/* 3. WHY US? - PORTO STYLED MINIMALIST DARK GRID */}
+      <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-[#0b1b3d] text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
 
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#3482b9]/40 text-xs font-bold uppercase tracking-widest text-[#5ba6db] mb-4 shadow-sm backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#3482b9] animate-pulse"></span>
-              Core Strengths
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#5ba6db] block mb-2 font-['Montserrat',sans-serif]">
+              CORE STRENGTHS
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight uppercase tracking-tight">
-              Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5ba6db] via-[#3482b9] to-sky-200">Us?</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight uppercase tracking-tight font-['Montserrat',sans-serif]">
+              Why Choose MCT
             </h2>
-            <div className="w-16 h-1 bg-gradient-to-r from-[#3482b9] to-[#e74c3c] mx-auto mt-4 rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {whyUs.map((card, idx) => (
               <div
                 key={idx}
-                className="group relative rounded-3xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#3482b9]/60 p-8 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(52,130,185,0.25)] backdrop-blur-xl"
+                className="group bg-[#0d224d]/70 hover:bg-[#112a5e] border border-white/10 hover:border-[#3482b9] p-8 flex flex-col justify-between transition-all duration-300"
               >
-                {/* Glow Corner */}
-                <div className="absolute top-0 right-0 w-28 h-28 bg-[#3482b9]/10 rounded-full blur-2xl group-hover:bg-[#3482b9]/25 transition-all duration-500 pointer-events-none" />
-
                 <div>
-                  {/* Modern Icon Bubble */}
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#3482b9]/20 to-white/5 border border-white/15 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-[#3482b9] transition-all duration-300 shadow-md">
-                    <card.icon className="w-8 h-8 text-[#5ba6db] group-hover:text-white transition-colors" />
+                  {/* Icon */}
+                  <div className="w-14 h-14 bg-[#3482b9]/20 border border-[#3482b9]/30 flex items-center justify-center mb-6 group-hover:bg-[#0042a5] group-hover:border-[#0042a5] transition-all duration-300">
+                    <card.icon className="w-7 h-7 text-[#5ba6db] group-hover:text-white transition-colors" />
                   </div>
 
-                  <h3 className="text-xl font-bold text-white mb-3 tracking-wide group-hover:text-[#5ba6db] transition-colors">
+                  <h3 className="text-lg font-bold text-white mb-3 tracking-wide font-['Montserrat',sans-serif]">
                     {card.title}
                   </h3>
 
-                  <p className="text-slate-300 text-sm leading-relaxed mb-8 font-normal">
+                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
                     {card.desc}
                   </p>
                 </div>
 
-                <div className="pt-5 border-t border-white/10">
+                <div className="pt-4 border-t border-white/10">
                   <Link
                     href="/services"
-                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5ba6db] group-hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5ba6db] group-hover:text-white transition-colors font-['Montserrat',sans-serif]"
                   >
                     <span>Read More</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
+                    <span className="font-bold">+</span>
                   </Link>
                 </div>
               </div>
@@ -1121,8 +1106,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. WE DELIVER SOLUTIONS AND PERSPECTIVE - MODERN DUAL COLUMN WITH VISUAL CARD */}
-      <section className="w-full py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f8fafc] via-white to-slate-50 text-slate-800 relative overflow-hidden">
+      {/* 4. WE DELIVER SOLUTIONS AND PERSPECTIVE - PORTO CLEAN SPLIT */}
+      <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white text-slate-800 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -1130,8 +1115,7 @@ export default function Home() {
             {/* Left Visual Image & Card */}
             <div className="lg:col-span-5">
               <ScrollReveal direction="left" duration={800}>
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 group">
-                  {/* Enterprise Meeting & Dynamics 365 Image */}
+                <div className="relative shadow-[0_15px_45px_rgba(0,0,0,0.08)] border border-slate-100 group overflow-hidden">
                   <div className="relative w-full h-[380px] sm:h-[420px]">
                     <Image
                       src="/solutions-perspective.jpg"
@@ -1140,8 +1124,6 @@ export default function Home() {
                       sizes="(max-width: 768px) 100vw, 40vw"
                       className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    {/* Subtle gradient overlay to make float metric legible */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/90 via-[#0b1b3d]/30 to-transparent" />
                   </div>
                 </div>
               </ScrollReveal>
@@ -1150,22 +1132,22 @@ export default function Home() {
             {/* Right Exact Content */}
             <div className="lg:col-span-7">
               <ScrollReveal direction="right" duration={800}>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/20 text-[#3482b9] text-xs font-bold uppercase tracking-widest mb-4">
-                  Solutions & Perspective
-                </div>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
+                  SOLUTIONS &amp; PERSPECTIVE
+                </span>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-8 tracking-tight">
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-6 tracking-tight font-['Montserrat',sans-serif]">
                   We deliver solutions and perspective
                 </h2>
 
-                <div className="space-y-5 text-slate-600 text-base sm:text-lg leading-relaxed">
+                <div className="space-y-4 text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
                   <p>
                     As MCT IT Solutions continues to grow, we are recognized for our focus on delivering innovative solutions, technical excellence, and client-driven success. We’ve consistently delivered measurable results, including a 20% increase in operational efficiency for our clients, along with improved system reliability and seamless integrations that optimize business processes.
                   </p>
                   <p>
                     We aim to build strong partnerships and nurture talent within our team of experts. Our goal is to empower businesses to thrive by offering solutions that align with their unique goals. Whether you’re a business owner seeking to enhance operations or a potential employee eager to innovate, we’re dedicated to providing the support and resources you need to succeed.
                   </p>
-                  <p className="font-semibold text-slate-900 pt-2 border-l-4 border-[#3482b9] pl-4 bg-sky-50/50 py-3 rounded-r-xl">
+                  <p className="font-semibold text-slate-900 pt-3 border-l-2 border-[#0042a5] pl-4 bg-slate-50 py-3">
                     At MCT IT Solutions, we don’t just offer solutions—we offer valuable insights and perspectives that help your business grow and succeed.
                   </p>
                 </div>
@@ -1178,26 +1160,25 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 4.2 TARGET INDUSTRY SOLUTIONS (Homepage Requirement)            */}
+      {/* 4.2 TARGET INDUSTRY SOLUTIONS                                  */}
       {/* ============================================================== */}
       <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-3 font-['Montserrat',sans-serif]">
-                <Building className="w-3.5 h-3.5" />
-                <span>Industry Alignment</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
+                INDUSTRY ALIGNMENT
               </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight tracking-tight uppercase font-['Montserrat',sans-serif]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight tracking-tight uppercase font-['Montserrat',sans-serif]">
                 Solutions Tailored to Your Industry
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2 max-w-2xl font-['Source_Sans_3',sans-serif]">
+              <p className="text-slate-500 text-sm sm:text-base leading-relaxed mt-2 max-w-2xl font-['Source_Sans_3',sans-serif]">
                 Delivering vertical-specific workflows, compliance modules, and deep domain capabilities across high-impact industry sectors.
               </p>
             </div>
             <Link
               href="/industries"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider shrink-0 font-['Montserrat',sans-serif]"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0042a5] hover:text-[#3482b9] uppercase tracking-wider shrink-0 font-['Montserrat',sans-serif]"
             >
               <span>Explore All Verticals</span>
               <ArrowRight className="w-4 h-4" />
@@ -1252,26 +1233,26 @@ export default function Home() {
                 <Link
                   key={idx}
                   href={`/industries#${ind.id}`}
-                  className="group p-6 rounded-2xl bg-white border border-slate-200/90 hover:border-[#3482b9] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+                  className="group p-6 bg-white border border-slate-200 hover:border-[#0042a5] shadow-[0_5px_20px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-sky-50 group-hover:bg-[#3482b9] text-[#3482b9] group-hover:text-white flex items-center justify-center transition-colors mb-5 shadow-2xs">
+                    <div className="w-12 h-12 bg-slate-50 group-hover:bg-[#0042a5] text-[#0042a5] group-hover:text-white flex items-center justify-center transition-colors mb-5">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#3482b9] mb-1 font-['Montserrat',sans-serif]">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 font-['Montserrat',sans-serif]">
                       {ind.subtitle}
                     </div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-[#3482b9] transition-colors mb-2.5 font-['Montserrat',sans-serif]">
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#0042a5] transition-colors mb-2.5 font-['Montserrat',sans-serif]">
                       {ind.name}
                     </h3>
                     <div className="space-y-2 mb-4 text-xs font-['Source_Sans_3',sans-serif]">
-                      <p className="text-slate-600 leading-relaxed">
-                        <strong className="text-slate-900 font-semibold">Challenge:</strong> {ind.challenge}
+                      <p className="text-slate-500 leading-relaxed">
+                        <strong className="text-slate-800 font-semibold">Challenge:</strong> {ind.challenge}
                       </p>
                     </div>
                   </div>
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#3482b9]">
-                    <span className="truncate text-[11px] text-emerald-700 font-semibold mr-2">
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0042a5]">
+                    <span className="truncate text-[11px] text-slate-700 font-semibold mr-2 font-['Source_Sans_3',sans-serif]">
                       {ind.outcome}
                     </span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
@@ -1532,8 +1513,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. CLEANMAIL PRO */}
-      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
+      {/* 5. CLEANMAIL PRO - PORTO CLEAN PRODUCT SHOWCASE */}
+      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
@@ -1546,7 +1527,7 @@ export default function Home() {
                       alt="CleanMail Pro Logo"
                       width={400}
                       height={300}
-                      className="object-contain w-full h-full max-h-64 scale-125 transition-transform duration-300 hover:scale-130"
+                      className="object-contain w-full h-full max-h-64 scale-110 transition-transform duration-300 hover:scale-115"
                       priority
                     />
                   </div>
@@ -1556,15 +1537,15 @@ export default function Home() {
 
             <div className="lg:col-span-7">
               <ScrollReveal direction="right" duration={800}>
-                <span className="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-3">
-                  Product
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
+                  FLAGSHIP PRODUCT
                 </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight mb-4">
-                CleanMail Pro
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                CleanMail Pro is an easy-to-use email validation tool that integrates directly with Microsoft Dynamics 365. It automatically checks and removes invalid email addresses from your lists, helping you improve email deliverability and reduce bounce rates. With real-time validation and seamless integration, CleanMail Pro ensures your email campaigns are more effective, saving you time and improving marketing results.
-              </p>
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-4 font-['Montserrat',sans-serif]">
+                  CleanMail Pro
+                </h2>
+                <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  CleanMail Pro is an easy-to-use email validation tool that integrates directly with Microsoft Dynamics 365. It automatically checks and removes invalid email addresses from your lists, helping you improve email deliverability and reduce bounce rates. With real-time validation and seamless integration, CleanMail Pro ensures your email campaigns are more effective, saving you time and improving marketing results.
+                </p>
               </ScrollReveal>
             </div>
 
@@ -1572,25 +1553,23 @@ export default function Home() {
         </div>
       </section>
 
-
-
       {/* 7. CUSTOMERS ABOUT US - INTERACTIVE TESTIMONIAL SLIDER ARCHIVE */}
       <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50">
         <div className="max-w-7xl mx-auto">
 
           <div className="text-center max-w-3xl mx-auto mb-14">
             <ScrollReveal direction="up" delay={50}>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-3 font-['Montserrat',sans-serif]">
-                Validated Proof
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
+                VALIDATED PROOF
               </span>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={150}>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight uppercase font-['Montserrat',sans-serif]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight uppercase font-['Montserrat',sans-serif]">
                 What Our Clients Say
               </h2>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={250}>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2 font-['Source_Sans_3',sans-serif]">
+              <p className="text-slate-500 text-sm sm:text-base leading-relaxed mt-2 font-['Source_Sans_3',sans-serif]">
                 Direct feedback from CTOs, Founders, and Technology Directors who trust MCT for their core Microsoft systems.
               </p>
             </ScrollReveal>
@@ -1598,9 +1577,9 @@ export default function Home() {
 
           {/* Interactive Single Testimonial Reader Card matching reference screenshot */}
           <ScrollReveal direction="up" delay={200} duration={700}>
-            <div className="relative bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-12 shadow-sm max-w-4xl mx-auto text-left">
+            <div className="relative bg-white border border-slate-200 p-8 sm:p-12 shadow-[0_10px_35px_rgba(0,0,0,0.04)] max-w-4xl mx-auto text-left">
               <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 font-['Montserrat',sans-serif]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-['Montserrat',sans-serif]">
                   Full Testimonial Archive ({currentTestimonial + 1} of {testimonials.length})
                 </span>
                 <div className="flex items-center gap-2">
@@ -1608,7 +1587,7 @@ export default function Home() {
                     type="button"
                     onClick={() => setCurrentTestimonial((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1))}
                     aria-label="Previous testimonial"
-                    className="w-9 h-9 rounded-full border border-slate-200 hover:border-[#3482b9] bg-white text-slate-700 hover:text-[#3482b9] flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-9 h-9 border border-slate-200 hover:border-[#0042a5] bg-white text-slate-700 hover:text-[#0042a5] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1616,22 +1595,22 @@ export default function Home() {
                     type="button"
                     onClick={() => setCurrentTestimonial((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1))}
                     aria-label="Next testimonial"
-                    className="w-9 h-9 rounded-full bg-[#3482b9] hover:bg-[#1f6595] text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
+                    className="w-9 h-9 bg-[#0042a5] hover:bg-[#3482b9] text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-8 font-['Source_Sans_3',sans-serif]">
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-8 font-['Source_Sans_3',sans-serif]">
                 {testimonials[currentTestimonial].quote}
               </p>
 
               <div className="border-t border-slate-100 pt-5">
-                <h4 className="font-black text-slate-900 text-base font-['Montserrat',sans-serif]">
+                <h4 className="font-bold text-slate-900 text-base font-['Montserrat',sans-serif]">
                   {testimonials[currentTestimonial].name}
                 </h4>
-                <p className="text-xs sm:text-sm text-[#3482b9] font-medium font-['Source_Sans_3',sans-serif] mt-0.5">
+                <p className="text-xs sm:text-sm text-[#0042a5] font-medium font-['Source_Sans_3',sans-serif] mt-0.5">
                   {testimonials[currentTestimonial].role && `${testimonials[currentTestimonial].role} · `}
                   {testimonials[currentTestimonial].company}
                   {testimonials[currentTestimonial].location && ` (${testimonials[currentTestimonial].location})`}
@@ -1646,9 +1625,9 @@ export default function Home() {
               href="https://www.trustpilot.com/review/miracle-cloudtechnology.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group block bg-white border border-gray-300 hover:border-[#00b67a] rounded-xl p-6 sm:px-10 sm:py-6 shadow-sm hover:shadow-md transition-all text-center"
+              className="group block bg-white border border-gray-300 hover:border-[#00b67a] p-6 sm:px-10 sm:py-6 shadow-xs hover:shadow-md transition-all text-center"
             >
-              <h3 className="text-slate-800 font-extrabold tracking-widest text-xs uppercase mb-3 font-['Montserrat',sans-serif]">
+              <h3 className="text-slate-800 font-bold tracking-widest text-xs uppercase mb-3 font-['Montserrat',sans-serif]">
                 EXCELLENT ON TRUSTPILOT
               </h3>
 
@@ -1667,7 +1646,7 @@ export default function Home() {
               </div>
 
               {/* Trustpilot Brand Label */}
-              <div className="flex items-center justify-center gap-1.5 text-[#00b67a] font-black text-xs tracking-widest uppercase">
+              <div className="flex items-center justify-center gap-1.5 text-[#00b67a] font-bold text-xs tracking-widest uppercase">
                 <svg className="w-4 h-4 fill-[#00b67a]" viewBox="0 0 24 24">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
@@ -1682,11 +1661,11 @@ export default function Home() {
       {/* 8. OUR CLIENTS - INFINITE MARQUEE */}
       <section className="w-full py-20 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-3">
-            Clients
+          <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
+            PORTFOLIO
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
-            OUR CLIENTS
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight uppercase font-['Montserrat',sans-serif]">
+            Our Clients
           </h2>
         </div>
 
@@ -1698,7 +1677,6 @@ export default function Home() {
 
           {/* Marquee Track */}
           <div className="animate-marquee flex items-center gap-3 sm:gap-4 py-2">
-            {/* Duplicated list for seamless infinite loop */}
             {[...clientLogos, ...clientLogos].map((client, idx) => (
               <div
                 key={idx}
@@ -1724,13 +1702,13 @@ export default function Home() {
         <div className="max-w-4xl mx-auto">
 
           <div className="text-center mb-14">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-3">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
               FAQ
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight mb-3">
-              FREQUENTLY ASKED QUESTIONS
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-3 uppercase font-['Montserrat',sans-serif]">
+              Frequently Asked Questions
             </h2>
-            <p className="text-slate-600 text-xs sm:text-sm font-semibold uppercase tracking-wider">
+            <p className="text-slate-500 text-xs sm:text-sm font-semibold uppercase tracking-wider font-['Source_Sans_3',sans-serif]">
               WE ARE COMMITTED TO SATISFY ALL YOUR QUERIES AND LOOK FORWARDS TO YOUR VALUABLE FEEDBACK.
             </p>
           </div>
@@ -1739,23 +1717,23 @@ export default function Home() {
             {faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm transition-colors"
+                className="bg-white border border-slate-200 overflow-hidden shadow-xs transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-base transition-colors"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-base transition-colors font-['Montserrat',sans-serif] cursor-pointer"
                 >
                   <span className="no-underline select-none">
                     {faq.q}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 shrink-0 transition-transform duration-300 text-[#3482b9] ${openFaq === idx ? "rotate-180" : ""
+                    className={`w-5 h-5 shrink-0 transition-transform duration-300 text-[#0042a5] ${openFaq === idx ? "rotate-180" : ""
                       }`}
                   />
                 </button>
                 {openFaq === idx && (
-                  <div className="px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-gray-100 pt-4">
+                  <div className="px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4 font-['Source_Sans_3',sans-serif]">
                     {faq.a}
                   </div>
                 )}
@@ -1769,17 +1747,13 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 10. FINAL STRATEGIC CTA (Crisp Conversion Banner)              */}
       {/* ============================================================== */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[#0b1b3d] via-[#102754] to-[#0b1b3d] text-white relative overflow-hidden border-t-2 border-[#3482b9]/40">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#3482b9]/25 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-sky-500/10 rounded-full blur-[120px] pointer-events-none" />
-
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#0b1b3d] text-white relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#3482b9]/40 text-xs font-bold uppercase tracking-wider text-[#5ba6db] font-['Montserrat',sans-serif]">
-            <Sparkles className="w-4 h-4 text-[#5ba6db]" />
-            <span>Ready to Elevate Your Enterprise Architecture?</span>
-          </div>
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#5ba6db] block font-['Montserrat',sans-serif]">
+            READY TO ELEVATE YOUR ENTERPRISE ARCHITECTURE?
+          </span>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight uppercase tracking-tight font-['Montserrat',sans-serif]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight uppercase tracking-tight font-['Montserrat',sans-serif]">
             Ready to Transform Your Business?
           </h2>
 
@@ -1790,15 +1764,15 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Link
               href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white text-slate-900 hover:bg-[#3482b9] hover:text-white px-8 py-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 shadow-xl font-['Montserrat',sans-serif] cursor-pointer hover:scale-105 active:scale-95 group text-center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white text-slate-900 hover:bg-[#0042a5] hover:text-white px-8 py-4 font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors shadow-md font-['Montserrat',sans-serif] cursor-pointer text-center"
             >
-              <Mail className="w-4 h-4 text-[#3482b9] group-hover:text-white transition-colors shrink-0" />
+              <Mail className="w-4 h-4 text-[#0042a5] group-hover:text-white transition-colors shrink-0" />
               <span>Contact Us</span>
             </Link>
 
             <Link
               href="/contact?type=poc"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-[#3482b9]/30 transition-all duration-300 hover:scale-105 active:scale-95 font-['Montserrat',sans-serif] cursor-pointer text-center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#0042a5] hover:bg-[#3482b9] text-white px-8 py-4 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md transition-colors font-['Montserrat',sans-serif] cursor-pointer text-center"
             >
               <Calendar className="w-4 h-4 text-sky-200 shrink-0" />
               <span>Schedule a Consultation</span>
