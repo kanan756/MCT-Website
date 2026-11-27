@@ -36,6 +36,7 @@ export default function Home() {
   ];
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
   const [slideMounted, setSlideMounted] = useState(false);
+  const [activeCaseTab, setActiveCaseTab] = useState("ALL");
 
   useEffect(() => {
     // Trigger entrance animation for the first slide immediately on mount
@@ -1340,20 +1341,29 @@ export default function Home() {
             {/* Right category buttons matching Porto pills */}
             <div className="lg:col-span-6 flex flex-wrap gap-2.5 lg:justify-end pt-2">
               {[
-                { label: "Cloud Services", slug: "uae-e-invoicing-integration-dynamics-365-business-central" },
-                { label: "Tech Support", slug: "pet-import-service-and-delivery-management" },
-                { label: "Data Security", slug: "uae-e-invoicing-integration-dynamics-365-business-central" },
-                { label: "Software Dev", slug: "real-estate-sales-management-automation" }
-              ].map((cat, idx) => (
-                <ScrollReveal key={idx} direction="up" delay={100 * (idx + 1)}>
-                  <Link
-                    href={`/case-studies`}
-                    className="inline-block px-5 py-3 border border-slate-200 hover:border-[#3482b9] hover:bg-[#3482b9] hover:text-white text-slate-800 text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-2xs font-['Montserrat',sans-serif]"
-                  >
-                    {cat.label}
-                  </Link>
-                </ScrollReveal>
-              ))}
+                { label: "ALL", id: "ALL" },
+                { label: "CLOUD SERVICES", id: "CLOUD" },
+                { label: "TECH SUPPORT", id: "SUPPORT" },
+                { label: "DATA SECURITY", id: "SECURITY" },
+                { label: "SOFTWARE DEV", id: "DEV" }
+              ].map((cat, idx) => {
+                const isActive = activeCaseTab === cat.id;
+                return (
+                  <ScrollReveal key={idx} direction="up" delay={80 * (idx + 1)}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveCaseTab(cat.id)}
+                      className={`px-4 sm:px-5 py-2.5 sm:py-3 border text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-2xs font-['Montserrat',sans-serif] cursor-pointer ${
+                        isActive
+                          ? "border-[#3482b9] bg-[#3482b9] text-white shadow-md scale-102"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-[#3482b9] hover:text-[#3482b9]"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  </ScrollReveal>
+                );
+              })}
             </div>
           </div>
 
@@ -1362,46 +1372,60 @@ export default function Home() {
             {[
               {
                 slug: "uae-e-invoicing-integration-dynamics-365-business-central",
-                title: "UAE E-Invoicing Integration for Business Central",
-                category: "Cloud Services",
+                title: "UAE E-INVOICING INTEGRATION",
+                category: "CLOUD",
                 image: "/uae-einvoicing-business-central.png",
                 description: "Manual tax reporting caused costly filing bottlenecks. We engineered automated cryptographic signing & XML payload validation running natively inside Business Central with zero statutory penalties."
               },
               {
                 slug: "pet-import-service-and-delivery-management",
-                title: "Pet Import Service & Logistics Operations",
-                category: "Tech Support & Workflow",
+                title: "PET IMPORT & LOGISTICS AUTOMATION",
+                category: "SUPPORT",
                 image: "/pet-import-inquiry.png",
                 description: "Fragmented multi-agency workflows and dispatching solved via unified Dynamics 365 Customer Service with mobile driver apps, barcode scanning, and 100% real-time consignment traceability."
+              },
+              {
+                slug: "appsource-real-estate-property-management-business-central",
+                title: "REAL ESTATE & PROPERTY MANAGEMENT",
+                category: "DEV",
+                image: "/real-estate.png",
+                description: "Built AppSource certified property leasing extension with tenant billing, unit hold countdown timers, and automated commission approval matrix inside Business Central."
+              },
+              {
+                slug: "enterprise-business-central-on-premises-development-cicd",
+                title: "ENTERPRISE BUSINESS CENTRAL CI/CD",
+                category: "SECURITY",
+                image: "/on-premise.png",
+                description: "Architected automated AL compiler pipelines and secure role-based deployment gates for high-compliance manufacturing and wholesale environments."
               }
-            ].map((cs, idx) => (
-              <ScrollReveal key={idx} direction="up" delay={idx * 150 + 100}>
-                <div className="bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                    <Image
-                      src={cs.image}
-                      alt={cs.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-4 left-4 bg-[#0b1b3d]/90 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 font-['Montserrat',sans-serif]">
-                      {cs.category}
+            ]
+              .filter((item) => activeCaseTab === "ALL" || item.category === activeCaseTab)
+              .slice(0, 2)
+              .map((cs, idx) => (
+                <ScrollReveal key={cs.slug} direction="up" delay={idx * 150 + 100}>
+                  <div className="bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <Image
+                        src={cs.image}
+                        alt={cs.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-7 sm:p-8 space-y-3">
+                      <h3 className="text-base sm:text-lg font-black uppercase tracking-wide text-slate-900 group-hover:text-[#3482b9] transition-colors leading-snug font-['Montserrat',sans-serif]">
+                        <Link href={`/case-studies/${cs.slug}`}>
+                          {cs.title}
+                        </Link>
+                      </h3>
+                      <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                        {cs.description}
+                      </p>
                     </div>
                   </div>
-                  <div className="p-7 sm:p-8 space-y-3">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-slate-900 group-hover:text-[#3482b9] transition-colors leading-snug font-['Montserrat',sans-serif]">
-                      <Link href={`/case-studies/${cs.slug}`}>
-                        {cs.title}
-                      </Link>
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                      {cs.description}
-                    </p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
+                </ScrollReveal>
+              ))}
           </div>
 
           {/* Centered Load More button matching Porto */}
