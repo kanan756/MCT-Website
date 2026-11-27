@@ -1208,10 +1208,10 @@ export default function Home() {
               {/* Category Filter Tabs placed at the exact same top row level as the left header */}
               <div className="flex flex-wrap gap-2.5 sm:gap-3 justify-start lg:justify-end">
                 {[
-                  { label: "CLOUD SERVICES", id: "CLOUD" },
-                  { label: "TECH SUPPORT", id: "SUPPORT" },
-                  { label: "DATA SECURITY", id: "SECURITY" },
-                  { label: "SOFTWARE DEV", id: "DEV" }
+                  { label: "DYNAMICS 365 CRM", id: "CRM" },
+                  { label: "BUSINESS CENTRAL", id: "ERP" },
+                  { label: "POWER PLATFORM", id: "POWER" },
+                  { label: "E-INVOICING", id: "INVOICING" }
                 ].map((cat, idx) => {
                   const isActive = activeCaseTab === cat.id;
                   return (
