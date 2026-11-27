@@ -393,7 +393,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 1.2 COMPANY INTRODUCTION (Porto Staggered Overlapping Cards)    */}
       {/* ============================================================== */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
+      <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
         {/* Soft background puzzle watermark */}
         <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-0" />
 
@@ -401,11 +401,11 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             
             {/* Left Column: Porto-Style Staggered Overlapping Cards */}
-            <div className="lg:col-span-6 relative pb-10 sm:pb-12 lg:pb-0">
+            <div className="lg:col-span-6 relative pb-16 lg:pb-0">
               <div className="relative w-full max-w-lg mx-auto lg:max-w-none">
                 
                 {/* Porto Official Puzzle and Dots Background Image */}
-                <div className="absolute -top-16 -left-20 sm:-left-24 w-[380px] sm:w-[480px] h-[380px] sm:h-[480px] pointer-events-none z-0 opacity-80 select-none">
+                <div className="absolute -top-16 -left-16 sm:-left-20 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] pointer-events-none z-0 opacity-75 select-none">
                   <Image
                     src="/puzzle-and-dots.png"
                     alt="Puzzle and dots background"
@@ -414,29 +414,30 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7 relative z-10">
                   
-                  {/* Card 1: IT Consulting (Elevated higher) */}
+                  {/* Card 1: IT Consulting (Elevated higher, Sharp Box Corners) */}
                   <ScrollReveal direction="up" delay={150} duration={700}>
-                    <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:-translate-y-4">
-                      <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                    <div className="bg-white border border-slate-100 shadow-[0_15px_45px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col sm:-translate-y-6">
+                      <div className="relative h-48 w-full overflow-hidden bg-slate-100">
                         <Image
                           src="/The MCT IT Solutions Culture.png"
-                          alt="IT Consulting & Enterprise Architecture"
+                          alt="IT Consulting"
                           fill
-                          sizes="(max-width: 640px) 100vw, 240px"
+                          sizes="(max-width: 640px) 100vw, 260px"
                           className="object-cover object-center hover:scale-105 transition-transform duration-500"
                         />
                       </div>
-                      <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                         <div>
-                          <div className="flex items-center gap-2 mb-2">
-                            <span className="porto-accent-bar" />
+                          {/* Yellow accent bar on the left of title */}
+                          <div className="flex items-center gap-2.5 mb-3">
+                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block" />
                             <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
-                              IT Consulting
+                              IT CONSULTING
                             </h4>
                           </div>
-                          <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          <p className="text-xs text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif]">
                             End-to-end Microsoft Dynamics 365 and Business Central roadmaps, fit-gap analysis, and risk-free miniature POCs.
                           </p>
                         </div>
@@ -444,27 +445,28 @@ export default function Home() {
                     </div>
                   </ScrollReveal>
 
-                  {/* Card 2: IT Support (Staggered lower) */}
+                  {/* Card 2: IT Support (Staggered lower, Right-aligned yellow accent bar) */}
                   <ScrollReveal direction="up" delay={300} duration={700}>
-                    <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:translate-y-6">
-                      <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                    <div className="bg-white border border-slate-100 shadow-[0_15px_45px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col sm:translate-y-12">
+                      <div className="relative h-48 w-full overflow-hidden bg-slate-100">
                         <Image
-                          src="/serviceweprovide.png"
-                          alt="IT Support & 24/7 Managed Operations"
+                          src="/solutions-perspective.jpg"
+                          alt="IT Support"
                           fill
-                          sizes="(max-width: 640px) 100vw, 240px"
+                          sizes="(max-width: 640px) 100vw, 260px"
                           className="object-cover object-center hover:scale-105 transition-transform duration-500"
                         />
                       </div>
-                      <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between text-right">
                         <div>
-                          <div className="flex items-center gap-2 mb-2">
-                            <span className="porto-accent-bar" />
+                          {/* Yellow accent bar on the right of title */}
+                          <div className="flex items-center justify-end gap-2.5 mb-3">
                             <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
-                              IT Support
+                              IT SUPPORT
                             </h4>
+                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block" />
                           </div>
-                          <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          <p className="text-xs text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif]">
                             Guaranteed P0/P1 emergency response within 2–4 hours with proactive telemetry health monitoring and SLA pod coverage.
                           </p>
                         </div>
@@ -478,60 +480,37 @@ export default function Home() {
             </div>
 
             {/* Right Column: Strategic Text Content */}
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 space-y-6 lg:pl-4">
               <ScrollReveal direction="up" delay={100} duration={650}>
-                <span className="text-xs font-extrabold uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-full border border-sky-100 inline-block font-['Montserrat',sans-serif]">
-                  Who We Are
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-400 block font-['Montserrat',sans-serif]">
+                  WHO WE ARE
                 </span>
               </ScrollReveal>
 
               <ScrollReveal direction="up" delay={200} duration={700}>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight tracking-tight font-['Montserrat',sans-serif]">
+                <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-slate-900 leading-[1.2] font-['Montserrat',sans-serif]">
                   We focus on bringing value and solving business challenges through modern IT services and solutions
                 </h2>
               </ScrollReveal>
 
               <ScrollReveal direction="up" delay={300} duration={700}>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
+                <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
                   MCT IT Solutions Pvt Ltd is a specialized Microsoft technology partner delivering end-to-end consulting, customization, system integration, and 24/7 managed support. We architect robust enterprise workflows across <strong>Microsoft Dynamics 365, Business Central, and the Power Platform</strong>, turning fragmented processes into unified, revenue-generating operations.
                 </p>
               </ScrollReveal>
 
-              {/* Concise "What We Do" Grid */}
-              <ScrollReveal direction="up" delay={400} duration={750}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  {[
-                    { title: "Consulting & Fit-Gap", desc: "Business process mapping and architectural roadmaps." },
-                    { title: "Turnkey Implementation", desc: "Clean configuration of Dynamics 365 CE and Business Central." },
-                    { title: "Custom AppSource Modules", desc: "Tailored AL extensions and proprietary CRM add-ons." },
-                    { title: "SLA Managed Support", desc: "Guaranteed P0/P1 emergency triage and telemetry monitoring." }
-                  ].map((item, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900 mb-1 font-['Montserrat',sans-serif]">
-                        <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
-                        <span>{item.title}</span>
-                      </div>
-                      <p className="text-[11px] text-slate-600 leading-normal pl-6 font-['Source_Sans_3',sans-serif]">
-                        {item.desc}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </ScrollReveal>
-
-              {/* "Find Out More" Link */}
-              <ScrollReveal direction="up" delay={500} duration={750}>
-                <div className="pt-3">
+              {/* Find Out More Link */}
+              <ScrollReveal direction="up" delay={400} duration={700}>
+                <div className="pt-2">
                   <Link
                     href="/about"
-                    className="group inline-flex items-center gap-2 text-sm font-extrabold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0042a5] hover:text-[#3482b9] uppercase tracking-wider group transition-colors font-['Montserrat',sans-serif]"
                   >
                     <span>Find Out More</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </ScrollReveal>
-
             </div>
 
           </div>
