@@ -839,8 +839,8 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* PORTO-STYLE 3-STEP METHODOLOGY & FEATURED TESTIMONIAL           */}
-      {/* (Check out what our clients are saying + 1. 2. 3. Process)      */}
+      {/* PORTO-STYLE 3-STEP METHODOLOGY & EXECUTION ROADMAP             */}
+      {/* (1. Brainstorm -> 2. Development -> 3. Delivery)               */}
       {/* ============================================================== */}
       <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100 relative overflow-hidden">
         {/* Puzzle and dots subtle watermark */}
@@ -854,39 +854,22 @@ export default function Home() {
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
-          
-          {/* Top Row: Client Testimonial Callout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center mb-16 pb-12 border-b border-gray-100">
-            <div className="lg:col-span-5 space-y-3">
-              <ScrollReveal direction="up" delay={100} duration={650}>
-                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight font-['Montserrat',sans-serif]">
-                  Check out what our clients are saying about us:
-                </h3>
-              </ScrollReveal>
-              <ScrollReveal direction="up" delay={200} duration={650}>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
-                  Trusted by enterprise technology directors and CEOs across the USA, UAE, Qatar, Singapore, and Canada for mission-critical Microsoft transformations.
-                </p>
-              </ScrollReveal>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ScrollReveal direction="up" delay={250} duration={700}>
-                <div className="relative pl-8 border-l-4 border-[#3482b9] space-y-3">
-                  <p className="text-sm sm:text-base text-slate-800 leading-relaxed italic font-['Source_Sans_3',sans-serif]">
-                    &ldquo;{testimonials[currentTestimonial].quote.replace(/[“”]/g, '').trim().substring(0, 240)}...&rdquo;
-                  </p>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm font-['Montserrat',sans-serif]">
-                      {testimonials[currentTestimonial].name}
-                    </h4>
-                    <p className="text-xs text-[#3482b9] font-semibold font-['Source_Sans_3',sans-serif]">
-                      {testimonials[currentTestimonial].role ? `${testimonials[currentTestimonial].role}, ` : ""}{testimonials[currentTestimonial].company}
-                    </p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <ScrollReveal direction="up" delay={50} duration={650}>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3482b9] block mb-2 font-['Montserrat',sans-serif]">
+                Our Process
+              </span>
+            </ScrollReveal>
+            <ScrollReveal direction="up" delay={150} duration={650}>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight font-['Montserrat',sans-serif]">
+                How We Deliver Results
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal direction="up" delay={250} duration={650}>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                A proven three-phase delivery framework ensuring architectural fit, rapid sprint milestones, and enterprise cutover.
+              </p>
+            </ScrollReveal>
           </div>
 
           {/* Bottom Row: 1. Brainstorm -> 2. Development -> 3. Delivery */}
@@ -1630,49 +1613,7 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Interactive Single Testimonial Reader for Full Reviews */}
-          <div className="relative bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm max-w-4xl mx-auto text-left">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 font-['Montserrat',sans-serif]">
-                Full Testimonial Archive ({currentTestimonial + 1} of {testimonials.length})
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCurrentTestimonial((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1))}
-                  aria-label="Previous testimonial"
-                  className="w-9 h-9 rounded-full border border-slate-200 hover:border-[#3482b9] bg-white text-slate-700 hover:text-[#3482b9] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCurrentTestimonial((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1))}
-                  aria-label="Next testimonial"
-                  className="w-9 h-9 rounded-full bg-[#3482b9] hover:bg-[#1f6595] text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
 
-            <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
-              {testimonials[currentTestimonial].quote}
-            </p>
-
-            <div className="border-t border-slate-100 pt-4 flex items-center justify-between">
-              <div>
-                <h4 className="font-bold text-slate-900 text-base font-['Montserrat',sans-serif]">
-                  {testimonials[currentTestimonial].name}
-                </h4>
-                <p className="text-xs sm:text-sm text-[#3482b9] font-medium font-['Source_Sans_3',sans-serif]">
-                  {testimonials[currentTestimonial].role && `${testimonials[currentTestimonial].role} · `}
-                  {testimonials[currentTestimonial].company}
-                  {testimonials[currentTestimonial].location && ` (${testimonials[currentTestimonial].location})`}
-                </p>
-              </div>
-            </div>
-          </div>
 
           {/* Exact Trustpilot Card from Original Design */}
           <div className="mt-12 flex justify-center">
