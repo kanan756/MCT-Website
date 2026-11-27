@@ -314,21 +314,17 @@ export default function Home() {
                   </span>
                 </div>
 
-                {/* Animated Text Slider: Headline & Description */}
-                <div className="min-h-[140px] sm:min-h-[170px] md:min-h-[190px] flex flex-col justify-center">
-                  <h1
-                    key={`heading-${currentHeroSlide}`}
-                    className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.12] tracking-tight font-['Montserrat',sans-serif] uppercase [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)] animate-in fade-in slide-in-from-bottom-2 duration-500"
-                  >
-                    {heroSlides[currentHeroSlide].heading}
-                  </h1>
+                {/* Animated Text Slider: Bottom-to-Top Text Reveal Animation */}
+                <div className="min-h-[140px] sm:min-h-[170px] md:min-h-[190px] flex flex-col justify-center overflow-hidden">
+                  <div key={`slide-content-${currentHeroSlide}`} className="animate-fade-in-up">
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.12] tracking-tight font-['Montserrat',sans-serif] uppercase [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">
+                      {heroSlides[currentHeroSlide].heading}
+                    </h1>
 
-                  <p
-                    key={`desc-${currentHeroSlide}`}
-                    className="mt-3 text-xs sm:text-sm md:text-base text-white sm:text-blue-100 leading-relaxed font-medium font-['Source_Sans_3',sans-serif] max-w-lg [text-shadow:_0_1px_6px_rgba(0,0,0,0.55)] animate-in fade-in slide-in-from-bottom-2 duration-500"
-                  >
-                    {heroSlides[currentHeroSlide].description}
-                  </p>
+                    <p className="mt-3 text-xs sm:text-sm md:text-base text-white sm:text-blue-100 leading-relaxed font-medium font-['Source_Sans_3',sans-serif] max-w-lg [text-shadow:_0_1px_6px_rgba(0,0,0,0.55)]">
+                      {heroSlides[currentHeroSlide].description}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Slider Dot Indicators */}
