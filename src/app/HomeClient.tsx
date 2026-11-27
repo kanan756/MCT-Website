@@ -420,7 +420,7 @@ export default function Home() {
                     <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:-translate-y-4">
                       <div className="relative h-44 w-full overflow-hidden bg-slate-100">
                         <Image
-                          src="/solutions-perspective.jpg"
+                          src="/The MCT IT Solutions Culture.png"
                           alt="IT Consulting & Enterprise Architecture"
                           fill
                           sizes="(max-width: 640px) 100vw, 240px"
@@ -1096,49 +1096,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2.5 CREDIBILITY STATS STRIP */}
-      <section className="w-full py-12 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white border-y border-slate-800 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#3482b9_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-800">
-            <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-[#5ba6db] font-mono mb-1">
-                10+
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">
-                Years of Dynamics Expertise
-              </div>
-            </div>
 
-            <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-[#5ba6db] font-mono mb-1">
-                50+
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">
-                Global Clients Served
-              </div>
-            </div>
-
-            <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-[#5ba6db] font-mono mb-1">
-                5-Day
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">
-                Rapid Miniature POC TAT
-              </div>
-            </div>
-
-            <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-[#5ba6db] font-mono mb-1">
-                &lt; 2-4h
-              </div>
-              <div className="text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider">
-                P0 / P1 Severity SLA
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 3. WHY US? - MODERN HIGH-TECH REDESIGN */}
       <section className="w-full py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#0b1b3d] via-[#0d224d] to-[#081530] text-white relative overflow-hidden border-b border-white/10">
@@ -1606,28 +1564,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. THE TEAM BEHIND EXCEPTIONAL DIGITAL EXPERIENCES */}
-      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
-        <div className="max-w-4xl mx-auto text-center">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-red-50 border border-[#e74c3c]/25 text-[#e74c3c] text-xs font-bold uppercase tracking-wider mb-3">
-            Our Team
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight mb-6">
-            The Team Behind Exceptional Digital Experiences
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
-            MCT IT Solutions Pvt Ltd is an innovative and rapidly growing company, founded by experienced industry experts. We specialize in providing cutting-edge CRM and ERP solutions through Microsoft Dynamics 365, Business Central, and the Power Platform. Our dedicated team is the cornerstone of our success, driven by a passion for delivering impactful, transformative solutions that empower businesses to excel. With a focus on innovation and client success, we are committed to driving digital transformation and unlocking new opportunities across industries.
-          </p>
 
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-full font-bold text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition-all"
-          >
-            <span>Become Our Client</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
 
       {/* 7. CUSTOMERS ABOUT US - CLEAN TESTIMONIAL CARDS (NO AUTO-ROTATING CAROUSEL) */}
       <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-gray-100">
