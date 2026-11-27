@@ -1461,26 +1461,26 @@ export default function Home() {
               </span>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={150}>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight font-['Montserrat',sans-serif]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-tight font-['Montserrat',sans-serif]">
                 The MCT Blog
               </h2>
             </ScrollReveal>
           </div>
 
           {/* 3 Full-Bleed Clean Cards with Dark Gradient Overlay Inside the Image */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
             {[
               {
-                title: "How To Deliver 24/7 Service With Intelligent Copilot Agents",
+                title: "How To Deliver 24/7 Customer Service Using Intelligent Copilot Agents",
                 date: "FEBRUARY 4, 2026",
                 comments: "3 COMMENTS",
                 author: "JOHN DOE",
                 slug: "how-to-deliver-24-7-customer-service-using-intelligent-copilot-agents",
                 image: "/solutions-perspective.jpg",
-                description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common enterprise questions seamlessly."
+                description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common customer questions seamlessly."
               },
               {
-                title: "How To Use HRMS AI Timesheet To Reduce Rework & Boost Accuracy",
+                title: "How To Use HRMS AI Timesheet To Reduce Employee Rework & Improve Accuracy",
                 date: "FEBRUARY 4, 2026",
                 comments: "3 COMMENTS",
                 author: "JOHN DOE",
@@ -1489,30 +1489,30 @@ export default function Home() {
                 description: "Rework is one of the biggest hidden productivity killers in modern organizations. Discover how AI timesheet validation catches mistakes early."
               },
               {
-                title: "How To Ensure Full GDPR Compliance With Dynamics CRM",
+                title: "How To Ensure Statutory GDPR Compliance With Microsoft Dynamics CRM",
                 date: "FEBRUARY 4, 2026",
                 comments: "3 COMMENTS",
                 author: "JOHN DOE",
                 slug: "how-to-ensure-gdpr-compliance-with-dynamics-crm",
                 image: "/aboutsusbanner.png",
-                description: "Turn statutory compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance."
+                description: "Turn compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance."
               }
             ].map((post, idx) => (
               <ScrollReveal key={idx} direction="up" delay={idx * 150 + 100}>
                 <div className="bg-transparent group flex flex-col justify-between">
                   <div>
-                    {/* Full aspect image with dark gradient overlay and white bold title at bottom */}
-                    <div className="relative aspect-[16/12] w-full overflow-hidden bg-slate-900 shadow-sm">
+                    {/* Full aspect image with dark blue/black overlay and bold white title inside */}
+                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-900">
                       <Image
                         src={post.image}
                         alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-90"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-75 contrast-105"
                       />
                       {/* Dark overlay with white text embedded at bottom of image */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-6 sm:p-7">
-                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif] group-hover:text-sky-300 transition-colors">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/95 via-[#0b1b3d]/50 to-transparent flex flex-col justify-end p-6 sm:p-7">
+                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif] group-hover:text-[#5ba6db] transition-colors">
                           <Link href={`/blogs/${post.slug}`}>
                             {post.title}
                           </Link>
@@ -1528,7 +1528,7 @@ export default function Home() {
                     </div>
 
                     {/* Description Paragraph */}
-                    <p className="text-slate-500 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif] mb-4">
+                    <p className="text-slate-500 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif] mb-4 line-clamp-3">
                       {post.description}
                     </p>
                   </div>
