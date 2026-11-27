@@ -431,19 +431,19 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 1.2 COMPANY INTRODUCTION (Porto Staggered Overlapping Cards)    */}
       {/* ============================================================== */}
-      <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
+      <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
         {/* Soft background puzzle watermark */}
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-0" />
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-0" />
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
             {/* Left Column: Porto-Style Staggered Overlapping Cards */}
-            <div className="lg:col-span-6 relative pb-16 lg:pb-0">
+            <div className="lg:col-span-6 relative pb-6 sm:pb-16 lg:pb-0">
               <div className="relative w-full max-w-lg mx-auto lg:max-w-none">
                 
                 {/* Porto Official Puzzle and Dots Background Image */}
-                <div className="absolute -top-16 -left-16 sm:-left-20 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] pointer-events-none z-0 opacity-75 select-none">
+                <div className="absolute -top-12 sm:-top-16 -left-12 sm:-left-20 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] pointer-events-none z-0 opacity-60 sm:opacity-75 select-none overflow-hidden">
                   <Image
                     src="/puzzle-and-dots.png"
                     alt="Puzzle and dots background"
@@ -457,7 +457,7 @@ export default function Home() {
                   {/* Card 1: IT Consulting (Elevated higher, Sharp Box Corners) */}
                   <ScrollReveal direction="up" delay={150} duration={700}>
                     <div className="bg-white border border-slate-100 shadow-[0_15px_45px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col sm:-translate-y-6">
-                      <div className="relative h-48 w-full overflow-hidden bg-slate-100">
+                      <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-slate-100">
                         <Image
                           src="/The MCT IT Solutions Culture.png"
                           alt="IT Consulting"
@@ -466,11 +466,11 @@ export default function Home() {
                           className="object-cover object-center hover:scale-105 transition-transform duration-500"
                         />
                       </div>
-                      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                      <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
                         <div>
                           {/* Yellow accent bar on the left of title */}
                           <div className="flex items-center gap-2.5 mb-3">
-                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block" />
+                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block shrink-0" />
                             <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
                               IT CONSULTING
                             </h4>
@@ -486,7 +486,7 @@ export default function Home() {
                   {/* Card 2: IT Support (Staggered lower, Right-aligned yellow accent bar) */}
                   <ScrollReveal direction="up" delay={300} duration={700}>
                     <div className="bg-white border border-slate-100 shadow-[0_15px_45px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col sm:translate-y-12">
-                      <div className="relative h-48 w-full overflow-hidden bg-slate-100">
+                      <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-slate-100">
                         <Image
                           src="/solutions-perspective.jpg"
                           alt="IT Support"
@@ -495,14 +495,15 @@ export default function Home() {
                           className="object-cover object-center hover:scale-105 transition-transform duration-500"
                         />
                       </div>
-                      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between text-right">
+                      <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between text-left sm:text-right">
                         <div>
-                          {/* Yellow accent bar on the right of title */}
-                          <div className="flex items-center justify-end gap-2.5 mb-3">
+                          {/* Yellow accent bar on the right of title (left on mobile, right on sm+) */}
+                          <div className="flex items-center justify-start sm:justify-end gap-2.5 mb-3">
+                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block shrink-0 sm:hidden" />
                             <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
                               IT SUPPORT
                             </h4>
-                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block" />
+                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block shrink-0 hidden sm:inline-block" />
                           </div>
                           <p className="text-xs text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif]">
                             Guaranteed P0/P1 emergency response within 2–4 hours with proactive telemetry health monitoring and SLA pod coverage.
