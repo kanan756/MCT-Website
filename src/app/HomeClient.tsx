@@ -11,7 +11,7 @@ import {
   Sparkles, Clock, CheckCircle2, AlertTriangle,
   Flame, ShieldAlert, Rocket, Layers, Workflow,
   Factory, Landmark, ShoppingCart, Truck, HeartPulse, Building,
-  Calendar
+  Calendar, Smartphone, LayoutGrid, MousePointer
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 
@@ -776,58 +776,85 @@ export default function Home() {
             </div>
           </ScrollReveal>
 
-          {/* 4-Column Porto Icon Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-center">
+          {/* 4-Column Cards matching exact 2nd screenshot */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             {[
               {
-                title: "Cloud Services",
-                desc: "Enterprise Microsoft Cloud and Azure infrastructure engineered for high availability and secure data residency.",
-                icon: Cloud,
-                link: "/services/cloud-solutions"
+                title: "POWER APPS",
+                desc: "Build custom business apps quickly with low-code tools to improve productivity and streamline processes.",
+                icon: Smartphone,
+                link: "/services/power-apps",
+                isHighlighted: false
               },
               {
-                title: "Tech Support",
-                desc: "Guaranteed P0/P1 emergency response within 2–4 hours with proactive telemetry health monitoring and SLA coverage.",
-                icon: Laptop,
-                link: "/services/managed-support"
+                title: "POWER PAGES",
+                desc: "Easily create secure, professional websites with minimal coding and intuitive design tools.",
+                icon: Globe,
+                link: "/services/power-apps",
+                isHighlighted: true
               },
               {
-                title: "Data Security",
-                desc: "Role-based access controls, Dataverse governance, and compliant cryptographic fiscal e-invoicing pipelines.",
-                icon: ShieldCheck,
-                link: "/services/dynamics-365"
+                title: "CUSTOMER ENGAGEMENT",
+                desc: "Foster lasting relationships with your audience through personalized communication and targeted interactions.",
+                icon: LayoutGrid,
+                link: "/services/dynamics-365",
+                isHighlighted: false
               },
               {
-                title: "Software Dev",
-                desc: "Custom AL extensions, Power Platform low-code apps, and bespoke RESTful APIs tailored to your business logic.",
-                icon: Code,
-                link: "/services/custom-development"
+                title: "BUSINESS CENTRAL",
+                desc: "Optimize business operations by integrating finance, sales, and supply chain management in one platform.",
+                icon: MousePointer,
+                link: "/services/business-central",
+                isHighlighted: false
               }
             ].map((srv, idx) => {
               const SrvIcon = srv.icon;
               return (
                 <ScrollReveal key={idx} direction="up" delay={idx * 120} duration={700}>
-                  <div className="group flex flex-col items-center justify-between h-full p-6 transition-all duration-300">
-                    <div className="flex flex-col items-center">
-                      <div className="w-16 h-16 mb-5 flex items-center justify-center text-[#0042a5] group-hover:scale-110 transition-transform duration-300">
-                        <SrvIcon className="w-12 h-12 stroke-[1.8]" />
+                  <div
+                    className={`flex flex-col items-center justify-between h-full p-8 transition-all duration-300 border ${
+                      srv.isHighlighted
+                        ? "bg-[#33414d] border-[#007acc] shadow-lg"
+                        : "bg-[#33414d] border-[#445563] hover:border-[#007acc]"
+                    }`}
+                  >
+                    <div className="flex flex-col items-center w-full">
+                      {/* Circular icon container */}
+                      <div
+                        className={`w-20 h-20 rounded-full mb-7 flex items-center justify-center transition-transform duration-300 ${
+                          srv.isHighlighted
+                            ? "bg-[#007acc] text-white ring-4 ring-[#007acc]/40"
+                            : "bg-[#e5eaef] text-[#2c3842]"
+                        }`}
+                      >
+                        <SrvIcon className="w-9 h-9 stroke-[2]" />
                       </div>
 
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#0042a5] transition-colors mb-3 font-['Montserrat',sans-serif]">
+                      {/* Title */}
+                      <h3
+                        className={`text-base font-extrabold uppercase tracking-wider mb-4 font-['Montserrat',sans-serif] ${
+                          srv.isHighlighted ? "text-[#00a3ff]" : "text-white"
+                        }`}
+                      >
                         {srv.title}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif] mb-6">
+                      {/* Description */}
+                      <p className="text-xs text-[#a9b7c6] leading-relaxed font-['Source_Sans_3',sans-serif] mb-8">
                         {srv.desc}
                       </p>
                     </div>
 
+                    {/* Button matching screenshot */}
                     <Link
                       href={srv.link}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0042a5] hover:text-[#3482b9] transition-colors font-['Montserrat',sans-serif]"
+                      className={`w-full py-2.5 px-4 text-xs font-bold uppercase tracking-wider border transition-colors font-['Montserrat',sans-serif] block text-center ${
+                        srv.isHighlighted
+                          ? "border-[#007acc] text-[#00a3ff] hover:bg-[#007acc] hover:text-white"
+                          : "border-white/40 text-white hover:border-white hover:bg-white/10"
+                      }`}
                     >
-                      <span>Read More</span>
-                      <span className="font-bold">+</span>
+                      READ MORE
                     </Link>
                   </div>
                 </ScrollReveal>
