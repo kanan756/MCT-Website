@@ -1233,15 +1233,15 @@ export default function Home() {
 
               {/* 2 White Boxed Case Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Card 1: PORTO MASTER CASE */}
+                {/* Card 1: UAE E-Invoicing Integration */}
                 <ScrollReveal direction="up" delay={200}>
                   <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group h-full flex flex-col justify-between">
                     <div>
                       <div className="p-6 pb-0 sm:p-7 sm:pb-0">
                         <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
                           <Image
-                            src="/solutions-perspective.jpg"
-                            alt="Porto Master Case"
+                            src="/erp.png"
+                            alt="UAE E-Invoicing Integration for Dynamics 365 Business Central"
                             fill
                             sizes="(max-width: 768px) 100vw, 33vw"
                             className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -1249,28 +1249,31 @@ export default function Home() {
                         </div>
                       </div>
                       <div className="p-6 sm:p-7 space-y-3">
+                        <div className="text-[11px] font-bold text-[#0042a5] uppercase tracking-wider font-['Montserrat',sans-serif]">
+                          Dynamics 365 Business Central
+                        </div>
                         <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
                           <Link href="/case-studies/uae-e-invoicing-integration-dynamics-365-business-central">
-                            PORTO MASTER CASE
+                            UAE E-Invoicing Integration
                           </Link>
                         </h3>
                         <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                          Delivering tailored enterprise solutions, automated cryptographic validation, and structured architectural roadmaps with zero statutory filing penalties.
+                          An extension for Dynamics 365 Business Central supporting electronic invoice preparation, cryptographic validation, Peppol submission, and automated status tracking.
                         </p>
                       </div>
                     </div>
                   </div>
                 </ScrollReveal>
 
-                {/* Card 2: OKLER SUCCESS CASE */}
+                {/* Card 2: Pet Import Service and Delivery Management */}
                 <ScrollReveal direction="up" delay={350}>
                   <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group h-full flex flex-col justify-between">
                     <div>
                       <div className="p-6 pb-0 sm:p-7 sm:pb-0">
                         <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
                           <Image
-                            src="/The MCT IT Solutions Culture.png"
-                            alt="Okler Success Case"
+                            src="/crm.png"
+                            alt="Pet Import Service and Delivery Management"
                             fill
                             sizes="(max-width: 768px) 100vw, 33vw"
                             className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -1278,13 +1281,16 @@ export default function Home() {
                         </div>
                       </div>
                       <div className="p-6 sm:p-7 space-y-3">
+                        <div className="text-[11px] font-bold text-[#0042a5] uppercase tracking-wider font-['Montserrat',sans-serif]">
+                          Dynamics 365 Customer Service
+                        </div>
                         <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
                           <Link href="/case-studies/pet-import-service-and-delivery-management">
-                            OKLER SUCCESS CASE
+                            Pet Import Service &amp; Logistics
                           </Link>
                         </h3>
                         <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                          Unifying fragmented multi-agency operations with customized mobile apps, automated milestone tracking, and real-time operational traceability.
+                          End-to-end customer service and operational delivery coordination into the UAE, integrating driver mobile workflows, automated status tracking, and CRM synchronization.
                         </p>
                       </div>
                     </div>
