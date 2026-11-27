@@ -239,7 +239,7 @@ export default function Home() {
     <div id="page" className="flex flex-col w-full bg-[#fbfcfd] text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white">
 
       {/* 1. HERO / BANNER SECTION - EXACT PORTO IT SERVICES JIGSAW CUTOUT HERO */}
-      <section className="relative w-full overflow-hidden bg-[#0053ce] border-b-4 border-[#1f6595]">
+      <section className="relative w-full overflow-hidden bg-[#0053ce]">
         <div className="porto-hero-svg-wrapper relative w-full flex items-center justify-center">
           {/* SVG with background image & precision jigsaw puzzle mask path */}
           <svg
@@ -285,18 +285,14 @@ export default function Home() {
                   <span className="drop-shadow-sm">Enterprise Microsoft Cloud &amp; ERP Consulting</span>
                 </div>
 
-                {/* Porto Bold Capitalized Headline: Solid crisp white with text shadow for maximum readability */}
+                {/* Porto Bold Capitalized Headline: Solid crisp white with text shadow for clean unified readability */}
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.12] tracking-tight font-['Montserrat',sans-serif] uppercase [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">
-                  Are You Looking For Superior{" "}
-                  <span className="text-white sm:text-transparent sm:bg-clip-text sm:bg-gradient-to-r sm:from-sky-200 sm:via-white sm:to-sky-300 underline decoration-sky-300 sm:no-underline">
-                    Dynamics 365 &amp; Tech IT
-                  </span>{" "}
-                  Support?
+                  Are You Looking For Superior Dynamics 365 &amp; Tech IT Support?
                 </h1>
 
-                {/* Supporting Text: Crisp pure white text on mobile with dark drop shadow */}
+                {/* Supporting Text: Crisp pure white text without underlines */}
                 <p className="text-xs sm:text-sm md:text-base text-white sm:text-blue-100 leading-relaxed font-medium font-['Source_Sans_3',sans-serif] max-w-lg [text-shadow:_0_1px_6px_rgba(0,0,0,0.55)]">
-                  We provide <strong className="text-white font-black underline decoration-sky-300">affordable</strong>, highly responsive <strong className="text-white font-black">Microsoft Dynamics 365, Business Central &amp; Power Platform</strong> implementations and 24/7 SLA support for growing enterprises.
+                  We provide <strong className="text-white font-black">affordable</strong>, highly responsive <strong className="text-white font-black">Microsoft Dynamics 365, Business Central &amp; Power Platform</strong> implementations and 24/7 SLA support for growing enterprises.
                 </p>
 
                 {/* CTAs */}
@@ -318,7 +314,7 @@ export default function Home() {
                   </Link>
                 </div>
 
-                {/* Responsive Trust Indicators: High-contrast backdrop pill on mobile */}
+                {/* Responsive Trust Indicators */}
                 <div className="pt-3 border-t border-white/30 grid grid-cols-3 gap-2 sm:gap-4 max-w-sm sm:max-w-md bg-[#002f75]/60 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none backdrop-blur-sm sm:backdrop-blur-none border border-white/15 sm:border-0">
                   <div className="text-left">
                     <div className="text-lg sm:text-2xl font-black text-white font-mono tracking-tight leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">10+</div>
