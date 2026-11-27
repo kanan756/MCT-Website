@@ -1305,42 +1305,14 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 4.5 FEATURED CASE STUDIES (Exact Alignment Matching Reference) */}
+      {/* 4.5 FEATURED CASE STUDIES (Exact 3-Column Porto Match)         */}
       {/* ============================================================== */}
-      <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
+      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
-          {/* Top Row: Left Header & Paragraph IN LINE WITH Right Filter Tabs */}
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8 mb-12">
-            {/* Left Header & Paragraph */}
-            <div className="max-w-2xl space-y-4">
-              <ScrollReveal direction="up" delay={50}>
-                <span className="text-xs font-bold uppercase tracking-widest text-slate-400 block font-['Montserrat',sans-serif]">
-                  Case Studies
-                </span>
-              </ScrollReveal>
-              <ScrollReveal direction="up" delay={150}>
-                <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-black text-slate-900 leading-[1.15] font-['Montserrat',sans-serif]">
-                  We focus on bringing value and solve business main challenges
-                </h2>
-              </ScrollReveal>
-              <ScrollReveal direction="up" delay={250}>
-                <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xl">
-                  MCT IT Solutions Pvt Ltd delivers end-to-end consulting, customization, system integration, and 24/7 managed support across Microsoft Dynamics 365, Business Central, and the Power Platform.
-                </p>
-              </ScrollReveal>
-              <ScrollReveal direction="up" delay={350}>
-                <Link
-                  href="/case-studies"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#0042a5] hover:text-[#3482b9] group transition-colors pt-2 font-['Montserrat',sans-serif]"
-                >
-                  <span>Find Out More</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </ScrollReveal>
-            </div>
 
-            {/* Right Tabs in the Same Line */}
-            <div className="flex flex-wrap gap-2.5 sm:gap-3 lg:justify-end pt-2 shrink-0">
+          {/* Top Filter Buttons aligned above the right cards */}
+          <div className="flex justify-end mb-8">
+            <div className="flex flex-wrap gap-3">
               {[
                 { label: "CLOUD SERVICES", id: "CLOUD" },
                 { label: "TECH SUPPORT", id: "SUPPORT" },
@@ -1366,61 +1338,95 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Bottom Grid: 2 Featured Cards Underneath */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {/* Card 1: PORTO MASTER CASE */}
-            <ScrollReveal direction="up" delay={150}>
-              <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group">
-                <div className="p-6 pb-0 sm:p-8 sm:pb-0">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                    <Image
-                      src="/solutions-perspective.jpg"
-                      alt="Porto Master Case"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+          {/* 3-Column Horizontal Grid: Col 1 = Text | Col 2 = Card 1 | Col 3 = Card 2 */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-8 items-start mb-16">
+            
+            {/* Column 1: Left Text Block */}
+            <div className="space-y-6 pt-2 pr-0 lg:pr-4">
+              <ScrollReveal direction="up" delay={50}>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block font-['Montserrat',sans-serif]">
+                  CASE STUDIES
+                </span>
+              </ScrollReveal>
+              <ScrollReveal direction="up" delay={150}>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-[1.15] font-['Montserrat',sans-serif]">
+                  We focus on bringing value and solve business main challenges
+                </h2>
+              </ScrollReveal>
+              <ScrollReveal direction="up" delay={250}>
+                <p className="text-slate-500 text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  MCT IT Solutions Pvt Ltd delivers end-to-end consulting, customization, system integration, and 24/7 managed support across Microsoft Dynamics 365, Business Central, and the Power Platform.
+                </p>
+              </ScrollReveal>
+              <ScrollReveal direction="up" delay={350}>
+                <Link
+                  href="/case-studies"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#0042a5] hover:text-[#3482b9] group transition-colors pt-2 font-['Montserrat',sans-serif]"
+                >
+                  <span>Find Out More</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </ScrollReveal>
+            </div>
+
+            {/* Column 2: PORTO MASTER CASE Card */}
+            <ScrollReveal direction="up" delay={200}>
+              <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group h-full flex flex-col justify-between">
+                <div>
+                  <div className="p-6 pb-0 sm:p-7 sm:pb-0">
+                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
+                      <Image
+                        src="/solutions-perspective.jpg"
+                        alt="Porto Master Case"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="p-6 sm:p-8 space-y-3">
-                  <h3 className="text-base sm:text-lg font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
-                    <Link href="/case-studies/uae-e-invoicing-integration-dynamics-365-business-central">
-                      PORTO MASTER CASE
-                    </Link>
-                  </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                    Delivering tailored enterprise solutions, automated cryptographic validation, and structured architectural roadmaps with zero statutory filing penalties.
-                  </p>
+                  <div className="p-6 sm:p-7 space-y-3">
+                    <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
+                      <Link href="/case-studies/uae-e-invoicing-integration-dynamics-365-business-central">
+                        PORTO MASTER CASE
+                      </Link>
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                      Delivering tailored enterprise solutions, automated cryptographic validation, and structured architectural roadmaps with zero statutory filing penalties.
+                    </p>
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* Card 2: OKLER SUCCESS CASE */}
-            <ScrollReveal direction="up" delay={300}>
-              <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group">
-                <div className="p-6 pb-0 sm:p-8 sm:pb-0">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                    <Image
-                      src="/The MCT IT Solutions Culture.png"
-                      alt="Okler Success Case"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+            {/* Column 3: OKLER SUCCESS CASE Card */}
+            <ScrollReveal direction="up" delay={350}>
+              <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group h-full flex flex-col justify-between">
+                <div>
+                  <div className="p-6 pb-0 sm:p-7 sm:pb-0">
+                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
+                      <Image
+                        src="/The MCT IT Solutions Culture.png"
+                        alt="Okler Success Case"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="p-6 sm:p-8 space-y-3">
-                  <h3 className="text-base sm:text-lg font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
-                    <Link href="/case-studies/pet-import-service-and-delivery-management">
-                      OKLER SUCCESS CASE
-                    </Link>
-                  </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                    Unifying fragmented multi-agency operations with customized mobile apps, automated milestone tracking, and real-time operational traceability.
-                  </p>
+                  <div className="p-6 sm:p-7 space-y-3">
+                    <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
+                      <Link href="/case-studies/pet-import-service-and-delivery-management">
+                        OKLER SUCCESS CASE
+                      </Link>
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                      Unifying fragmented multi-agency operations with customized mobile apps, automated milestone tracking, and real-time operational traceability.
+                    </p>
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
+
           </div>
 
           {/* Centered Load More button matching Porto */}
@@ -1434,6 +1440,7 @@ export default function Home() {
               </Link>
             </ScrollReveal>
           </div>
+
         </div>
       </section>
 
