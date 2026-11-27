@@ -776,65 +776,51 @@ export default function Home() {
             </div>
           </ScrollReveal>
 
-          {/* 4-Column Cards matching exact 2nd screenshot */}
+          {/* 4-Column Cards matching exact screenshot with dynamic hover highlight */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             {[
               {
                 title: "POWER APPS",
                 desc: "Build custom business apps quickly with low-code tools to improve productivity and streamline processes.",
                 icon: Smartphone,
-                link: "/services/power-apps",
-                isHighlighted: false
+                link: "/services/power-apps"
               },
               {
                 title: "POWER PAGES",
                 desc: "Easily create secure, professional websites with minimal coding and intuitive design tools.",
                 icon: Globe,
-                link: "/services/power-apps",
-                isHighlighted: true
+                link: "/services/power-apps"
               },
               {
                 title: "CUSTOMER ENGAGEMENT",
                 desc: "Foster lasting relationships with your audience through personalized communication and targeted interactions.",
                 icon: LayoutGrid,
-                link: "/services/dynamics-365",
-                isHighlighted: false
+                link: "/services/dynamics-365"
               },
               {
                 title: "BUSINESS CENTRAL",
                 desc: "Optimize business operations by integrating finance, sales, and supply chain management in one platform.",
                 icon: MousePointer,
-                link: "/services/business-central",
-                isHighlighted: false
+                link: "/services/business-central"
               }
             ].map((srv, idx) => {
               const SrvIcon = srv.icon;
               return (
                 <ScrollReveal key={idx} direction="up" delay={idx * 120} duration={700}>
                   <div
-                    className={`flex flex-col items-center justify-between h-full p-8 transition-all duration-300 border ${
-                      srv.isHighlighted
-                        ? "bg-[#33414d] border-[#007acc] shadow-lg"
-                        : "bg-[#33414d] border-[#445563] hover:border-[#007acc]"
-                    }`}
+                    className="group flex flex-col items-center justify-between h-full p-8 transition-all duration-300 border bg-[#33414d] border-[#445563] hover:border-[#007acc] hover:shadow-[0_15px_40px_rgba(0,122,204,0.2)] hover:-translate-y-1.5 cursor-pointer"
                   >
                     <div className="flex flex-col items-center w-full">
-                      {/* Circular icon container */}
+                      {/* Circular icon container: changes to vibrant blue with halo ring on card hover */}
                       <div
-                        className={`w-20 h-20 rounded-full mb-7 flex items-center justify-center transition-transform duration-300 ${
-                          srv.isHighlighted
-                            ? "bg-[#007acc] text-white ring-4 ring-[#007acc]/40"
-                            : "bg-[#e5eaef] text-[#2c3842]"
-                        }`}
+                        className="w-20 h-20 rounded-full mb-7 flex items-center justify-center transition-all duration-300 bg-[#e5eaef] text-[#2c3842] group-hover:bg-[#007acc] group-hover:text-white group-hover:ring-4 group-hover:ring-[#007acc]/40 shadow-sm"
                       >
                         <SrvIcon className="w-9 h-9 stroke-[2]" />
                       </div>
 
-                      {/* Title */}
+                      {/* Title: changes to cyan on hover */}
                       <h3
-                        className={`text-base font-extrabold uppercase tracking-wider mb-4 font-['Montserrat',sans-serif] ${
-                          srv.isHighlighted ? "text-[#00a3ff]" : "text-white"
-                        }`}
+                        className="text-base font-extrabold uppercase tracking-wider mb-4 font-['Montserrat',sans-serif] text-white group-hover:text-[#00a3ff] transition-colors duration-300"
                       >
                         {srv.title}
                       </h3>
@@ -845,14 +831,10 @@ export default function Home() {
                       </p>
                     </div>
 
-                    {/* Button matching screenshot */}
+                    {/* Button matching screenshot: changes to highlighted cyan border & text on card hover */}
                     <Link
                       href={srv.link}
-                      className={`w-full py-2.5 px-4 text-xs font-bold uppercase tracking-wider border transition-colors font-['Montserrat',sans-serif] block text-center ${
-                        srv.isHighlighted
-                          ? "border-[#007acc] text-[#00a3ff] hover:bg-[#007acc] hover:text-white"
-                          : "border-white/40 text-white hover:border-white hover:bg-white/10"
-                      }`}
+                      className="w-full py-2.5 px-4 text-xs font-bold uppercase tracking-wider border transition-all duration-300 font-['Montserrat',sans-serif] block text-center border-white/40 text-white group-hover:border-[#007acc] group-hover:text-[#00a3ff] group-hover:bg-[#007acc]/10"
                     >
                       READ MORE
                     </Link>
