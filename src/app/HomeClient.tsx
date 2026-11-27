@@ -1528,8 +1528,8 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Metadata & Paragraph */}
-                    <div className="pt-6 pb-3 pr-4 sm:pr-6">
+                    {/* Metadata & Paragraph with left padding */}
+                    <div className="pt-6 pb-3 px-5 sm:px-7">
                       <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-['Montserrat',sans-serif] mb-3">
                         {post.date} &nbsp;|&nbsp; {post.comments} &nbsp;|&nbsp; {post.author}
                       </div>
