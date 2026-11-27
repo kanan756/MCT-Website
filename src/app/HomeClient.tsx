@@ -393,7 +393,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 1.2 COMPANY INTRODUCTION (Porto Staggered Overlapping Cards)    */}
       {/* ============================================================== */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100 relative overflow-hidden">
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
         {/* Soft background puzzle watermark */}
         <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-0" />
 
@@ -541,7 +541,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 1.5 THE MCT ASSURANCE: OUR CORE DIFFERENTIATORS / USPS         */}
       {/* ============================================================== */}
-      <section id="mct-assurance" className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#0b1b3d] via-[#0f244e] to-[#0b1b3d] text-white relative overflow-hidden border-b border-white/10">
+      <section id="mct-assurance" className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#0b1b3d] via-[#0f244e] to-[#0b1b3d] text-white relative overflow-hidden">
         {/* Ambient Glows */}
         <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-96 h-96 bg-[#3482b9]/20 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
@@ -763,7 +763,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 2. SERVICES SECTION: PORTO 4-COLUMN WORLD-CLASS SOLUTIONS      */}
       {/* ============================================================== */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
 
           <ScrollReveal direction="up" delay={100} duration={650}>
@@ -843,7 +843,7 @@ export default function Home() {
       {/* PORTO-STYLE 3-STEP METHODOLOGY & EXECUTION ROADMAP             */}
       {/* (1. Brainstorm -> 2. Development -> 3. Delivery)               */}
       {/* ============================================================== */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100 relative overflow-hidden">
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
         {/* Puzzle and dots subtle watermark */}
         <div className="absolute top-1/2 left-4 -translate-y-1/2 w-80 h-80 opacity-60 pointer-events-none select-none -z-0">
           <Image
@@ -927,7 +927,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* PORTO-STYLE DARK BANNER: "LET'S TALK ABOUT YOUR IT NEEDS"       */}
       {/* ============================================================== */}
-      <section className="w-full py-14 px-4 sm:px-6 lg:px-8 bg-[#0b1b3d] text-white border-y border-white/10 relative overflow-hidden">
+      <section className="w-full py-14 px-4 sm:px-6 lg:px-8 bg-[#0b1b3d] text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
           <div className="text-center lg:text-left space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#5ba6db] font-['Montserrat',sans-serif]">
@@ -953,7 +953,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 2.2 STRUCTURED TECHNOLOGY EXPERTISE TILES (Homepage 04 Req)     */}
       {/* ============================================================== */}
-      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
+      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm font-['Montserrat',sans-serif]">
@@ -1083,7 +1083,7 @@ export default function Home() {
 
 
       {/* 3. WHY US? - MODERN HIGH-TECH REDESIGN */}
-      <section className="w-full py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#0b1b3d] via-[#0d224d] to-[#081530] text-white relative overflow-hidden border-b border-white/10">
+      <section className="w-full py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#0b1b3d] via-[#0d224d] to-[#081530] text-white relative overflow-hidden">
         {/* Ambient Glows */}
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#3482b9]/15 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-10 w-80 h-80 bg-[#e74c3c]/10 rounded-full blur-[120px] pointer-events-none" />
@@ -1143,7 +1143,7 @@ export default function Home() {
       </section>
 
       {/* 4. WE DELIVER SOLUTIONS AND PERSPECTIVE - MODERN DUAL COLUMN WITH VISUAL CARD */}
-      <section className="w-full py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f8fafc] via-white to-slate-50 text-slate-800 relative overflow-hidden border-b border-gray-200">
+      <section className="w-full py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#f8fafc] via-white to-slate-50 text-slate-800 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -1201,7 +1201,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 4.2 TARGET INDUSTRY SOLUTIONS (Homepage Requirement)            */}
       {/* ============================================================== */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-gray-100">
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
@@ -1307,7 +1307,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 4.5 FEATURED CASE STUDIES (Exact Porto Match)                  */}
       {/* ============================================================== */}
-      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
+      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
 
           {/* 3-Column Grid: Column 1 holds the full Text content starting in line with Tabs */}
@@ -1451,7 +1451,7 @@ export default function Home() {
       {/* ============================================================== */}
       {/* 4.8 THE PORTO BLOG (Exact Porto Staggered Overlaid Cards)      */}
       {/* ============================================================== */}
-      <section className="w-full py-24 bg-white border-b border-gray-100">
+      <section className="w-full py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Header */}
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
@@ -1554,7 +1554,7 @@ export default function Home() {
       </section>
 
       {/* 5. CLEANMAIL PRO */}
-      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-gray-100">
+      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
@@ -1596,7 +1596,7 @@ export default function Home() {
 
 
       {/* 7. CUSTOMERS ABOUT US - INTERACTIVE TESTIMONIAL SLIDER ARCHIVE */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-gray-100">
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50">
         <div className="max-w-7xl mx-auto">
 
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -1701,7 +1701,7 @@ export default function Home() {
       </section>
 
       {/* 8. OUR CLIENTS - INFINITE MARQUEE */}
-      <section className="w-full py-20 bg-white border-b border-gray-100 overflow-hidden">
+      <section className="w-full py-20 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10">
           <span className="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-3">
             Clients
@@ -1741,7 +1741,7 @@ export default function Home() {
       </section>
 
       {/* 9. FREQUENTLY ASKED QUESTIONS */}
-      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-gray-100">
+      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
         <div className="max-w-4xl mx-auto">
 
           <div className="text-center mb-14">
