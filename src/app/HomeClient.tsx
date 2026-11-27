@@ -1305,12 +1305,12 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 4.5 FEATURED CASE STUDIES (Exact Porto Asymmetrical Layout)    */}
+      {/* 4.5 FEATURED CASE STUDIES (Exact Porto Layout & Styling)       */}
       {/* ============================================================== */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fdfdfd] border-b border-gray-100">
+      <section className="w-full py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
-          {/* Top Filter Buttons matching reference top-right alignment */}
-          <div className="flex justify-end mb-10 sm:mb-12">
+          {/* Top Row: Category Filter Tabs placed at Top-Right matching screenshot */}
+          <div className="flex justify-end mb-8">
             <div className="flex flex-wrap gap-2.5 sm:gap-3">
               {[
                 { label: "CLOUD SERVICES", id: "CLOUD" },
@@ -1320,47 +1320,46 @@ export default function Home() {
               ].map((cat, idx) => {
                 const isActive = activeCaseTab === cat.id;
                 return (
-                  <ScrollReveal key={idx} direction="up" delay={80 * (idx + 1)}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveCaseTab(activeCaseTab === cat.id ? "ALL" : cat.id)}
-                      className={`px-5 py-3 border text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 font-['Montserrat',sans-serif] cursor-pointer ${
-                        isActive
-                          ? "border-[#3482b9] bg-[#3482b9] text-white shadow-sm"
-                          : "border-slate-200 bg-white text-slate-800 hover:border-[#3482b9] hover:text-[#3482b9]"
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  </ScrollReveal>
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveCaseTab(activeCaseTab === cat.id ? "ALL" : cat.id)}
+                    className={`px-6 py-3 border text-xs font-bold uppercase tracking-wider transition-all duration-200 font-['Montserrat',sans-serif] cursor-pointer ${
+                      isActive
+                        ? "border-[#0042a5] bg-[#0042a5] text-white shadow-xs"
+                        : "border-slate-200 bg-white text-slate-800 hover:border-slate-400"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
                 );
               })}
             </div>
           </div>
 
-          {/* 3-Column Asymmetrical Grid: Left Headline & Intro vs 2 Staggered Case Cards */}
+          {/* 3-Column Grid matching Porto: Left Text + 2 White Boxed Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-16">
-            {/* Left Column: Heading, Description & Find Out More */}
-            <div className="lg:col-span-4 space-y-5 lg:pr-4 pt-2">
+            {/* Left Column (Span 4) */}
+            <div className="lg:col-span-4 space-y-5 lg:pr-6 pt-4">
               <ScrollReveal direction="up" delay={50}>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block font-['Montserrat',sans-serif]">
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-400 block font-['Montserrat',sans-serif]">
                   Case Studies
                 </span>
               </ScrollReveal>
               <ScrollReveal direction="up" delay={150}>
-                <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-slate-900 leading-[1.2] font-['Montserrat',sans-serif]">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-[1.2] font-['Montserrat',sans-serif]">
                   We focus on bringing value and solve business main challenges
                 </h2>
               </ScrollReveal>
               <ScrollReveal direction="up" delay={250}>
                 <p className="text-slate-500 text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                  Real-world project evidence showing how our engineering solves complex enterprise bottlenecks across Microsoft Dynamics 365, Business Central, and custom Power Apps architecture.
+                  MCT IT Solutions Pvt Ltd delivers end-to-end consulting, customization, system integration, and 24/7 managed support across Microsoft Dynamics 365, Business Central, and the Power Platform.
                 </p>
               </ScrollReveal>
               <ScrollReveal direction="up" delay={350}>
                 <Link
                   href="/case-studies"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0042a5] hover:text-[#3482b9] group transition-colors pt-3 font-['Montserrat',sans-serif]"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#0042a5] hover:text-[#3482b9] group transition-colors pt-4 font-['Montserrat',sans-serif]"
                 >
                   <span>Find Out More</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -1368,61 +1367,61 @@ export default function Home() {
               </ScrollReveal>
             </div>
 
-            {/* Right 2 Columns: Featured Case Study Cards (Up/Down Structure) */}
+            {/* Right 2 Columns (Span 8) -> 2 Clean White Box Cards with Image Frame */}
             <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-              {[
-                {
-                  slug: "uae-e-invoicing-integration-dynamics-365-business-central",
-                  title: "PORTO MASTER CASE",
-                  subtitle: "UAE E-Invoicing Integration",
-                  category: "CLOUD",
-                  image: "/solutions-perspective.jpg",
-                  description: "Manual tax reporting caused costly filing bottlenecks. We engineered automated cryptographic signing & XML payload validation running natively inside Business Central with zero statutory penalties.",
-                  staggerClass: "lg:-translate-y-6" // Card 1 positioned higher (Up)
-                },
-                {
-                  slug: "pet-import-service-and-delivery-management",
-                  title: "OKLER SUCCESS CASE",
-                  subtitle: "Pet Import & Logistics Operations",
-                  category: "SUPPORT",
-                  image: "/The MCT IT Solutions Culture.png",
-                  description: "Fragmented multi-agency workflows and dispatching solved via unified Dynamics 365 Customer Service with mobile driver apps, barcode scanning, and 100% real-time consignment traceability.",
-                  staggerClass: "lg:translate-y-6" // Card 2 positioned lower (Down)
-                }
-              ]
-                .map((cs, idx) => (
-                  <ScrollReveal key={cs.slug} direction="up" delay={idx * 150 + 150}>
-                    <div className={`bg-white border border-slate-200/90 shadow-md hover:shadow-2xl transition-all duration-300 group overflow-hidden ${cs.staggerClass}`}>
-                      {/* Image container with inner padding / framing like Porto */}
-                      <div className="p-6 pb-0">
-                        <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
-                          <Image
-                            src={cs.image}
-                            alt={cs.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 35vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Content block */}
-                      <div className="p-6 sm:p-7 space-y-3">
-                        <h3 className="text-base sm:text-lg font-black uppercase tracking-wide text-slate-900 group-hover:text-[#3482b9] transition-colors leading-snug font-['Montserrat',sans-serif]">
-                          <Link href={`/case-studies/${cs.slug}`}>
-                            {cs.title}
-                          </Link>
-                        </h3>
-                        <div className="text-[11px] font-bold text-[#3482b9] uppercase tracking-wider font-mono">
-                          {cs.subtitle}
-                        </div>
-                        <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                          {cs.description}
-                        </p>
-                      </div>
+              {/* Card 1: PORTO MASTER CASE */}
+              <ScrollReveal direction="up" delay={150}>
+                <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group">
+                  <div className="p-6 pb-0">
+                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
+                      <Image
+                        src="/solutions-perspective.jpg"
+                        alt="Porto Master Case"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 35vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
                     </div>
-                  </ScrollReveal>
-                ))}
+                  </div>
+                  <div className="p-6 sm:p-8 space-y-3">
+                    <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
+                      <Link href="/case-studies/uae-e-invoicing-integration-dynamics-365-business-central">
+                        PORTO MASTER CASE
+                      </Link>
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                      Delivering tailored enterprise solutions, automated cryptographic validation, and structured architectural roadmaps with zero statutory filing penalties.
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+
+              {/* Card 2: OKLER SUCCESS CASE */}
+              <ScrollReveal direction="up" delay={300}>
+                <div className="bg-white border border-slate-100 shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl transition-all duration-300 group">
+                  <div className="p-6 pb-0">
+                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
+                      <Image
+                        src="/The MCT IT Solutions Culture.png"
+                        alt="Okler Success Case"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 35vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  </div>
+                  <div className="p-6 sm:p-8 space-y-3">
+                    <h3 className="text-base font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0042a5] transition-colors leading-snug font-['Montserrat',sans-serif]">
+                      <Link href="/case-studies/pet-import-service-and-delivery-management">
+                        OKLER SUCCESS CASE
+                      </Link>
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                      Unifying fragmented multi-agency operations with customized mobile apps, automated milestone tracking, and real-time operational traceability.
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
             </div>
           </div>
 
