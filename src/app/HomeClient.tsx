@@ -318,98 +318,52 @@ export default function Home() {
 
             </div>
 
-            {/* Right Split Column: Clean, Relevant Enterprise Technology Visual / Dashboard Graphic */}
-            <div className="lg:col-span-5 w-full">
-              <div className="relative rounded-3xl p-3 bg-gradient-to-br from-white/15 via-white/5 to-white/10 border border-white/20 shadow-2xl backdrop-blur-xl">
-                
-                {/* Main Dashboard Window Mockup */}
-                <div className="relative rounded-2xl overflow-hidden bg-[#0d224d] border border-white/10 shadow-xl">
-                  
-                  {/* Window Bar */}
-                  <div className="px-4 py-3 bg-[#081530] border-b border-white/10 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+            {/* Right Split Column: Porto-Inspired Geometrical Mask Visual */}
+            <div className="lg:col-span-5 w-full flex items-center justify-center">
+              <div className="relative w-full max-w-md lg:max-w-none">
+                {/* Porto Soft Blob Mask Container */}
+                <div className="relative rounded-[40px] p-2 bg-gradient-to-tr from-[#3482b9]/40 via-white/10 to-[#5ba6db]/30 backdrop-blur-md border border-white/20 shadow-2xl">
+                  <div className="relative h-[380px] sm:h-[440px] w-full rounded-[32px] overflow-hidden bg-slate-900">
+                    <Image
+                      src="/solutions-perspective.jpg"
+                      alt="MCT IT Consulting & Engineering"
+                      fill
+                      priority
+                      className="object-cover object-center scale-105 hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/90 via-[#0b1b3d]/20 to-transparent" />
+                    
+                    {/* Porto Floating Experience Badge */}
+                    <div className="absolute top-5 right-5 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-white/60 flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3482b9] to-[#1f6595] text-white flex items-center justify-center font-black text-base shadow-md">
+                        10+
+                      </div>
+                      <div className="text-left">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Years</div>
+                        <div className="text-xs font-black text-slate-800">IT Excellence</div>
+                      </div>
                     </div>
-                    <div className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#3482b9] animate-pulse" />
-                      <span>Dynamics 365 Operations Hub</span>
-                    </div>
-                    <span className="text-[10px] uppercase font-bold text-slate-500 font-mono">v2026.4</span>
-                  </div>
 
-                  {/* Dashboard Graphic Content */}
-                  <div className="p-5 space-y-4">
-                    {/* Top Stat Row */}
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                        <div className="text-[11px] text-slate-400 uppercase font-semibold">ERP Data Synchronization</div>
-                        <div className="text-lg font-black text-white mt-1 font-mono">99.98%</div>
-                        <div className="text-[10px] text-emerald-400 mt-0.5 flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3" /> Real-time active sync
+                    {/* Porto Floating Bottom Tech Card */}
+                    <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-white/60 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#3482b9] flex items-center justify-center">
+                          <ShieldCheck className="w-5 h-5" />
                         </div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                        <div className="text-[11px] text-slate-400 uppercase font-semibold">Customer Workflows</div>
-                        <div className="text-lg font-black text-[#5ba6db] mt-1 font-mono">1.2M+</div>
-                        <div className="text-[10px] text-slate-300 mt-0.5">Automated transactions</div>
-                      </div>
-                    </div>
-
-                    {/* Visual Graphic Representation: D365 Pipeline Overview */}
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-[#0b1b3d] to-[#122e66] border border-white/10 space-y-3">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-slate-200">Ecosystem Architecture</span>
-                        <span className="text-[10px] font-mono text-sky-300 font-bold px-2 py-0.5 rounded-full bg-sky-950/80 border border-sky-400/30">Live Telemetry</span>
-                      </div>
-
-                      {/* Stream Progress Bars */}
-                      <div className="space-y-2">
                         <div>
-                          <div className="flex justify-between text-[11px] text-slate-300 mb-1">
-                            <span>Business Central Financials</span>
-                            <span className="font-mono text-emerald-400 font-bold">Connected</span>
-                          </div>
-                          <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                            <div className="h-full bg-emerald-500 rounded-full w-[94%]" />
-                          </div>
-                        </div>
-
-                        <div>
-                          <div className="flex justify-between text-[11px] text-slate-300 mb-1">
-                            <span>Dynamics 365 Sales &amp; Field Service</span>
-                            <span className="font-mono text-[#5ba6db] font-bold">Optimized</span>
-                          </div>
-                          <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                            <div className="h-full bg-[#3482b9] rounded-full w-[88%]" />
-                          </div>
-                        </div>
-
-                        <div>
-                          <div className="flex justify-between text-[11px] text-slate-300 mb-1">
-                            <span>Power Platform &amp; Copilot AI</span>
-                            <span className="font-mono text-purple-400 font-bold">Automated</span>
-                          </div>
-                          <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                            <div className="h-full bg-purple-500 rounded-full w-[96%]" />
-                          </div>
+                          <div className="text-xs font-black text-slate-900">Enterprise Certified</div>
+                          <div className="text-[11px] text-slate-500">Microsoft Cloud Partner</div>
                         </div>
                       </div>
+                      <Link
+                        href="/contact"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs font-bold transition shadow-sm"
+                      >
+                        Get Support &rarr;
+                      </Link>
                     </div>
-
-                    {/* Verification Footer Pill */}
-                    <div className="p-3 rounded-xl bg-[#081530]/90 border border-white/10 flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                        <span className="text-slate-300 text-[11px]">Microsoft Solutions Partner Ecosystem</span>
-                      </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5ba6db] font-['Montserrat',sans-serif]">Certified</span>
-                    </div>
-
                   </div>
                 </div>
-
               </div>
             </div>
 
@@ -763,13 +717,13 @@ export default function Home() {
               return (
                 <div
                   key={idx}
-                  className="group relative p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/90 hover:border-[#3482b9] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5"
+                  className="porto-service-card group relative p-8 rounded-3xl bg-white border border-slate-200/90 hover:border-[#3482b9] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-2"
                 >
                   <div>
                     {/* Header: Icon + Badge */}
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-13 h-13 rounded-2xl bg-sky-50 group-hover:bg-[#3482b9] text-[#3482b9] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm p-3">
-                        <Icon className="w-6 h-6" />
+                      <div className="porto-service-icon-box w-14 h-14 rounded-2xl bg-sky-50 text-[#3482b9] flex items-center justify-center transition-all duration-300 shadow-sm p-3.5">
+                        <Icon className="w-7 h-7" />
                       </div>
                       <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider font-mono bg-slate-100 text-slate-600 group-hover:bg-[#3482b9]/10 group-hover:text-[#3482b9] transition-colors">
                         {service.badge}
@@ -780,7 +734,7 @@ export default function Home() {
                       {service.subtitle}
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-black text-slate-900 group-hover:text-[#3482b9] transition-colors tracking-tight mb-3 font-['Montserrat',sans-serif]">
+                    <h3 className="text-xl font-black text-slate-900 group-hover:text-[#3482b9] transition-colors tracking-tight mb-3 font-['Montserrat',sans-serif]">
                       {service.title}
                     </h3>
 
@@ -796,7 +750,7 @@ export default function Home() {
                       className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0b1b3d] group-hover:text-[#3482b9] transition-colors uppercase tracking-wider font-['Montserrat',sans-serif]"
                     >
                       <span>Learn More</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                     </Link>
                     <span className="font-mono text-xs font-bold text-slate-300 group-hover:text-[#3482b9] transition-colors">
                       0{idx + 1}
@@ -807,6 +761,106 @@ export default function Home() {
             })}
           </div>
 
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* PORTO-STYLE 3-STEP METHODOLOGY WORKFLOW SECTION                */}
+      {/* (1. Brainstorm/Discovery -> 2. Agile Development -> 3. Delivery) */}
+      {/* ============================================================== */}
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-10">
+          
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm font-['Montserrat',sans-serif]">
+              <Workflow className="w-3.5 h-3.5" />
+              <span>How We Deliver Success</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight uppercase font-['Montserrat',sans-serif]">
+              Our 3-Step Execution Model
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
+              Proven enterprise delivery framework ensuring zero architectural guesswork, rapid milestone completion, and 24/7 post-go-live stability.
+            </p>
+          </div>
+
+          {/* 3 Step Connected Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            {/* Step 1: Brainstorm & Architecture */}
+            <div className="group relative p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-[#3482b9] hover:bg-white hover:shadow-xl transition-all duration-300 text-center flex flex-col items-center">
+              <div className="porto-step-number w-16 h-16 rounded-full bg-white border-2 border-[#3482b9] text-[#3482b9] flex items-center justify-center font-black text-xl mb-6 shadow-md transition-all duration-300">
+                1
+              </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#3482b9] mb-1 font-['Montserrat',sans-serif]">
+                Phase 01
+              </div>
+              <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
+                Discovery &amp; Architecture
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                Detailed fit-gap analysis, schema blueprints, and 5-day miniature POC prototyping before contract execution to eliminate surprises.
+              </p>
+            </div>
+
+            {/* Step 2: Agile Development & Testing */}
+            <div className="group relative p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-[#3482b9] hover:bg-white hover:shadow-xl transition-all duration-300 text-center flex flex-col items-center">
+              <div className="porto-step-number w-16 h-16 rounded-full bg-white border-2 border-[#3482b9] text-[#3482b9] flex items-center justify-center font-black text-xl mb-6 shadow-md transition-all duration-300">
+                2
+              </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#3482b9] mb-1 font-['Montserrat',sans-serif]">
+                Phase 02
+              </div>
+              <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
+                Agile Sprints &amp; AL Build
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                Iterative sprint delivery leveraging reusable AL extensions, API integrations, and continuous QA testing with weekly stakeholder reviews.
+              </p>
+            </div>
+
+            {/* Step 3: Deployment & Managed Support */}
+            <div className="group relative p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-[#3482b9] hover:bg-white hover:shadow-xl transition-all duration-300 text-center flex flex-col items-center">
+              <div className="porto-step-number w-16 h-16 rounded-full bg-white border-2 border-[#3482b9] text-[#3482b9] flex items-center justify-center font-black text-xl mb-6 shadow-md transition-all duration-300">
+                3
+              </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#3482b9] mb-1 font-['Montserrat',sans-serif]">
+                Phase 03
+              </div>
+              <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
+                Go-Live &amp; 24/7 Support
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                Zero-downtime cutover, end-user training, and guaranteed P0/P1 emergency response SLA with telemetry monitoring.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* PORTO-STYLE DARK BANNER: "LET'S TALK ABOUT YOUR IT NEEDS"       */}
+      {/* ============================================================== */}
+      <section className="w-full py-14 px-4 sm:px-6 lg:px-8 bg-[#0b1b3d] text-white border-y border-white/10 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
+          <div className="text-center lg:text-left space-y-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5ba6db] font-['Montserrat',sans-serif]">
+              Let&apos;s Get In Touch
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight font-['Montserrat',sans-serif]">
+              Let&apos;s Talk About Your Enterprise IT &amp; Dynamics 365 Needs
+            </h2>
+            <p className="text-slate-300 text-sm max-w-2xl font-['Source_Sans_3',sans-serif]">
+              Connect with our solution architects today for an exploratory consultation and custom roadmap.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="group px-8 py-4 rounded-xl bg-gradient-to-r from-[#3482b9] to-[#1f6595] hover:from-[#1f6595] hover:to-[#0b1b3d] text-white font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-[#3482b9]/30 transition-all hover:scale-105 inline-flex items-center gap-3 shrink-0 font-['Montserrat',sans-serif] border border-white/20"
+          >
+            <span>Get Started Now</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+          </Link>
         </div>
       </section>
 
