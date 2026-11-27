@@ -19,6 +19,11 @@ export default function Home() {
   // Hero text slider: Only the text slides automatically, keeping all background, layout, & CTAs unchanged
   const heroSlides = [
     {
+      badge: "Customer Engagement",
+      heading: "Empower Your Business with Dynamics 365 CRM",
+      description: "Delivering customized Microsoft Dynamics 365 CRM solutions to streamline your sales, service, and marketing processes effortlessly."
+    },
+    {
       badge: "PowerApps Innovation",
       heading: "Tailored PowerApps Solutions",
       description: "Create custom apps to automate processes and enhance business efficiency with expert PowerApps development."
@@ -27,11 +32,6 @@ export default function Home() {
       badge: "ERP Transformation",
       heading: "Transform with Business Central",
       description: "Delivering tailored Microsoft Dynamics 365 Business Central solutions to optimize your business processes seamlessly."
-    },
-    {
-      badge: "Customer Engagement",
-      heading: "Empower Your Business with Dynamics 365 CRM",
-      description: "Delivering customized Microsoft Dynamics 365 CRM solutions to streamline your sales, service, and marketing processes effortlessly."
     }
   ];
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
@@ -266,7 +266,7 @@ export default function Home() {
     <div id="page" className="flex flex-col w-full bg-[#fbfcfd] text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white">
 
       {/* 1. HERO / BANNER SECTION - EXACT PORTO IT SERVICES JIGSAW CUTOUT HERO */}
-      <section className="relative w-full overflow-hidden bg-[#0053ce]">
+      <section className="relative w-full overflow-hidden bg-[#0042a5]">
         <div className="porto-hero-svg-wrapper relative w-full flex items-center justify-center">
           {/* SVG with background image & precision jigsaw puzzle mask path */}
           <svg
@@ -281,10 +281,10 @@ export default function Home() {
             }}
           >
             <g transform="translate(0,-74.749984)">
-              {/* Primary MCT Royal Blue (#0053ce) with Puzzle Cutout revealing the tech visual underneath */}
+              {/* Deeper Rich Royal Blue (#0042a5) with Puzzle Cutout revealing the tech visual underneath */}
               <path
-                fill="#0053ce"
-                fillOpacity="0.88"
+                fill="#0042a5"
+                fillOpacity="0.91"
                 strokeWidth="0.26458332"
                 d="M -37.41942,65.027063 V 297.04648 h 555.625 V 65.027063 Z m 385.24418,26.073343 c 5.16568,-0.06559 10.30682,1.828283 14.17588,5.697327 l 22.51077,22.510767 c 2.81369,2.8137 7.10706,1.33438 7.86464,-2.23708 2.21908,-6.43973 5.15977,-13.60111 8.76741,-17.208757 10.10198,-10.101963 25.7768,-10.300582 35.62522,-0.452167 9.84843,9.848414 9.64978,25.523244 -0.45217,35.625204 -3.60765,3.60766 -10.76936,6.54852 -17.20929,8.76743 -3.57201,0.75699 -4.34764,5.75355 -2.23655,7.86463 l 29.54549,29.54549 c 7.73808,7.73808 7.57481,20.56352 -0.36227,28.50058 l -17.31727,17.31729 c -4.32922,4.32922 -12.15765,3.7166 -14.93552,-1.94717 -2.07338,-4.96117 -4.86992,-9.19938 -6.98047,-11.3099 -9.8484,-9.84841 -25.52375,-9.64979 -35.62572,0.45217 -10.10177,10.10177 -10.3006,25.77732 -0.45218,35.62573 2.11053,2.11053 6.34937,4.90595 11.30941,6.98045 4.94276,3.49888 6.27689,10.60629 1.94767,14.93552 l -17.31729,17.31729 c -7.93724,7.93726 -20.76249,8.09984 -28.50057,0.36174 l -84.41553,-84.41552 c -7.7381,-7.7381 -7.57482,-20.56301 0.36225,-28.50007 l 79.37139,-79.371375 v -5.16e-4 c 3.96862,-3.968627 9.15901,-5.993473 14.3247,-6.059063 z"
               />
@@ -298,8 +298,8 @@ export default function Home() {
             </g>
           </svg>
 
-          {/* Mobile Backplate: Soft semi-transparent backdrop on small screens so text is always 100% readable over image */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#00388c]/95 via-[#004dc2]/80 to-transparent sm:hidden pointer-events-none z-1" />
+          {/* Mobile Backplate */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#002d73]/95 via-[#0042a5]/80 to-transparent sm:hidden pointer-events-none z-1" />
 
           {/* Foreground Hero Content: Centered safely in the blue zone */}
           <div className="absolute inset-0 flex items-center z-10 pointer-events-none py-6 sm:py-10">
