@@ -154,85 +154,86 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
   const challenges = getCommonChallenges(service.name, service.categoryTitle);
 
   return (
-    <div id="page" className="flex flex-col w-full bg-[#fbfcfd] text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white">
+    <div id="page" className="flex flex-col w-full bg-white text-slate-800 antialiased selection:bg-[#0042a5] selection:text-white font-['Source_Sans_3',sans-serif]">
 
       {/* ============================================================== */}
-      {/* 1. HERO BANNER                                                 */}
+      {/* 1. HERO BANNER - PORTO STYLE                                   */}
       {/* ============================================================== */}
-      <section className="relative w-full py-20 sm:py-24 lg:py-28 text-white overflow-hidden border-b-4 border-[#3482b9]">
+      <section className="relative w-full py-20 sm:py-24 lg:py-28 text-white overflow-hidden bg-[#0b1b3d] border-b-4 border-[#0042a5]">
         <div className="absolute inset-0 z-0">
           <Image
             src="/serviceweprovide.png"
             alt={service.name}
             fill
             priority
-            className="object-cover object-center"
+            className="object-cover object-center opacity-30 mix-blend-overlay"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b3d]/95 via-[#0b1b3d]/90 to-[#0b1b3d]/80" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/95 via-transparent to-[#0b1b3d]/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b3d] via-[#0b1b3d]/90 to-[#0b1b3d]/80" />
         </div>
 
-        {/* Ambient Glow */}
-        <div className="absolute top-1/4 right-1/4 w-[450px] h-[450px] bg-[#3482b9]/25 rounded-full blur-[140px] pointer-events-none z-0" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-600/20 rounded-full blur-[120px] pointer-events-none z-0" />
+        {/* Ambient Puzzle Watermark */}
+        <div className="absolute -right-20 -bottom-20 w-[450px] h-[450px] opacity-10 pointer-events-none select-none">
+          <Image
+            src="/puzzle-and-dots.png"
+            alt="Watermark"
+            fill
+            className="object-contain"
+          />
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6 tracking-wide font-['Montserrat',sans-serif]">
+          <nav aria-label="Breadcrumb" className="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300 mb-6 font-['Montserrat',sans-serif]">
             <Link href="/" className="hover:text-white transition-colors duration-200">
               Home
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#f1c40f]" />
             <Link href="/services" className="hover:text-white transition-colors duration-200">
               Services
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#f1c40f]" />
             <span className="text-slate-300">{service.categoryTitle}</span>
             {service.subgroupName && (
               <>
-                <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#f1c40f]" />
                 <span className="text-slate-300">{service.subgroupName}</span>
               </>
             )}
-            <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#f1c40f]" />
             <span className="text-[#3482b9] font-bold">{service.name}</span>
           </nav>
 
-          {/* Badge */}
           {service.badge && (
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-[#3482b9]/40 text-xs sm:text-sm font-bold tracking-wider text-slate-100 uppercase mb-4 backdrop-blur-md font-['Montserrat',sans-serif]">
-              <Sparkles className="w-4 h-4 text-[#3482b9]" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none bg-white/10 border border-white/20 text-xs font-bold tracking-widest text-[#f1c40f] uppercase mb-4 font-['Montserrat',sans-serif]">
+              <Sparkles className="w-3.5 h-3.5 text-[#f1c40f]" />
               <span>{service.badge}</span>
             </div>
           )}
 
-          {/* Main Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight max-w-4xl mx-auto mb-5 font-['Montserrat',sans-serif]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight max-w-4xl mx-auto mb-5 uppercase font-['Montserrat',sans-serif]">
             {service.name}
           </h1>
 
-          {/* Tagline */}
           {service.tagline && (
-            <p className="text-base sm:text-lg md:text-xl text-[#5ba6db] max-w-3xl mx-auto font-semibold leading-relaxed mb-6 font-['Source_Sans_3',sans-serif]">
+            <p className="text-base sm:text-lg md:text-xl text-[#3482b9] max-w-3xl mx-auto font-semibold leading-relaxed mb-6 font-['Montserrat',sans-serif]">
               {service.tagline}
             </p>
           )}
 
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed font-['Source_Sans_3',sans-serif]">
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
             Enterprise-grade implementation, end-to-end integration, custom extension development, and SLA-backed support by MCT IT Solutions.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 mt-8 font-['Montserrat',sans-serif]">
             <Link
               href={`/contact?service=${encodeURIComponent(service.name)}`}
-              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase shadow-lg shadow-[#3482b9]/30 transition-all hover:scale-105 inline-flex items-center gap-2"
+              className="bg-[#0042a5] hover:bg-[#003380] text-white px-8 py-3.5 rounded-none font-bold text-xs tracking-widest uppercase transition-all shadow-md inline-flex items-center gap-2"
             >
               <span>Talk to Our Experts</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="#overview"
-              className="px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105"
+              className="px-8 py-3.5 rounded-none font-bold text-xs tracking-widest uppercase bg-transparent hover:bg-white/10 text-white border border-white/30 transition-all"
             >
               Explore Capabilities
             </a>
@@ -243,27 +244,27 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
       {/* ============================================================== */}
       {/* 2. OVERVIEW & SOLUTION ARCHITECTURE                            */}
       {/* ============================================================== */}
-      <section id="overview" className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200">
+      <section id="overview" className="py-20 sm:py-24 bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#3482b9]/10 text-[#3482b9] font-['Montserrat',sans-serif]">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 border border-slate-200 text-[#0042a5] text-xs font-bold uppercase tracking-wider font-['Montserrat',sans-serif]">
                 <Layers className="w-3.5 h-3.5" />
                 <span>{service.categoryTitle} Practice</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight font-['Montserrat',sans-serif]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b1b3d] tracking-tight leading-tight font-['Montserrat',sans-serif]">
                 Empowering Business Operations with {service.name}
               </h2>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
                 {service.description}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="flex items-center gap-2 text-[#3482b9] font-bold text-xs uppercase tracking-wider">
+                <div className="p-5 rounded-none bg-slate-50 border border-slate-200 space-y-1">
+                  <div className="flex items-center gap-2 text-[#0042a5] font-bold text-xs uppercase tracking-wider font-['Montserrat',sans-serif]">
                     <ShieldCheck className="w-4 h-4" />
                     <span>Risk-Free Delivery</span>
                   </div>
@@ -271,8 +272,8 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
                     5–7 Day Miniature POC option before contract kickoff to validate technical feasibility.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="flex items-center gap-2 text-[#3482b9] font-bold text-xs uppercase tracking-wider">
+                <div className="p-5 rounded-none bg-slate-50 border border-slate-200 space-y-1">
+                  <div className="flex items-center gap-2 text-[#0042a5] font-bold text-xs uppercase tracking-wider font-['Montserrat',sans-serif]">
                     <Zap className="w-4 h-4" />
                     <span>Sprint Velocity</span>
                   </div>
@@ -284,15 +285,15 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
             </div>
 
             {/* Quick Consultation Card */}
-            <div className="lg:col-span-5 rounded-3xl bg-slate-50 border border-slate-200/90 p-6 sm:p-8 space-y-6 shadow-sm">
+            <div className="lg:col-span-5 rounded-none bg-slate-50 border border-slate-200 p-8 space-y-6 shadow-sm">
               <div className="space-y-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#3482b9] font-['Montserrat',sans-serif]">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#0042a5] font-['Montserrat',sans-serif]">
                   Expert Discovery
                 </span>
-                <h3 className="text-xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                <h3 className="text-xl font-bold uppercase text-[#0b1b3d] font-['Montserrat',sans-serif]">
                   Ready to deploy {service.name}?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 font-['Source_Sans_3',sans-serif]">
+                <p className="text-xs sm:text-sm text-slate-600">
                   Speak directly with our technical consultants to audit your current system, design a migration path, and receive a fixed-scope proposal.
                 </p>
               </div>
@@ -300,7 +301,7 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
               <div className="space-y-3 pt-2 font-['Montserrat',sans-serif]">
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.name)}`}
-                  className="w-full py-3.5 px-6 rounded-full bg-[#0b1b3d] hover:bg-[#1f6595] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow transition-all hover:scale-[1.02]"
+                  className="w-full py-3.5 px-6 rounded-none bg-[#0042a5] hover:bg-[#003380] text-white text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow transition-all"
                 >
                   <span>Request Solution Architecture</span>
                   <ArrowRight className="w-4 h-4" />
@@ -308,9 +309,9 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
 
                 <a
                   href="tel:+919510879991"
-                  className="w-full py-3.5 px-6 rounded-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3.5 px-6 rounded-none bg-white hover:bg-slate-100 text-[#0b1b3d] border border-slate-200 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#3482b9]" />
+                  <Phone className="w-4 h-4 text-[#0042a5]" />
                   <span>Call +91 9510879991</span>
                 </a>
               </div>
@@ -323,16 +324,16 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
       {/* ============================================================== */}
       {/* 3. COMMON CHALLENGES ADDRESSED                                  */}
       {/* ============================================================== */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-[#f8fafc] border-b border-slate-200">
+      <section className="py-20 sm:py-24 bg-[#f8fafc] border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black tracking-wider uppercase text-amber-700 bg-amber-50 border border-amber-200/60 font-['Montserrat',sans-serif]">
-              Operational Bottlenecks
+            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
+              OPERATIONAL BOTTLENECKS
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b1b3d] tracking-tight uppercase font-['Montserrat',sans-serif]">
               Key Challenges We Eliminate
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 font-['Source_Sans_3',sans-serif]">
+            <p className="text-sm sm:text-base text-slate-600">
               Enterprise friction points resolved through calibrated Microsoft architecture.
             </p>
           </div>
@@ -341,20 +342,20 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
             {challenges.map((c, idx) => (
               <div
                 key={idx}
-                className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between"
+                className="p-8 rounded-none bg-white border border-slate-200 shadow-sm hover:shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#0042a5] transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-none bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
                     <AlertTriangle className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                  <h3 className="text-base font-bold uppercase text-[#0b1b3d] font-['Montserrat',sans-serif]">
                     {c.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {c.desc}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-slate-100 mt-5 flex items-center gap-1.5 text-xs font-bold text-amber-600">
+                <div className="pt-4 border-t border-slate-100 mt-6 flex items-center gap-1.5 text-xs font-bold text-[#0042a5] uppercase tracking-wider font-['Montserrat',sans-serif]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   <span>MCT Solves This</span>
                 </div>
@@ -368,16 +369,16 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
       {/* 4. KEY DELIVERABLES & CAPABILITIES                             */}
       {/* ============================================================== */}
       {service.highlights && service.highlights.length > 0 && (
-        <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200">
+        <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#3482b9]/10 text-[#3482b9] font-['Montserrat',sans-serif]">
-                Core Capabilities
+            <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
+                CORE CAPABILITIES
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight uppercase font-['Montserrat',sans-serif]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b1b3d] tracking-tight uppercase font-['Montserrat',sans-serif]">
                 What We Deliver
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 font-['Source_Sans_3',sans-serif]">
+              <p className="text-sm sm:text-base text-slate-600">
                 Structured delivery methodology designed for rapid enterprise time-to-value and minimal operational disruption.
               </p>
             </div>
@@ -386,20 +387,20 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
               {service.highlights.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-2xl bg-[#f8fafc] border border-slate-200 hover:border-[#3482b9]/50 hover:shadow-lg transition-all space-y-3 flex flex-col justify-between"
+                  className="p-7 rounded-none bg-white border border-slate-200 hover:border-[#0042a5] hover:shadow-[0_15px_45px_rgba(0,0,0,0.08)] transition-all space-y-3 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#3482b9]/15 flex items-center justify-center text-[#3482b9]">
+                    <div className="w-10 h-10 rounded-none bg-slate-100 flex items-center justify-center text-[#0042a5]">
                       <CheckCircle2 className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                    <h3 className="text-base font-bold uppercase text-[#0b1b3d] font-['Montserrat',sans-serif]">
                       Deliverable #{idx + 1}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {item}
                     </p>
                   </div>
-                  <div className="pt-4 border-t border-slate-200/60 mt-3 text-[11px] font-bold text-[#3482b9] uppercase tracking-wider">
+                  <div className="pt-4 border-t border-slate-100 mt-4 text-[11px] font-bold text-[#0042a5] uppercase tracking-wider font-['Montserrat',sans-serif]">
                     Scope Item
                   </div>
                 </div>
@@ -413,16 +414,16 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
       {/* 5. TECHNOLOGY STACK & CONNECTORS                               */}
       {/* ============================================================== */}
       {service.technologies && service.technologies.length > 0 && (
-        <section className="py-16 sm:py-20 lg:py-24 bg-[#f8fafc] border-b border-slate-200">
+        <section className="py-20 sm:py-24 bg-[#f8fafc] border-b border-slate-200">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#3482b9]/10 text-[#3482b9] font-['Montserrat',sans-serif]">
-                Architecture &amp; Tools
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
+                ARCHITECTURE &amp; TOOLS
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b1b3d] tracking-tight uppercase font-['Montserrat',sans-serif]">
                 Technology Stack &amp; Connectors
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 font-['Source_Sans_3',sans-serif]">
+              <p className="text-sm sm:text-base text-slate-600">
                 Enterprise platforms and frameworks leveraged to build reliable, high-performance solutions.
               </p>
             </div>
@@ -431,9 +432,9 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
               {service.technologies.map((tech, idx) => (
                 <div
                   key={idx}
-                  className="px-5 py-3 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#3482b9] hover:shadow-md transition-all flex items-center gap-2.5 font-bold text-xs sm:text-sm text-slate-800"
+                  className="px-5 py-3 rounded-none bg-white border border-slate-200 shadow-xs hover:border-[#0042a5] hover:shadow-md transition-all flex items-center gap-2.5 font-bold text-xs uppercase tracking-wider text-[#0b1b3d] font-['Montserrat',sans-serif]"
                 >
-                  <Cpu className="w-4 h-4 text-[#3482b9]" />
+                  <Cpu className="w-4 h-4 text-[#0042a5]" />
                   <span>{tech}</span>
                 </div>
               ))}
@@ -446,20 +447,20 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
       {/* 6. RELATED CASE STUDIES                                        */}
       {/* ============================================================== */}
       {relatedProjects.length > 0 && (
-        <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200">
+        <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
               <div>
-                <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#3482b9]/10 text-[#3482b9] mb-2 font-['Montserrat',sans-serif]">
-                  Proven Delivery
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
+                  PROVEN DELIVERY
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight uppercase font-['Montserrat',sans-serif]">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b1b3d] tracking-tight uppercase font-['Montserrat',sans-serif] mt-1">
                   Related Case Studies
                 </h2>
               </div>
               <Link
                 href="/case-studies"
-                className="text-xs sm:text-sm font-bold text-[#3482b9] hover:underline inline-flex items-center gap-1 uppercase tracking-wider"
+                className="text-xs font-bold text-[#0042a5] hover:text-[#003380] uppercase tracking-widest inline-flex items-center gap-1 font-['Montserrat',sans-serif]"
               >
                 <span>View All Case Studies</span>
                 <ArrowRight className="w-4 h-4" />
@@ -470,26 +471,26 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
               {relatedProjects.map((p) => (
                 <div
                   key={p.slug}
-                  className="p-7 sm:p-8 rounded-3xl bg-[#f8fafc] border border-slate-200/90 hover:border-[#3482b9]/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6 group"
+                  className="p-8 rounded-none bg-white border border-slate-200 hover:border-[#0042a5] hover:shadow-[0_15px_45px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between space-y-6 group"
                 >
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#3482b9] text-white">
+                      <span className="px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-widest bg-[#0042a5] text-white font-['Montserrat',sans-serif]">
                         {p.solutionCategory}
                       </span>
-                      <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 flex items-center gap-1">
-                        <MapPin className="w-3 h-3 text-[#3482b9]" />
+                      <span className="px-3 py-1 rounded-none text-[11px] font-semibold bg-slate-50 border border-slate-200 text-slate-600 flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-[#0042a5]" />
                         <span>{p.location}</span>
                       </span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-black text-slate-900 group-hover:text-[#3482b9] transition-colors font-['Montserrat',sans-serif]">
+                    <h3 className="text-xl font-bold uppercase text-[#0b1b3d] group-hover:text-[#0042a5] transition-colors font-['Montserrat',sans-serif]">
                       <Link href={`/case-studies/${p.slug}`}>
                         {p.name}
                       </Link>
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {p.tagline}
                     </p>
 
@@ -497,7 +498,7 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
                       {p.tags.slice(0, 4).map((t, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-medium text-slate-600"
+                          className="px-2.5 py-0.5 rounded-none bg-slate-100 border border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-600 font-['Montserrat',sans-serif]"
                         >
                           {t}
                         </span>
@@ -505,13 +506,13 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-200 flex items-center justify-between font-['Montserrat',sans-serif]">
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between font-['Montserrat',sans-serif]">
                     <span className="text-xs font-semibold text-slate-500">
                       Duration: {p.duration}
                     </span>
                     <Link
                       href={`/case-studies/${p.slug}`}
-                      className="text-xs font-bold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider inline-flex items-center gap-1"
+                      className="text-xs font-bold text-[#0042a5] hover:text-[#003380] uppercase tracking-wider inline-flex items-center gap-1"
                     >
                       <span>Read Case Study</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -527,32 +528,31 @@ export default async function ServiceSubpage({ params }: ServiceSubpageProps) {
       {/* ============================================================== */}
       {/* 7. BACK TO SERVICES & FINAL CONTACT CTA                        */}
       {/* ============================================================== */}
-      <section className="py-20 bg-[#0b1b3d] text-white relative overflow-hidden border-t-4 border-[#3482b9]">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#3482b9]/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+      <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
+        <div className="max-w-4xl mx-auto p-8 sm:p-12 rounded-none bg-[#0b1b3d] text-white text-center space-y-6 shadow-xl border-2 border-[#0042a5]">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors uppercase tracking-wider font-semibold font-['Montserrat',sans-serif]"
+            className="inline-flex items-center gap-2 text-xs text-[#f1c40f] hover:text-white transition-colors uppercase tracking-widest font-bold font-['Montserrat',sans-serif]"
           >
             <span>&larr; View All Services</span>
           </Link>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white uppercase font-['Montserrat',sans-serif]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white uppercase font-['Montserrat',sans-serif]">
             Let&apos;s Build Your Solution Together
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-normal font-['Source_Sans_3',sans-serif] leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
             Whether you are planning a fresh rollout or modernizing legacy infrastructure, MCT IT Solutions brings deep technical competence, agile delivery pods, and verified SLAs.
           </p>
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4 font-['Montserrat',sans-serif]">
             <Link
               href={`/contact?service=${encodeURIComponent(service.name)}`}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#3482b9] hover:bg-[#1f6595] text-white text-sm font-bold shadow-xl shadow-[#3482b9]/30 transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-none bg-[#0042a5] hover:bg-[#003380] text-white text-xs font-bold uppercase tracking-widest shadow-md transition-all"
             >
               <span>Schedule Discovery Session</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact?type=poc"
-              className="px-8 py-4 rounded-full font-bold text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105"
+              className="px-8 py-3.5 rounded-none font-bold text-xs tracking-widest uppercase bg-transparent hover:bg-white/10 text-white border border-white/30 transition-all"
             >
               Request 5-Day POC
             </Link>
