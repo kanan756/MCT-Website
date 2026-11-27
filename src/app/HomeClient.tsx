@@ -1549,71 +1549,71 @@ export default function Home() {
 
 
 
-      {/* 7. CUSTOMERS ABOUT US - CLEAN TESTIMONIAL CARDS (NO AUTO-ROTATING CAROUSEL) */}
+      {/* 7. CUSTOMERS ABOUT US - INTERACTIVE TESTIMONIAL SLIDER ARCHIVE */}
       <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
 
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-3 font-['Montserrat',sans-serif]">
-              Validated Proof
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight uppercase font-['Montserrat',sans-serif]">
-              What Our Clients Say
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2 font-['Source_Sans_3',sans-serif]">
-              Direct feedback from CTOs, Founders, and Technology Directors who trust MCT for their core Microsoft systems.
-            </p>
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <ScrollReveal direction="up" delay={50}>
+              <span className="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-3 font-['Montserrat',sans-serif]">
+                Validated Proof
+              </span>
+            </ScrollReveal>
+            <ScrollReveal direction="up" delay={150}>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight uppercase font-['Montserrat',sans-serif]">
+                What Our Clients Say
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal direction="up" delay={250}>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2 font-['Source_Sans_3',sans-serif]">
+                Direct feedback from CTOs, Founders, and Technology Directors who trust MCT for their core Microsoft systems.
+              </p>
+            </ScrollReveal>
           </div>
 
-          {/* Clean Grid of Curated Validated Testimonials */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
-            {[
-              testimonials[0], // Sandra Skairjeh (BlueRidge IT FZE, UAE)
-              testimonials[1], // Mr.Rehman (Techspine, Qatar)
-              testimonials[2], // Vishal Bhavsar (Mortgage Industry Advisory Corporation, USA)
-              testimonials[9], // Jimmy tan (My RFQ PTE Ltd, Singapore)
-              testimonials[10], // Alan halabi (Acceinfo, Canada/UAE)
-              testimonials[11]  // Joseph edward (Invorg Inc., Canada/USA)
-            ].map((t, idx) => (
-              <div
-                key={idx}
-                className="bg-white border border-slate-200/90 rounded-3xl p-7 sm:p-8 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  {/* Rating Stars */}
-                  <div className="flex items-center gap-1 mb-4 text-amber-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
-                  </div>
-
-                  {/* Clean Quote */}
-                  <p className="text-slate-700 text-xs sm:text-sm leading-relaxed mb-6 font-['Source_Sans_3',sans-serif] italic">
-                    &ldquo;{t.quote.replace(/[“”]/g, '').trim().substring(0, 220)}...&rdquo;
-                  </p>
-                </div>
-
-                {/* Author Info */}
-                <div className="border-t border-slate-100 pt-4 flex items-center justify-between">
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm font-['Montserrat',sans-serif]">
-                      {t.name}
-                    </h4>
-                    <p className="text-xs text-[#3482b9] font-medium font-['Source_Sans_3',sans-serif]">
-                      {t.role ? `${t.role}, ` : ""}{t.company}
-                    </p>
-                  </div>
-                  {t.location && (
-                    <span className="text-[10px] font-mono uppercase font-bold text-slate-400 px-2 py-0.5 rounded-md bg-slate-100">
-                      {t.location}
-                    </span>
-                  )}
+          {/* Interactive Single Testimonial Reader Card matching reference screenshot */}
+          <ScrollReveal direction="up" delay={200} duration={700}>
+            <div className="relative bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-12 shadow-sm max-w-4xl mx-auto text-left">
+              <div className="flex items-center justify-between mb-6">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 font-['Montserrat',sans-serif]">
+                  Full Testimonial Archive ({currentTestimonial + 1} of {testimonials.length})
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentTestimonial((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1))}
+                    aria-label="Previous testimonial"
+                    className="w-9 h-9 rounded-full border border-slate-200 hover:border-[#3482b9] bg-white text-slate-700 hover:text-[#3482b9] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentTestimonial((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1))}
+                    aria-label="Next testimonial"
+                    className="w-9 h-9 rounded-full bg-[#3482b9] hover:bg-[#1f6595] text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
-            ))}
-          </div>
 
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-8 font-['Source_Sans_3',sans-serif]">
+                {testimonials[currentTestimonial].quote}
+              </p>
 
+              <div className="border-t border-slate-100 pt-5">
+                <h4 className="font-black text-slate-900 text-base font-['Montserrat',sans-serif]">
+                  {testimonials[currentTestimonial].name}
+                </h4>
+                <p className="text-xs sm:text-sm text-[#3482b9] font-medium font-['Source_Sans_3',sans-serif] mt-0.5">
+                  {testimonials[currentTestimonial].role && `${testimonials[currentTestimonial].role} · `}
+                  {testimonials[currentTestimonial].company}
+                  {testimonials[currentTestimonial].location && ` (${testimonials[currentTestimonial].location})`}
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
 
           {/* Exact Trustpilot Card from Original Design */}
           <div className="mt-12 flex justify-center">
