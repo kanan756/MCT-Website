@@ -759,71 +759,76 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. SERVICES SECTION: CLEAN, UNIFORM CARD GRID (Homepage Requirement) */}
-      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fbfcfd] via-white to-slate-50 border-b border-gray-100">
+      {/* ============================================================== */}
+      {/* 2. SERVICES SECTION: PORTO 4-COLUMN WORLD-CLASS SOLUTIONS      */}
+      {/* ============================================================== */}
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
 
           <ScrollReveal direction="up" delay={100} duration={650}>
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs font-['Montserrat',sans-serif]">
-                <span className="w-2 h-2 rounded-full bg-[#3482b9] animate-pulse" />
-                <span>Full-Spectrum Microsoft Stack</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3482b9] block mb-2 font-['Montserrat',sans-serif]">
+                Our Services
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight uppercase font-['Montserrat',sans-serif]">
-                Our Core Services
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight font-['Montserrat',sans-serif]">
+                World-Class Solutions for your Business
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-['Source_Sans_3',sans-serif]">
-                Enterprise-grade implementations, custom engineering, and continuous SLA support across Microsoft Dynamics 365, Business Central, and cloud ecosystems.
-              </p>
             </div>
           </ScrollReveal>
 
-          {/* Clean, Uniform 6-Card Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {uniformServices.map((service, idx) => {
-              const Icon = service.icon;
+          {/* 4-Column Porto Icon Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-center">
+            {[
+              {
+                title: "Cloud Services",
+                desc: "Enterprise Microsoft Cloud and Azure infrastructure engineered for high availability and secure data residency.",
+                icon: Cloud,
+                link: "/services/cloud-solutions"
+              },
+              {
+                title: "Tech Support",
+                desc: "Guaranteed P0/P1 emergency response within 2–4 hours with proactive telemetry health monitoring and SLA coverage.",
+                icon: Laptop,
+                link: "/services/managed-support"
+              },
+              {
+                title: "Data Security",
+                desc: "Role-based access controls, Dataverse governance, and compliant cryptographic fiscal e-invoicing pipelines.",
+                icon: ShieldCheck,
+                link: "/services/dynamics-365"
+              },
+              {
+                title: "Software Dev",
+                desc: "Custom AL extensions, Power Platform low-code apps, and bespoke RESTful APIs tailored to your business logic.",
+                icon: Code,
+                link: "/services/custom-development"
+              }
+            ].map((srv, idx) => {
+              const SrvIcon = srv.icon;
               return (
-                <ScrollReveal key={idx} direction="up" delay={idx * 100} duration={650}>
-                  <div
-                    className="porto-service-card group relative p-8 rounded-3xl bg-white border border-slate-200/90 hover:border-[#3482b9] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-2 h-full"
-                  >
-                    <div>
-                      {/* Header: Icon + Badge */}
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="porto-service-icon-box w-14 h-14 rounded-2xl bg-sky-50 text-[#3482b9] flex items-center justify-center transition-all duration-300 shadow-sm p-3.5">
-                          <Icon className="w-7 h-7" />
-                        </div>
-                        <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider font-mono bg-slate-100 text-slate-600 group-hover:bg-[#3482b9]/10 group-hover:text-[#3482b9] transition-colors">
-                          {service.badge}
-                        </span>
+                <ScrollReveal key={idx} direction="up" delay={idx * 120} duration={700}>
+                  <div className="group flex flex-col items-center justify-between h-full p-6 rounded-2xl hover:bg-slate-50 transition-all duration-300">
+                    <div className="flex flex-col items-center">
+                      <div className="w-18 h-18 mb-6 flex items-center justify-center text-[#3482b9] group-hover:scale-110 transition-transform duration-300">
+                        <SrvIcon className="w-12 h-12 stroke-[1.8]" />
                       </div>
 
-                      <div className="text-[11px] font-bold text-[#3482b9] uppercase tracking-wider font-['Montserrat',sans-serif] mb-1">
-                        {service.subtitle}
-                      </div>
-
-                      <h3 className="text-xl font-black text-slate-900 group-hover:text-[#3482b9] transition-colors tracking-tight mb-3 font-['Montserrat',sans-serif]">
-                        {service.title}
+                      <h3 className="text-xl font-black text-[#0b1b3d] group-hover:text-[#3482b9] transition-colors mb-3 font-['Montserrat',sans-serif]">
+                        {srv.title}
                       </h3>
 
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] mb-6">
-                        {service.description}
+                        {srv.desc}
                       </p>
                     </div>
 
-                    {/* Consistent "Learn More" Button */}
-                    <div className="pt-5 border-t border-slate-100 flex items-center justify-between">
-                      <Link
-                        href={service.link}
-                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0b1b3d] group-hover:text-[#3482b9] transition-colors uppercase tracking-wider font-['Montserrat',sans-serif]"
-                      >
-                        <span>Learn More</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-                      </Link>
-                      <span className="font-mono text-xs font-bold text-slate-300 group-hover:text-[#3482b9] transition-colors">
-                        0{idx + 1}
-                      </span>
-                    </div>
+                    <Link
+                      href={srv.link}
+                      className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#3482b9] hover:text-[#1f6595] transition-colors font-['Montserrat',sans-serif]"
+                    >
+                      <span>Read More</span>
+                      <span className="font-bold">+</span>
+                    </Link>
                   </div>
                 </ScrollReveal>
               );
@@ -834,74 +839,102 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* PORTO-STYLE 3-STEP METHODOLOGY WORKFLOW SECTION                */}
-      {/* (1. Brainstorm/Discovery -> 2. Agile Development -> 3. Delivery) */}
+      {/* PORTO-STYLE 3-STEP METHODOLOGY & FEATURED TESTIMONIAL           */}
+      {/* (Check out what our clients are saying + 1. 2. 3. Process)      */}
       {/* ============================================================== */}
       <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100 relative overflow-hidden">
+        {/* Puzzle and dots subtle watermark */}
+        <div className="absolute top-1/2 left-4 -translate-y-1/2 w-80 h-80 opacity-60 pointer-events-none select-none -z-0">
+          <Image
+            src="/puzzle-and-dots.png"
+            alt="Puzzle and dots background"
+            fill
+            className="object-contain"
+          />
+        </div>
+
         <div className="max-w-7xl mx-auto relative z-10">
           
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm font-['Montserrat',sans-serif]">
-              <Workflow className="w-3.5 h-3.5" />
-              <span>How We Deliver Success</span>
+          {/* Top Row: Client Testimonial Callout */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center mb-16 pb-12 border-b border-gray-100">
+            <div className="lg:col-span-5 space-y-3">
+              <ScrollReveal direction="up" delay={100} duration={650}>
+                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight font-['Montserrat',sans-serif]">
+                  Check out what our clients are saying about us:
+                </h3>
+              </ScrollReveal>
+              <ScrollReveal direction="up" delay={200} duration={650}>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  Trusted by enterprise technology directors and CEOs across the USA, UAE, Qatar, Singapore, and Canada for mission-critical Microsoft transformations.
+                </p>
+              </ScrollReveal>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight uppercase font-['Montserrat',sans-serif]">
-              Our 3-Step Execution Model
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
-              Proven enterprise delivery framework ensuring zero architectural guesswork, rapid milestone completion, and 24/7 post-go-live stability.
-            </p>
+
+            <div className="lg:col-span-7">
+              <ScrollReveal direction="up" delay={250} duration={700}>
+                <div className="relative pl-8 border-l-4 border-[#3482b9] space-y-3">
+                  <p className="text-sm sm:text-base text-slate-800 leading-relaxed italic font-['Source_Sans_3',sans-serif]">
+                    &ldquo;{testimonials[currentTestimonial].quote.replace(/[“”]/g, '').trim().substring(0, 240)}...&rdquo;
+                  </p>
+                  <div>
+                    <h4 className="font-bold text-slate-900 text-sm font-['Montserrat',sans-serif]">
+                      {testimonials[currentTestimonial].name}
+                    </h4>
+                    <p className="text-xs text-[#3482b9] font-semibold font-['Source_Sans_3',sans-serif]">
+                      {testimonials[currentTestimonial].role ? `${testimonials[currentTestimonial].role}, ` : ""}{testimonials[currentTestimonial].company}
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
           </div>
 
-          {/* 3 Step Connected Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            {/* Step 1: Brainstorm & Architecture */}
-            <div className="group relative p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-[#3482b9] hover:bg-white hover:shadow-xl transition-all duration-300 text-center flex flex-col items-center">
-              <div className="porto-step-number w-16 h-16 rounded-full bg-white border-2 border-[#3482b9] text-[#3482b9] flex items-center justify-center font-black text-xl mb-6 shadow-md transition-all duration-300">
-                1
+          {/* Bottom Row: 1. Brainstorm -> 2. Development -> 3. Delivery */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative text-center">
+            {/* Step 1: Brainstorm */}
+            <ScrollReveal direction="up" delay={150} duration={700}>
+              <div className="group flex flex-col items-center">
+                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#3482b9] text-[#3482b9] group-hover:bg-[#3482b9] group-hover:text-white flex items-center justify-center font-black text-2xl mb-5 shadow-sm transition-all duration-300">
+                  1
+                </div>
+                <h4 className="text-sm font-black uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
+                  1. Brainstorm
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
+                  Comprehensive fit-gap analysis, architectural scoping, and 5-day miniature POC prototyping before contract execution.
+                </p>
               </div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#3482b9] mb-1 font-['Montserrat',sans-serif]">
-                Phase 01
-              </div>
-              <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
-                Discovery &amp; Architecture
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
-                Detailed fit-gap analysis, schema blueprints, and 5-day miniature POC prototyping before contract execution to eliminate surprises.
-              </p>
-            </div>
+            </ScrollReveal>
 
-            {/* Step 2: Agile Development & Testing */}
-            <div className="group relative p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-[#3482b9] hover:bg-white hover:shadow-xl transition-all duration-300 text-center flex flex-col items-center">
-              <div className="porto-step-number w-16 h-16 rounded-full bg-white border-2 border-[#3482b9] text-[#3482b9] flex items-center justify-center font-black text-xl mb-6 shadow-md transition-all duration-300">
-                2
+            {/* Step 2: Development */}
+            <ScrollReveal direction="up" delay={300} duration={700}>
+              <div className="group flex flex-col items-center">
+                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#3482b9] text-[#3482b9] group-hover:bg-[#3482b9] group-hover:text-white flex items-center justify-center font-black text-2xl mb-5 shadow-sm transition-all duration-300">
+                  2
+                </div>
+                <h4 className="text-sm font-black uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
+                  2. Development
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
+                  Iterative sprint releases leveraging pre-built AL extensions, API connectors, automated regression QA, and client feedback.
+                </p>
               </div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#3482b9] mb-1 font-['Montserrat',sans-serif]">
-                Phase 02
-              </div>
-              <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
-                Agile Sprints &amp; AL Build
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
-                Iterative sprint delivery leveraging reusable AL extensions, API integrations, and continuous QA testing with weekly stakeholder reviews.
-              </p>
-            </div>
+            </ScrollReveal>
 
-            {/* Step 3: Deployment & Managed Support */}
-            <div className="group relative p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-[#3482b9] hover:bg-white hover:shadow-xl transition-all duration-300 text-center flex flex-col items-center">
-              <div className="porto-step-number w-16 h-16 rounded-full bg-white border-2 border-[#3482b9] text-[#3482b9] flex items-center justify-center font-black text-xl mb-6 shadow-md transition-all duration-300">
-                3
+            {/* Step 3: Delivery */}
+            <ScrollReveal direction="up" delay={450} duration={700}>
+              <div className="group flex flex-col items-center">
+                <div className="w-20 h-20 rounded-full border-2 border-slate-200 bg-white group-hover:border-[#3482b9] text-[#3482b9] group-hover:bg-[#3482b9] group-hover:text-white flex items-center justify-center font-black text-2xl mb-5 shadow-sm transition-all duration-300">
+                  3
+                </div>
+                <h4 className="text-sm font-black uppercase tracking-wider text-slate-900 mb-2 font-['Montserrat',sans-serif]">
+                  3. Delivery
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] max-w-xs mx-auto">
+                  Zero-downtime cutover, end-user enablement, and guaranteed P0/P1 emergency response SLAs with telemetry monitoring.
+                </p>
               </div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#3482b9] mb-1 font-['Montserrat',sans-serif]">
-                Phase 03
-              </div>
-              <h3 className="text-xl font-black text-slate-900 mb-3 font-['Montserrat',sans-serif]">
-                Go-Live &amp; 24/7 Support
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
-                Zero-downtime cutover, end-user training, and guaranteed P0/P1 emergency response SLA with telemetry monitoring.
-              </p>
-            </div>
+            </ScrollReveal>
           </div>
 
         </div>
@@ -1330,123 +1363,204 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 4.5 FEATURED CASE STUDIES (Challenge -> Solution -> Outcome)   */}
+      {/* 4.5 FEATURED CASE STUDIES (Porto Style with Category Tabs)     */}
       {/* ============================================================== */}
       <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3 font-['Montserrat',sans-serif]">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Demonstrated Delivery</span>
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight tracking-tight uppercase font-['Montserrat',sans-serif]">
-                Featured Case Studies
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-2 max-w-2xl font-['Source_Sans_3',sans-serif]">
-                Real-world project evidence showing how our engineering solves complex enterprise bottlenecks.
-              </p>
+          {/* Header row: Left Title/Description vs Right Category Filter Tabs */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-14">
+            <div className="lg:col-span-6 space-y-4">
+              <ScrollReveal direction="up" delay={50}>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#3482b9] block font-['Montserrat',sans-serif]">
+                  Case Studies
+                </span>
+              </ScrollReveal>
+              <ScrollReveal direction="up" delay={150}>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight font-['Montserrat',sans-serif]">
+                  We focus on bringing value and solve business main challenges
+                </h2>
+              </ScrollReveal>
+              <ScrollReveal direction="up" delay={250}>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  Real-world project evidence showing how our engineering solves complex enterprise bottlenecks across Microsoft Dynamics 365, Business Central, and custom Power Apps architecture.
+                </p>
+              </ScrollReveal>
+              <ScrollReveal direction="up" delay={350}>
+                <Link
+                  href="/case-studies"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#3482b9] hover:text-[#0042a5] uppercase tracking-wider group transition-colors pt-2 font-['Montserrat',sans-serif]"
+                >
+                  <span>Find Out More</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </ScrollReveal>
             </div>
-            <Link
-              href="/case-studies"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider shrink-0 font-['Montserrat',sans-serif]"
-            >
-              <span>View All Case Studies</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+
+            {/* Right category buttons matching Porto pills */}
+            <div className="lg:col-span-6 flex flex-wrap gap-2.5 lg:justify-end pt-2">
+              {[
+                { label: "Cloud Services", slug: "uae-e-invoicing-integration-dynamics-365-business-central" },
+                { label: "Tech Support", slug: "pet-import-service-and-delivery-management" },
+                { label: "Data Security", slug: "uae-e-invoicing-integration-dynamics-365-business-central" },
+                { label: "Software Dev", slug: "real-estate-sales-management-automation" }
+              ].map((cat, idx) => (
+                <ScrollReveal key={idx} direction="up" delay={100 * (idx + 1)}>
+                  <Link
+                    href={`/case-studies`}
+                    className="inline-block px-5 py-3 border border-slate-200 hover:border-[#3482b9] hover:bg-[#3482b9] hover:text-white text-slate-800 text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-2xs font-['Montserrat',sans-serif]"
+                  >
+                    {cat.label}
+                  </Link>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+
+          {/* 2-Card Featured Case Studies Grid matching Porto layout */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            {[
+              {
+                slug: "uae-e-invoicing-integration-dynamics-365-business-central",
+                title: "UAE E-Invoicing Integration for Business Central",
+                category: "Cloud Services",
+                image: "/uae-einvoicing-business-central.png",
+                description: "Manual tax reporting caused costly filing bottlenecks. We engineered automated cryptographic signing & XML payload validation running natively inside Business Central with zero statutory penalties."
+              },
+              {
+                slug: "pet-import-service-and-delivery-management",
+                title: "Pet Import Service & Logistics Operations",
+                category: "Tech Support & Workflow",
+                image: "/pet-import-inquiry.png",
+                description: "Fragmented multi-agency workflows and dispatching solved via unified Dynamics 365 Customer Service with mobile driver apps, barcode scanning, and 100% real-time consignment traceability."
+              }
+            ].map((cs, idx) => (
+              <ScrollReveal key={idx} direction="up" delay={idx * 150 + 100}>
+                <div className="bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <Image
+                      src={cs.image}
+                      alt={cs.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-4 left-4 bg-[#0b1b3d]/90 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 font-['Montserrat',sans-serif]">
+                      {cs.category}
+                    </div>
+                  </div>
+                  <div className="p-7 sm:p-8 space-y-3">
+                    <h3 className="text-base sm:text-lg font-black uppercase text-slate-900 group-hover:text-[#3482b9] transition-colors leading-snug font-['Montserrat',sans-serif]">
+                      <Link href={`/case-studies/${cs.slug}`}>
+                        {cs.title}
+                      </Link>
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
+                      {cs.description}
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {/* Centered Load More button matching Porto */}
+          <div className="text-center pt-2">
+            <ScrollReveal direction="up" delay={200}>
+              <Link
+                href="/case-studies"
+                className="inline-block text-xs font-black uppercase tracking-widest text-[#3482b9] hover:text-[#0042a5] border-b-2 border-[#3482b9] hover:border-[#0042a5] pb-1 transition-colors font-['Montserrat',sans-serif]"
+              >
+                LOAD MORE +
+              </Link>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 4.8 THE MCT BLOG (Porto-Style 3 Dark Gradient Image Cards)     */}
+      {/* ============================================================== */}
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-gray-100">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <ScrollReveal direction="up" delay={50}>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3482b9] block font-['Montserrat',sans-serif]">
+                Our Blog
+              </span>
+            </ScrollReveal>
+            <ScrollReveal direction="up" delay={150}>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight font-['Montserrat',sans-serif]">
+                The MCT Blog
+              </h2>
+            </ScrollReveal>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                slug: "uae-e-invoicing-integration-dynamics-365-business-central",
-                title: "UAE E-Invoicing Integration for Business Central",
-                category: "Business Central Integration",
-                client: "GCC Retail & Distribution Group",
-                image: "/uae-einvoicing-business-central.png",
-                challenge: "Manual tax reporting caused costly filing bottlenecks, invoice generation delays, and heightened non-compliance risks under strict UAE statutory regulations.",
-                solution: "Engineered an automated cryptographic signing and XML payload validation extension running natively inside Business Central with instant cloud webhook sync.",
-                outcome: "100% compliance with zero statutory filing penalties, 70% decrease in billing turnaround, and instant audit trail verification."
+                title: "How to Use HRMS AI Timesheet to Reduce Rework & Improve Accuracy",
+                date: "18 Feb 2026",
+                slug: "how-to-use-hrms-ai-timesheet-to-reduce-employee-rework-and-improve-accuracy",
+                image: "https://www.miracle-cloudtechnology.com/wp-content/uploads/2026/06/crm.jpeg",
+                description: "Rework is one of the biggest hidden productivity killers in organizations. Discover how AI timesheet validation catches mistakes early."
               },
               {
-                slug: "pet-import-service-and-delivery-management",
-                title: "Pet Import Service & Logistics Operations",
-                category: "Dynamics 365 Customer Service",
-                client: "UAE Logistics Client",
-                image: "/pet-import-inquiry.png",
-                challenge: "Fragmented multi-agency permit workflows, manual driver dispatching, and lack of real-time pet transit updates created severe customer anxiety.",
-                solution: "Implemented Dynamics 365 Customer Service unified with customized driver mobile apps, barcode scanning, and automated airport customs milestone triggers.",
-                outcome: "100% real-time consignment traceability, 45% reduction in client support inquiries, and seamless customs handoffs."
+                title: "How to Ensure GDPR Compliance with Dynamics CRM",
+                date: "15 Jan 2026",
+                slug: "how-to-ensure-gdpr-compliance-with-dynamics-crm",
+                image: "/blog-business-central.jpg",
+                description: "Turn compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance."
               },
               {
-                slug: "real-estate-sales-management-automation",
-                title: "Real Estate Sales Management & Automation",
-                category: "Dynamics 365 Sales & Power Apps",
-                client: "Global Property Developer",
-                image: "/real-estate.png",
-                challenge: "Unsynchronized unit availability led to accidental double-bookings, delayed broker commission payouts, and lost high-value buyer interest.",
-                solution: "Deployed a centralized Dynamics 365 Sales hub coupled with Power Apps interactive floorplan view, unit hold countdown timers, and automated commission approval matrix.",
-                outcome: "35% faster deal closing cycles, eliminated double-booking errors entirely, and gave 250+ external brokers real-time inventory access."
+                title: "Deliver 24/7 Customer Service Using Intelligent Copilot Agents",
+                date: "10 Jan 2026",
+                slug: "how-to-deliver-24-7-customer-service-using-intelligent-copilot-agents",
+                image: "https://www.miracle-cloudtechnology.com/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-29-at-12.26.13-PM-thegem-post-thumb-large.jpeg",
+                description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common customer questions."
               }
-            ].map((cs, idx) => (
-              <div
-                key={idx}
-                className="group rounded-3xl bg-slate-50/70 border border-slate-200/80 hover:border-[#3482b9] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5"
-              >
-                <div>
-                  <div className="relative aspect-[16/9] w-full bg-slate-200 overflow-hidden">
-                    <Image
-                      src={cs.image}
-                      alt={cs.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3 bg-[#0b1b3d]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-wider font-['Montserrat',sans-serif]">
-                      {cs.category}
+            ].map((post, idx) => (
+              <ScrollReveal key={idx} direction="up" delay={idx * 150 + 100}>
+                <div className="bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between overflow-hidden">
+                  <div>
+                    {/* Image with dark gradient overlay and title embedded at bottom of image like Porto */}
+                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-800">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-95"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-5 sm:p-6">
+                        <h3 className="text-white font-bold text-base leading-snug group-hover:text-sky-300 transition-colors font-['Montserrat',sans-serif]">
+                          <Link href={`/blogs/${post.slug}`}>
+                            {post.title}
+                          </Link>
+                        </h3>
+                      </div>
+                    </div>
+
+                    {/* Post metadata and short summary */}
+                    <div className="p-6 space-y-3">
+                      <div className="text-[11px] font-bold text-[#3482b9] uppercase tracking-wider font-mono">
+                        {post.date}
+                      </div>
+                      <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif] line-clamp-3">
+                        {post.description}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="p-6 sm:p-7 space-y-4">
-                    <div>
-                      <div className="text-[11px] font-bold text-[#3482b9] uppercase tracking-wider mb-1 font-mono">
-                        {cs.client}
-                      </div>
-                      <h3 className="text-lg font-black text-slate-900 group-hover:text-[#3482b9] transition-colors leading-snug font-['Montserrat',sans-serif]">
-                        {cs.title}
-                      </h3>
-                    </div>
-
-                    {/* Challenge -> Solution -> Outcome Flow */}
-                    <div className="space-y-2.5 text-xs font-['Source_Sans_3',sans-serif]">
-                      <div className="p-3 rounded-xl bg-white border border-slate-200/80">
-                        <span className="font-bold text-rose-600 uppercase tracking-wider text-[10px] block mb-0.5">Challenge</span>
-                        <p className="text-slate-600 leading-relaxed">{cs.challenge}</p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-white border border-slate-200/80">
-                        <span className="font-bold text-[#3482b9] uppercase tracking-wider text-[10px] block mb-0.5">Solution</span>
-                        <p className="text-slate-600 leading-relaxed">{cs.solution}</p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200/80">
-                        <span className="font-bold text-emerald-700 uppercase tracking-wider text-[10px] block mb-0.5">Outcome</span>
-                        <p className="text-emerald-950 font-medium leading-relaxed">{cs.outcome}</p>
-                      </div>
-                    </div>
+                  <div className="px-6 pb-6 pt-1">
+                    <Link
+                      href={`/blogs/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-[#3482b9] uppercase tracking-wider transition-colors font-['Montserrat',sans-serif]"
+                    >
+                      <span>Read More...</span>
+                    </Link>
                   </div>
                 </div>
-
-                <div className="px-6 sm:px-7 pb-6 pt-2">
-                  <Link
-                    href={`/case-studies/${cs.slug}`}
-                    className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#3482b9] group-hover:text-[#1f6595] font-['Montserrat',sans-serif]"
-                  >
-                    <span>View Full Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
