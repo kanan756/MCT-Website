@@ -16,6 +16,33 @@ import {
 import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
+  // Hero text slider: Only the text slides automatically, keeping all background, layout, & CTAs unchanged
+  const heroSlides = [
+    {
+      badge: "PowerApps Innovation",
+      heading: "Tailored PowerApps Solutions",
+      description: "Create custom apps to automate processes and enhance business efficiency with expert PowerApps development."
+    },
+    {
+      badge: "ERP Transformation",
+      heading: "Transform with Business Central",
+      description: "Delivering tailored Microsoft Dynamics 365 Business Central solutions to optimize your business processes seamlessly."
+    },
+    {
+      badge: "Customer Engagement",
+      heading: "Empower Your Business with Dynamics 365 CRM",
+      description: "Delivering customized Microsoft Dynamics 365 CRM solutions to streamline your sales, service, and marketing processes effortlessly."
+    }
+  ];
+  const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const heroTimer = setInterval(() => {
+      setCurrentHeroSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 4500);
+    return () => clearInterval(heroTimer);
+  }, [heroSlides.length]);
+
   // Testimonials strictly using user's exact provided texts & order
   const testimonials = [
     {
@@ -282,18 +309,41 @@ export default function Home() {
                 {/* Strategic Badge */}
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/40 text-[10px] sm:text-xs font-bold tracking-wider text-white uppercase backdrop-blur-md shadow-md">
                   <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse" />
-                  <span className="drop-shadow-sm">Enterprise Microsoft Cloud &amp; ERP Consulting</span>
+                  <span className="drop-shadow-sm transition-all duration-500">
+                    {heroSlides[currentHeroSlide].badge}
+                  </span>
                 </div>
 
-                {/* Porto Bold Capitalized Headline: Solid crisp white with text shadow for clean unified readability */}
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.12] tracking-tight font-['Montserrat',sans-serif] uppercase [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">
-                  Are You Looking For Superior Dynamics 365 &amp; Tech IT Support?
-                </h1>
+                {/* Animated Text Slider: Headline & Description */}
+                <div className="min-h-[140px] sm:min-h-[170px] md:min-h-[190px] flex flex-col justify-center">
+                  <h1
+                    key={`heading-${currentHeroSlide}`}
+                    className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.12] tracking-tight font-['Montserrat',sans-serif] uppercase [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)] animate-in fade-in slide-in-from-bottom-2 duration-500"
+                  >
+                    {heroSlides[currentHeroSlide].heading}
+                  </h1>
 
-                {/* Supporting Text: Crisp pure white text without underlines */}
-                <p className="text-xs sm:text-sm md:text-base text-white sm:text-blue-100 leading-relaxed font-medium font-['Source_Sans_3',sans-serif] max-w-lg [text-shadow:_0_1px_6px_rgba(0,0,0,0.55)]">
-                  We provide <strong className="text-white font-black">affordable</strong>, highly responsive <strong className="text-white font-black">Microsoft Dynamics 365, Business Central &amp; Power Platform</strong> implementations and 24/7 SLA support for growing enterprises.
-                </p>
+                  <p
+                    key={`desc-${currentHeroSlide}`}
+                    className="mt-3 text-xs sm:text-sm md:text-base text-white sm:text-blue-100 leading-relaxed font-medium font-['Source_Sans_3',sans-serif] max-w-lg [text-shadow:_0_1px_6px_rgba(0,0,0,0.55)] animate-in fade-in slide-in-from-bottom-2 duration-500"
+                  >
+                    {heroSlides[currentHeroSlide].description}
+                  </p>
+                </div>
+
+                {/* Slider Dot Indicators */}
+                <div className="flex items-center gap-2 pt-1">
+                  {heroSlides.map((_, dotIdx) => (
+                    <button
+                      key={dotIdx}
+                      onClick={() => setCurrentHeroSlide(dotIdx)}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        currentHeroSlide === dotIdx ? "w-7 bg-white shadow-md" : "w-2 bg-white/40 hover:bg-white/70"
+                      }`}
+                      aria-label={`Slide ${dotIdx + 1}`}
+                    />
+                  ))}
+                </div>
 
                 {/* CTAs */}
                 <div className="flex flex-wrap items-center gap-3 pt-1">
