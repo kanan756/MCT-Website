@@ -1513,14 +1513,14 @@ export default function Home() {
                         alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-75 contrast-110"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-60 contrast-110 group-hover:brightness-100"
                       />
-                      {/* Deep dark tint overlay across the entire image just like Porto reference */}
-                      <div className="absolute inset-0 bg-[#0b1b3d]/60 group-hover:bg-[#0b1b3d]/45 transition-colors" />
+                      {/* Deep dark tint overlay by default; completely clears (opacity-0) on hover to reveal the bright white/natural image */}
+                      <div className="absolute inset-0 bg-[#0b1b3d]/65 group-hover:opacity-0 transition-opacity duration-500 pointer-events-none" />
 
-                      {/* Dark gradient to ensure white text pops clearly at the bottom */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 sm:p-7">
-                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif] group-hover:text-sky-300 transition-colors">
+                      {/* Dark gradient for text readability at the bottom, smooth transition on hover */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 sm:p-7 group-hover:from-black/85 transition-all duration-300">
+                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif] group-hover:text-white transition-colors">
                           <Link href={`/blogs/${post.slug}`}>
                             {post.title}
                           </Link>
