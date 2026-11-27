@@ -261,11 +261,76 @@ export default function AboutPage() {
       {/* ============================================================== */}
       {/* 2. NARRATIVE 1: COMPANY OVERVIEW & WHO WE ARE                  */}
       {/* ============================================================== */}
-      <section id="story" className="py-16 sm:py-20 lg:py-24 bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
+      <section id="story" className="py-20 sm:py-24 bg-white border-b border-gray-100 relative overflow-hidden">
+        {/* Soft background shape */}
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-0" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             
-            {/* Left Column (6 cols): Text */}
+            {/* Left Column (6 cols): Porto Staggered Overlapping Cards */}
+            <div className="lg:col-span-6 relative pb-10 sm:pb-12 lg:pb-0">
+              <div className="relative w-full max-w-lg mx-auto lg:max-w-none">
+                <div className="absolute -top-6 -left-6 w-36 h-36 bg-[#ffd000]/10 rounded-full blur-2xl pointer-events-none" />
+                <div className="absolute -bottom-6 -right-6 w-44 h-44 bg-[#3482b9]/10 rounded-full blur-2xl pointer-events-none" />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
+                  {/* Card 1: Enterprise Strategy */}
+                  <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:-translate-y-4">
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                      <Image
+                        src="/solutions-perspective.jpg"
+                        alt="Enterprise Strategy & Engineering"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 240px"
+                        className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="porto-accent-bar" />
+                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
+                            Strategy &amp; Architecture
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          Tailored Dynamics 365 and Business Central roadmaps, fit-gap analysis, and risk-free prototypes.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card 2: Agile Velocity */}
+                  <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:translate-y-6">
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                      <Image
+                        src="/aboutsusbanner.png"
+                        alt="Agile Delivery Velocity"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 240px"
+                        className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="porto-accent-bar" />
+                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
+                            Agile Delivery
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          Certified engineering squads delivering rapid AL code extensions, automated CI/CD, and 24/7 SLA pods.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column (6 cols): Text */}
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-full border border-sky-100 inline-block font-['Montserrat',sans-serif]">
@@ -298,23 +363,6 @@ export default function AboutPage() {
                   <span>20% Efficiency Uplift</span>
                 </div>
               </div>
-            </div>
-
-            {/* Right Column (6 cols): Visual Card */}
-            <div className="lg:col-span-6">
-              <ScrollReveal direction="right" duration={700}>
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900 group">
-                  <div className="relative w-full aspect-[16/11]">
-                    <Image
-                      src="/aboutsusbanner.png"
-                      alt="MCT IT Solutions Corporate Showcase"
-                      fill
-                      priority
-                      className="object-contain p-4 group-hover:scale-[1.02] transition-transform duration-500"
-                    />
-                  </div>
-                </div>
-              </ScrollReveal>
             </div>
 
           </div>

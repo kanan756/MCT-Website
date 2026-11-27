@@ -387,52 +387,92 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 1.2 COMPANY INTRODUCTION (Homepage 02 Requirement)            */}
+      {/* 1.2 COMPANY INTRODUCTION (Porto Staggered Overlapping Cards)    */}
       {/* ============================================================== */}
-      <section className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <section className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100 relative overflow-hidden">
+        {/* Soft background puzzle watermark */}
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-0" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             
-            {/* Authentic Team / Delivery Visual Beside Text Block */}
-            <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-gray-100 group">
-                <div className="relative w-full h-[320px] sm:h-[400px]">
-                  <Image
-                    src="/solutions-perspective.jpg"
-                    alt="MCT IT Solutions Engineering and Consulting Team"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/85 via-transparent to-transparent pointer-events-none" />
+            {/* Left Column: Porto-Style Staggered Overlapping Cards */}
+            <div className="lg:col-span-6 relative pb-10 sm:pb-12 lg:pb-0">
+              <div className="relative w-full max-w-lg mx-auto lg:max-w-none">
+                
+                {/* Background decorative soft shapes */}
+                <div className="absolute -top-6 -left-6 w-36 h-36 bg-[#ffd000]/10 rounded-full blur-2xl pointer-events-none" />
+                <div className="absolute -bottom-6 -right-6 w-44 h-44 bg-[#3482b9]/10 rounded-full blur-2xl pointer-events-none" />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
                   
-                  {/* Floating Metric Card */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-white/40 shadow-md flex items-center justify-between">
-                    <div>
-                      <div className="text-xs font-black text-slate-900 uppercase font-['Montserrat',sans-serif]">MCT Delivery Practice</div>
-                      <div className="text-[11px] text-slate-600 font-medium font-['Source_Sans_3',sans-serif]">Certified Dynamics 365 &amp; ERP Pods</div>
+                  {/* Card 1: IT Consulting (Elevated higher) */}
+                  <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:-translate-y-4">
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                      <Image
+                        src="/solutions-perspective.jpg"
+                        alt="IT Consulting & Enterprise Architecture"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 240px"
+                        className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                      />
                     </div>
-                    <Link
-                      href="/about"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3482b9] hover:text-[#1f6595] font-['Montserrat',sans-serif]"
-                    >
-                      <span>Explore</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="porto-accent-bar" />
+                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
+                            IT Consulting
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          End-to-end Microsoft Dynamics 365 and Business Central roadmaps, fit-gap analysis, and risk-free miniature POCs.
+                        </p>
+                      </div>
+                    </div>
                   </div>
+
+                  {/* Card 2: IT Support (Staggered lower) */}
+                  <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:translate-y-6">
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                      <Image
+                        src="/serviceweprovide.png"
+                        alt="IT Support & 24/7 Managed Operations"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 240px"
+                        className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="porto-accent-bar" />
+                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
+                            IT Support
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          Guaranteed P0/P1 emergency response within 2–4 hours with proactive telemetry health monitoring and SLA pod coverage.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
                 </div>
+
               </div>
             </div>
 
-            {/* Overview & Concise "What We Do" Summary */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-xs font-bold uppercase tracking-wider font-['Montserrat',sans-serif]">
-                <Users className="w-3.5 h-3.5" />
-                <span>Company Introduction</span>
+            {/* Right Column: Strategic Text Content */}
+            <div className="lg:col-span-6 space-y-5">
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-full border border-sky-100 inline-block font-['Montserrat',sans-serif]">
+                  Who We Are
+                </span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight tracking-tight font-['Montserrat',sans-serif]">
-                Empowering Enterprises with High-Impact Microsoft Cloud &amp; ERP Solutions
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight tracking-tight font-['Montserrat',sans-serif]">
+                We focus on bringing value and solving business challenges through modern IT services and solutions
               </h2>
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
@@ -440,48 +480,38 @@ export default function Home() {
               </p>
 
               {/* Concise "What We Do" Grid */}
-              <div className="space-y-2 pt-1">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400 font-['Montserrat',sans-serif]">
-                  What We Do
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {[
-                    { title: "Consulting & Fit-Gap", desc: "Business process mapping and architectural roadmaps." },
-                    { title: "Turnkey Implementation", desc: "Clean configuration of Dynamics 365 CE and Business Central." },
-                    { title: "Custom AppSource Modules", desc: "Tailored AL extensions and proprietary CRM add-ons." },
-                    { title: "SLA Managed Support", desc: "Guaranteed P0/P1 emergency triage and telemetry monitoring." }
-                  ].map((item, idx) => (
-                    <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900 mb-1 font-['Montserrat',sans-serif]">
-                        <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
-                        <span>{item.title}</span>
-                      </div>
-                      <p className="text-[11px] text-slate-600 leading-normal pl-6 font-['Source_Sans_3',sans-serif]">
-                        {item.desc}
-                      </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {[
+                  { title: "Consulting & Fit-Gap", desc: "Business process mapping and architectural roadmaps." },
+                  { title: "Turnkey Implementation", desc: "Clean configuration of Dynamics 365 CE and Business Central." },
+                  { title: "Custom AppSource Modules", desc: "Tailored AL extensions and proprietary CRM add-ons." },
+                  { title: "SLA Managed Support", desc: "Guaranteed P0/P1 emergency triage and telemetry monitoring." }
+                ].map((item, idx) => (
+                  <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div className="flex items-center gap-2 text-xs font-bold text-slate-900 mb-1 font-['Montserrat',sans-serif]">
+                      <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
+                      <span>{item.title}</span>
                     </div>
-                  ))}
-                </div>
+                    <p className="text-[11px] text-slate-600 leading-normal pl-6 font-['Source_Sans_3',sans-serif]">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
               </div>
 
-              {/* "Learn About Us" Button leading to /about */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              {/* "Find Out More" Link */}
+              <div className="pt-3">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#3482b9] hover:bg-[#1f6595] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#3482b9]/20 transition-all hover:scale-105 font-['Montserrat',sans-serif]"
+                  className="group inline-flex items-center gap-2 text-sm font-extrabold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors"
                 >
-                  <span>Learn About Us</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs uppercase tracking-wider transition-all font-['Montserrat',sans-serif]"
-                >
-                  <span>View All Capabilities</span>
+                  <span>Find Out More</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                 </Link>
               </div>
 
             </div>
+
           </div>
         </div>
       </section>

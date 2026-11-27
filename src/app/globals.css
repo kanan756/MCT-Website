@@ -130,6 +130,39 @@ body {
 }
 
 /* Porto IT Services Signature Styles & Geometry Masks */
+.porto-overlapping-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.porto-staggered-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.porto-staggered-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 45px -10px rgba(11, 27, 61, 0.18);
+}
+
+.porto-accent-bar {
+  display: inline-block;
+  width: 32px;
+  height: 3px;
+  background-color: #ffd000;
+  border-radius: 2px;
+}
+
+.porto-accent-bar-blue {
+  display: inline-block;
+  width: 32px;
+  height: 3px;
+  background-color: #3482b9;
+  border-radius: 2px;
+}
+
 .porto-hero-svg-wrapper {
   position: relative;
   width: 100%;

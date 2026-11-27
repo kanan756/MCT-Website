@@ -547,6 +547,108 @@ export default function ServicesPage() {
       </div>
 
       {/* ============================================================== */}
+      {/* 3.5 PORTO-STYLE OVERLAPPING CAPABILITY HIGHLIGHT               */}
+      {/* ============================================================== */}
+      <section className="py-20 sm:py-24 bg-white border-y border-slate-200 relative overflow-hidden">
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-slate-100/60 rounded-full blur-3xl pointer-events-none -z-0" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            
+            {/* Left Column: Porto-Style Staggered Overlapping Cards */}
+            <div className="lg:col-span-6 relative pb-10 sm:pb-12 lg:pb-0">
+              <div className="relative w-full max-w-lg mx-auto lg:max-w-none">
+                <div className="absolute -top-6 -left-6 w-36 h-36 bg-[#ffd000]/10 rounded-full blur-2xl pointer-events-none" />
+                <div className="absolute -bottom-6 -right-6 w-44 h-44 bg-[#3482b9]/10 rounded-full blur-2xl pointer-events-none" />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
+                  {/* Card 1: Turnkey Consulting */}
+                  <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:-translate-y-4">
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                      <Image
+                        src="/solutions-perspective.jpg"
+                        alt="Turnkey Consulting & Architecture"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 240px"
+                        className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="porto-accent-bar" />
+                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
+                            Turnkey Consulting
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          End-to-end Dynamics 365 and Business Central roadmap definition, gap assessment, and prototype POCs.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card 2: 24/7 SLA Support */}
+                  <div className="porto-staggered-card rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden flex flex-col sm:translate-y-6">
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                      <Image
+                        src="/serviceweprovide.png"
+                        alt="24/7 SLA Operations & Support"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 240px"
+                        className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="porto-accent-bar" />
+                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
+                            24/7 SLA Support
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                          Guaranteed P0/P1 rapid emergency response within 2–4 hours with proactive telemetry health monitoring.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Strategic Text Content */}
+            <div className="lg:col-span-6 space-y-5">
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-full border border-sky-100 inline-block font-['Montserrat',sans-serif]">
+                  Enterprise Delivery Engine
+                </span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight tracking-tight font-['Montserrat',sans-serif]">
+                We focus on bringing value and solving business challenges through modern IT services and solutions
+              </h2>
+
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
+                From custom AL extensions to mission-critical Dynamics 365 customer journeys and multi-country tax compliance, our squads build and support resilient platforms tailored to your exact business rules.
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 text-sm font-extrabold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors"
+                >
+                  <span>Schedule an Architectural Review</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+                </Link>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
       {/* 4. WHY CHOOSE MCT IT SOLUTIONS FOR SERVICES                    */}
       {/* ============================================================== */}
       <section className="py-16 sm:py-20 lg:py-24 bg-white border-y border-slate-200">
