@@ -129,6 +129,135 @@ body {
   color: var(--primary);
 }
 
+/* Porto IT Services Signature Styles & Geometry Masks */
+@keyframes fadeInUpText {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUpText 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.porto-overlapping-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.porto-staggered-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.porto-staggered-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 45px -10px rgba(11, 27, 61, 0.18);
+}
+
+.porto-accent-bar {
+  display: inline-block;
+  width: 32px;
+  height: 3px;
+  background-color: #ffd000;
+  border-radius: 2px;
+}
+
+.porto-accent-bar-blue {
+  display: inline-block;
+  width: 32px;
+  height: 3px;
+  background-color: #3482b9;
+  border-radius: 2px;
+}
+
+.porto-hero-svg-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #0b2246;
+}
+
+.porto-hero-svg-wrapper > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 620px;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (min-width: 1024px) {
+  .porto-hero-svg-wrapper > svg {
+    background-attachment: fixed;
+    min-height: 740px;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .porto-hero-svg-wrapper > svg {
+    width: 190%;
+    margin-left: -45%;
+    min-height: 680px;
+  }
+}
+
+@media (max-width: 767px) {
+  .porto-hero-svg-wrapper > svg {
+    width: 320%;
+    margin-left: -160%;
+    min-height: 720px;
+  }
+}
+
+.porto-service-icon-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  color: #3482b9;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.porto-service-card:hover .porto-service-icon-box {
+  background: #3482b9;
+  color: #ffffff;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 20px -5px rgba(52, 130, 185, 0.4);
+}
+
+.porto-step-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #3482b9;
+  color: #3482b9;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  margin: 0 auto 16px;
+  transition: all 0.25s ease;
+}
+
+.porto-step-card:hover .porto-step-number {
+  background: #3482b9;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(52, 130, 185, 0.3);
+}
+
 /* Modern Tech & Animation Tokens */
 @keyframes pulseDot {
   0%, 100% {
