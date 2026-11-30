@@ -353,7 +353,7 @@ export default function Home() {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href="/services"
-                    className="group inline-flex items-center gap-2.5 bg-white text-[#0053ce] hover:bg-slate-100 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-black text-xs sm:text-sm tracking-wider uppercase shadow-2xl transition-all hover:scale-105 font-['Montserrat',sans-serif]"
+                    className="group inline-flex items-center gap-2.5 bg-white text-[#0053ce] hover:bg-slate-100 px-6 sm:px-7 py-3 sm:py-3.5 rounded-none font-black text-xs sm:text-sm tracking-wider uppercase shadow-2xl transition-all hover:scale-105 font-['Montserrat',sans-serif]"
                   >
                     <span>Get Started Now</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#0053ce]" />
@@ -361,7 +361,7 @@ export default function Home() {
 
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-[#00388c]/70 hover:bg-[#00388c]/90 border-2 border-white/60 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-black text-xs sm:text-sm tracking-wider uppercase transition-all backdrop-blur-md font-['Montserrat',sans-serif] shadow-md"
+                    className="inline-flex items-center gap-2 bg-[#00388c]/70 hover:bg-[#00388c]/90 border-2 border-white/60 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-none font-black text-xs sm:text-sm tracking-wider uppercase transition-all backdrop-blur-md font-['Montserrat',sans-serif] shadow-md"
                   >
                     <Users className="w-4 h-4 text-sky-200" />
                     <span>Talk to Our Experts</span>
@@ -369,7 +369,7 @@ export default function Home() {
                 </div>
 
                 {/* Responsive Trust Indicators */}
-                <div className="pt-3 border-t border-white/30 grid grid-cols-3 gap-2 sm:gap-4 max-w-sm sm:max-w-md bg-[#002f75]/60 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl sm:rounded-none backdrop-blur-sm sm:backdrop-blur-none border border-white/15 sm:border-0">
+                <div className="pt-3 border-t border-white/30 grid grid-cols-3 gap-2 sm:gap-4 max-w-sm sm:max-w-md bg-[#002f75]/60 sm:bg-transparent p-2.5 sm:p-0 rounded-none backdrop-blur-sm sm:backdrop-blur-none border border-white/15 sm:border-0">
                   <div className="text-left">
                     <div className="text-lg sm:text-2xl font-black text-white font-mono tracking-tight leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">10+</div>
                     <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1">Years Experience</div>
@@ -411,7 +411,7 @@ export default function Home() {
             {[...clientLogos, ...clientLogos].map((client, idx) => (
               <div
                 key={idx}
-                className="group relative flex items-center justify-center w-36 sm:w-44 md:w-48 h-20 sm:h-24 px-2 py-1 bg-transparent rounded-xl shadow-none transition-all duration-300 shrink-0"
+                className="group relative flex items-center justify-center w-36 sm:w-44 md:w-48 h-20 sm:h-24 px-2 py-1 bg-transparent rounded-none shadow-none transition-all duration-300 shrink-0"
               >
                 <div className="relative w-full h-full flex items-center justify-center">
                   <Image
@@ -470,7 +470,7 @@ export default function Home() {
                         <div>
                           {/* Yellow accent bar on the left of title */}
                           <div className="flex items-center gap-2.5 mb-3">
-                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block shrink-0" />
+                            <span className="w-6 h-1 bg-[#f1c40f] rounded-none inline-block shrink-0" />
                             <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
                               IT CONSULTING
                             </h4>
@@ -499,11 +499,11 @@ export default function Home() {
                         <div>
                           {/* Yellow accent bar on the right of title (left on mobile, right on sm+) */}
                           <div className="flex items-center justify-start sm:justify-end gap-2.5 mb-3">
-                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block shrink-0 sm:hidden" />
+                            <span className="w-6 h-1 bg-[#f1c40f] rounded-none inline-block shrink-0 sm:hidden" />
                             <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 font-['Montserrat',sans-serif]">
                               IT SUPPORT
                             </h4>
-                            <span className="w-6 h-1 bg-[#f1c40f] rounded-full inline-block shrink-0 hidden sm:inline-block" />
+                            <span className="w-6 h-1 bg-[#f1c40f] rounded-none inline-block shrink-0 hidden sm:inline-block" />
                           </div>
                           <p className="text-xs text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif]">
                             Guaranteed P0/P1 emergency response within 2–4 hours with proactive telemetry health monitoring and SLA pod coverage.

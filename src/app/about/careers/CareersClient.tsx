@@ -240,50 +240,47 @@ export default function CareersPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/90 via-transparent to-[#0b1b3d]/50" />
         </div>
 
-        {/* Ambient Glow */}
-        <div className="absolute top-1/4 right-1/4 w-[450px] h-[450px] bg-[#3482b9]/25 rounded-full blur-[140px] pointer-events-none z-0" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-600/20 rounded-full blur-[120px] pointer-events-none z-0" />
+        {/* Puzzle watermark */}
+        <div
+          className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+          style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Breadcrumb Navigation */}
-          <nav className="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6 tracking-wide">
-            <Link href="/" className="hover:text-white transition-colors duration-200">
-              Home
-            </Link>
+          <nav className="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6 tracking-wide font-['Montserrat',sans-serif]">
+            <Link href="/" className="hover:text-white transition-colors duration-200">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
-            <Link href="/about" className="hover:text-white transition-colors duration-200">
-              About Us
-            </Link>
+            <Link href="/about" className="hover:text-white transition-colors duration-200">About</Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
             <span className="text-[#3482b9] font-bold">Careers</span>
           </nav>
 
-          {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-[#3482b9]/40 text-xs sm:text-sm font-bold tracking-wider text-slate-100 uppercase mb-4 backdrop-blur-md">
-            <Sparkles className="w-4 h-4 text-[#3482b9]" />
-            <span>Join Our Growing Team</span>
+          <div className="inline-block px-5 py-2 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs sm:text-sm font-bold tracking-widest text-slate-100 uppercase mb-6 backdrop-blur-md shadow-sm font-['Montserrat',sans-serif]">
+            Work with Us • Career Opportunities
           </div>
 
-          {/* Main Title */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight tracking-tight max-w-4xl mx-auto mb-5 uppercase">
-            Careers
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight max-w-4xl mx-auto mb-4 font-['Montserrat',sans-serif]">
+            Join Our Team at{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5ba6db] to-[#3482b9]">
+              MCT IT Solutions
+            </span>
           </h1>
 
-          {/* Subtitle */}
-          <p className="text-base sm:text-lg md:text-xl text-slate-200 max-w-3xl mx-auto font-normal leading-relaxed mb-8">
-            Discover meaningful work, continuous learning, and an empowering culture where your ideas shape the future of enterprise technology.
+          <p className="text-base sm:text-lg md:text-xl text-slate-200 font-medium max-w-3xl mx-auto mb-8 font-['Source_Sans_3',sans-serif] leading-relaxed">
+            Build enterprise Microsoft solutions that power global enterprises across cloud and AI.
           </p>
 
-          {/* Quick Apply Action Button */}
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-8 font-['Montserrat',sans-serif]">
             <a
-              href="#apply-form"
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#3482b9] hover:bg-[#1f6595] text-white font-black text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 shadow-xl shadow-[#3482b9]/30 hover:scale-105"
+              href="#openings"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2"
             >
-              <Briefcase className="w-4 h-4 text-white" />
-              <span>Apply for Open Roles</span>
+              <span>Explore Openings</span>
+              <ArrowRight className="w-4 h-4" />
             </a>
           </div>
+
         </div>
       </section>
 
@@ -294,23 +291,27 @@ export default function CareersPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wider uppercase bg-[#3482b9]/10 text-[#3482b9] mb-4">
-              Our Journey & Vision
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase leading-tight">
+            <div className="inline-flex items-center gap-2 justify-center mb-4">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#3482b9] font-['Montserrat',sans-serif]">
+                Our Journey &amp; Vision
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase leading-tight font-['Montserrat',sans-serif]">
               The MCT IT Solutions Experience
             </h2>
           </div>
 
           <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
-            <div className="p-8 sm:p-10 rounded-3xl bg-[#f8fafc] border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow duration-300">
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+            <div className="p-8 sm:p-10 rounded-none bg-slate-50 border border-slate-200 shadow-sm hover:border-[#3482b9] transition-colors">
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
                 Innovation is at the heart of <strong className="text-slate-900 font-bold">MCT IT Solutions</strong>. Our dynamic environment attracts top-tier talent who thrive on being at the forefront of technology, particularly in delivering <strong className="text-[#3482b9] font-bold">Microsoft Dynamics 365 solutions</strong>. Our team makes a tangible impact each day, helping clients optimize their operations and improve business outcomes with cutting-edge technology. We believe in empowering our employees to innovate and shape the future of business technology.
               </p>
             </div>
 
-            <div className="p-8 sm:p-10 rounded-3xl bg-[#f8fafc] border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow duration-300">
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+            <div className="p-8 sm:p-10 rounded-none bg-slate-50 border border-slate-200 shadow-sm hover:border-[#3482b9] transition-colors">
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
                 At MCT IT Solutions, we are committed to the continuous education and professional development of our employees. We offer a wide range of programs designed to enhance skills in Microsoft Dynamics 365 and other key enterprise solutions, fostering career growth and new opportunities. Employees are encouraged to create innovative solutions and implement strategies that not only drive the success of MCT IT Solutions but also secure our clients’ success in the ever-evolving world of digital transformation. Our employees even have the opportunity to transfer across different departments within the company, expanding their expertise in various areas of IT and business solutions.
               </p>
             </div>
@@ -330,16 +331,16 @@ export default function CareersPage() {
             {/* Left: Culture Image with Left Entry Animation */}
             <div className="lg:col-span-5 flex justify-center">
               <ScrollReveal direction="left" duration={800} className="w-full max-w-md sm:max-w-lg">
-                <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100 group">
+                <div className="relative w-full aspect-[4/3] rounded-none overflow-hidden shadow-md border border-slate-200 bg-slate-100 group">
                   <Image
                     src="/The MCT IT Solutions Culture.png"
                     alt="The MCT IT Solutions Culture - Teamwork and Puzzle Integration"
                     fill
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-                  <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/40 shadow-sm">
-                    <p className="text-xs font-bold text-slate-800 text-center tracking-wide">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
+                  <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-none border border-slate-200 shadow-sm">
+                    <p className="text-xs font-bold text-slate-800 text-center tracking-wide font-['Montserrat',sans-serif]">
                       People First • Collaboration • Mutual Growth
                     </p>
                   </div>
@@ -350,25 +351,28 @@ export default function CareersPage() {
             {/* Right: Culture Content with Right Entry Animation */}
             <div className="lg:col-span-7">
               <ScrollReveal direction="right" duration={800} className="space-y-6">
-                <span className="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wider uppercase bg-[#3482b9]/10 text-[#3482b9]">
-                  Our People First Philosophy
-                </span>
+                <div className="inline-flex items-center gap-2">
+                  <span className="w-6 h-1 bg-[#f1c40f]"></span>
+                  <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#3482b9] font-['Montserrat',sans-serif]">
+                    Our People First Philosophy
+                  </span>
+                </div>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase leading-tight">
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase leading-tight font-['Montserrat',sans-serif]">
                   The MCT IT Solutions Culture
                 </h2>
 
-                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#3482b9]/30 shadow-sm inline-block w-full">
-                  <p className="text-lg sm:text-xl font-black text-[#3482b9] italic">
+                <div className="p-4 sm:p-5 rounded-none bg-white border-l-4 border-[#3482b9] border-y border-r border-slate-200 shadow-sm inline-block w-full">
+                  <p className="text-lg sm:text-xl font-black text-[#3482b9] italic font-['Montserrat',sans-serif]">
                     “Our greatest asset is our people.”
                   </p>
                 </div>
 
-                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
                   Whether you’re just starting your career or bringing years of experience in technology, MCT IT Solutions is committed to your success and growth. We invest in our people because we understand that empowering employees is the key to driving innovation and ensuring our leadership in Microsoft Dynamics 365 solutions and beyond.
                 </p>
 
-                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
                   At MCT IT Solutions, we foster a positive and inclusive work environment, focused on recognition, teamwork, and collaboration. We understand the importance of work-life balance and offer remote work options along with generous flexible time off. Our goal is to enable our employees to excel professionally while maintaining a healthy work-life integration. We believe that when employees feel heard, valued, and supported, they can contribute their best work to the organization and our clients.
                 </p>
               </ScrollReveal>
@@ -386,10 +390,14 @@ export default function CareersPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wider uppercase bg-[#3482b9]/10 text-[#3482b9] mb-4">
-              Empowering Every Step
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase leading-tight">
+            <div className="inline-flex items-center gap-2 justify-center mb-4">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#3482b9] font-['Montserrat',sans-serif]">
+                Empowering Every Step
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase leading-tight font-['Montserrat',sans-serif]">
               Life at MCT IT Solutions
             </h2>
           </div>
@@ -400,31 +408,31 @@ export default function CareersPage() {
               return (
                 <div
                   key={idx}
-                  className="group relative flex flex-col justify-between p-8 sm:p-9 rounded-3xl bg-[#f8fafc] border border-slate-200/90 hover:border-[#3482b9]/60 hover:bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5"
+                  className="group relative flex flex-col justify-between p-8 sm:p-9 rounded-none bg-slate-50 border border-slate-200 hover:border-[#3482b9] hover:bg-white hover:shadow-md transition-all duration-300 hover:-translate-y-1"
                 >
                   <div>
                     {/* Top Icon and Badge */}
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-14 h-14 rounded-2xl bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center group-hover:bg-[#3482b9] group-hover:text-white transition-colors duration-300 shadow-sm">
+                      <div className="w-14 h-14 rounded-none bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center group-hover:bg-[#3482b9] group-hover:text-white transition-colors duration-300 shadow-sm">
                         <Icon className="w-7 h-7" />
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-white group-hover:bg-[#3482b9]/10 group-hover:text-[#3482b9] px-3 py-1 rounded-full border border-slate-200 transition-colors">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-white group-hover:bg-[#3482b9]/10 group-hover:text-[#3482b9] px-3 py-1 rounded-none border border-slate-200 transition-colors font-['Montserrat',sans-serif]">
                         {item.badge}
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-4 leading-snug tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-4 leading-snug tracking-tight font-['Montserrat',sans-serif]">
                       {item.title}
                     </h3>
 
                     {/* Paragraph */}
-                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
+                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-6 border-t border-slate-200/60 flex items-center gap-2 text-xs font-bold text-[#3482b9]">
+                  <div className="mt-6 pt-6 border-t border-slate-200 flex items-center gap-2 text-xs font-bold text-[#3482b9] font-['Montserrat',sans-serif]">
                     <CheckCircle2 className="w-4 h-4 text-[#3482b9]" />
                     <span>MCT Core Standard</span>
                   </div>
@@ -443,10 +451,14 @@ export default function CareersPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wider uppercase bg-[#3482b9]/10 text-[#3482b9] mb-4">
-              Exciting Perks
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase leading-tight">
+            <div className="inline-flex items-center gap-2 justify-center mb-4">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#3482b9] font-['Montserrat',sans-serif]">
+                Exciting Perks
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight uppercase leading-tight font-['Montserrat',sans-serif]">
               Why Should You Join Us
             </h2>
           </div>
@@ -457,23 +469,23 @@ export default function CareersPage() {
               return (
                 <div
                   key={index}
-                  className="group relative p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 text-center hover:border-[#3482b9]/60 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col items-center justify-between"
+                  className="group relative p-8 sm:p-10 rounded-none bg-white border border-slate-200 text-center hover:border-[#3482b9] hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between"
                 >
                   <div className="w-full flex flex-col items-center">
-                    {/* Floating circular icon */}
-                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#3482b9]/10 to-[#3482b9]/25 text-[#3482b9] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#3482b9] group-hover:text-white transition-all duration-300 shadow-md">
+                    {/* Floating square icon */}
+                    <div className="w-20 h-20 rounded-none bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center mb-6 group-hover:bg-[#3482b9] group-hover:text-white transition-all duration-300 shadow-sm">
                       <Icon className="w-10 h-10" />
                     </div>
 
-                    <span className="text-xs font-bold text-[#3482b9] uppercase tracking-wider mb-2">
+                    <span className="text-xs font-bold text-[#3482b9] uppercase tracking-wider mb-2 font-['Montserrat',sans-serif]">
                       {card.highlight}
                     </span>
 
-                    <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-3 tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-3 tracking-tight font-['Montserrat',sans-serif]">
                       {card.title}
                     </h3>
 
-                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
                       {card.description}
                     </p>
                   </div>
@@ -492,9 +504,15 @@ export default function CareersPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           {/* Section Header: "// Current Openings" */}
-          <div className="mb-10 sm:mb-14">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif] flex items-center gap-2">
-              <span>Current <strong className="font-black text-[#0b1b3d]">Openings</strong></span>
+          <div className="mb-10 sm:mb-14 text-center sm:text-left">
+            <div className="inline-flex items-center gap-2 mb-3">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#3482b9] font-['Montserrat',sans-serif]">
+                Open Opportunities
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif] uppercase leading-tight">
+              Current <strong className="font-black text-[#0b1b3d]">Openings</strong>
             </h2>
           </div>
 
@@ -508,11 +526,11 @@ export default function CareersPage() {
 
           {/* Empty State when no openings */}
           {!loadingOpenings && openings.length === 0 && (
-            <div className="max-w-2xl mx-auto bg-slate-50 rounded-3xl border border-slate-200 p-8 sm:p-12 text-center shadow-xs">
-              <div className="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center mx-auto mb-5">
+            <div className="max-w-2xl mx-auto bg-slate-50 rounded-none border border-slate-200 p-8 sm:p-12 text-center shadow-xs">
+              <div className="w-16 h-16 rounded-none bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center mx-auto mb-5">
                 <Briefcase className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-3">
+              <h3 className="text-2xl font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-3 uppercase">
                 No Openings at the Moment
               </h3>
               <p className="text-slate-600 text-sm sm:text-base font-['Source_Sans_3',sans-serif] leading-relaxed max-w-lg mx-auto mb-6">
@@ -537,7 +555,7 @@ export default function CareersPage() {
                     setSubmitSuccess(false);
                     setErrorMessage("");
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0b1b3d] hover:bg-[#3482b9] text-white font-bold text-sm uppercase tracking-wider transition-colors font-['Montserrat',sans-serif] shadow-md cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#0b1b3d] hover:bg-[#3482b9] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors font-['Montserrat',sans-serif] shadow-md cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Send Your Resume (HR)</span>
@@ -546,7 +564,7 @@ export default function CareersPage() {
             </div>
           )}
 
-          {/* Tabbed Openings Box (Aligned with MCT Brand Theme) */}
+          {/* Tabbed Openings Box (Exact Reference Screenshot UI & Square Theme) */}
           {!loadingOpenings && openings.length > 0 && (() => {
             // Extract unique departments
             const departments = ["All", ...Array.from(new Set(openings.map((o) => o.department || "Consulting")))];
@@ -555,19 +573,19 @@ export default function CareersPage() {
               : openings.filter((o) => (o.department || "Consulting") === selectedDepartment);
 
             return (
-              <div className="border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-lg shadow-slate-200/40">
+              <div className="border border-slate-200 rounded-none overflow-hidden bg-white shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-12 min-h-[440px]">
                   
                   {/* Left Column: Count & Department Filter Tabs */}
-                  <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-slate-200/80 bg-slate-50/50 flex flex-col justify-between">
+                  <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-slate-200 bg-[#fbfcfd] flex flex-col justify-between">
                     <div>
                       {/* Big Counter */}
-                      <div className="p-6 sm:p-8 border-b border-slate-200/70 bg-gradient-to-br from-white to-slate-50">
+                      <div className="p-6 sm:p-8 border-b border-slate-200 bg-white">
                         <div className="text-4xl sm:text-5xl font-black text-[#0b1b3d] font-['Montserrat',sans-serif] leading-none mb-2">
                           {openings.length}
                         </div>
-                        <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 font-['Montserrat',sans-serif]">
-                          Open Roles
+                        <div className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+                          OPEN ROLES
                         </div>
                       </div>
 
@@ -593,9 +611,9 @@ export default function CareersPage() {
                               <span className="font-['Montserrat',sans-serif] text-sm">
                                 {dept === "All" ? "All Openings" : dept}
                               </span>
-                              <span className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
+                              <span className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-none ${
                                 isSelected 
-                                  ? "bg-[#3482b9] text-white shadow-xs" 
+                                  ? "bg-[#3482b9] text-white" 
                                   : "bg-slate-200/70 text-slate-600"
                               }`}>
                                 {String(count).padStart(2, "0")}
@@ -606,7 +624,7 @@ export default function CareersPage() {
                       </nav>
                     </div>
 
-                    <div className="p-6 bg-slate-50 border-t border-slate-200/70 hidden md:block">
+                    <div className="p-6 bg-slate-50 border-t border-slate-200 hidden md:block">
                       <p className="text-xs text-slate-500 leading-relaxed font-['Source_Sans_3',sans-serif]">
                         Don’t see your exact role? Send us your CV directly for future consideration.
                       </p>
@@ -617,10 +635,10 @@ export default function CareersPage() {
                   <div className="md:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col divide-y divide-slate-100 bg-white">
                     {visibleOpenings.length === 0 ? (
                       <div className="py-16 sm:py-20 flex flex-col items-center justify-center text-center px-4">
-                        <div className="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center mb-4">
+                        <div className="w-16 h-16 rounded-none bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center mb-4">
                           <Briefcase className="w-8 h-8 text-[#3482b9]" />
                         </div>
-                        <h4 className="text-lg sm:text-xl font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-2">
+                        <h4 className="text-lg sm:text-xl font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-2 uppercase">
                           No current openings in this category
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-['Source_Sans_3',sans-serif] max-w-md mx-auto mb-6 leading-relaxed">
@@ -630,7 +648,7 @@ export default function CareersPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedDepartment("All")}
-                            className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors cursor-pointer"
+                            className="px-4 py-2 rounded-none bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors cursor-pointer"
                           >
                             View All Openings
                           </button>
@@ -652,7 +670,7 @@ export default function CareersPage() {
                               setSubmitSuccess(false);
                               setErrorMessage("");
                             }}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3482b9] hover:bg-[#286895] text-white font-bold text-xs uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-none bg-[#3482b9] hover:bg-[#286895] text-white font-bold text-xs uppercase tracking-wider font-['Montserrat',sans-serif] transition-colors cursor-pointer"
                           >
                             <Mail className="w-3.5 h-3.5" />
                             <span>Submit Resume</span>
@@ -666,12 +684,12 @@ export default function CareersPage() {
                         return (
                           <div
                             key={job.id}
-                            className="py-6 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 group"
+                            className="py-6 first:pt-0 last:pb-0 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 group"
                           >
                             <div className="flex items-start gap-4 flex-1 min-w-0">
-                              {/* Outlined index number */}
+                              {/* Outlined index number matching reference */}
                               <span
-                                className="text-2xl sm:text-3xl font-black font-['Montserrat',sans-serif] text-slate-300 group-hover:text-[#3482b9] transition-colors shrink-0"
+                                className="text-3xl sm:text-4xl font-black font-['Montserrat',sans-serif] text-slate-300 group-hover:text-[#3482b9] transition-colors shrink-0 select-none pt-0.5"
                                 style={{
                                   WebkitTextStroke: "1.5px #3482b9",
                                   color: "transparent",
@@ -692,34 +710,34 @@ export default function CareersPage() {
                                 </div>
 
                                 {/* Structured Badge Tags: Department, Experience, Location, Type */}
-                                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
                                   {/* Department Tag */}
                                   {job.department && (
-                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0b1b3d]/5 text-[#0b1b3d] border border-[#0b1b3d]/10 text-[11px] sm:text-xs font-bold font-['Montserrat',sans-serif]">
-                                      <Briefcase className="w-3 h-3 text-[#3482b9]" />
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-[#0b1b3d]/5 text-[#0b1b3d] border border-[#0b1b3d]/15 text-xs font-bold font-['Montserrat',sans-serif]">
+                                      <Briefcase className="w-3.5 h-3.5 text-[#3482b9]" />
                                       <span>{job.department}</span>
                                     </span>
                                   )}
 
                                   {/* Experience Tag */}
                                   {job.experience && (
-                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#3482b9]/10 text-[#0b1b3d] border border-[#3482b9]/20 text-[11px] sm:text-xs font-semibold font-['Source_Sans_3',sans-serif]">
-                                      <Clock className="w-3 h-3 text-[#3482b9]" />
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-[#3482b9]/10 text-[#0b1b3d] border border-[#3482b9]/25 text-xs font-semibold font-['Source_Sans_3',sans-serif]">
+                                      <Clock className="w-3.5 h-3.5 text-[#3482b9]" />
                                       <span>{job.experience}</span>
                                     </span>
                                   )}
 
                                   {/* Location Tag */}
                                   {job.location && (
-                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] sm:text-xs font-semibold font-['Source_Sans_3',sans-serif]">
-                                      <MapPin className="w-3 h-3 text-emerald-600" />
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold font-['Source_Sans_3',sans-serif]">
+                                      <MapPin className="w-3.5 h-3.5 text-emerald-600" />
                                       <span>{job.location}</span>
                                     </span>
                                   )}
 
                                   {/* Job Type Tag (Full Time) */}
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-purple-50 text-purple-800 border border-purple-200 text-[11px] sm:text-xs font-semibold font-['Source_Sans_3',sans-serif]">
-                                    <Sparkles className="w-3 h-3 text-purple-600" />
+                                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-purple-50 text-purple-800 border border-purple-200 text-xs font-semibold font-['Source_Sans_3',sans-serif]">
+                                    <Sparkles className="w-3.5 h-3.5 text-purple-600" />
                                     <span>Full Time</span>
                                   </span>
 
@@ -727,7 +745,7 @@ export default function CareersPage() {
                                   {job.tags && job.tags.filter(t => !t.toLowerCase().includes("exp") && t !== job.location && t !== job.department).slice(0, 2).map((tag, tIdx) => (
                                     <span
                                       key={tIdx}
-                                      className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-medium font-['Source_Sans_3',sans-serif]"
+                                      className="px-2.5 py-1 rounded-none bg-slate-100 text-slate-600 border border-slate-200 text-xs font-medium font-['Source_Sans_3',sans-serif]"
                                     >
                                       {tag}
                                     </span>
@@ -736,12 +754,12 @@ export default function CareersPage() {
                               </div>
                             </div>
 
-                            {/* Actions: View Details & Apply Now */}
-                            <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
+                            {/* Actions: View Details & Apply Now (Matching screenshot) */}
+                            <div className="flex items-center gap-4 shrink-0 self-end lg:self-center">
                               <button
                                 type="button"
                                 onClick={() => setViewJobModal(job)}
-                                className="text-xs font-semibold text-slate-500 hover:text-[#3482b9] underline underline-offset-4 transition-colors cursor-pointer"
+                                className="text-xs font-bold text-slate-500 hover:text-[#3482b9] underline underline-offset-4 transition-colors cursor-pointer font-['Montserrat',sans-serif]"
                               >
                                 View Details
                               </button>
@@ -752,10 +770,10 @@ export default function CareersPage() {
                                   setSubmitSuccess(false);
                                   setErrorMessage("");
                                 }}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0b1b3d] hover:bg-[#3482b9] text-white text-xs sm:text-sm font-bold font-['Montserrat',sans-serif] transition-all cursor-pointer shadow-xs hover:shadow-md"
+                                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-none bg-[#0b1b3d] hover:bg-[#3482b9] text-white text-xs sm:text-sm font-bold font-['Montserrat',sans-serif] transition-all cursor-pointer shadow-sm hover:shadow-md"
                               >
                                 <span>Apply Now</span>
-                                <ArrowUpRight className="w-3.5 h-3.5" />
+                                <ArrowUpRight className="w-4 h-4" />
                               </button>
                             </div>
                           </div>
@@ -773,30 +791,30 @@ export default function CareersPage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 5.6 JOB DETAIL MODAL (Matching MCT Brand Theme)                 */}
+      {/* 5.6 JOB DETAIL MODAL (Square Porto Enterprise Theme)          */}
       {/* ============================================================== */}
       {viewJobModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0b1b3d]/70 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-2xl w-full my-auto shadow-2xl border border-slate-100 relative max-h-[88vh] flex flex-col overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0b1b3d]/80 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
+          <div className="bg-white rounded-none max-w-2xl w-full my-auto shadow-2xl border border-slate-200 relative max-h-[88vh] flex flex-col overflow-hidden">
             
             {/* Modal Header */}
-            <div className="p-6 sm:p-8 pb-4 border-b border-slate-100 relative pr-14 shrink-0 bg-gradient-to-b from-slate-50/80 to-white">
+            <div className="p-6 sm:p-8 pb-4 border-b border-slate-200 relative pr-14 shrink-0 bg-slate-50">
               <button
                 onClick={() => setViewJobModal(null)}
                 aria-label="Close modal"
-                className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-5 right-5 w-9 h-9 rounded-none bg-slate-200/70 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-2 mb-2.5">
-                <span className="w-5 h-1 bg-[#3482b9] rounded-full" />
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#3482b9] font-['Montserrat',sans-serif]">
+                <span className="w-5 h-1 bg-[#f1c40f]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
                   {viewJobModal.department || "Consulting"}
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0b1b3d] font-['Montserrat',sans-serif] tracking-tight leading-snug">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0b1b3d] font-['Montserrat',sans-serif] tracking-tight leading-snug uppercase">
                 {viewJobModal.title}
               </h2>
 
@@ -805,7 +823,7 @@ export default function CareersPage() {
                 {(viewJobModal.tags && viewJobModal.tags.length > 0 ? viewJobModal.tags : [viewJobModal.experience, viewJobModal.location]).map((tag, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-md bg-[#3482b9]/10 text-[#0b1b3d] border border-[#3482b9]/20 text-[11px] sm:text-xs font-semibold font-['Source_Sans_3',sans-serif]"
+                    className="px-2.5 py-1 rounded-none bg-[#3482b9]/10 text-[#0b1b3d] border border-[#3482b9]/25 text-[11px] sm:text-xs font-semibold font-['Source_Sans_3',sans-serif]"
                   >
                     {tag}
                   </span>
@@ -819,7 +837,7 @@ export default function CareersPage() {
               {/* About Us */}
               <div className="first:pt-0 pt-5">
                 <h3 className="text-xs sm:text-sm font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-2 uppercase tracking-wide flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3482b9]" />
+                  <span className="w-1.5 h-1.5 rounded-none bg-[#3482b9]" />
                   About Us
                 </h3>
                 <p className="text-slate-600 pl-3.5 leading-relaxed">
@@ -831,7 +849,7 @@ export default function CareersPage() {
               {viewJobModal.roleObjective && (
                 <div className="pt-5">
                   <h3 className="text-xs sm:text-sm font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-2 uppercase tracking-wide flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3482b9]" />
+                    <span className="w-1.5 h-1.5 rounded-none bg-[#3482b9]" />
                     Role Overview
                   </h3>
                   <p className="text-slate-600 leading-relaxed pl-3.5">
@@ -844,13 +862,13 @@ export default function CareersPage() {
               {((viewJobModal.keyResponsibilities && viewJobModal.keyResponsibilities.length > 0) || (viewJobModal.roleResponsibilities && viewJobModal.roleResponsibilities.length > 0)) && (
                 <div className="pt-5">
                   <h3 className="text-xs sm:text-sm font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-2.5 uppercase tracking-wide flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3482b9]" />
+                    <span className="w-1.5 h-1.5 rounded-none bg-[#3482b9]" />
                     Key Responsibilities
                   </h3>
                   <ul className="space-y-2 text-slate-600 pl-3.5">
                     {(viewJobModal.keyResponsibilities?.length ? viewJobModal.keyResponsibilities : viewJobModal.roleResponsibilities).map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#3482b9] mt-2 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-none bg-[#3482b9] mt-2 shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -862,13 +880,13 @@ export default function CareersPage() {
               {viewJobModal.roleResponsibilities && viewJobModal.roleResponsibilities.length > 0 && viewJobModal.keyResponsibilities && viewJobModal.keyResponsibilities.length > 0 && (
                 <div className="pt-5">
                   <h3 className="text-xs sm:text-sm font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-2.5 uppercase tracking-wide flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3482b9]" />
+                    <span className="w-1.5 h-1.5 rounded-none bg-[#3482b9]" />
                     Requirements &amp; Technical Skills
                   </h3>
                   <ul className="space-y-2 text-slate-600 pl-3.5">
                     {viewJobModal.roleResponsibilities.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#3482b9] mt-2 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-none bg-[#3482b9] mt-2 shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -880,13 +898,13 @@ export default function CareersPage() {
               {viewJobModal.whyJoinUs && viewJobModal.whyJoinUs.length > 0 && (
                 <div className="pt-5">
                   <h3 className="text-xs sm:text-sm font-black text-[#0b1b3d] font-['Montserrat',sans-serif] mb-2.5 uppercase tracking-wide flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span className="w-1.5 h-1.5 rounded-none bg-emerald-500" />
                     What We Offer
                   </h3>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-600 pl-3.5">
                     {viewJobModal.whyJoinUs.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-none bg-emerald-500 mt-2 shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -896,11 +914,11 @@ export default function CareersPage() {
             </div>
 
             {/* Bottom Sticky Action Footer */}
-            <div className="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between gap-4 shrink-0">
+            <div className="p-4 sm:p-6 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-4 shrink-0">
               <button
                 type="button"
                 onClick={() => setViewJobModal(null)}
-                className="text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer px-3 py-2"
+                className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 hover:text-slate-800 transition-colors cursor-pointer px-3 py-2 font-['Montserrat',sans-serif]"
               >
                 Close
               </button>
@@ -914,7 +932,7 @@ export default function CareersPage() {
                   setSubmitSuccess(false);
                   setErrorMessage("");
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0b1b3d] hover:bg-[#3482b9] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all font-['Montserrat',sans-serif] shadow-md cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#0b1b3d] hover:bg-[#3482b9] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all font-['Montserrat',sans-serif] shadow-md cursor-pointer"
               >
                 <span>Apply for this Role</span>
                 <ArrowUpRight className="w-4 h-4 ml-1" />
@@ -926,17 +944,17 @@ export default function CareersPage() {
       )}
 
       {/* ============================================================== */}
-      {/* 5.7 SEND YOUR CV FORM MODAL (Streamlined, Centered & Responsive) */}
+      {/* 5.7 SEND YOUR CV FORM MODAL (Square Porto Enterprise Theme)    */}
       {/* ============================================================== */}
       {applyJobModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-4xl w-full my-auto shadow-2xl border border-slate-200 overflow-hidden relative max-h-[92vh] flex flex-col">
+          <div className="bg-white rounded-none max-w-4xl w-full my-auto shadow-2xl border border-slate-200 overflow-hidden relative max-h-[92vh] flex flex-col">
             
             {/* Close button */}
             <button
               onClick={() => setApplyJobModal(null)}
               aria-label="Close application modal"
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 w-9 h-9 rounded-full bg-white/90 sm:bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer shadow-sm"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 w-9 h-9 rounded-none bg-white/90 sm:bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer shadow-sm"
             >
               <X className="w-5 h-5" />
             </button>
@@ -946,11 +964,11 @@ export default function CareersPage() {
               {/* Left Column: Title & Department Info */}
               <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-between">
                 <div>
-                  <div className="text-xs text-slate-400 font-semibold mb-2 sm:mb-3 font-['Montserrat',sans-serif]">
+                  <div className="text-xs text-slate-500 font-semibold mb-2 sm:mb-3 font-['Montserrat',sans-serif] uppercase tracking-wider">
                     Careers / Send your CV
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 font-['Montserrat',sans-serif] leading-tight mb-3 sm:mb-4">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 font-['Montserrat',sans-serif] leading-tight mb-3 sm:mb-4 uppercase">
                     Send your <span className="text-[#3482b9]">CV</span>
                   </h2>
 
@@ -958,7 +976,7 @@ export default function CareersPage() {
                     Tell us a little about yourself. It takes about two minutes, and every application is read by our talent acquisition team.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-1 mb-6">
+                  <div className="p-4 rounded-none bg-white border border-slate-200 shadow-2xs space-y-1 mb-6">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-['Montserrat',sans-serif]">
                       Target Department
                     </span>
@@ -973,9 +991,9 @@ export default function CareersPage() {
 
                 {/* Contact helper card */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 pt-4 border-t border-slate-200">
-                  <div className="p-3 rounded-xl bg-white border border-slate-200">
+                  <div className="p-3 rounded-none bg-white border border-slate-200">
                     <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5 font-['Montserrat',sans-serif]">
-                      <span className="w-1.5 h-1.5 bg-[#3482b9] rounded-xs" />
+                      <span className="w-1.5 h-1.5 bg-[#3482b9] rounded-none" />
                       Recruitment
                     </span>
                     <div className="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">
@@ -986,9 +1004,9 @@ export default function CareersPage() {
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-white border border-slate-200">
+                  <div className="p-3 rounded-none bg-white border border-slate-200">
                     <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5 font-['Montserrat',sans-serif]">
-                      <span className="w-1.5 h-1.5 bg-[#3482b9] rounded-xs" />
+                      <span className="w-1.5 h-1.5 bg-[#3482b9] rounded-none" />
                       Email
                     </span>
                     <div className="text-xs font-bold text-slate-900 mt-0.5 font-mono truncate">
@@ -1006,14 +1024,14 @@ export default function CareersPage() {
                 
                 {submitSuccess ? (
                   <div className="py-12 sm:py-16 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
-                    <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/10">
+                    <div className="w-16 h-16 rounded-none bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/10">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
                     <div className="space-y-1">
                       <span className="text-[11px] font-bold tracking-widest uppercase text-emerald-400 font-['Montserrat',sans-serif]">
                         Success
                       </span>
-                      <h3 className="text-2xl font-black font-['Montserrat',sans-serif] text-white">
+                      <h3 className="text-2xl font-black font-['Montserrat',sans-serif] text-white uppercase">
                         Application Submitted!
                       </h3>
                     </div>
@@ -1043,7 +1061,7 @@ export default function CareersPage() {
                             consent: false,
                           });
                         }}
-                        className="px-6 py-2.5 rounded-xl bg-[#3482b9] hover:bg-[#286895] text-white font-bold text-xs uppercase tracking-wider font-['Montserrat',sans-serif] cursor-pointer shadow-md transition-colors"
+                        className="px-6 py-2.5 rounded-none bg-[#3482b9] hover:bg-[#286895] text-white font-bold text-xs uppercase tracking-wider font-['Montserrat',sans-serif] cursor-pointer shadow-md transition-colors"
                       >
                         Close Window
                       </button>
@@ -1053,7 +1071,7 @@ export default function CareersPage() {
                   <form onSubmit={handleApplicationSubmit} className="space-y-3.5 font-['Source_Sans_3',sans-serif]">
                     
                     {errorMessage && (
-                      <div className="p-3 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-semibold">
+                      <div className="p-3 rounded-none bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-semibold">
                         {errorMessage}
                       </div>
                     )}
@@ -1067,7 +1085,7 @@ export default function CareersPage() {
                         type="text"
                         readOnly
                         value={applyJobModal.title}
-                        className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 font-medium text-xs sm:text-sm focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-slate-200 font-medium text-xs sm:text-sm focus:outline-none"
                       />
                     </div>
 
@@ -1084,7 +1102,7 @@ export default function CareersPage() {
                           value={formData.fullName}
                           onChange={handleFormChange}
                           placeholder="Your name"
-                          className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
+                          className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
                         />
                       </div>
                       <div className="space-y-1">
@@ -1098,7 +1116,7 @@ export default function CareersPage() {
                           value={formData.email}
                           onChange={handleFormChange}
                           placeholder="name@email.com"
-                          className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
+                          className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
                         />
                       </div>
                     </div>
@@ -1116,7 +1134,7 @@ export default function CareersPage() {
                           value={formData.phone}
                           onChange={handleFormChange}
                           placeholder="+91 98765 43210"
-                          className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
+                          className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
                         />
                       </div>
                       <div className="space-y-1">
@@ -1130,7 +1148,7 @@ export default function CareersPage() {
                           value={formData.currentLocation}
                           onChange={handleFormChange}
                           placeholder="City, country"
-                          className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
+                          className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
                         />
                       </div>
                     </div>
@@ -1146,7 +1164,7 @@ export default function CareersPage() {
                           required
                           value={formData.totalExperience}
                           onChange={handleFormChange}
-                          className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-white font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
+                          className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-white font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
                         >
                           <option value="">select</option>
                           <option value="Fresher / < 1 year">Fresher / &lt; 1 year</option>
@@ -1165,7 +1183,7 @@ export default function CareersPage() {
                           required
                           value={formData.noticePeriod}
                           onChange={handleFormChange}
-                          className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-white font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
+                          className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-white font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
                         >
                           <option value="">select</option>
                           <option value="Immediate Joiner">Immediate Joiner</option>
@@ -1190,7 +1208,7 @@ export default function CareersPage() {
                           value={formData.currentCtc}
                           onChange={handleFormChange}
                           placeholder="e.g. 12 LPA"
-                          className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
+                          className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
                         />
                       </div>
                       <div className="space-y-1">
@@ -1203,7 +1221,7 @@ export default function CareersPage() {
                           value={formData.expectedCtc}
                           onChange={handleFormChange}
                           placeholder="e.g. 16 LPA"
-                          className="w-full px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
+                          className="w-full px-3.5 py-2 rounded-none bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9]"
                         />
                       </div>
                     </div>
@@ -1229,7 +1247,7 @@ export default function CareersPage() {
                       </div>
                       <label
                         htmlFor="cv-upload-modal"
-                        className={`flex flex-col items-center justify-center p-3.5 rounded-xl border border-dashed transition-all cursor-pointer text-center ${
+                        className={`flex flex-col items-center justify-center p-3.5 rounded-none border border-dashed transition-all cursor-pointer text-center ${
                           selectedFile
                             ? "border-emerald-500/80 bg-emerald-950/20"
                             : "border-slate-600 bg-slate-800/60 hover:bg-slate-800 hover:border-[#3482b9]"
@@ -1281,7 +1299,7 @@ export default function CareersPage() {
                         value={formData.coverNote}
                         onChange={handleFormChange}
                         placeholder="Anything you'd like the hiring team to know..."
-                        className="w-full p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9] resize-none"
+                        className="w-full p-2.5 rounded-none bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-500 font-medium text-xs sm:text-sm focus:outline-none focus:border-[#3482b9] resize-none"
                       />
                     </div>
 
@@ -1293,7 +1311,7 @@ export default function CareersPage() {
                           name="consent"
                           checked={formData.consent}
                           onChange={handleFormChange}
-                          className="mt-0.5 w-3.5 h-3.5 rounded text-[#3482b9] focus:ring-[#3482b9] border-slate-600 bg-slate-800 shrink-0"
+                          className="mt-0.5 w-3.5 h-3.5 rounded-none text-[#3482b9] focus:ring-[#3482b9] border-slate-600 bg-slate-800 shrink-0"
                         />
                         <span className="text-[11px] leading-tight text-slate-400">
                           I agree that MCT IT Solutions may store and process my details to evaluate my application, as described in the Privacy Policy.
@@ -1306,9 +1324,9 @@ export default function CareersPage() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white bg-white hover:bg-[#3482b9] hover:border-[#3482b9] text-slate-900 hover:text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all font-['Montserrat',sans-serif] cursor-pointer disabled:opacity-60 shadow-md"
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none border border-white bg-white hover:bg-[#3482b9] hover:border-[#3482b9] text-slate-900 hover:text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all font-['Montserrat',sans-serif] cursor-pointer disabled:opacity-60 shadow-md"
                       >
-                        <span className="w-2 h-2 bg-[#3482b9] rounded-xs" />
+                        <span className="w-2 h-2 bg-[#3482b9] rounded-none" />
                         <span>{isSubmitting ? "Submitting..." : "Submit Application"}</span>
                         <ArrowUpRight className="w-4 h-4 ml-1" />
                       </button>
@@ -1328,10 +1346,10 @@ export default function CareersPage() {
       {/* ============================================================== */}
       {/* 6. CALL TO ACTION: READY TO ELEVATE YOUR CAREER                */}
       {/* ============================================================== */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-white">
+      <section className="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="relative rounded-3xl overflow-hidden p-8 sm:p-12 lg:p-16 text-white shadow-2xl border border-slate-700/40">
+          <div className="relative rounded-none overflow-hidden p-8 sm:p-12 lg:p-16 text-white shadow-xl border border-slate-700/40">
             {/* Background elements */}
             <div className="absolute inset-0 z-0">
               <Image
@@ -1343,45 +1361,65 @@ export default function CareersPage() {
               <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b3d]/95 via-[#0b1b3d]/90 to-[#12284e]/90" />
             </div>
 
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#3482b9]/20 rounded-full blur-[100px] pointer-events-none z-0" />
+            {/* Puzzle watermark */}
+            <div
+              className="absolute -bottom-10 -right-10 w-[450px] h-[450px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+              style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+            />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
               <div className="lg:col-span-8 space-y-5">
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 border border-[#3482b9]/40 text-slate-200">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none text-xs font-bold uppercase tracking-wider bg-white/10 border border-[#3482b9]/40 text-slate-200">
                   <Sparkles className="w-3.5 h-3.5 text-[#3482b9]" /> Next Step
-                </span>
+                </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight uppercase leading-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight uppercase leading-tight font-['Montserrat',sans-serif]">
                   Ready to Elevate Your Career with MCT IT Solutions?
                 </h2>
 
-                <p className="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed font-normal">
+                <p className="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
                   Join our team and be part of an innovative company that specializes in Microsoft Dynamics 365 solutions and cutting-edge IT services. We offer career growth, professional development, and the opportunity to make a real impact. Take the next step and start your journey with us today!
                 </p>
 
-                <p className="text-base sm:text-lg font-bold text-[#3482b9] pt-2">
+                <p className="text-base sm:text-lg font-bold text-[#3482b9] pt-2 font-['Montserrat',sans-serif]">
                   Sign Up Now and Begin Your Future with MCT IT Solutions!
                 </p>
               </div>
 
               <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-4 justify-center items-start lg:items-end">
                 <a
-                  href="#apply-form"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#3482b9] hover:bg-[#276e9f] text-white font-extrabold text-sm sm:text-base uppercase tracking-wider transition-all duration-300 shadow-lg hover:shadow-[#3482b9]/40 hover:-translate-y-1 cursor-pointer"
+                  href="#openings"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-none bg-[#3482b9] hover:bg-[#276e9f] text-white font-extrabold text-sm sm:text-base uppercase tracking-wider transition-all duration-300 shadow-lg hover:-translate-y-0.5 cursor-pointer font-['Montserrat',sans-serif]"
                 >
                   <Briefcase className="w-5 h-5" />
                   <span>Apply Now</span>
                   <ArrowRight className="w-5 h-5" />
                 </a>
 
-                <a
-                  href="#apply-form"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 backdrop-blur-md cursor-pointer"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setApplyJobModal({
+                      id: "spontaneous",
+                      title: "General Application",
+                      department: "General",
+                      experience: "Any",
+                      location: "Ahmedabad",
+                      qualification: "",
+                      roleObjective: "",
+                      roleResponsibilities: [],
+                      keyResponsibilities: [],
+                      whyJoinUs: [],
+                    });
+                    setSubmitSuccess(false);
+                    setErrorMessage("");
+                  }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-none bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 backdrop-blur-md cursor-pointer font-['Montserrat',sans-serif]"
                 >
                   <Send className="w-4 h-4 text-[#3482b9]" />
                   <span>Submit Application</span>
-                </a>
+                </button>
               </div>
 
             </div>

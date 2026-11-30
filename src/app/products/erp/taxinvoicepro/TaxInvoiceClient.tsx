@@ -72,24 +72,26 @@ export default function TaxInvoiceProProductPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/95 via-transparent to-[#0b1b3d]/40" />
         </div>
 
-        {/* Ambient Glows */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#3482b9]/25 rounded-full blur-[140px] pointer-events-none z-0" />
-        <div className="absolute bottom-0 left-0 w-[450px] h-[450px] bg-[#1d4ed8]/20 rounded-full blur-[130px] pointer-events-none z-0" />
+        {/* Puzzle watermark */}
+        <div
+          className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+          style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           
           {/* Breadcrumb Navigation: Home -> Products -> ERP -> TaxInvoicePro */}
-          <nav className="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6">
+          <nav className="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6 font-['Montserrat',sans-serif]">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
             <Link href="/products" className="hover:text-white transition-colors">Products</Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
-            <Link href="/product/prod-desktop" className="hover:text-white transition-colors">ERP</Link>
+            <Link href="/products#erp" className="hover:text-white transition-colors">ERP</Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
             <span className="text-[#3482b9] font-bold">TaxInvoicePro</span>
           </nav>
 
-          <div className="inline-block px-6 py-2.5 rounded-full bg-white/10 border border-[#3482b9]/40 text-sm sm:text-base font-bold tracking-wider text-slate-100 uppercase mb-8 backdrop-blur-md shadow-sm">
+          <div className="inline-block px-5 py-2 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs sm:text-sm font-bold tracking-widest text-slate-100 uppercase mb-8 backdrop-blur-md shadow-sm font-['Montserrat',sans-serif]">
             MCT IT Solutions (P) Ltd.
           </div>
 
@@ -107,14 +109,14 @@ export default function TaxInvoiceProProductPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 mt-8 font-['Montserrat',sans-serif]">
             <Link
               href="/contact?product=taxinvoicepro&action=demo"
-              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase shadow-lg shadow-[#3482b9]/30 transition-all hover:scale-105 flex items-center gap-2"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2"
             >
               <span>Request a Demo</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="#overview"
-              className="px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105"
+              className="px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/30 transition-all hover:-translate-y-0.5"
             >
               Explore Features
             </a>
@@ -124,24 +126,31 @@ export default function TaxInvoiceProProductPage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 2. OVERVIEW & FEATURES (Same layout as MultiSelect)            */}
+      {/* 2. OVERVIEW & FEATURES                                         */}
       {/* ============================================================== */}
       <section id="overview" className="py-16 sm:py-20 lg:py-24 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
           {/* Opening Paragraph Verbatim */}
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-base sm:text-lg lg:text-xl text-slate-700 leading-relaxed font-normal">
+          <div className="max-w-4xl mx-auto text-center space-y-3">
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+                Architecture Overview
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <p className="text-base sm:text-lg lg:text-xl text-slate-700 leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
               INTX2018 is a ahead of time ERP application which is a application which is combined with Inventory, Accounts and Taxation. The application is GST ready with calculation based on State, Central GST.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start max-w-6xl mx-auto">
             
             {/* Left Column: Image & Overview Paragraph with Left Entry */}
             <ScrollReveal direction="left" duration={800} className="space-y-6">
               {/* Product Image: intx.png */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-[#f8fafc] border border-gray-200/90 shadow-sm flex items-center justify-center overflow-hidden">
+              <div className="p-6 sm:p-8 rounded-none bg-white border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden">
                 <div className="relative w-full max-w-sm aspect-[16/10] flex items-center justify-center">
                   <Image
                     src="/intx.png"
@@ -154,91 +163,92 @@ export default function TaxInvoiceProProductPage() {
               </div>
 
               {/* Second Paragraph Verbatim */}
-              <div className="p-6 sm:p-7 rounded-2xl bg-sky-50/70 border border-[#3482b9]/30 space-y-3">
-                <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-normal">
+              <div className="p-6 sm:p-7 rounded-none bg-sky-50/70 border-l-4 border-[#3482b9] border-t border-r border-b border-sky-200/80 space-y-3">
+                <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-normal font-['Source_Sans_3',sans-serif]">
                   INTX2018 is an advanced ERP application designed to streamline inventory, accounting, and taxation processes, with full GST compliance based on state and central tax calculations. It offers features like real-time stock tracking, purchase and sales management, automated reports, and customizable document printing, making it an ideal solution for efficient business operations.
                 </p>
               </div>
             </ScrollReveal>
 
             {/* Right Column: Features of INTX with Right Entry */}
-            <ScrollReveal direction="right" duration={800} className="bg-[#f8fafc] p-8 sm:p-10 rounded-3xl border border-gray-200/90 shadow-sm space-y-6">
+            <ScrollReveal direction="right" duration={800} className="bg-white p-8 sm:p-10 rounded-none border border-slate-200 shadow-sm space-y-6">
               
-              <div>
-                <h3 className="text-2xl font-black text-slate-900 mb-1">
+              <div className="inline-flex items-center gap-2">
+                <span className="w-6 h-1 bg-[#f1c40f]"></span>
+                <h3 className="text-2xl font-black text-slate-900 font-['Montserrat',sans-serif]">
                   Features of INTX:
                 </h3>
               </div>
 
               <div className="space-y-3.5">
                 {/* Feature 1 */}
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm">
-                  <div className="w-8 h-8 rounded-xl bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
-                    <CheckCircle2 className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
+                  <div className="w-7 h-7 rounded-none bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
-                  <p className="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                  <p className="font-semibold text-slate-800 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Store Stock Inward, Outward, Return
                   </p>
                 </div>
 
                 {/* Feature 2 */}
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm">
-                  <div className="w-8 h-8 rounded-xl bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
-                    <CheckCircle2 className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
+                  <div className="w-7 h-7 rounded-none bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
-                  <p className="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                  <p className="font-semibold text-slate-800 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Purchase Order, Purchase, Purchase Return, Quotation, Sales Invoice, Sales Return
                   </p>
                 </div>
 
                 {/* Feature 3 */}
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm">
-                  <div className="w-8 h-8 rounded-xl bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
-                    <CheckCircle2 className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
+                  <div className="w-7 h-7 rounded-none bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
-                  <p className="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                  <p className="font-semibold text-slate-800 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Online current stock of the products and raw materials in manufacturing unit
                   </p>
                 </div>
 
                 {/* Feature 4 */}
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm">
-                  <div className="w-8 h-8 rounded-xl bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
-                    <CheckCircle2 className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
+                  <div className="w-7 h-7 rounded-none bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
-                  <p className="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                  <p className="font-semibold text-slate-800 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Reorder level for the stocks
                   </p>
                 </div>
 
                 {/* Feature 5 */}
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm">
-                  <div className="w-8 h-8 rounded-xl bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
-                    <CheckCircle2 className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
+                  <div className="w-7 h-7 rounded-none bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
-                  <p className="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                  <p className="font-semibold text-slate-800 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Multiple GST ready printing of PO, Invoices, Quotations etc. with and without letterhead
                   </p>
                 </div>
 
                 {/* Feature 6 */}
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm">
-                  <div className="w-8 h-8 rounded-xl bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
-                    <CheckCircle2 className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
+                  <div className="w-7 h-7 rounded-none bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
-                  <p className="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                  <p className="font-semibold text-slate-800 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Various statistical &amp; analytical reports based on Accounts, Contacts &amp; Customers
                   </p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-gray-200 flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider font-['Montserrat',sans-serif]">
                   ERP &amp; GST Ready
                 </span>
                 <Link
                   href="/contact"
-                  className="text-xs font-bold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#3482b9] hover:text-[#1f6595] uppercase tracking-wider inline-flex items-center gap-1 font-['Montserrat',sans-serif]"
                 >
                   <span>Request Solution</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -258,11 +268,15 @@ export default function TaxInvoiceProProductPage() {
       <section className="py-20 sm:py-24 bg-[#fbfcfd] border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase text-[#3482b9] bg-[#3482b9]/10 mb-3">
-              Screen Walkthroughs
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+                Screen Walkthroughs
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
               Check Our INTX ERP application in Action
             </h2>
           </div>
@@ -280,10 +294,10 @@ export default function TaxInvoiceProProductPage() {
               <div
                 key={idx}
                 onClick={() => setSelectedImage(img)}
-                className="group rounded-3xl bg-white border border-gray-200/90 shadow-sm hover:shadow-2xl hover:border-[#3482b9]/50 overflow-hidden transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 cursor-pointer"
+                className="group rounded-none bg-white border border-slate-200 shadow-sm hover:shadow-[0_15px_35px_rgba(0,0,0,0.1)] hover:border-[#3482b9] overflow-hidden transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 cursor-pointer"
               >
                 <div className="p-4 sm:p-5 bg-white flex items-center justify-center relative">
-                  <div className="relative w-full aspect-[16/11] rounded-2xl overflow-hidden bg-slate-50 border border-gray-100 flex items-center justify-center">
+                  <div className="relative w-full aspect-[16/11] rounded-none overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center">
                     <Image
                       src={img.src}
                       alt={img.title}
@@ -293,14 +307,14 @@ export default function TaxInvoiceProProductPage() {
                     />
                     {/* Hover overlay with zoom icon */}
                     <div className="absolute inset-0 bg-[#0b1b3d]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <div className="w-10 h-10 rounded-full bg-white/90 text-[#3482b9] flex items-center justify-center shadow-lg">
+                      <div className="w-10 h-10 rounded-none bg-white text-[#3482b9] flex items-center justify-center shadow-md">
                         <ZoomIn className="w-5 h-5" />
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="px-6 py-4 bg-slate-50/70 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-xs sm:text-sm font-bold text-slate-800 tracking-tight group-hover:text-[#3482b9] transition-colors">
+                <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-xs sm:text-sm font-bold text-slate-800 tracking-tight group-hover:text-[#3482b9] transition-colors font-['Montserrat',sans-serif]">
                     {img.title}
                   </span>
                   <button
@@ -309,7 +323,7 @@ export default function TaxInvoiceProProductPage() {
                       e.stopPropagation();
                       setSelectedImage(img);
                     }}
-                    className="text-[11px] font-extrabold uppercase tracking-wider text-white bg-[#3482b9] hover:bg-[#1f6595] px-3 py-1 rounded-full shadow-sm transition-all flex items-center gap-1 hover:scale-105"
+                    className="text-[11px] font-extrabold uppercase tracking-wider text-white bg-[#3482b9] hover:bg-[#1f6595] px-3.5 py-1.5 rounded-none shadow-sm transition-all flex items-center gap-1 font-['Montserrat',sans-serif]"
                   >
                     <span>View</span>
                     <ZoomIn className="w-3 h-3" />
@@ -327,14 +341,18 @@ export default function TaxInvoiceProProductPage() {
       {/* ============================================================== */}
       <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black tracking-wider uppercase text-[#3482b9] bg-sky-50 border border-sky-100 mb-3 font-['Montserrat',sans-serif]">
-              Operational Value
-            </span>
+          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+                Operational Value
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
               Where INTX Delivers Immediate ROI
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3 font-['Source_Sans_3',sans-serif]">
+            <p className="text-sm sm:text-base text-slate-600 font-['Source_Sans_3',sans-serif]">
               Built for commercial operations requiring unified inventory, billing automation, and tax audit security.
             </p>
           </div>
@@ -343,11 +361,11 @@ export default function TaxInvoiceProProductPage() {
             {useCases.map((uc, idx) => (
               <div
                 key={idx}
-                className="p-8 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#3482b9]/40 transition-all duration-300 flex flex-col justify-between"
+                className="p-8 rounded-none bg-white border border-slate-200 hover:border-[#3482b9] shadow-sm hover:shadow-[0_15px_30px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-[#3482b9]/15 text-[#3482b9] flex items-center justify-center font-bold">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-none bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center font-bold">
                       <Target className="w-5 h-5" />
                     </div>
                     <span className="font-mono text-xs font-bold text-slate-400">00{idx + 1}</span>
@@ -359,8 +377,8 @@ export default function TaxInvoiceProProductPage() {
                     {uc.desc}
                   </p>
                 </div>
-                <div className="pt-6 border-t border-slate-200 mt-6 flex items-center gap-2 text-xs font-bold text-[#3482b9]">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <div className="pt-6 border-t border-slate-100 mt-6 flex items-center gap-2 text-xs font-bold text-[#3482b9] font-['Montserrat',sans-serif]">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>GST Ready</span>
                 </div>
               </div>
@@ -375,33 +393,44 @@ export default function TaxInvoiceProProductPage() {
       <section className="relative py-20 bg-[#0b1b3d] text-white overflow-hidden border-t-4 border-[#3482b9]">
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b3d] via-[#112347] to-[#0b1b3d]" />
         
-        {/* Ambient Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#3482b9]/20 rounded-full blur-[140px] pointer-events-none" />
+        {/* Puzzle watermark */}
+        <div
+          className="absolute -bottom-10 -right-10 w-96 h-96 opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+          style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+          <div className="inline-flex items-center gap-2 justify-center">
+            <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            <span className="text-xs font-black uppercase tracking-widest text-[#5ba6db] font-['Montserrat',sans-serif]">
+              Live Demonstration
+            </span>
+            <span className="w-6 h-1 bg-[#f1c40f]"></span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight font-['Montserrat',sans-serif]">
             Interested in seeing how it works?
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed font-['Source_Sans_3',sans-serif]">
             INTX is a comprehensive ERP solution that integrates Inventory, Accounts, and Taxation, offering GST-compliant features for seamless stock management, purchasing, and invoicing.
           </p>
 
-          <p className="text-lg sm:text-xl font-bold text-[#5ba6db] max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl font-bold text-[#5ba6db] max-w-3xl mx-auto font-['Source_Sans_3',sans-serif]">
             Discover how INTX2018 can streamline your operations with GST-ready invoicing and real-time stock insights—book your demo today!
           </p>
 
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-4 font-['Montserrat',sans-serif]">
             <Link
               href="/contact?product=taxinvoicepro&action=demo"
-              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase shadow-lg shadow-[#3482b9]/30 transition-all hover:scale-105 inline-flex items-center gap-2"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase shadow-md transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
             >
               <span>Request a Demo</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact"
-              className="px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105 inline-flex items-center gap-2"
+              className="px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/30 transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
             >
               <span>Let&apos;s Connect</span>
             </Link>
@@ -416,10 +445,14 @@ export default function TaxInvoiceProProductPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-14 space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight uppercase">
-              FREQUENTLY ASKED QUESTIONS
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 font-semibold uppercase tracking-wider max-w-2xl mx-auto">
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight uppercase font-['Montserrat',sans-serif]">
+                FREQUENTLY ASKED QUESTIONS
+              </h2>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 font-semibold uppercase tracking-wider max-w-2xl mx-auto font-['Montserrat',sans-serif]">
               WE ARE COMMITTED TO SATISFY ALL YOUR QUERIES AND LOOK FORWARDS TO YOUR VALUABLE FEEDBACK.
             </p>
           </div>
@@ -428,12 +461,12 @@ export default function TaxInvoiceProProductPage() {
             {faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm transition-colors hover:border-[#3482b9]/40"
+                className="rounded-none bg-white border border-slate-200 overflow-hidden shadow-sm transition-colors hover:border-[#3482b9]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base transition-colors"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base transition-colors font-['Montserrat',sans-serif]"
                 >
                   <span className="no-underline select-none uppercase tracking-wide">
                     {faq.q}
@@ -443,7 +476,7 @@ export default function TaxInvoiceProProductPage() {
                   />
                 </button>
                 {openFaq === idx && (
-                  <div className="px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-gray-100 pt-4 font-normal">
+                  <div className="px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4 font-normal font-['Source_Sans_3',sans-serif]">
                     {faq.a}
                   </div>
                 )}
@@ -466,12 +499,12 @@ export default function TaxInvoiceProProductPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl bg-slate-900 border border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+            className="relative w-full max-w-5xl bg-slate-900 border border-white/10 rounded-none shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-slate-950/80 text-white">
               <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#3482b9] animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-none bg-[#3482b9] animate-pulse" />
                 <h3 className="text-sm sm:text-base font-bold tracking-wide text-slate-100">
                   {selectedImage.title}
                 </h3>
@@ -480,7 +513,7 @@ export default function TaxInvoiceProProductPage() {
                 type="button"
                 onClick={() => setSelectedImage(null)}
                 aria-label="Close modal"
-                className="p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/20 text-white hover:text-red-400 transition-all focus:outline-none"
+                className="p-1.5 sm:p-2 rounded-none bg-white/10 hover:bg-white/20 text-white hover:text-red-400 transition-all focus:outline-none"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -504,7 +537,7 @@ export default function TaxInvoiceProProductPage() {
               <button
                 type="button"
                 onClick={() => setSelectedImage(null)}
-                className="px-4 py-1.5 bg-[#3482b9] hover:bg-[#1f6595] text-white font-bold rounded-full transition-colors text-xs uppercase tracking-wider"
+                className="px-4 py-1.5 bg-[#3482b9] hover:bg-[#1f6595] text-white font-bold rounded-none transition-colors text-xs uppercase tracking-wider"
               >
                 Close
               </button>

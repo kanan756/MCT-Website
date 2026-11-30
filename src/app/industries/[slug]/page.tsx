@@ -99,9 +99,11 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/90 via-transparent to-[#0b1b3d]/50" />
         </div>
 
-        {/* Ambient Glows */}
-        <div className="absolute top-1/4 right-1/4 w-[450px] h-[450px] bg-[#3482b9]/25 rounded-full blur-[140px] pointer-events-none z-0" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-600/20 rounded-full blur-[120px] pointer-events-none z-0" />
+        {/* Puzzle watermark */}
+        <div
+          className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+          style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb Navigation */}
@@ -118,13 +120,13 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
           </nav>
 
           <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#3482b9]/40 text-xs sm:text-sm font-bold tracking-wider text-slate-100 uppercase backdrop-blur-md font-['Montserrat',sans-serif]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs sm:text-sm font-bold tracking-wider text-slate-100 uppercase backdrop-blur-md font-['Montserrat',sans-serif]">
               <Sparkles className="w-4 h-4 text-[#3482b9]" />
               <span>Dedicated Sector Blueprint</span>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#3482b9] text-white flex items-center justify-center shrink-0 shadow-lg">
+              <div className="w-16 h-16 rounded-none bg-[#3482b9] text-white flex items-center justify-center shrink-0 shadow-lg">
                 <Icon className="w-8 h-8" />
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight font-['Montserrat',sans-serif]">
@@ -185,7 +187,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
           <div className="mb-8">
             <Link
               href="/industries"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 hover:text-[#3482b9] transition-colors bg-white px-4 py-2 rounded-full border border-slate-200/80 shadow-xs font-['Montserrat',sans-serif]"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 hover:text-[#3482b9] transition-colors bg-white px-4 py-2 rounded-none border border-slate-200 shadow-sm font-['Montserrat',sans-serif]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>&larr; Back to All Industries</span>
@@ -198,10 +200,10 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
             <main className="lg:col-span-8 space-y-10">
 
               {/* 1. COMMON INDUSTRY BOTTLENECK */}
-              <article className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 shadow-sm space-y-6 relative overflow-hidden">
-                <div className="w-2 h-full bg-[#e74c3c] absolute left-0 top-0" />
+              <article className="bg-white rounded-none p-6 sm:p-8 md:p-10 border border-slate-200 shadow-sm space-y-6 relative overflow-hidden">
+                <div className="w-1.5 h-full bg-[#e74c3c] absolute left-0 top-0" />
                 <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                  <div className="w-10 h-10 rounded-2xl bg-[#e74c3c]/10 text-[#e74c3c] flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-none bg-[#e74c3c]/10 text-[#e74c3c] flex items-center justify-center font-black">
                     01
                   </div>
                   <div>
@@ -218,7 +220,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                   {industry.bottlenecks.map((b, bIdx) => (
                     <div
                       key={bIdx}
-                      className="p-5 rounded-2xl bg-rose-50/60 border border-rose-100 space-y-1.5"
+                      className="p-5 rounded-none bg-rose-50/60 border-l-4 border-rose-500 border-t border-r border-b border-rose-100 space-y-1.5"
                     >
                       <div className="flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4 text-[#e74c3c] shrink-0" />
@@ -235,10 +237,10 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
               </article>
 
               {/* 2. MCT DYNAMICS 365 / AI SOLUTIONS */}
-              <article className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 shadow-sm space-y-6 relative overflow-hidden">
-                <div className="w-2 h-full bg-[#3482b9] absolute left-0 top-0" />
+              <article className="bg-white rounded-none p-6 sm:p-8 md:p-10 border border-slate-200 shadow-sm space-y-6 relative overflow-hidden">
+                <div className="w-1.5 h-full bg-[#3482b9] absolute left-0 top-0" />
                 <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                  <div className="w-10 h-10 rounded-2xl bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-none bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center font-black">
                     02
                   </div>
                   <div>
@@ -255,7 +257,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                   {industry.solutions.map((sol, sIdx) => (
                     <div
                       key={sIdx}
-                      className="p-6 rounded-2xl bg-sky-50/60 border border-sky-100 space-y-3"
+                      className="p-6 rounded-none bg-sky-50/60 border-l-4 border-[#3482b9] border-t border-r border-b border-sky-100 space-y-3"
                     >
                       <div className="flex items-center gap-2">
                         <Sparkles className="w-5 h-5 text-[#3482b9] shrink-0" />
@@ -273,7 +275,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                         </span>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
                           {sol.features.map((feat, fIdx) => (
-                            <li key={fIdx} className="flex items-start gap-2 bg-white/70 p-2.5 rounded-xl border border-sky-100">
+                            <li key={fIdx} className="flex items-start gap-2 bg-white p-2.5 rounded-none border border-slate-200">
                               <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0 mt-0.5" />
                               <span className="font-medium">{feat}</span>
                             </li>
@@ -286,9 +288,9 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
               </article>
 
               {/* 3. APPLICABLE TECH */}
-              <article className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 shadow-sm space-y-6">
+              <article className="bg-white rounded-none p-6 sm:p-8 md:p-10 border border-slate-200 shadow-sm space-y-6">
                 <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                  <div className="w-10 h-10 rounded-2xl bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-none bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center font-black">
                     03
                   </div>
                   <div>
@@ -305,7 +307,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                   {industry.technologies.map((tCat, cIdx) => (
                     <div
                       key={cIdx}
-                      className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3"
+                      className="p-5 rounded-none bg-slate-50 border border-slate-200 space-y-3"
                     >
                       <h3 className="text-xs font-black uppercase tracking-wider text-[#3482b9] font-['Montserrat',sans-serif]">
                         {tCat.category}
@@ -314,7 +316,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                         {tCat.items.map((tech, tIdx) => (
                           <span
                             key={tIdx}
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-2xs"
+                            className="w-full px-3 py-2 rounded-none bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-2xs"
                           >
                             {tech}
                           </span>
@@ -326,10 +328,10 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
               </article>
 
               {/* 4. RELEVANT CASE STUDY & MEASURED OUTCOMES */}
-              <article className="bg-gradient-to-br from-[#0b1b3d] to-[#122b5e] text-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl border border-[#3482b9]/30 space-y-6">
+              <article className="bg-[#0b1b3d] text-white rounded-none p-6 sm:p-8 md:p-10 shadow-xl border border-slate-800 space-y-6">
                 <div className="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-white/10">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-[#3482b9] text-white flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-none bg-[#3482b9] text-white flex items-center justify-center font-black">
                       04
                     </div>
                     <div>
@@ -341,26 +343,26 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                       </h2>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                  <span className="px-3 py-1 rounded-none text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                     Verified Deployment
                   </span>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+                <div className="p-6 rounded-none bg-white/5 border border-white/10 space-y-4">
                   <h3 className="text-lg sm:text-xl font-black text-white font-['Montserrat',sans-serif]">
                     {industry.caseStudy.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-['Source_Sans_3',sans-serif]">
                     <strong>Client Background:</strong> {industry.caseStudy.clientContext}
                   </p>
-                  <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-emerald-200">
+                  <div className="p-4 rounded-none bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-emerald-200">
                     <strong>Measured Result:</strong> {industry.caseStudy.outcome}
                   </div>
                   <div className="pt-2 font-['Montserrat',sans-serif]">
                     <Link
                       href={`/case-studies/${industry.caseStudy.slug}`}
-                      className="inline-flex items-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
+                      className="inline-flex items-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white px-5 py-2.5 rounded-none font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
                     >
                       <span>Read Complete Case Study</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -376,9 +378,9 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                     {industry.measurableBenefits.map((ben, bIdx) => (
                       <div
                         key={bIdx}
-                        className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5 text-xs text-slate-200 font-['Source_Sans_3',sans-serif]"
+                        className="p-3.5 rounded-none bg-white/5 border border-white/10 flex items-start gap-2.5 text-xs text-slate-200 font-['Source_Sans_3',sans-serif]"
                       >
-                        <div className="w-5 h-5 rounded-md bg-[#3482b9] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                        <div className="w-5 h-5 rounded-none bg-[#3482b9] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
                           ✓
                         </div>
                         <span>{ben}</span>
@@ -395,8 +397,8 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
               <div className="lg:sticky lg:top-28 space-y-6">
                 
                 {/* Sector Quick Contact Box */}
-                <div className="bg-gradient-to-br from-[#0b1b3d] to-[#122b5e] text-white rounded-3xl p-6 sm:p-7 shadow-md border border-[#3482b9]/30 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#3482b9]/20 border border-[#3482b9]/40 flex items-center justify-center text-[#5ba6db] mx-auto">
+                <div className="bg-[#0b1b3d] text-white rounded-none p-6 sm:p-7 shadow-md border border-slate-800 text-center space-y-4">
+                  <div className="w-12 h-12 rounded-none bg-[#3482b9]/20 border border-[#3482b9]/40 flex items-center justify-center text-[#5ba6db] mx-auto">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="font-black text-base text-white font-['Montserrat',sans-serif]">
@@ -408,7 +410,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                   <div className="pt-2 font-['Montserrat',sans-serif]">
                     <Link
                       href={`/contact?industry=${industry.slug}`}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all shadow-md"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white py-3.5 px-4 rounded-none font-extrabold text-xs uppercase tracking-wider transition-all shadow-md"
                     >
                       <span>Request Industry POC</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -417,7 +419,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                 </div>
 
                 {/* Other Industries Navigation */}
-                <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm space-y-4">
+                <div className="bg-white rounded-none p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
                   <h3 className="font-black text-sm text-slate-900 pb-3 border-b border-slate-100 font-['Montserrat',sans-serif]">
                     Explore Other Verticals
                   </h3>
@@ -428,7 +430,7 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                         <Link
                           key={other.slug}
                           href={`/industries/${other.slug}`}
-                          className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200 text-xs font-bold text-slate-700 hover:text-[#3482b9] group"
+                          className="flex items-center justify-between p-3 rounded-none hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200 text-xs font-bold text-slate-700 hover:text-[#3482b9] group"
                         >
                           <div className="flex items-center gap-2.5">
                             <OtherIcon className="w-4 h-4 text-slate-400 group-hover:text-[#3482b9]" />
@@ -451,11 +453,14 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
 
       {/* 3. BOTTOM CTA BANNER */}
       <section className="py-20 bg-[#0b1b3d] text-white relative overflow-hidden border-t-4 border-[#3482b9]">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#3482b9]/20 rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-          <span className="text-[#5ba6db] font-bold text-xs uppercase tracking-widest font-['Montserrat',sans-serif]">
-            Enterprise Modernization Roadmap
-          </span>
+          <div className="inline-flex items-center gap-2 justify-center">
+            <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            <span className="text-[#5ba6db] font-bold text-xs uppercase tracking-widest font-['Montserrat',sans-serif]">
+              Enterprise Modernization Roadmap
+            </span>
+            <span className="w-6 h-1 bg-[#f1c40f]"></span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-black text-white font-['Montserrat',sans-serif] max-w-3xl mx-auto">
             Ready to Implement Dynamics 365 for {industry.name}?
           </h2>
@@ -465,14 +470,14 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4 font-['Montserrat',sans-serif]">
             <Link
               href={`/contact?industry=${industry.slug}`}
-              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase shadow-lg shadow-[#3482b9]/30 transition-all hover:scale-105 inline-flex items-center gap-2"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase shadow-md transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
             >
               <span>Schedule Architecture Review</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/industries"
-              className="px-8 py-3.5 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105"
+              className="px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/30 transition-all hover:-translate-y-0.5"
             >
               All Industry Solutions
             </Link>

@@ -51,7 +51,7 @@ const AILayout = ({ content }: { content: PageContent }) => (
   <>
     <header className="relative w-full pt-32 pb-40 min-h-[60vh] flex items-center justify-center">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
-        <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-bold tracking-widest uppercase mb-6">
+        <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-4 py-1.5 rounded-none text-sm font-bold tracking-widest uppercase mb-6 border border-primary/20">
           <Terminal className="w-4 h-4" /> <span>{content.subtitle}</span>
         </div>
         <TypingText text={content.title} className="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-8 font-mono" />
@@ -66,9 +66,9 @@ const AILayout = ({ content }: { content: PageContent }) => (
         {content.features.map((feature: string, index: number) => (
           <section 
             key={index}
-            className={`bg-white rounded-lg p-8 border border-gray-100 shadow-lg flex items-center gap-8 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'} animate-fade-in`}
+            className={`bg-white rounded-none p-8 border border-gray-100 shadow-lg flex items-center gap-8 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'} animate-fade-in`}
           >
-            <div className="bg-[#e0f2fe] w-16 h-16 rounded-full flex items-center justify-center shrink-0">
+            <div className="bg-[#e0f2fe] w-16 h-16 rounded-none flex items-center justify-center shrink-0">
               <Terminal className="w-8 h-8 text-primary" />
             </div>
             <h3 className="text-2xl font-bold text-gray-900">{feature}</h3>
@@ -83,7 +83,7 @@ const ERPLayout = ({ content }: { content: PageContent }) => (
   <>
     <header className="relative w-full pt-32 pb-40 min-h-[60vh] flex items-center justify-center">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
-        <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-4 py-1.5 rounded-sm text-sm font-bold tracking-widest uppercase mb-6 border border-primary/20">
+        <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-4 py-1.5 rounded-none text-sm font-bold tracking-widest uppercase mb-6 border border-primary/20">
           <ShieldCheck className="w-4 h-4" /> <span>{content.subtitle}</span>
         </div>
         <BlockFlipText text={content.title} className="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-8" />
@@ -115,7 +115,7 @@ const CRMLayout = ({ content }: { content: PageContent }) => (
   <>
     <header className="relative w-full pt-32 pb-40 min-h-[60vh] flex items-center justify-center">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
-        <div className="inline-flex items-center space-x-2 bg-accent/10 text-accent px-4 py-1.5 rounded-full text-sm font-bold tracking-widest uppercase mb-6">
+        <div className="inline-flex items-center space-x-2 bg-accent/10 text-accent px-4 py-1.5 rounded-none text-sm font-bold tracking-widest uppercase mb-6 border border-accent/20">
           <TrendingUp className="w-4 h-4" /> <span>{content.subtitle}</span>
         </div>
         <BloomText text={content.title} className="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-8" />
@@ -132,7 +132,7 @@ const CRMLayout = ({ content }: { content: PageContent }) => (
           {content.features.map((feature: string, index: number) => (
             <section 
               key={index}
-              className="bg-white rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.08)] flex items-center gap-6 border border-gray-50 ml-0 md:ml-12 animate-fade-in"
+              className="bg-white rounded-none p-8 shadow-[0_8px_30px_rgb(0,0,0,0.08)] flex items-center gap-6 border border-gray-100 ml-0 md:ml-12 animate-fade-in"
             >
               <div className="absolute -left-16 hidden md:flex w-12 h-12 bg-accent rounded-full items-center justify-center text-white font-bold shadow-lg shadow-accent/40">
                 {index + 1}

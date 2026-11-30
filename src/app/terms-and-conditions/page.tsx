@@ -231,44 +231,45 @@ export default function TermsAndConditionsPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d] via-transparent to-[#0b1b3d]/50" />
         </div>
 
-        {/* Ambient Glows */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#3482b9]/25 rounded-full blur-[120px] pointer-events-none z-0" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#e74c3c]/15 rounded-full blur-[120px] pointer-events-none z-0" />
+        {/* Puzzle watermark */}
+        <div
+          className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+          style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Breadcrumbs */}
-          <nav className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6">
+          <nav className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6 font-['Montserrat',sans-serif]">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
             <span className="text-[#3482b9] font-bold">Terms &amp; Conditions</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-[#3482b9]/40 text-xs sm:text-sm font-bold tracking-wider text-slate-100 uppercase mb-6 backdrop-blur-md shadow-sm">
-            <Building2 className="w-4 h-4 text-[#3482b9]" />
-            <span>MCT IT Solutions Private Limited</span>
+          <div className="inline-block px-5 py-2 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs sm:text-sm font-bold tracking-widest text-slate-100 uppercase mb-6 backdrop-blur-md shadow-sm font-['Montserrat',sans-serif]">
+            MCT IT Solutions Private Limited
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight max-w-4xl mx-auto mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight max-w-4xl mx-auto mb-6 tracking-tight font-['Montserrat',sans-serif] uppercase">
             Terms &amp;{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3482b9] via-[#5ba6db] to-sky-300">
               Conditions
             </span>
           </h1>
 
-          <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+          <p className="text-slate-200 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8 font-['Source_Sans_3',sans-serif]">
             Please read these Terms of Service carefully before accessing or using our website and digital services.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-300 font-medium">
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-300 font-medium font-['Montserrat',sans-serif]">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white/5 border border-white/10 backdrop-blur-sm">
               <Calendar className="w-4 h-4 text-[#3482b9]" />
               <span>Effective &amp; Current Version</span>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white/5 border border-white/10 backdrop-blur-sm">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>Legally Binding Agreement</span>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white/5 border border-white/10 backdrop-blur-sm">
               <FileText className="w-4 h-4 text-[#3482b9]" />
               <span>17 Comprehensive Sections</span>
             </div>
@@ -279,7 +280,7 @@ export default function TermsAndConditionsPage() {
       {/* ============================================================== */}
       {/* 2. MAIN CONTENT AREA (Responsive 2-column or 1-column layout) */}
       {/* ============================================================== */}
-      <section className="py-12 sm:py-16 lg:py-20 relative">
+      <section className="py-12 sm:py-16 lg:py-20 relative bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
             
@@ -288,20 +289,21 @@ export default function TermsAndConditionsPage() {
               <div className="lg:sticky lg:top-28 space-y-6">
                 
                 {/* TOC Card */}
-                <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+                <div className="bg-white rounded-none p-5 sm:p-6 border border-slate-200 shadow-sm">
                   <div className="flex items-center gap-2 pb-4 mb-4 border-b border-slate-100">
+                    <span className="w-4 h-1 bg-[#f1c40f]"></span>
                     <FileText className="w-5 h-5 text-[#3482b9]" />
-                    <h2 className="text-base font-extrabold text-slate-900 tracking-wide">
+                    <h2 className="text-base font-extrabold text-slate-900 tracking-wide font-['Montserrat',sans-serif] uppercase">
                       Table of Contents
                     </h2>
                   </div>
 
-                  <nav className="space-y-1 max-h-[60vh] overflow-y-auto pr-1 text-xs sm:text-sm scrollbar-thin scrollbar-thumb-slate-200">
+                  <nav className="space-y-1 max-h-[60vh] overflow-y-auto pr-1 text-xs sm:text-sm font-['Montserrat',sans-serif] scrollbar-thin scrollbar-thumb-slate-200">
                     {SECTIONS.map((sec) => (
                       <a
                         key={sec.id}
                         href={`#${sec.id}`}
-                        className="group flex items-center justify-between py-2 px-2.5 rounded-lg text-slate-600 hover:text-[#3482b9] hover:bg-slate-50 transition-colors"
+                        className="group flex items-center justify-between py-2 px-2.5 rounded-none text-slate-600 hover:text-[#3482b9] hover:bg-slate-50 transition-colors"
                       >
                         <span className="truncate font-medium group-hover:font-semibold">
                           {sec.number}. {sec.title.replace(/^SECTION \d+\s*[–-]\s*/, "")}
@@ -313,21 +315,27 @@ export default function TermsAndConditionsPage() {
                 </div>
 
                 {/* Quick Contact Box in Sidebar */}
-                <div className="bg-gradient-to-br from-[#0b1b3d] to-[#132c5e] text-white rounded-2xl p-5 sm:p-6 shadow-md border border-[#3482b9]/30">
-                  <div className="w-10 h-10 rounded-xl bg-[#3482b9]/20 border border-[#3482b9]/40 flex items-center justify-center text-[#5ba6db] mb-4">
-                    <HelpCircle className="w-5 h-5" />
+                <div className="bg-gradient-to-br from-[#0b1b3d] to-[#132c5e] text-white rounded-none p-5 sm:p-6 shadow-md border border-slate-700/60 relative overflow-hidden">
+                  <div
+                    className="absolute -bottom-10 -right-10 w-40 h-40 opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+                    style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+                  />
+                  <div className="relative z-10">
+                    <div className="w-10 h-10 rounded-none bg-[#3482b9]/20 border border-[#3482b9]/40 flex items-center justify-center text-[#5ba6db] mb-4">
+                      <HelpCircle className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-extrabold text-base text-white mb-2 font-['Montserrat',sans-serif] uppercase">Have Questions?</h3>
+                    <p className="text-xs text-slate-300 leading-relaxed mb-4 font-['Source_Sans_3',sans-serif]">
+                      If you have any questions about our Terms of Service, contact our legal and support team.
+                    </p>
+                    <a
+                      href="mailto:mct@miraclecloud-technology.com"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-[#5ba6db] hover:text-white transition-colors break-all font-['Montserrat',sans-serif]"
+                    >
+                      <Mail className="w-3.5 h-3.5 shrink-0" />
+                      <span>mct@miraclecloud-technology.com</span>
+                    </a>
                   </div>
-                  <h3 className="font-extrabold text-base text-white mb-2">Have Questions?</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                    If you have any questions about our Terms of Service, contact our legal and support team.
-                  </p>
-                  <a
-                    href="mailto:mct@miraclecloud-technology.com"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#5ba6db] hover:text-white transition-colors break-all"
-                  >
-                    <Mail className="w-3.5 h-3.5 shrink-0" />
-                    <span>mct@miraclecloud-technology.com</span>
-                  </a>
                 </div>
 
               </div>
@@ -337,7 +345,7 @@ export default function TermsAndConditionsPage() {
             <main className="lg:col-span-8 xl:col-span-9 space-y-6 sm:space-y-8">
               
               {/* Important Notice Box */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 flex items-start gap-3.5 shadow-sm">
+              <div className="p-4 sm:p-5 rounded-none bg-amber-50 border-l-4 border-amber-500 border-y border-r border-amber-200 text-amber-900 flex items-start gap-3.5 shadow-sm font-['Source_Sans_3',sans-serif]">
                 <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div className="text-xs sm:text-sm leading-relaxed">
                   <span className="font-bold">Important Notice: </span>
@@ -350,33 +358,33 @@ export default function TermsAndConditionsPage() {
                 <article
                   key={sec.id}
                   id={sec.id}
-                  className="scroll-mt-28 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:border-[#3482b9]/40 transition-all duration-300"
+                  className="scroll-mt-28 bg-white rounded-none p-6 sm:p-8 md:p-10 border border-slate-200 shadow-sm hover:border-[#3482b9] transition-all duration-300"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#3482b9]/10 text-[#3482b9] font-black text-sm border border-[#3482b9]/20">
+                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-none bg-[#3482b9]/10 text-[#3482b9] font-black text-sm border border-[#3482b9]/20 font-['Montserrat',sans-serif]">
                         {sec.number}
                       </span>
-                      <h2 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+                      <h2 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif] uppercase">
                         {sec.title}
                       </h2>
                     </div>
                     {sec.tag && (
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-none bg-slate-100 text-slate-600 border border-slate-200 font-['Montserrat',sans-serif]">
                         {sec.tag}
                       </span>
                     )}
                   </div>
 
-                  <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+                  <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
                     {sec.paragraphs.map((p, pIdx) => {
                       // If it's the contact email line in section 17
                       if (sec.id === "section-17" && p.includes("mct@miraclecloud-technology.com")) {
                         return (
                           <div key={pIdx} className="pt-2">
                             <p className="mb-4">{p}</p>
-                            <div className="inline-flex flex-wrap items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-                              <div className="w-10 h-10 rounded-lg bg-[#3482b9] text-white flex items-center justify-center shrink-0">
+                            <div className="inline-flex flex-wrap items-center gap-3 p-4 rounded-none bg-slate-50 border border-slate-200">
+                              <div className="w-10 h-10 rounded-none bg-[#3482b9] text-white flex items-center justify-center shrink-0">
                                 <Mail className="w-5 h-5" />
                               </div>
                               <div>
@@ -398,7 +406,7 @@ export default function TermsAndConditionsPage() {
                         return (
                           <div key={pIdx} className="space-y-4">
                             <p>{p}</p>
-                            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                            <div className="p-4 rounded-none bg-slate-50 border border-slate-200 flex items-start gap-3">
                               <MapPin className="w-5 h-5 text-[#3482b9] shrink-0 mt-0.5" />
                               <div className="text-xs sm:text-sm text-slate-700 font-medium">
                                 306-307 Radhe Kishan Arista, Opp. Hirabhai Tower, Maninagar, Ahmedabad (Gujarat, India)
@@ -415,7 +423,7 @@ export default function TermsAndConditionsPage() {
                             <p>{p}</p>
                             <Link
                               href="/privacy-policy"
-                              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#3482b9] hover:text-[#1f6595] transition-colors"
+                              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#3482b9] hover:text-[#1f6595] transition-colors font-['Montserrat',sans-serif]"
                             >
                               <span>View Privacy and Policy guidelines</span>
                               <ArrowRight className="w-4 h-4" />
@@ -431,16 +439,20 @@ export default function TermsAndConditionsPage() {
               ))}
 
               {/* Bottom Support CTA Banner */}
-              <div className="bg-gradient-to-r from-[#0b1b3d] to-[#1f4381] rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg border border-[#3482b9]/30">
-                <div className="space-y-1.5 text-center sm:text-left">
-                  <h3 className="text-xl sm:text-2xl font-black text-white">Need Further Assistance?</h3>
-                  <p className="text-xs sm:text-sm text-slate-300 max-w-lg">
+              <div className="relative overflow-hidden bg-gradient-to-r from-[#0b1b3d] to-[#1f4381] rounded-none p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md border-t-4 border-[#3482b9]">
+                <div
+                  className="absolute -bottom-10 -right-10 w-48 h-48 opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+                  style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+                />
+                <div className="space-y-1.5 text-center sm:text-left relative z-10">
+                  <h3 className="text-xl sm:text-2xl font-black text-white font-['Montserrat',sans-serif] uppercase">Need Further Assistance?</h3>
+                  <p className="text-xs sm:text-sm text-slate-300 max-w-lg font-['Source_Sans_3',sans-serif]">
                     Our team is always here to help you navigate our services, legal agreements, and corporate solutions.
                   </p>
                 </div>
                 <Link
                   href="/contact"
-                  className="shrink-0 inline-flex items-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all duration-300 hover:shadow-lg"
+                  className="shrink-0 inline-flex items-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white px-6 py-3 rounded-none font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md transition-all duration-300 hover:-translate-y-0.5 relative z-10 font-['Montserrat',sans-serif]"
                 >
                   <span>Contact MCT Team</span>
                   <ArrowRight className="w-4 h-4" />

@@ -4,11 +4,13 @@
 :root {
   --background: #ffffff;
   --foreground: #111827; /* Dark Gray, highly readable */
-  --primary: #3482b9; /* MCT Blue */
+  --primary: #3482b9; /* MCT Logo Blue (#3482b9 / #3982b9) */
   --primary-light: #5ba6db;
   --primary-dark: #1f6595;
-  --accent: #e74c3c; /* MCT Red */
+  --accent: #f0624a; /* MCT Logo Red/Coral Accent */
   --accent-light: #ff7668;
+  --navy: #0b1b3d; /* MCT Top Header Dark Navy */
+  --navy-dark: #07122b;
   --secondary: #f8f9fa; /* Light Gray for section backgrounds */
 }
 
@@ -92,8 +94,10 @@
     --primary: #3482b9;
     --primary-light: #5ba6db;
     --primary-dark: #1f6595;
-    --accent: #e74c3c;
+    --accent: #f0624a;
     --accent-light: #ff7668;
+    --navy: #0b1b3d;
+    --navy-dark: #07122b;
     --secondary: #f8f9fa;
   }
 }
@@ -357,7 +361,7 @@ body {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(52, 130, 185, 0.3), transparent, rgba(231, 76, 60, 0.2));
+  background: linear-gradient(135deg, rgba(52, 130, 185, 0.3), transparent, rgba(240, 98, 74, 0.2));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -366,7 +370,7 @@ body {
 }
 
 .gradient-border-card:hover::before {
-  background: linear-gradient(135deg, #3482b9, #5ba6db, #e74c3c);
+  background: linear-gradient(135deg, #3482b9, #5ba6db, #f0624a);
 }
 
 @keyframes shimmerText {

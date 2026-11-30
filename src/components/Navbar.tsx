@@ -251,7 +251,7 @@ export default function Navbar() {
                     {/* Desktop Nested Flyout Dropdown (Modern Theme - Names Only) */}
                     {productsDropdownOpen && (
                       <div
-                        className="absolute top-[calc(100%-6px)] left-0 flex bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-2xl rounded-2xl overflow-visible z-50 animate-fade-in ring-1 ring-black/5"
+                        className="absolute top-[calc(100%-6px)] left-0 flex bg-white/95 backdrop-blur-xl border border-slate-200 shadow-xl rounded-none overflow-visible z-50 animate-fade-in"
                       >
                         {/* Left Column: Categories (CRM, ERP, AI) */}
                         <div className="w-48 bg-slate-50/70 p-2 space-y-1">
@@ -270,7 +270,7 @@ export default function Navbar() {
                                 onMouseEnter={() => setActiveCategory(cat.id)}
                               >
                                 <div
-                                  className={`w-full px-4 py-2.5 rounded-xl flex items-center justify-between text-sm font-bold tracking-wide transition-all ${isCurrentCat
+                                  className={`w-full px-4 py-2.5 rounded-none flex items-center justify-between text-sm font-bold tracking-wide transition-all ${isCurrentCat
                                     ? "bg-white text-[#3482b9] shadow-sm border border-[#3482b9]/20"
                                     : "text-slate-800 hover:bg-white/80 hover:text-[#3482b9]"
                                     }`}
@@ -291,7 +291,7 @@ export default function Navbar() {
                                       e.stopPropagation();
                                       setActiveCategory(activeCategory === cat.id ? null : cat.id);
                                     }}
-                                    className="p-1 -mr-1 rounded hover:bg-slate-100"
+                                    className="p-1 -mr-1 rounded-none hover:bg-slate-100"
                                     aria-label={`Toggle ${cat.label} submenu`}
                                   >
                                     <ChevronRight className={`w-4 h-4 shrink-0 transition-transform ${isCurrentCat ? "text-[#3482b9] translate-x-1" : "text-slate-400"}`} />
@@ -301,7 +301,7 @@ export default function Navbar() {
                                 {/* Directly Aligned Subproducts Flyout (Opens exactly adjacent to the hovered item with exact item rows) */}
                                 {isCurrentCat && (
                                   <div
-                                    className="absolute left-[calc(100%+8px)] top-0 w-52 bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-2xl rounded-2xl p-2 z-50 animate-fade-in space-y-1 ring-1 ring-black/5"
+                                    className="absolute left-[calc(100%+8px)] top-0 w-52 bg-white/95 backdrop-blur-xl border border-slate-200 shadow-xl rounded-none p-2 z-50 animate-fade-in space-y-1"
                                   >
                                     {cat.items.map((sub, sIdx) => (
                                       <Link
@@ -311,7 +311,7 @@ export default function Navbar() {
                                           setProductsDropdownOpen(false);
                                           setActiveCategory(null);
                                         }}
-                                        className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:text-[#3482b9] hover:bg-sky-50/70 transition-colors"
+                                        className="block px-4 py-2 rounded-none text-sm font-semibold text-slate-800 hover:text-[#3482b9] hover:bg-sky-50/70 transition-colors"
                                       >
                                         {sub.label}
                                       </Link>
@@ -346,14 +346,14 @@ export default function Navbar() {
                     >
                       <span>{link.label}</span>
                       {active && (
-                        <span className="absolute bottom-0 left-3.5 right-3.5 h-[3px] bg-[#3482b9] rounded-full animate-fade-in" />
+                        <span className="absolute bottom-0 left-3.5 right-3.5 h-[3px] bg-[#3482b9] rounded-none animate-fade-in" />
                       )}
                     </Link>
 
                     {/* Desktop Nested Flyout Dropdown for Services */}
                     {servicesDropdownOpen && (
                       <div
-                        className="absolute top-[calc(100%-6px)] left-0 flex bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-2xl rounded-2xl overflow-visible z-50 animate-fade-in ring-1 ring-black/5"
+                        className="absolute top-[calc(100%-6px)] left-0 flex bg-white/95 backdrop-blur-xl border border-slate-200 shadow-xl rounded-none overflow-visible z-50 animate-fade-in"
                       >
                         {/* Left Column: Categories (Dynamics 365, E-Invoicing, WEB, Mobile) */}
                         <div className="w-52 bg-slate-50/70 p-2 space-y-1">
@@ -366,7 +366,7 @@ export default function Navbar() {
                                 onMouseEnter={() => setActiveServiceCategory(cat.id)}
                               >
                                 <div
-                                  className={`w-full px-4 py-2.5 rounded-xl flex items-center justify-between text-sm font-bold tracking-wide transition-all ${isCurrentCat
+                                  className={`w-full px-4 py-2.5 rounded-none flex items-center justify-between text-sm font-bold tracking-wide transition-all ${isCurrentCat
                                     ? "bg-white text-[#3482b9] shadow-sm border border-[#3482b9]/20"
                                     : "text-slate-800 hover:bg-white/80 hover:text-[#3482b9]"
                                     }`}
@@ -387,7 +387,7 @@ export default function Navbar() {
                                       e.stopPropagation();
                                       setActiveServiceCategory(activeServiceCategory === cat.id ? null : cat.id);
                                     }}
-                                    className="p-1 -mr-1 rounded hover:bg-slate-100"
+                                    className="p-1 -mr-1 rounded-none hover:bg-slate-100"
                                     aria-label={`Toggle ${cat.label} submenu`}
                                   >
                                     <ChevronRight className={`w-4 h-4 shrink-0 transition-transform ${isCurrentCat ? "text-[#3482b9] translate-x-1" : "text-slate-400"}`} />
@@ -397,7 +397,7 @@ export default function Navbar() {
                                 {/* Directly Aligned Sub-services Flyout (Opens adjacent to hovered category) */}
                                 {isCurrentCat && (
                                   <div
-                                    className="absolute left-[calc(100%+8px)] top-0 w-64 max-h-[420px] overflow-y-auto bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-2xl rounded-2xl p-2 z-50 animate-fade-in space-y-1 ring-1 ring-black/5 scrollbar-thin"
+                                    className="absolute left-[calc(100%+8px)] top-0 w-64 max-h-[420px] overflow-y-auto bg-white/95 backdrop-blur-xl border border-slate-200 shadow-xl rounded-none p-2 z-50 animate-fade-in space-y-1 scrollbar-thin"
                                   >
                                     {cat.items.map((sub, sIdx) => (
                                       <Link
@@ -407,7 +407,7 @@ export default function Navbar() {
                                           setServicesDropdownOpen(false);
                                           setActiveServiceCategory(null);
                                         }}
-                                        className="block px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#3482b9] hover:bg-sky-50/70 transition-colors"
+                                        className="block px-3.5 py-2 rounded-none text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#3482b9] hover:bg-sky-50/70 transition-colors"
                                       >
                                         {sub.label}
                                       </Link>
@@ -441,21 +441,21 @@ export default function Navbar() {
                     >
                       <span>{link.label}</span>
                       {active && (
-                        <span className="absolute bottom-0 left-3.5 right-3.5 h-[3px] bg-[#3482b9] rounded-full animate-fade-in" />
+                        <span className="absolute bottom-0 left-3.5 right-3.5 h-[3px] bg-[#3482b9] rounded-none animate-fade-in" />
                       )}
                     </Link>
 
                     {/* About Us Subpage Dropdown matching Products dropdown theme */}
                     {aboutDropdownOpen && (
                       <div
-                        className="absolute top-[calc(100%-6px)] left-0 w-48 bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-2xl rounded-2xl p-2 z-50 animate-fade-in space-y-1 ring-1 ring-black/5"
+                        className="absolute top-[calc(100%-6px)] left-0 w-48 bg-white/95 backdrop-blur-xl border border-slate-200 shadow-xl rounded-none p-2 z-50 animate-fade-in space-y-1"
                       >
                         {aboutMenu.map((sub, sIdx) => (
                           <Link
                             key={sIdx}
                             href={sub.href}
                             onClick={() => setAboutDropdownOpen(false)}
-                            className="block px-4 py-2.5 rounded-xl text-sm font-bold tracking-wide text-slate-800 hover:text-[#3482b9] hover:bg-white hover:shadow-sm hover:border hover:border-[#3482b9]/20 transition-all"
+                            className="block px-4 py-2.5 rounded-none text-sm font-bold tracking-wide text-slate-800 hover:text-[#3482b9] hover:bg-slate-50 hover:shadow-xs hover:border-l-2 hover:border-[#3482b9] transition-all"
                           >
                             <span>{sub.label}</span>
                           </Link>
@@ -477,7 +477,7 @@ export default function Navbar() {
                 >
                   {link.label}
                   {active && (
-                    <span className="absolute bottom-0 left-3.5 right-3.5 h-[3px] bg-[#3482b9] rounded-full animate-fade-in" />
+                    <span className="absolute bottom-0 left-3.5 right-3.5 h-[3px] bg-[#3482b9] rounded-none animate-fade-in" />
                   )}
                 </Link>
               );
@@ -488,7 +488,7 @@ export default function Navbar() {
           <div className="hidden sm:flex items-center">
             <Link
               href="/contact"
-              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-6 py-2.5 rounded-full text-sm font-bold shadow transition-all hover:scale-105"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-6 py-2.5 rounded-none text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm transition-all hover:-translate-y-0.5"
             >
               Get in Touch
             </Link>
@@ -498,7 +498,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center shrink-0">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-gray-700 hover:text-[#3482b9]"
+              className="p-2 rounded-none text-gray-700 hover:text-[#3482b9]"
               aria-label="Toggle navigation"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -516,7 +516,7 @@ export default function Navbar() {
 
             if (link.hasDropdown === "products") {
               return (
-                <div key={idx} className="rounded-xl overflow-hidden bg-slate-50/70 border border-gray-100">
+                <div key={idx} className="rounded-none overflow-hidden bg-slate-50/70 border border-gray-100">
                   <div className="flex items-center justify-between px-3.5 py-2.5">
                     <Link
                       href={link.href}
@@ -549,7 +549,7 @@ export default function Navbar() {
                               ? "/product/prod-desktop"
                               : "/product/prod-ai";
                         return (
-                          <div key={cat.id} className="rounded-lg border border-gray-100 p-2">
+                          <div key={cat.id} className="rounded-none border border-gray-100 p-2">
                             <div className="w-full flex items-center justify-between text-xs font-bold text-slate-900 uppercase py-1">
                               <Link
                                 href={catHref}
@@ -600,7 +600,7 @@ export default function Navbar() {
 
             if (link.hasDropdown === "services") {
               return (
-                <div key={idx} className="rounded-xl overflow-hidden bg-slate-50/70 border border-gray-100">
+                <div key={idx} className="rounded-none overflow-hidden bg-slate-50/70 border border-gray-100">
                   <div className="flex items-center justify-between px-3.5 py-2.5">
                     <Link
                       href={link.href}
@@ -626,7 +626,7 @@ export default function Navbar() {
                   {mobileServicesOpen && (
                     <div className="px-3 pb-3 pt-1 space-y-2 border-t border-gray-200/60 bg-white">
                       {servicesMenu.map((cat) => (
-                        <div key={cat.id} className="rounded-lg border border-gray-100 p-2">
+                        <div key={cat.id} className="rounded-none border border-gray-100 p-2">
                           <div className="w-full flex items-center justify-between text-xs font-bold text-slate-900 uppercase py-1">
                             <Link
                               href={cat.href}
@@ -676,7 +676,7 @@ export default function Navbar() {
 
             if (link.hasDropdown === "about") {
               return (
-                <div key={idx} className="rounded-xl overflow-hidden bg-slate-50/70 border border-gray-100">
+                <div key={idx} className="rounded-none overflow-hidden bg-slate-50/70 border border-gray-100">
                   <div className="flex items-center justify-between px-3.5 py-2.5">
                     <Link
                       href={link.href}
@@ -706,7 +706,7 @@ export default function Navbar() {
                           key={sIdx}
                           href={sub.href}
                           onClick={() => setIsOpen(false)}
-                          className="block px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#3482b9] hover:bg-sky-50 rounded-lg transition-colors"
+                          className="block px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#3482b9] hover:bg-sky-50 rounded-none transition-colors"
                         >
                           {sub.label}
                         </Link>
@@ -722,13 +722,13 @@ export default function Navbar() {
                 key={idx}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors flex items-center justify-between ${active
+                className={`block px-3.5 py-2.5 rounded-none text-sm font-bold uppercase tracking-wider transition-colors flex items-center justify-between ${active
                   ? "bg-sky-50 text-[#3482b9] border-l-4 border-[#3482b9]"
                   : "text-gray-700 hover:bg-gray-50 hover:text-[#3482b9]"
                   }`}
               >
                 <span>{link.label}</span>
-                {active && <span className="w-2 h-2 rounded-full bg-[#3482b9]" />}
+                {active && <span className="w-2 h-2 rounded-none bg-[#3482b9]" />}
               </Link>
             );
           })}
@@ -737,7 +737,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className="block text-center py-2.5 rounded-full text-sm font-bold transition-all bg-[#3482b9] text-white"
+              className="block text-center py-2.5 rounded-none text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-[#3482b9] text-white shadow-sm"
             >
               Get in Touch
             </Link>

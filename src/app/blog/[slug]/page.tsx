@@ -137,7 +137,7 @@ export default async function BlogPostDetailPage({
           </nav>
 
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-[#3482b9]/40 text-xs sm:text-sm font-bold tracking-wider text-slate-100 uppercase mb-4 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-none bg-white/10 border border-[#3482b9]/40 text-xs sm:text-sm font-bold tracking-wider text-slate-100 uppercase mb-4 backdrop-blur-md">
             <Sparkles className="w-4 h-4 text-[#3482b9]" />
             <span>MCT Thought Leadership &amp; Engineering</span>
           </div>
@@ -180,7 +180,7 @@ export default async function BlogPostDetailPage({
                   </div>
 
                   {post.image ? (
-                    <div className="w-full overflow-hidden rounded-2xl bg-slate-100 shadow-xl border border-slate-200">
+                    <div className="w-full overflow-hidden rounded-none bg-slate-100 shadow-xl border border-slate-200">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={post.image}
@@ -266,7 +266,7 @@ export default async function BlogPostDetailPage({
 
                 {/* ── Boxed Section 1: WHY REWORK HAPPENS IN TIMESHEETS (Teal / Cyan Border #00BCD4) ── */}
                 <ScrollReveal direction="up" duration={700}>
-                  <div className="border-l-4 sm:border-2 border-[#00BCD4] p-8 sm:p-10 my-8 rounded-2xl bg-white shadow-sm hover:shadow-md transition-shadow">
+                  <div className="border-l-4 sm:border-2 border-[#00BCD4] p-8 sm:p-10 my-8 rounded-none bg-white shadow-sm hover:shadow-md transition-shadow">
                     <h3 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight mb-4">
                       WHY REWORK HAPPENS IN TIMESHEETS
                     </h3>
@@ -331,7 +331,7 @@ export default async function BlogPostDetailPage({
 
                 {/* ── Boxed Section 2: 3. RULE COMPLIANCE CHECKS (Blue / Indigo Border #1FA4E0) ── */}
                 <ScrollReveal direction="up" duration={700}>
-                  <div className="border-l-4 sm:border-2 border-[#1FA4E0] p-8 sm:p-10 my-8 rounded-2xl bg-white shadow-sm hover:shadow-md transition-shadow">
+                  <div className="border-l-4 sm:border-2 border-[#1FA4E0] p-8 sm:p-10 my-8 rounded-none bg-white shadow-sm hover:shadow-md transition-shadow">
                     <h3 className="text-xl sm:text-2xl font-black text-slate-900 uppercase tracking-tight mb-4">
                       3. RULE COMPLIANCE CHECKS
                     </h3>
@@ -352,7 +352,7 @@ export default async function BlogPostDetailPage({
 
                 {/* ── Boxed Section 3: PRACTICAL TIPS TO REDUCE REWORK FASTER (Purple Border #7668C1) ── */}
                 <ScrollReveal direction="up" duration={700}>
-                  <div className="border-l-4 sm:border-2 border-[#7668C1] p-8 sm:p-10 my-8 rounded-2xl bg-white space-y-5 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="border-l-4 sm:border-2 border-[#7668C1] p-8 sm:p-10 my-8 rounded-none bg-white space-y-5 shadow-sm hover:shadow-md transition-shadow">
                     <h3 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight mb-6">
                       PRACTICAL TIPS TO REDUCE REWORK FASTER
                     </h3>
@@ -396,11 +396,11 @@ export default async function BlogPostDetailPage({
 
               {/* ── 5. CONCLUSION BANNER: Dark Parallax Theme matching mctwebsite-theta ── */}
               <ScrollReveal direction="up" duration={700}>
-                <div className="relative w-full rounded-3xl overflow-hidden bg-gradient-to-r from-[#0b1b3d] via-[#152e5d] to-[#0b1b3d] text-white p-10 sm:p-14 my-10 shadow-2xl border border-slate-700">
+                <div className="relative w-full rounded-none overflow-hidden bg-gradient-to-r from-[#0b1b3d] via-[#152e5d] to-[#0b1b3d] text-white p-10 sm:p-14 my-10 shadow-2xl border border-slate-700">
                   <div className="absolute top-0 right-0 w-80 h-80 bg-[#3482b9]/20 rounded-full blur-3xl pointer-events-none" />
                   
                   <div className="relative z-10 space-y-4">
-                    <span className="inline-block px-3.5 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-[#3482b9]/30 text-sky-300 border border-sky-400/20 mb-2">
+                    <span className="inline-block px-3.5 py-1 rounded-none text-xs font-black tracking-wider uppercase bg-[#3482b9]/30 text-sky-300 border border-sky-400/20 mb-2">
                       Key Takeaways
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-black uppercase text-white tracking-wider">
@@ -416,7 +416,7 @@ export default async function BlogPostDetailPage({
                       <p>
                         The real benefit isn’t just faster approvals, it’s better work quality at the source.
                       </p>
-                      <div className="p-4 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md">
+                      <div className="p-4 rounded-none bg-white/10 border border-white/20 backdrop-blur-md">
                         <p className="text-sky-300 font-bold flex items-center gap-2">
                           <span>🚀</span>
                           <span>Want to see how AI can reduce timesheet rework in your HRMS?</span>
@@ -462,7 +462,7 @@ export default async function BlogPostDetailPage({
 
               {/* 1. RECENT POSTS (Plain text list) */}
               <ScrollReveal direction="left" duration={600}>
-                <div className="space-y-4 p-6 rounded-3xl bg-[#f8fafc] border border-slate-200/80 shadow-sm">
+                <div className="space-y-4 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
                   <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2">
                     RECENT POSTS
                   </h3>
@@ -479,7 +479,7 @@ export default async function BlogPostDetailPage({
               </ScrollReveal>
 
               {/* 2. RECENT COMMENTS */}
-              <div className="space-y-3 p-6 rounded-3xl bg-[#f8fafc] border border-slate-200/80 shadow-sm">
+              <div className="space-y-3 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
                 <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2">
                   RECENT COMMENTS
                 </h3>
@@ -488,7 +488,7 @@ export default async function BlogPostDetailPage({
 
               {/* 3. CATEGORIES with red accent indicator */}
               <ScrollReveal direction="left" duration={600} delay={100}>
-                <div className="space-y-4 p-6 rounded-3xl bg-[#f8fafc] border border-slate-200/80 shadow-sm">
+                <div className="space-y-4 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
                   <div className="flex items-center gap-1.5 border-b border-slate-200 pb-2">
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       CATEGORIES
@@ -501,7 +501,7 @@ export default async function BlogPostDetailPage({
                       <Link
                         key={cat}
                         href="/blog"
-                        className="block p-3 rounded-xl bg-white border border-slate-200 text-xs font-bold uppercase text-slate-800 hover:border-[#3482b9] hover:text-[#3482b9] transition-colors shadow-xs"
+                        className="block p-3 rounded-none bg-white border border-slate-200 text-xs font-bold uppercase text-slate-800 hover:border-[#3482b9] hover:text-[#3482b9] transition-colors shadow-xs"
                       >
                         {cat}
                       </Link>
@@ -512,7 +512,7 @@ export default async function BlogPostDetailPage({
 
               {/* 4. RECENT POSTS WITH THUMBNAILS (with red accent indicator) */}
               <ScrollReveal direction="left" duration={600} delay={200}>
-                <div className="space-y-4 p-6 rounded-3xl bg-[#f8fafc] border border-slate-200/80 shadow-sm">
+                <div className="space-y-4 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
                   <div className="flex items-center gap-1.5 border-b border-slate-200 pb-2">
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       RECENT POSTS
@@ -525,7 +525,7 @@ export default async function BlogPostDetailPage({
                       <div key={b.slug} className="flex items-center gap-3 group">
                         <Link
                           href={`/blog/${b.slug}`}
-                          className="w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0 bg-slate-100 border border-slate-200 block"
+                          className="w-14 h-14 rounded-none overflow-hidden flex-shrink-0 bg-slate-100 border border-slate-200 block"
                         >
                           {b.image ? (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -555,7 +555,7 @@ export default async function BlogPostDetailPage({
 
               {/* 5. CONTACT WIDGET (with red accent indicator) */}
               <ScrollReveal direction="left" duration={600} delay={300}>
-                <div className="space-y-4 p-6 rounded-3xl bg-[#f8fafc] border border-slate-200/80 shadow-sm">
+                <div className="space-y-4 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
                   <div className="flex items-center gap-1.5 border-b border-slate-200 pb-2">
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       CONTACT
@@ -607,7 +607,7 @@ export default async function BlogPostDetailPage({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-[11px] font-bold uppercase tracking-wider mb-2 font-['Montserrat',sans-serif]">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-sky-50 border border-[#3482b9]/25 text-[#3482b9] text-[11px] font-bold uppercase tracking-wider mb-2 font-['Montserrat',sans-serif]">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Further Reading</span>
                 </span>
@@ -628,7 +628,7 @@ export default async function BlogPostDetailPage({
               {relatedArticles.map((item) => (
                 <article
                   key={item.slug}
-                  className="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#3482b9] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                  className="group bg-white rounded-none border border-slate-200/90 hover:border-[#3482b9] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                 >
                   <div>
                     {/* 16:9 Thumbnail image container */}
@@ -641,7 +641,7 @@ export default async function BlogPostDetailPage({
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       {item.category && (
-                        <div className="absolute top-3 left-3 bg-[#0b1b3d]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-wider font-['Montserrat',sans-serif]">
+                        <div className="absolute top-3 left-3 bg-[#0b1b3d]/90 backdrop-blur-md px-3 py-1 rounded-none text-[10px] font-bold text-white uppercase tracking-wider font-['Montserrat',sans-serif]">
                           {item.category}
                         </div>
                       )}

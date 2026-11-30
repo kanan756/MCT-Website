@@ -132,9 +132,11 @@ export default function CleanMailClient() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/95 via-transparent to-[#0b1b3d]/40" />
         </div>
 
-        {/* Ambient Glows */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#3482b9]/25 rounded-full blur-[140px] pointer-events-none z-0" />
-        <div className="absolute bottom-0 left-0 w-[450px] h-[450px] bg-[#1d4ed8]/20 rounded-full blur-[130px] pointer-events-none z-0" />
+        {/* Puzzle watermark */}
+        <div
+          className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+          style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           
@@ -149,7 +151,7 @@ export default function CleanMailClient() {
             <span className="text-[#3482b9] font-bold" aria-current="page">CleanMail Pro</span>
           </nav>
 
-          <div className="inline-block px-6 py-2.5 rounded-full bg-white/10 border border-[#3482b9]/40 text-sm sm:text-base font-bold tracking-wider text-slate-100 uppercase mb-6 backdrop-blur-md shadow-sm font-['Montserrat',sans-serif]">
+          <div className="inline-block px-5 py-2 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs sm:text-sm font-bold tracking-widest text-slate-100 uppercase mb-6 backdrop-blur-md shadow-sm font-['Montserrat',sans-serif]">
             Microsoft Dynamics 365 CRM Solution
           </div>
 
@@ -168,14 +170,14 @@ export default function CleanMailClient() {
           <div className="flex flex-wrap items-center justify-center gap-4 mt-8 font-['Montserrat',sans-serif]">
             <Link
               href="/contact?product=cleanmail-pro&action=demo"
-              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase shadow-lg shadow-[#3482b9]/30 transition-all hover:scale-105 flex items-center gap-2"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase shadow-md transition-all hover:-translate-y-0.5 flex items-center gap-2"
             >
               <span>Request a Demo</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="#video-demo"
-              className="px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105 flex items-center gap-2"
+              className="px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/30 transition-all hover:-translate-y-0.5 flex items-center gap-2"
               title="Watch Video Demonstration of CleanMail Pro"
             >
               <Play className="w-4 h-4 fill-white" />
@@ -185,7 +187,7 @@ export default function CleanMailClient() {
               href="http://cleanmail.pro/"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 rounded-full font-bold text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105 inline-flex items-center gap-2"
+              className="px-8 py-3.5 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/30 transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
             >
               <span>Visit CleanMail Pro</span>
               <ExternalLink className="w-4 h-4" />
@@ -205,9 +207,10 @@ export default function CleanMailClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
             
             {/* Left 6 cols: Overview Text */}
-            <article className="lg:col-span-6 space-y-6 text-center lg:text-left">
-              <div>
-                <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-full border border-sky-100 inline-block font-['Montserrat',sans-serif]">
+            <article className="lg:col-span-6 space-y-5 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2">
+                <span className="w-6 h-1 bg-[#f1c40f]"></span>
+                <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
                   Overview
                 </span>
               </div>
@@ -220,15 +223,15 @@ export default function CleanMailClient() {
               </p>
               
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-bold text-slate-700 font-['Montserrat',sans-serif]">
-                <div className="px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center gap-1.5">
+                <div className="px-3.5 py-2 rounded-none bg-slate-50 border border-slate-200 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#3482b9]" />
                   <span>Cleaner Contact Records</span>
                 </div>
-                <div className="px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center gap-1.5">
+                <div className="px-3.5 py-2 rounded-none bg-slate-50 border border-slate-200 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#3482b9]" />
                   <span>Reduce Delivery Failures</span>
                 </div>
-                <div className="px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center gap-1.5">
+                <div className="px-3.5 py-2 rounded-none bg-slate-50 border border-slate-200 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#3482b9]" />
                   <span>Efficient CRM Management</span>
                 </div>
@@ -237,7 +240,7 @@ export default function CleanMailClient() {
 
             {/* Right 6 cols: Product Showcase Illustration */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100 group transition-all duration-300 hover:shadow-[0_20px_50px_rgba(52,130,185,0.2)]">
+              <div className="relative rounded-none overflow-hidden shadow-lg border border-slate-200 bg-white group">
                 <div className="relative w-full aspect-[4/3] sm:aspect-[16/11]">
                   <Image
                     src="/cleanmail-pro.png"
@@ -253,12 +256,12 @@ export default function CleanMailClient() {
 
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-stretch max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch max-w-6xl mx-auto">
             
             {/* Left Column: The Challenge & Who Can Benefit */}
             <div className="space-y-6 flex flex-col justify-between">
               
-              <article className="p-7 sm:p-8 rounded-3xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+              <article className="p-7 sm:p-8 rounded-none bg-amber-50/70 border-l-4 border-amber-500 border-t border-r border-b border-amber-200/80 space-y-3">
                 <div className="flex items-center gap-2.5 text-amber-800">
                   <Target className="w-5 h-5 text-amber-700 shrink-0" />
                   <h3 className="text-xs font-black uppercase tracking-wider block font-['Montserrat',sans-serif]">
@@ -273,7 +276,7 @@ export default function CleanMailClient() {
                 </p>
               </article>
 
-              <article className="p-7 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-sm space-y-5">
+              <article className="p-7 sm:p-8 rounded-none bg-white border-l-4 border-[#3482b9] border-t border-r border-b border-slate-200 shadow-sm space-y-5">
                 <div className="flex items-center gap-2.5 text-slate-700">
                   <Users className="w-5 h-5 text-[#3482b9] shrink-0" />
                   <h3 className="text-xs font-black uppercase tracking-wider block font-['Montserrat',sans-serif]">
@@ -282,7 +285,7 @@ export default function CleanMailClient() {
                 </div>
 
                 {/* Prominent, readable CleanMail Pro Brand Showcase */}
-                <div className="p-4 sm:p-5 bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center">
+                <div className="p-4 sm:p-5 bg-slate-50 rounded-none border border-slate-200 flex items-center justify-center">
                   <Image
                     src="/cleanmailpro.png"
                     alt="CleanMail Pro - Validate Your Emails"
@@ -306,7 +309,7 @@ export default function CleanMailClient() {
             </div>
 
             {/* Right Column: The Solution */}
-            <article className="bg-[#f8fafc] p-8 sm:p-10 rounded-3xl border border-gray-200/90 shadow-sm space-y-6 flex flex-col justify-between">
+            <article className="bg-white p-8 sm:p-10 rounded-none border border-slate-200 shadow-sm space-y-6 flex flex-col justify-between">
               
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-[#3482b9]">
@@ -328,21 +331,21 @@ export default function CleanMailClient() {
                   Core Solution Highlights
                 </span>
                 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-gray-100 shadow-2xs">
+                <div className="flex items-start gap-3 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
                   <CheckCircle2 className="w-5 h-5 text-[#3482b9] shrink-0 mt-0.5" />
                   <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Identify formatting issues, syntax errors, and flagged email records
                   </p>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-gray-100 shadow-2xs">
+                <div className="flex items-start gap-3 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
                   <CheckCircle2 className="w-5 h-5 text-[#3482b9] shrink-0 mt-0.5" />
                   <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Integrate directly into Microsoft Dynamics 365 CRM workflows
                   </p>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-gray-100 shadow-2xs">
+                <div className="flex items-start gap-3 p-4 rounded-none bg-[#f8fafc] border border-slate-200">
                   <CheckCircle2 className="w-5 h-5 text-[#3482b9] shrink-0 mt-0.5" />
                   <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed font-['Source_Sans_3',sans-serif]">
                     Prepare reliable contact lists before marketing and customer outreach
@@ -365,9 +368,13 @@ export default function CleanMailClient() {
 
           {/* Key Features Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-full border border-sky-100 inline-block font-['Montserrat',sans-serif]">
-              Capabilities
-            </span>
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+                Capabilities
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
               Key Features
             </h2>
@@ -381,10 +388,10 @@ export default function CleanMailClient() {
             {keyFeatures.map((feat, idx) => (
               <article
                 key={idx}
-                className="p-7 rounded-3xl bg-white border border-slate-200/90 hover:border-[#3482b9]/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group space-y-4"
+                className="p-7 rounded-none bg-white border border-slate-200 hover:border-[#3482b9] shadow-sm hover:shadow-[0_15px_30px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group space-y-4 relative"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center font-black group-hover:bg-[#3482b9] group-hover:text-white transition-colors">
+                  <div className="w-10 h-10 rounded-none bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center font-black group-hover:bg-[#3482b9] group-hover:text-white transition-colors">
                     {idx + 1}
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 font-['Montserrat',sans-serif] group-hover:text-[#3482b9] transition-colors">
@@ -394,6 +401,7 @@ export default function CleanMailClient() {
                     {feat.desc}
                   </p>
                 </div>
+                <div className="w-8 h-1 bg-[#f1c40f] opacity-0 group-hover:opacity-100 transition-opacity"></div>
               </article>
             ))}
           </div>
@@ -413,9 +421,9 @@ export default function CleanMailClient() {
               {businessBenefits.map((b, bIdx) => (
                 <div
                   key={bIdx}
-                  className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-start gap-3.5 hover:border-[#3482b9]/40 transition-colors"
+                  className="p-6 rounded-none bg-white border border-slate-200 shadow-sm flex items-start gap-3.5 hover:border-[#3482b9] transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-xl bg-sky-50 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-none bg-sky-50 text-[#3482b9] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-4 h-4 text-[#3482b9]" />
                   </div>
                   <div className="space-y-1">
@@ -441,7 +449,144 @@ export default function CleanMailClient() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
-            <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-full border border-sky-100 inline-block font-['Montserrat',sans-serif]">
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+                Live Demonstration
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
+              Watch CleanMail Pro in Action
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-['Source_Sans_3',sans-serif]">
+              See how CleanMail Pro validates email data and maintains clean contact records within Microsoft Dynamics 365.
+            </p>
+          </div>
+
+          {/* Video Container with 16:9 ratio */}
+          <div className="rounded-none overflow-hidden shadow-xl border border-slate-200 bg-slate-900 relative">
+            <div className="relative w-full pb-[56.25%]">
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/mjsFnbDmHpQ?rel=0&modestbranding=1"
+                title="CleanMail Pro Email Validation Demo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 5. CALLS TO ACTION & OFFICIAL ACCESS BANNER                    */}
+      {/* ============================================================== */}
+      <section className="relative py-20 bg-[#0b1b3d] text-white overflow-hidden border-t-4 border-[#3482b9]">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b3d] via-[#112347] to-[#0b1b3d]" />
+        
+        {/* Puzzle watermark */}
+        <div
+          className="absolute -bottom-10 -right-10 w-96 h-96 opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+          style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+          <div className="inline-flex items-center gap-2 justify-center">
+            <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            <span className="text-xs font-black uppercase tracking-widest text-[#5ba6db] font-['Montserrat',sans-serif]">
+              Get Started
+            </span>
+            <span className="w-6 h-1 bg-[#f1c40f]"></span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight font-['Montserrat',sans-serif]">
+            Ready to Improve Your Email Data Quality?
+          </h2>
+
+          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed font-['Source_Sans_3',sans-serif]">
+            CleanMail Pro helps Microsoft Dynamics 365 users identify potentially invalid email addresses and maintain cleaner CRM contact data. Streamline email validation, reduce avoidable delivery failures, and prepare more reliable contact lists for customer and marketing communications.
+          </p>
+
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-4 font-['Montserrat',sans-serif]">
+            <a
+              href="http://cleanmail.pro/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-4 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase shadow-xl transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
+            >
+              <span>Visit CleanMail Pro</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <Link
+              href="/contact"
+              className="px-8 py-4 rounded-none font-bold text-xs sm:text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/30 transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
+            >
+              <span>Request Setup</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 6. FREQUENTLY ASKED QUESTIONS                                  */}
+      {/* ============================================================== */}
+      <section className="py-20 sm:py-24 bg-white border-t border-gray-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center mb-14 space-y-3">
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight uppercase font-['Montserrat',sans-serif]">
+                FREQUENTLY ASKED QUESTIONS
+              </h2>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 font-semibold uppercase tracking-wider max-w-2xl mx-auto font-['Montserrat',sans-serif]">
+              WE ARE COMMITTED TO SATISFY ALL YOUR QUERIES AND LOOK FORWARD TO YOUR VALUABLE FEEDBACK.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <div
+                key={idx}
+                className="rounded-none bg-white border border-slate-200 overflow-hidden shadow-sm transition-colors hover:border-[#3482b9]"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base transition-colors font-['Montserrat',sans-serif]"
+                >
+                  <span className="no-underline select-none uppercase tracking-wide">
+                    {faq.q}
+                  </span>
+                  <ChevronDown
+                    className={`w-5 h-5 shrink-0 transition-transform duration-300 text-[#3482b9] ${openFaq === idx ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {openFaq === idx && (
+                  <div className="px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4 font-normal font-['Source_Sans_3',sans-serif]">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 4. VIDEO DEMO SECTION                                          */}
+      {/* ============================================================== */}
+      <section id="video-demo" aria-label="Video Demonstration" className="py-20 bg-white scroll-mt-24 border-b border-gray-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
+            <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-none border border-sky-100 inline-block font-['Montserrat',sans-serif]">
               Live Demonstration
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
@@ -453,7 +598,7 @@ export default function CleanMailClient() {
           </div>
 
           {/* Video Container with 16:9 ratio */}
-          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900 relative">
+          <div className="rounded-none overflow-hidden shadow-2xl border-4 border-white bg-slate-900 relative">
             <div className="relative w-full pb-[56.25%]">
               <iframe
                 className="absolute inset-0 w-full h-full"
@@ -478,7 +623,7 @@ export default function CleanMailClient() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#3482b9]/20 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#5ba6db] bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm inline-block font-['Montserrat',sans-serif]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#5ba6db] bg-white/10 px-4 py-1.5 rounded-none backdrop-blur-sm inline-block font-['Montserrat',sans-serif]">
             Get Started
           </span>
 
@@ -495,14 +640,14 @@ export default function CleanMailClient() {
               href="http://cleanmail.pro/"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-4 rounded-full font-bold text-sm tracking-wider uppercase shadow-xl shadow-[#3482b9]/30 transition-all hover:scale-105 inline-flex items-center gap-2"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-4 rounded-none font-bold text-sm tracking-wider uppercase shadow-xl shadow-[#3482b9]/30 transition-all hover:scale-105 inline-flex items-center gap-2"
             >
               <span>Visit CleanMail Pro</span>
               <ExternalLink className="w-4 h-4" />
             </a>
             <Link
               href="/contact"
-              className="px-8 py-4 rounded-full font-bold text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105 inline-flex items-center gap-2"
+              className="px-8 py-4 rounded-none font-bold text-sm tracking-wider uppercase bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all hover:scale-105 inline-flex items-center gap-2"
             >
               <span>Request Setup</span>
               <ArrowRight className="w-4 h-4" />
@@ -530,7 +675,7 @@ export default function CleanMailClient() {
             {faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm transition-colors hover:border-[#3482b9]/40"
+                className="rounded-none bg-white border border-gray-200 overflow-hidden shadow-sm transition-colors hover:border-[#3482b9]/40"
               >
                 <button
                   type="button"

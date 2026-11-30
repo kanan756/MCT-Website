@@ -132,14 +132,16 @@ export default function TestimonialsPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d]/95 via-transparent to-[#0b1b3d]/40" />
         </div>
 
-        {/* Ambient Glows */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#3482b9]/25 rounded-full blur-[140px] pointer-events-none z-0" />
-        <div className="absolute bottom-0 left-0 w-[450px] h-[450px] bg-[#1d4ed8]/20 rounded-full blur-[130px] pointer-events-none z-0" />
+        {/* Puzzle watermark */}
+        <div
+          className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+          style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           
           {/* Breadcrumb Navigation: Home -> About Us -> Testimonials */}
-          <nav className="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6">
+          <nav className="flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm font-semibold text-slate-300 mb-6 font-['Montserrat',sans-serif]">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#3482b9]" />
             <Link href="/about" className="hover:text-white transition-colors">About Us</Link>
@@ -147,18 +149,18 @@ export default function TestimonialsPage() {
             <span className="text-[#3482b9] font-bold">Testimonials</span>
           </nav>
 
-          <div className="inline-block px-6 py-2.5 rounded-full bg-white/10 border border-[#3482b9]/40 text-sm sm:text-base font-bold tracking-wider text-slate-100 uppercase mb-6 backdrop-blur-md shadow-sm">
-            MCT IT Solutions (P) Ltd.
+          <div className="inline-block px-5 py-2 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs sm:text-sm font-bold tracking-widest text-slate-100 uppercase mb-6 backdrop-blur-md shadow-sm font-['Montserrat',sans-serif]">
+            Client Stories • Global References
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight max-w-4xl mx-auto mb-4 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight max-w-4xl mx-auto mb-4 tracking-tight font-['Montserrat',sans-serif]">
             Client{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5ba6db] to-[#3482b9]">
               Testimonials
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto font-normal">
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto font-normal font-['Source_Sans_3',sans-serif]">
             With over 10 years of experience and more than 50 successful projects, discover why businesses worldwide trust us to turn their ideas into impactful digital solutions.
           </p>
         </div>
@@ -169,16 +171,19 @@ export default function TestimonialsPage() {
       {/* ============================================================== */}
       <section className="py-12 bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#f8fafc] border border-gray-200/90 p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-sm">
+          <div className="rounded-none bg-[#f8fafc] border border-slate-200 p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-sm">
             
             <div className="space-y-3 text-center lg:text-left max-w-2xl">
-              <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-[#3482b9] bg-sky-50 border border-[#3482b9]/25">
-                Our Clients Speak For Us
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              <div className="inline-flex items-center gap-2">
+                <span className="w-6 h-1 bg-[#f1c40f]"></span>
+                <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+                  Our Clients Speak For Us
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
                 Delivering Measurable Impact Across The Globe
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
                 With over 10 years of experience and more than 50 successful projects, we’ve had the privilege of partnering with businesses across various industries to deliver exceptional results. Our commitment to quality and client satisfaction drives us to exceed expectations — every single time.
               </p>
             </div>
@@ -188,7 +193,7 @@ export default function TestimonialsPage() {
               href="https://www.trustpilot.com/review/miracle-cloudtechnology.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white border border-gray-200 hover:border-[#00b67a]/50 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center space-y-3 shrink-0 group min-w-[240px]"
+              className="bg-white border border-slate-200 hover:border-[#00b67a] p-6 rounded-none shadow-sm hover:shadow-[0_15px_30px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col items-center text-center space-y-3 shrink-0 group min-w-[240px]"
             >
               <div className="flex items-center gap-1.5 text-[#00b67a]">
                 {[...Array(5)].map((_, i) => (
@@ -196,13 +201,13 @@ export default function TestimonialsPage() {
                 ))}
               </div>
               <div className="space-y-0.5">
-                <div className="text-base font-black text-slate-900 uppercase tracking-tight flex items-center justify-center gap-1">
+                <div className="text-base font-black text-slate-900 uppercase tracking-tight flex items-center justify-center gap-1 font-['Montserrat',sans-serif]">
                   <span>Rated Excellent</span>
                   <ArrowUpRight className="w-4 h-4 text-[#00b67a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
-                <div className="text-xs text-slate-500 font-medium">Verified on Trustpilot</div>
+                <div className="text-xs text-slate-500 font-medium font-['Source_Sans_3',sans-serif]">Verified on Trustpilot</div>
               </div>
-              <span className="text-xs font-bold text-[#00b67a] uppercase tracking-wider group-hover:underline">
+              <span className="text-xs font-bold text-[#00b67a] uppercase tracking-wider group-hover:underline font-['Montserrat',sans-serif]">
                 Read Trustpilot Reviews
               </span>
             </a>
@@ -218,10 +223,14 @@ export default function TestimonialsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center max-w-3xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">
-              CLIENT TESTIMONIALS
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base">
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase font-['Montserrat',sans-serif]">
+                CLIENT TESTIMONIALS
+              </h2>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <p className="text-slate-600 text-sm sm:text-base font-['Source_Sans_3',sans-serif]">
               Here’s what our valued clients have to say about their journey with Miracle Cloud Technology.
             </p>
           </div>
@@ -231,15 +240,12 @@ export default function TestimonialsPage() {
             {testimonials.map((item, idx) => (
               <div
                 key={idx}
-                className="relative rounded-3xl bg-white border border-gray-200/90 hover:border-[#3482b9]/60 p-8 flex flex-col justify-between transition-all duration-500 hover:shadow-[0_20px_50px_rgba(52,130,185,0.15)] hover:-translate-y-1.5 group"
+                className="relative rounded-none bg-white border border-slate-200 hover:border-[#3482b9] p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_15px_30px_rgba(0,0,0,0.08)] group"
               >
-                {/* Top Subtle Gradient Accent */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#3482b9] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
                 <div className="space-y-4">
                   {/* Quote Icon & 5 Stars */}
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#3482b9] flex items-center justify-center group-hover:bg-[#3482b9] group-hover:text-white transition-colors duration-300">
+                    <div className="w-10 h-10 rounded-none bg-sky-50 text-[#3482b9] flex items-center justify-center group-hover:bg-[#3482b9] group-hover:text-white transition-colors duration-300">
                       <Quote className="w-5 h-5 fill-current" />
                     </div>
                     <div className="flex items-center gap-1 text-amber-400">
@@ -267,7 +273,7 @@ export default function TestimonialsPage() {
                   </div>
 
                   {/* Location Badge */}
-                  <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">
+                  <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0 border border-slate-200">
                     <Globe2 className="w-3 h-3 text-[#3482b9]" />
                     <span>{item.location}</span>
                   </div>

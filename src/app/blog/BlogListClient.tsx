@@ -43,12 +43,12 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
   const gridBlogs = filteredBlogs.length > 0 ? (searchQuery ? filteredBlogs : filteredBlogs.slice(1)) : [];
 
   return (
-    <div id="page" className="flex flex-col w-full bg-white text-slate-800 antialiased selection:bg-[#0042a5] selection:text-white font-['Source_Sans_3',sans-serif]">
+    <div id="page" className="flex flex-col w-full bg-white text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white font-['Source_Sans_3',sans-serif]">
 
       {/* ============================================================== */}
       {/* 1. HERO BANNER - PORTO STYLE                                   */}
       {/* ============================================================== */}
-      <section className="relative w-full py-20 sm:py-24 lg:py-28 text-white overflow-hidden bg-[#0b1b3d] border-b-4 border-[#0042a5]">
+      <section className="relative w-full py-16 sm:py-20 lg:py-24 text-white overflow-hidden bg-[#0b1b3d] border-b-4 border-[#3482b9]">
         <div className="absolute inset-0 z-0">
           <Image
             src="/bg-aboutus.png"
@@ -75,12 +75,12 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
             <Link href="/" className="hover:text-white transition-colors duration-200">
               Home
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#f1c40f]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#f0624a]" />
             <span className="text-[#3482b9]">Blog &amp; Knowledge Base</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none bg-white/10 border border-white/20 text-xs font-bold tracking-widest text-[#f1c40f] uppercase mb-4 font-['Montserrat',sans-serif]">
-            <Sparkles className="w-3.5 h-3.5 text-[#f1c40f]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none bg-white/10 border border-white/20 text-xs font-bold tracking-widest text-white uppercase mb-4 font-['Montserrat',sans-serif]">
+            <span className="w-2 h-2 rounded-none bg-[#f0624a]" />
             <span>MCT IT Solutions (P) Ltd.</span>
           </div>
 
@@ -101,13 +101,13 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles by topic, keyword, or technology..."
-                className="w-full pl-12 pr-4 py-3.5 rounded-none bg-white text-slate-900 placeholder-slate-400 text-xs font-medium border border-slate-200 shadow-md focus:outline-none focus:border-[#0042a5]"
+                className="w-full pl-12 pr-4 py-3.5 rounded-none bg-white text-slate-900 placeholder-slate-400 text-xs font-medium border border-slate-200 shadow-md focus:outline-none focus:border-[#3482b9]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-4 text-xs font-bold uppercase text-slate-400 hover:text-[#0042a5]"
+                  className="absolute right-4 text-xs font-bold uppercase text-slate-400 hover:text-[#3482b9]"
                 >
                   Clear
                 </button>
@@ -125,7 +125,7 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
           <div className="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar py-1">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mr-2">
-                <Filter className="w-3.5 h-3.5 text-[#0042a5]" />
+                <Filter className="w-3.5 h-3.5 text-[#3482b9]" />
                 Filter:
               </span>
               {categories.map((cat) => (
@@ -134,8 +134,8 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2 rounded-none text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer border ${
                     selectedCategory.toLowerCase() === cat.toLowerCase()
-                      ? "bg-[#0042a5] border-[#0042a5] text-white shadow-sm"
-                      : "bg-white text-slate-700 hover:text-[#0042a5] hover:border-[#0042a5] border-slate-200"
+                      ? "bg-[#3482b9] border-[#3482b9] text-white shadow-sm"
+                      : "bg-white text-slate-700 hover:text-[#3482b9] hover:border-[#3482b9] border-slate-200"
                   }`}
                 >
                   {cat}
@@ -151,75 +151,73 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
       </section>
 
       {/* ============================================================== */}
-      {/* 3. FEATURED POST HERO (When not filtering by text search)       */}
+      {/* 3. FEATURED POST HERO: Responsive Porto Card                    */}
       {/* ============================================================== */}
       {!searchQuery && featuredBlog && (
-        <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative rounded-none overflow-hidden bg-[#0b1b3d] text-white shadow-xl border-2 border-[#0042a5] group">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="relative rounded-none overflow-hidden bg-[#0b1b3d] text-white shadow-2xl border border-slate-700 group">
+              <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[440px]">
                 
                 {/* Left: Featured Content */}
-                <div className="lg:col-span-7 p-8 sm:p-12 lg:p-14 space-y-6">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#0042a5] text-[#f1c40f] text-xs font-bold uppercase tracking-widest border border-white/20 font-['Montserrat',sans-serif]">
-                      <TrendingUp className="w-3.5 h-3.5" />
-                      Featured Guide
-                    </span>
-                    <span className="text-xs text-slate-300 font-bold uppercase tracking-wider font-['Montserrat',sans-serif]">
-                      {featuredBlog.category}
-                    </span>
+                <div className="lg:col-span-7 xl:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6 z-10 bg-[#0b1b3d]">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#3482b9] text-white text-[11px] font-black uppercase tracking-wider font-['Montserrat',sans-serif]">
+                        <TrendingUp className="w-3 h-3 text-[#f0624a]" />
+                        Featured Guide
+                      </span>
+                      <span className="px-2.5 py-1 rounded-none bg-white/10 border border-white/15 text-[11px] text-sky-200 font-bold uppercase tracking-wider font-['Montserrat',sans-serif]">
+                        {featuredBlog.category}
+                      </span>
+                    </div>
+
+                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-snug uppercase tracking-tight group-hover:text-sky-300 transition-colors font-['Montserrat',sans-serif]">
+                      <Link href={`/blog/${featuredBlog.slug}`}>
+                        {featuredBlog.title}
+                      </Link>
+                    </h2>
+
+                    <p className="text-slate-300 text-xs sm:text-sm leading-relaxed line-clamp-3 font-normal font-['Source_Sans_3',sans-serif]">
+                      {featuredBlog.summary}
+                    </p>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight uppercase tracking-tight group-hover:text-sky-300 transition-colors font-['Montserrat',sans-serif]">
-                    <Link href={`/blog/${featuredBlog.slug}`}>
-                      {featuredBlog.title}
-                    </Link>
-                  </h2>
+                  <div className="space-y-4 pt-2 border-t border-white/10 font-['Montserrat',sans-serif]">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 font-bold uppercase tracking-wider">
+                      <span className="flex items-center gap-1.5 text-sky-300">
+                        <Calendar className="w-3.5 h-3.5 text-[#3482b9]" />
+                        {featuredBlog.date}
+                      </span>
+                      <span>•</span>
+                      <span className="flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                        {featuredBlog.readTime}
+                      </span>
+                      <span>•</span>
+                      <span className="text-slate-300">By {featuredBlog.author}</span>
+                    </div>
 
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed line-clamp-3 font-normal">
-                    {featuredBlog.summary}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 font-bold uppercase tracking-wider pt-2 font-['Montserrat',sans-serif]">
-                    <span className="flex items-center gap-1.5 text-[#f1c40f]">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {featuredBlog.date}
-                    </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-slate-400" />
-                      {featuredBlog.readTime}
-                    </span>
-                    <span>•</span>
-                    <span className="text-slate-300">By {featuredBlog.author}</span>
-                  </div>
-
-                  <div className="pt-2 font-['Montserrat',sans-serif]">
-                    <Link
-                      href={`/blog/${featuredBlog.slug}`}
-                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-none bg-[#0042a5] hover:bg-[#003380] text-white text-xs font-bold uppercase tracking-widest transition-all shadow-md"
-                    >
-                      <span>Read Full Guide</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                    <div>
+                      <Link
+                        href={`/blog/${featuredBlog.slug}`}
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs font-bold uppercase tracking-widest transition-all shadow-md hover:scale-105"
+                      >
+                        <span>Read Full Guide</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
 
-                {/* Right: Featured Image */}
-                <div className="lg:col-span-5 relative h-72 sm:h-96 lg:h-full min-h-[320px] overflow-hidden bg-slate-900 border-l border-white/10">
-                  {featuredBlog.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={featuredBlog.image}
-                      alt={featuredBlog.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-slate-800 flex items-center justify-center text-slate-400 font-bold uppercase">
-                      MCT Featured Post
-                    </div>
-                  )}
+                {/* Right: Featured Illustration Graphic */}
+                <div className="lg:col-span-5 xl:col-span-5 relative w-full min-h-[300px] sm:min-h-[380px] lg:min-h-full bg-gradient-to-br from-slate-100 to-sky-50 overflow-hidden border-t lg:border-t-0 lg:border-l border-white/10 flex items-center justify-center p-4 sm:p-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/crm-illustration.jpg"
+                    alt={featuredBlog.title}
+                    className="w-full h-full max-h-[380px] object-contain object-center group-hover:scale-105 transition-transform duration-700"
+                  />
                 </div>
 
               </div>
@@ -231,15 +229,18 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
       {/* ============================================================== */}
       {/* 4. ARTICLES GRID: Porto Edge-to-Edge Hover Reveal Cards        */}
       {/* ============================================================== */}
-      <section className="py-20 sm:py-24 bg-[#f8fafc] border-b border-slate-200">
+      <section className="py-16 sm:py-20 bg-[#f8fafc] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
-                ALL PUBLICATIONS
-              </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0b1b3d] tracking-tight uppercase leading-tight font-['Montserrat',sans-serif] mt-1">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="w-6 h-1 bg-[#3482b9] inline-block" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500 font-['Montserrat',sans-serif]">
+                  ALL PUBLICATIONS
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0b1b3d] tracking-tight uppercase leading-tight font-['Montserrat',sans-serif]">
                 Latest Articles &amp; Insights
               </h2>
             </div>
@@ -261,7 +262,7 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
                   setSearchQuery("");
                   setSelectedCategory("All");
                 }}
-                className="px-6 py-2.5 rounded-none bg-[#0042a5] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#003380] transition-colors font-['Montserrat',sans-serif]"
+                className="px-6 py-2.5 rounded-none bg-[#3482b9] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1f6595] transition-colors font-['Montserrat',sans-serif]"
               >
                 Reset All Filters
               </button>
@@ -271,20 +272,20 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
               {(searchQuery ? filteredBlogs : gridBlogs).map((post) => (
                 <article
                   key={post.slug}
-                  className="bg-white rounded-none overflow-hidden border border-slate-200 shadow-sm hover:shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#0042a5] transition-all duration-300 flex flex-col justify-between group h-full"
+                  className="bg-white rounded-none overflow-hidden border border-slate-200 shadow-sm hover:shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#3482b9] transition-all duration-300 flex flex-col justify-between group h-full"
                 >
                   <div>
                     {/* Featured Thumbnail */}
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="relative block w-full h-56 sm:h-60 overflow-hidden bg-slate-900 border-b border-slate-200"
+                      className="relative block w-full aspect-[16/10] overflow-hidden bg-slate-900 border-b border-slate-200"
                     >
                       {post.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={post.image}
                           alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-400 font-bold uppercase text-xs">
@@ -294,8 +295,8 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
 
                       {/* Top Category Badge */}
                       {post.category && (
-                        <div className="absolute top-4 left-4">
-                          <span className="px-3 py-1 rounded-none bg-[#0b1b3d] border border-white/20 text-[10px] font-bold uppercase tracking-widest text-[#f1c40f] shadow-md font-['Montserrat',sans-serif]">
+                        <div className="absolute top-3 left-3">
+                          <span className="px-3 py-1 rounded-none bg-[#0b1b3d]/90 backdrop-blur-md border border-white/20 text-[10px] font-bold uppercase tracking-widest text-white shadow-md font-['Montserrat',sans-serif]">
                             {post.category}
                           </span>
                         </div>
@@ -303,10 +304,10 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
                     </Link>
 
                     {/* Content Body */}
-                    <div className="p-7 space-y-4">
+                    <div className="p-6 sm:p-7 space-y-3">
                       {/* Date & Author */}
-                      <div className="flex items-center gap-2 text-xs text-slate-400 font-bold uppercase tracking-wider font-['Montserrat',sans-serif]">
-                        <span className="text-[#0042a5]">
+                      <div className="flex items-center gap-2 text-[11px] text-slate-400 font-bold uppercase tracking-wider font-['Montserrat',sans-serif]">
+                        <span className="text-[#3482b9]">
                           {post.date}
                         </span>
                         <span>•</span>
@@ -314,7 +315,7 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-lg font-bold text-[#0b1b3d] group-hover:text-[#0042a5] transition-colors leading-snug line-clamp-2 uppercase tracking-tight font-['Montserrat',sans-serif]">
+                      <h3 className="text-base sm:text-lg font-bold text-[#0b1b3d] group-hover:text-[#3482b9] transition-colors leading-snug line-clamp-2 uppercase tracking-tight font-['Montserrat',sans-serif]">
                         <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                       </h3>
 
@@ -342,10 +343,10 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
                   </div>
 
                   {/* Card Bottom CTA */}
-                  <div className="px-7 pb-7 pt-2 font-['Montserrat',sans-serif]">
+                  <div className="px-6 sm:px-7 pb-6 pt-2 font-['Montserrat',sans-serif] border-t border-slate-100">
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="text-xs font-bold text-[#0042a5] group-hover:text-[#003380] uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                      className="text-xs font-bold text-[#3482b9] group-hover:text-[#1f6595] uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
                     >
                       <span>Read More</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -363,8 +364,8 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
       {/* 5. NEWSLETTER / BOTTOM CTA                                     */}
       {/* ============================================================== */}
       <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto p-8 sm:p-12 rounded-none bg-[#0b1b3d] text-white text-center space-y-6 shadow-xl border-2 border-[#0042a5]">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#f1c40f] font-['Montserrat',sans-serif]">
+        <div className="max-w-4xl mx-auto p-8 sm:p-12 rounded-none bg-[#0b1b3d] text-white text-center space-y-6 shadow-xl border-2 border-[#3482b9]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#f0624a] font-['Montserrat',sans-serif]">
             Stay Informed
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-tight font-['Montserrat',sans-serif]">
@@ -376,7 +377,7 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4 font-['Montserrat',sans-serif]">
             <Link
               href="/contact"
-              className="bg-[#0042a5] hover:bg-[#003380] text-white px-8 py-3.5 rounded-none font-bold text-xs uppercase tracking-widest transition-all shadow-md inline-flex items-center gap-2"
+              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-none font-bold text-xs uppercase tracking-widest transition-all shadow-md inline-flex items-center gap-2"
             >
               <span>Subscribe to Insights</span>
               <ArrowRight className="w-4 h-4" />

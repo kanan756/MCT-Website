@@ -126,18 +126,18 @@ export default function AboutPage() {
       email: "sunnym@miraclecloud-technology.com",
     },
     {
-      name: "Kaushal Lalani",
-      role: "Resource Manager",
-      image: "/kaushal-scaled-thegem-person.jpg",
-      bio: "Specializes in talent orchestration, agile pod allocations, and sprint workload balancing to guarantee on-time project execution.",
-      email: "klalani@miraclecloud-technology.com",
-    },
-    {
       name: "Nilesh Kalma",
       role: "Chief Financial Officer",
       image: "/nilesh-scaled-thegem-person.jpg",
       bio: "Heads corporate financial governance, capital planning, and commercial risk management to ensure long-term stability and sustainable growth.",
       email: "nkalma@miraclecloud-technology.com",
+    },
+    {
+      name: "Kaushal Lalani",
+      role: "Resource Manager",
+      image: "/kaushal-scaled-thegem-person.jpg",
+      bio: "Specializes in talent orchestration, agile pod allocations, and sprint workload balancing to guarantee on-time project execution.",
+      email: "klalani@miraclecloud-technology.com",
     },
   ];
 
@@ -668,45 +668,46 @@ export default function AboutPage() {
 
               {/* Right Column: Leadership Preview Showcase */}
               <div className="lg:col-span-5 flex flex-col items-center justify-center w-full">
-                <div className="w-full max-w-md p-6 sm:p-8 rounded-none bg-white/5 border border-white/10 backdrop-blur-md space-y-6">
+                <div className="w-full max-w-lg p-6 sm:p-8 rounded-none bg-[#102a5c]/80 border border-white/10 backdrop-blur-md flex flex-col items-center text-center space-y-5 shadow-2xl">
                   
-                  {/* Portraits Bar with square sharp styling */}
-                  <div className="flex items-center justify-center gap-3 flex-wrap">
+                  {/* Overlapping Circle Portraits matching exact design */}
+                  <div className="flex items-center justify-center -space-x-3 sm:-space-x-4 py-2">
                     {leaders.slice(0, 5).map((l, idx) => (
                       <div
                         key={idx}
-                        className="relative w-14 h-14 rounded-none overflow-hidden border-2 border-white/60 shadow-lg bg-slate-100 hover:scale-110 transition-transform duration-300 shrink-0"
+                        className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-white shadow-xl bg-white transition-transform duration-300 hover:scale-110 hover:z-20 shrink-0"
+                        style={{ zIndex: idx + 1 }}
                         title={`${l.name} - ${l.role}`}
                       >
                         <Image
                           src={l.image}
                           alt={l.name}
                           fill
-                          sizes="56px"
+                          sizes="(max-width: 640px) 64px, 80px"
                           className="object-cover object-top"
                         />
                       </div>
                     ))}
                   </div>
 
-                  {/* Summary Metric */}
-                  <div className="text-center space-y-1.5 px-2">
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#f1c40f] font-['Montserrat',sans-serif]">
-                      5 Executive Directors &amp; Heads
+                  {/* Eyebrow & Names matching exact typography & styling */}
+                  <div className="space-y-2 px-2 max-w-md">
+                    <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#38bdf8] font-['Montserrat',sans-serif]">
+                      5 EXECUTIVE DIRECTORS &amp; HEADS
                     </p>
-                    <p className="text-xs text-slate-300 leading-normal">
+                    <p className="text-sm sm:text-base text-slate-200 font-medium leading-relaxed font-['Source_Sans_3',sans-serif]">
                       Ravi Brahmbhatt • Nihal Bhatasna • Sunny Macwan • Nilesh Kalma • Kaushal Lalani
                     </p>
                   </div>
 
-                  {/* Link */}
-                  <div className="pt-2 text-center border-t border-white/10">
+                  {/* Read detailed executive bios link */}
+                  <div className="pt-2">
                     <Link
                       href="/about/leadership"
-                      className="text-xs font-bold text-sky-300 hover:text-white inline-flex items-center justify-center gap-1.5 group transition-colors uppercase tracking-wider font-['Montserrat',sans-serif]"
+                      className="text-xs sm:text-sm font-bold text-[#00b4d8] hover:text-[#38bdf8] inline-flex items-center justify-center gap-1.5 group transition-colors font-['Montserrat',sans-serif]"
                     >
                       <span>Read detailed executive bios &amp; roles</span>
-                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[#00b4d8] group-hover:translate-x-1 transition-transform shrink-0" />
                     </Link>
                   </div>
 

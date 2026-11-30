@@ -76,22 +76,22 @@ export default function SocialShare({ title, url, summary }: SocialShareProps) {
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm my-6">
+    <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 rounded-none bg-white border border-slate-200 shadow-sm my-6">
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-lg bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-none bg-[#3482b9]/10 text-[#3482b9] flex items-center justify-center">
           <Share2 className="w-4 h-4" />
         </div>
         <div>
-          <span className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wider block">
+          <span className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wider block font-['Montserrat',sans-serif]">
             Share this article
           </span>
-          <span className="text-[11px] text-slate-500 hidden sm:inline">
+          <span className="text-[11px] text-slate-500 hidden sm:inline font-['Source_Sans_3',sans-serif]">
             Spread the knowledge with your professional network
           </span>
         </div>
       </div>
 
-      <div className="flex items-center flex-wrap gap-2">
+      <div className="flex items-center flex-wrap gap-2 font-['Montserrat',sans-serif]">
         {shareLinks.map((link) => (
           <a
             key={link.name}
@@ -99,7 +99,7 @@ export default function SocialShare({ title, url, summary }: SocialShareProps) {
             target="_blank"
             rel="noopener noreferrer"
             title={`Share on ${link.name}`}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 transition-all duration-200 hover:shadow-sm ${link.bgColor}`}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 transition-all duration-200 hover:shadow-sm ${link.bgColor}`}
           >
             <span className={link.textColor}>{link.icon}</span>
             <span className="hidden md:inline">{link.name}</span>
@@ -110,7 +110,7 @@ export default function SocialShare({ title, url, summary }: SocialShareProps) {
           type="button"
           onClick={handleCopy}
           title="Copy Link to Clipboard"
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-[#3482b9] hover:text-white hover:border-[#3482b9] text-slate-700 transition-all duration-200 hover:shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-[#3482b9] hover:text-white hover:border-[#3482b9] text-slate-700 transition-all duration-200 hover:shadow-sm cursor-pointer"
         >
           {copied ? (
             <>
