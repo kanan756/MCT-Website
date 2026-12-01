@@ -34,7 +34,6 @@ import {
   Mail,
   Phone,
   Save,
-  Layers,
   FileCheck,
   Download,
 } from "lucide-react";
@@ -137,7 +136,7 @@ interface CareerOpening {
   published?: boolean;
 }
 
-type Tab = "dashboard" | "blogs" | "projects" | "services" | "careers" | "applications" | "enquiries";
+type Tab = "dashboard" | "blogs" | "projects" | "careers" | "applications" | "enquiries";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
@@ -151,7 +150,6 @@ const NAV_ITEMS = [
   { id: "projects" as Tab, label: "Projects", icon: Briefcase },
   { id: "careers" as Tab, label: "Career Openings", icon: User },
   { id: "applications" as Tab, label: "Job Applications", icon: FileCheck },
-  { id: "services" as Tab, label: "Services", icon: Layers },
   { id: "enquiries" as Tab, label: "Enquiries", icon: MessageSquare },
 ];
 
@@ -2242,33 +2240,6 @@ export default function AdminPage() {
                 </div>
               )}
 
-              {/* ── Services ── */}
-              {activeTab === "services" && (
-                <div style={{ background: "#fff", borderRadius: "0px", border: "1px solid #f0f0f0", padding: "24px", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px 20px", background: "#fffbeb", borderRadius: "0px", border: "1px solid #fde68a", marginBottom: "20px" }}>
-                    <AlertCircle size={18} color="#d97706" />
-                    <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "13px", color: "#92400e" }}>
-                      <strong>Services</strong> have a complex nested structure. Best managed directly in{" "}
-                      <a href="https://sheets.google.com" target="_blank" rel="noopener noreferrer" style={{ color: "#d97706" }}>Google Sheets</a>{" "}
-                      or by editing <code style={{ background: "#fef3c7", padding: "2px 6px", borderRadius: "0px" }}>/src/data/services.ts</code> directly.
-                      Use the <strong>Seed button</strong> on Dashboard to push current static data to Sheets.
-                    </div>
-                  </div>
-                  <div className="admin-services-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "14px" }}>
-                    {blogs.length === 0 && projects.length === 0 ? (
-                      <div style={{ gridColumn: "1/-1", textAlign: "center", color: "#9ca3af", padding: "40px", fontSize: "14px" }}>Load data first</div>
-                    ) : (
-                      ["Microsoft Dynamics 365", "ERP Solutions", "Custom Development", "Business Intelligence", "Mobile & Web", "Cloud Services"].map((s) => (
-                        <div key={s} style={{ padding: "18px", borderRadius: "0px", border: "1px solid #f0f0f0", background: "#fafafa" }}>
-                          <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", color: "#111827", marginBottom: "6px" }}>{s}</div>
-                          <div style={{ fontSize: "12px", color: "#9ca3af" }}>Manage in services.ts</div>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-              )}
-
               {/* ── Enquiries (Modern Expandable Inquiry & Reply Cards) ── */}
               {activeTab === "enquiries" && (
                 <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -2762,9 +2733,6 @@ export default function AdminPage() {
           .admin-two-col-grid {
             grid-template-columns: 1fr !important;
           }
-          .admin-services-grid {
-            grid-template-columns: repeat(2, 1fr) !important;
-          }
         }
 
         @media (max-width: 768px) {
@@ -2791,9 +2759,6 @@ export default function AdminPage() {
           .admin-stats-grid {
             grid-template-columns: 1fr !important;
             gap: 12px !important;
-          }
-          .admin-services-grid {
-            grid-template-columns: 1fr !important;
           }
           .admin-login-card {
             max-width: 100% !important;
