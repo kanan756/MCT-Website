@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -20,9 +20,31 @@ import {
   Calendar
 } from "lucide-react";
 
+declare global {
+  interface Window {
+    grecaptcha?: {
+      ready?: (cb: () => void) => void;
+      render: (
+        container: HTMLElement,
+        parameters: {
+          sitekey: string;
+          callback: (token: string) => void;
+          "expired-callback": () => void;
+          "error-callback": () => void;
+          theme?: "light" | "dark";
+          size?: "normal" | "compact";
+        }
+      ) => number;
+      reset: (widgetId?: number) => void;
+    };
+    onRecaptchaLoadCallback?: () => void;
+  }
+}
+
 function ContactFormInner() {
   const searchParams = useSearchParams();
   const isPocInquiry = searchParams.get("type") === "poc";
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -39,6 +61,10 @@ function ContactFormInner() {
     honeypot: "",
   });
 
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const recaptchaContainerRef = useRef<HTMLDivElement | null>(null);
+  const recaptchaWidgetIdRef = useRef<number | null>(null);
+
   useEffect(() => {
     if (isPocInquiry) {
       setFormData((prev) => ({
@@ -53,6 +79,64 @@ function ContactFormInner() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [validationError, setValidationError] = useState("");
+
+  useEffect(() => {
+    if (!recaptchaSiteKey || submitted) {
+      recaptchaWidgetIdRef.current = null;
+      return;
+    }
+
+    let cancelled = false;
+
+    const renderWidget = () => {
+      if (
+        cancelled ||
+        !recaptchaContainerRef.current ||
+        !window.grecaptcha?.render ||
+        recaptchaWidgetIdRef.current !== null
+      ) {
+        return;
+      }
+      recaptchaContainerRef.current.innerHTML = "";
+      recaptchaWidgetIdRef.current = window.grecaptcha.render(recaptchaContainerRef.current, {
+        sitekey: recaptchaSiteKey,
+        callback: (token: string) => {
+          setRecaptchaToken(token);
+          setValidationError("");
+        },
+        "expired-callback": () => {
+          setRecaptchaToken("");
+        },
+        "error-callback": () => {
+          setRecaptchaToken("");
+          setValidationError("reCAPTCHA encountered an error. Please try again.");
+        },
+      });
+    };
+
+    if (window.grecaptcha?.render) {
+      renderWidget();
+    } else if (window.grecaptcha?.ready) {
+      window.grecaptcha.ready(renderWidget);
+    } else {
+      window.onRecaptchaLoadCallback = renderWidget;
+      const existingScript = document.querySelector<HTMLScriptElement>(
+        'script[src*="google.com/recaptcha/api.js"]'
+      );
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.src = "https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit";
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+    }
+
+    return () => {
+      cancelled = true;
+      recaptchaWidgetIdRef.current = null;
+    };
+  }, [recaptchaSiteKey, submitted]);
 
   const branches = [
     {
@@ -216,10 +300,17 @@ function ContactFormInner() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
-    if (!formData.isRobotChecked) {
+
+    if (recaptchaSiteKey) {
+      if (!recaptchaToken) {
+        setValidationError("Please complete the reCAPTCHA verification.");
+        return;
+      }
+    } else if (!formData.isRobotChecked) {
       setValidationError("Please verify that you are not a robot.");
       return;
     }
+
     setValidationError("");
     setIsSubmitting(true);
 
@@ -236,6 +327,7 @@ function ContactFormInner() {
           service: formData.service || (formData.inquiryType === "poc" ? "5-Day Miniature POC" : "General Inquiry"),
           message: formData.message,
           honeypot: formData.honeypot,
+          recaptchaToken,
         }),
       });
 
@@ -245,6 +337,10 @@ function ContactFormInner() {
       }
 
       setSubmitted(true);
+      setRecaptchaToken("");
+      if (recaptchaWidgetIdRef.current !== null) {
+        window.grecaptcha?.reset(recaptchaWidgetIdRef.current);
+      }
       setFormData({
         name: "",
         email: "",
@@ -260,6 +356,10 @@ function ContactFormInner() {
       setTimeout(() => setSubmitted(false), 5000);
     } catch (err: any) {
       setValidationError(err.message || "Failed to send message. Please try again.");
+      setRecaptchaToken("");
+      if (recaptchaWidgetIdRef.current !== null) {
+        window.grecaptcha?.reset(recaptchaWidgetIdRef.current);
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -693,43 +793,52 @@ function ContactFormInner() {
                       </div>
                     )}
 
-                    {/* reCAPTCHA v2 Widget */}
-                    <div className="w-full max-w-[304px] bg-[#f9f9f9] border border-[#d3d3d3] rounded-[3px] shadow-sm p-3 flex items-center justify-between select-none">
-                      <label className="flex items-center gap-3.5 cursor-pointer flex-grow">
-                        <div className="relative flex items-center justify-center">
-                          <input
-                            type="checkbox"
-                            checked={formData.isRobotChecked}
-                            onChange={(e) => {
-                              setFormData({ ...formData, isRobotChecked: e.target.checked });
-                              if (e.target.checked) setValidationError("");
-                            }}
-                            className="w-6 h-6 rounded-[2px] border-2 border-[#c1c1c1] bg-white checked:bg-[#0042a5] checked:border-[#0042a5] focus:ring-0 cursor-pointer transition-all"
-                          />
-                        </div>
-                        <span className="text-[13px] font-normal text-[#222222] font-sans">
-                          I&apos;m not a robot
-                        </span>
-                      </label>
-
-                      <div className="flex flex-col items-center justify-center pl-3">
-                        <div className="w-7 h-7 relative">
-                          <svg viewBox="0 0 48 48" className="w-full h-full">
-                            <path
-                              d="M24 4 C 14.5 4, 6.5 10.8, 4.6 20 L 9.8 20 C 11.5 13.6, 17.2 9, 24 9 C 29.3 9, 33.9 11.9, 36.4 16.2 L 31 21 L 44 21 L 44 8 L 39.5 12.5 C 36 7.3, 30.4 4, 24 4 Z"
-                              fill="#4285F4"
-                            />
-                            <path
-                              d="M24 44 C 33.5 44, 41.5 37.2, 43.4 28 L 38.2 28 C 36.5 34.4, 30.8 39, 24 39 C 18.7 39, 14.1 36.1, 11.6 31.8 L 17 27 L 4 27 L 4 40 L 8.5 35.5 C 12 40.7, 17.6 44, 24 44 Z"
-                              fill="#9E9E9E"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-[9px] text-[#555555] font-normal mt-0.5 tracking-tight font-sans">
-                          reCAPTCHA
-                        </span>
+                    {/* Google reCAPTCHA v2 Widget */}
+                    {recaptchaSiteKey ? (
+                      <div className="min-h-[78px] w-full overflow-hidden">
+                        <div
+                          ref={recaptchaContainerRef}
+                          className="origin-top-left scale-[0.88] min-[390px]:scale-100"
+                        />
                       </div>
-                    </div>
+                    ) : (
+                      <div className="w-full max-w-[304px] bg-[#f9f9f9] border border-[#d3d3d3] rounded-none shadow-sm p-3 flex items-center justify-between select-none">
+                        <label className="flex items-center gap-3.5 cursor-pointer flex-grow">
+                          <div className="relative flex items-center justify-center">
+                            <input
+                              type="checkbox"
+                              checked={formData.isRobotChecked}
+                              onChange={(e) => {
+                                setFormData({ ...formData, isRobotChecked: e.target.checked });
+                                if (e.target.checked) setValidationError("");
+                              }}
+                              className="w-6 h-6 rounded-none border-2 border-[#c1c1c1] bg-white checked:bg-[#0042a5] checked:border-[#0042a5] focus:ring-0 cursor-pointer transition-all"
+                            />
+                          </div>
+                          <span className="text-[13px] font-normal text-[#222222] font-sans">
+                            I&apos;m not a robot
+                          </span>
+                        </label>
+
+                        <div className="flex flex-col items-center justify-center pl-3">
+                          <div className="w-7 h-7 relative">
+                            <svg viewBox="0 0 48 48" className="w-full h-full">
+                              <path
+                                d="M24 4 C 14.5 4, 6.5 10.8, 4.6 20 L 9.8 20 C 11.5 13.6, 17.2 9, 24 9 C 29.3 9, 33.9 11.9, 36.4 16.2 L 31 21 L 44 21 L 44 8 L 39.5 12.5 C 36 7.3, 30.4 4, 24 4 Z"
+                                fill="#4285F4"
+                              />
+                              <path
+                                d="M24 44 C 33.5 44, 41.5 37.2, 43.4 28 L 38.2 28 C 36.5 34.4, 30.8 39, 24 39 C 18.7 39, 14.1 36.1, 11.6 31.8 L 17 27 L 4 27 L 4 40 L 8.5 35.5 C 12 40.7, 17.6 44, 24 44 Z"
+                                fill="#9E9E9E"
+                              />
+                            </svg>
+                          </div>
+                          <span className="text-[9px] text-[#555555] font-normal mt-0.5 tracking-tight font-sans">
+                            reCAPTCHA
+                          </span>
+                        </div>
+                      </div>
+                    )}
 
                     {/* Submit Button */}
                     <button

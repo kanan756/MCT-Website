@@ -147,10 +147,55 @@ async function sendEnquiryEmails(enquiry: {
   }
 }
 
+async function verifyRecaptchaToken(token: unknown): Promise<{ valid: boolean; error?: string }> {
+  const secret = process.env.RECAPTCHA_SECRET_KEY;
+  if (!secret) {
+    console.log("[Notice] RECAPTCHA_SECRET_KEY not configured; skipping server-side reCAPTCHA check.");
+    return { valid: true };
+  }
+
+  if (!token || typeof token !== "string" || token.trim().length === 0) {
+    return { valid: false, error: "Please complete the reCAPTCHA verification." };
+  }
+
+  try {
+    const params = new URLSearchParams({
+      secret,
+      response: token.trim(),
+    });
+
+    const verifyRes = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params.toString(),
+      cache: "no-store",
+    });
+
+    if (!verifyRes.ok) {
+      return { valid: false, error: "Could not verify reCAPTCHA. Please try again." };
+    }
+
+    const verifyData = (await verifyRes.json()) as {
+      success?: boolean;
+      "error-codes"?: string[];
+    };
+
+    if (!verifyData.success) {
+      console.warn("reCAPTCHA verification failed:", verifyData["error-codes"] || []);
+      return { valid: false, error: "reCAPTCHA verification failed. Please try again." };
+    }
+
+    return { valid: true };
+  } catch (err) {
+    console.error("Error verifying reCAPTCHA token:", err);
+    return { valid: false, error: "Could not verify reCAPTCHA. Please try again." };
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, phone, company, country, service, message, honeypot } = body;
+    const { name, email, phone, company, country, service, message, honeypot, recaptchaToken } = body;
 
     // 1. Anti-spam bot honeypot detection
     if (honeypot) {
@@ -158,7 +203,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, message: "Message sent" });
     }
 
-    // 2. Server-side validation
+    // 2. Google reCAPTCHA v2 server-side verification
+    const recaptchaCheck = await verifyRecaptchaToken(recaptchaToken);
+    if (!recaptchaCheck.valid) {
+      return NextResponse.json(
+        { error: recaptchaCheck.error || "reCAPTCHA verification failed." },
+        { status: 400 }
+      );
+    }
+
+    // 3. Server-side validation
     if (!name || typeof name !== "string" || name.trim().length === 0) {
       return NextResponse.json({ error: "Full Name is required" }, { status: 400 });
     }
