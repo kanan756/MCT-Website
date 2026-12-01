@@ -1647,20 +1647,21 @@ export default function AdminPage() {
           </div>
 
           {sidebarOpen && (
-            <div style={{ marginTop: "14px", padding: "8px 14px", background: MCT_NAVY, borderRadius: "0px", borderLeft: `4px solid ${MCT_RED}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span style={{ color: "#ffffff", fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "11px", letterSpacing: "1px" }}>MCT ADMIN</span>
-              <span style={{ color: "#93c5fd", fontSize: "10px", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600 }}>Portal</span>
+            <div style={{ marginTop: "14px", padding: "8px 14px", background: "#f0f9ff", borderRadius: "0px", border: "1px solid #e0f2fe", borderLeft: `4px solid ${MCT_BLUE}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ color: MCT_BLUE, fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "11px", letterSpacing: "1px" }}>MCT ADMIN</span>
+              <span style={{ color: "#64748b", fontSize: "10px", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600 }}>Portal</span>
             </div>
           )}
         </div>
 
-        {/* Navigation - Square corporate website cards */}
-        <nav style={{ flex: 1, padding: "16px 12px", display: "flex", flexDirection: "column", gap: "6px", overflowY: "auto" }}>
+        {/* Navigation - Exact website mobile navbar square style */}
+        <nav style={{ flex: 1, padding: "16px 12px", display: "flex", flexDirection: "column", gap: "4px", overflowY: "auto" }}>
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
+                className={`admin-nav-item${isActive ? " active" : ""}`}
                 onClick={() => {
                   setActiveTab(item.id);
                   if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -1674,27 +1675,36 @@ export default function AdminPage() {
                   gap: "12px",
                   padding: sidebarOpen ? "12px 14px" : "12px",
                   borderRadius: "0px",
-                  borderTop: isActive ? `1px solid ${MCT_NAVY}` : "1px solid #e2e8f0",
-                  borderRight: isActive ? `1px solid ${MCT_NAVY}` : "1px solid #e2e8f0",
-                  borderBottom: isActive ? `1px solid ${MCT_NAVY}` : "1px solid #e2e8f0",
-                  borderLeft: isActive ? `4px solid ${MCT_BLUE}` : "1px solid #e2e8f0",
+                  borderTop: "1px solid transparent",
+                  borderRight: "1px solid transparent",
+                  borderBottom: isActive ? "1px solid transparent" : "1px solid #f1f5f9",
+                  borderLeft: isActive ? `4px solid ${MCT_BLUE}` : "4px solid transparent",
                   cursor: "pointer",
-                  background: isActive ? MCT_NAVY : "#f8fafc",
-                  color: isActive ? "#ffffff" : "#1e293b",
                   transition: "all 0.15s",
                   textAlign: "left",
                   width: "100%",
                   justifyContent: sidebarOpen ? "flex-start" : "center",
                   position: "relative",
-                  boxShadow: isActive ? "0 2px 8px rgba(11,27,61,0.18)" : "none",
                 }}
               >
-                <item.icon size={18} color={isActive ? MCT_BLUE : "#64748b"} style={{ flexShrink: 0 }} />
+                <item.icon size={18} className="admin-nav-icon" style={{ flexShrink: 0 }} />
                 {sidebarOpen && (
                   <>
-                    <span style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", letterSpacing: "0.5px", textTransform: "uppercase", flex: 1 }}>
+                    <span style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", letterSpacing: "0.7px", textTransform: "uppercase", flex: 1 }}>
                       {item.label}
                     </span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: "8px",
+                          height: "8px",
+                          borderRadius: "0px",
+                          background: MCT_BLUE,
+                          flexShrink: 0,
+                        }}
+                      />
+                    )}
                   </>
                 )}
               </button>
@@ -2676,6 +2686,29 @@ export default function AdminPage() {
           transform: translateY(-3px) !important;
           box-shadow: 0 12px 24px -8px rgba(52, 130, 185, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.04) !important;
           border-color: rgba(52, 130, 185, 0.35) !important;
+        }
+
+        /* Sidebar Navbar Item States (matching website mobile nav) */
+        .admin-nav-item {
+          background-color: #ffffff;
+          color: #374151;
+        }
+        .admin-nav-item .admin-nav-icon {
+          color: #64748b;
+        }
+        .admin-nav-item:hover:not(.active) {
+          background-color: #f9fafb;
+          color: #3482b9;
+        }
+        .admin-nav-item:hover:not(.active) .admin-nav-icon {
+          color: #3482b9;
+        }
+        .admin-nav-item.active {
+          background-color: #f0f9ff;
+          color: #3482b9;
+        }
+        .admin-nav-item.active .admin-nav-icon {
+          color: #3482b9;
         }
 
         /* Table Row Interactive Elevation */
