@@ -2506,12 +2506,31 @@ export default function AdminPage() {
               </div>
 
               {/* Resume Info */}
-              <div style={{ background: "#f8fafc", padding: "14px 18px", borderRadius: "10px", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div style={{ background: "#f8fafc", padding: "14px 18px", borderRadius: "10px", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px" }}>
                 <div>
                   <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", fontFamily: "'Montserrat',sans-serif", marginBottom: "2px" }}>Uploaded Resume</div>
-                  <div style={{ fontSize: "13px", fontWeight: 700, color: "#0f172a", fontFamily: "'Source Sans 3',sans-serif" }}>
-                    📄 {applicationModal.resumeFileName || "Candidate CV attached"}
-                  </div>
+                  {(() => {
+                    const raw = applicationModal.resumeFileName || "Candidate CV attached";
+                    const urlMatch = raw.match(/https?:\/\/[^\s|]+/);
+                    const fileLabel = raw.split("|")[0].trim();
+                    return (
+                      <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                        <div style={{ fontSize: "13px", fontWeight: 700, color: "#0f172a", fontFamily: "'Source Sans 3',sans-serif" }}>
+                          📄 {fileLabel}
+                        </div>
+                        {urlMatch && (
+                          <a
+                            href={urlMatch[0]}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ fontSize: "11px", fontWeight: 700, color: "#ffffff", background: "#3482b9", padding: "4px 10px", textDecoration: "none", fontFamily: "'Montserrat',sans-serif" }}
+                          >
+                            View / Download CV ↗
+                          </a>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
                 <div style={{ fontSize: "11px", color: "#64748b", fontFamily: "'Source Sans 3',sans-serif" }}>
                   Applied: {formatDate(applicationModal.submittedAt)}

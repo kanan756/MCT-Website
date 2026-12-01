@@ -4,8 +4,12 @@ import {
   isGoogleConfigured,
   getSheetsClient,
   SPREADSHEET_ID,
+  uploadFileToDrive,
 } from "@/lib/googleSheets";
 import { renderExecutiveEmailTemplate } from "@/lib/emailTemplates";
+
+const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"];
+const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5MB
 
 async function sendCareersEmails(application: {
   id: string;
@@ -21,6 +25,8 @@ async function sendCareersEmails(application: {
   expectedCtc?: string;
   portfolioUrl?: string;
   resumeFileName?: string;
+  resumeUrl?: string;
+  resumeAttachment?: { filename: string; content: Buffer; contentType: string };
   coverNote?: string;
 }) {
   const host = process.env.SMTP_HOST;
@@ -51,6 +57,7 @@ async function sendCareersEmails(application: {
       to: hrEmail,
       replyTo: application.email,
       subject: `[New Job Application] ${application.applyingFor} - ${application.fullName}`,
+      attachments: application.resumeAttachment ? [application.resumeAttachment] : undefined,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 650px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff;">
           <div style="border-bottom: 2px solid #3482b9; padding-bottom: 12px; margin-bottom: 20px;">
@@ -71,7 +78,7 @@ async function sendCareersEmails(application: {
             ${application.currentCtc ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Current CTC:</strong></td><td style="color: #0f172a;">${application.currentCtc}</td></tr>` : ""}
             ${application.expectedCtc ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Expected CTC:</strong></td><td style="color: #0f172a;">${application.expectedCtc}</td></tr>` : ""}
             ${application.portfolioUrl ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Portfolio / LinkedIn:</strong></td><td style="color: #3482b9;"><a href="${application.portfolioUrl}" target="_blank">${application.portfolioUrl}</a></td></tr>` : ""}
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Resume Attached:</strong></td><td style="color: #0f172a;">${application.resumeFileName || "Not specified"}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Resume:</strong></td><td style="color: #0f172a;">${application.resumeFileName || "Not specified"}${application.resumeUrl ? ` &mdash; <a href="${application.resumeUrl}" target="_blank" style="color:#3482b9;font-weight:bold;">Open in Google Drive</a>` : ""}</td></tr>
           </table>
 
           ${application.coverNote ? `
@@ -187,7 +194,24 @@ async function ensureApplicationsSheet() {
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const contentType = request.headers.get("content-type") || "";
+    let fields: Record<string, any> = {};
+    let resumeFile: File | null = null;
+
+    if (contentType.includes("multipart/form-data")) {
+      const formData = await request.formData();
+      formData.forEach((value, key) => {
+        if (key === "resume" && value instanceof File && value.size > 0) {
+          resumeFile = value;
+        } else if (typeof value === "string") {
+          fields[key] = value;
+        }
+      });
+      fields.consent = fields.consent === "true" || fields.consent === true;
+    } else {
+      fields = await request.json();
+    }
+
     const {
       applyingFor,
       areaOfInterest,
@@ -204,7 +228,7 @@ export async function POST(request: Request) {
       coverNote,
       website, // honeypot
       consent,
-    } = body;
+    } = fields;
 
     // Honeypot spam protection
     if (website) {
@@ -225,6 +249,49 @@ export async function POST(request: Request) {
       );
     }
 
+    let finalResumeFileName = resumeFileName || "Not attached";
+    let resumeUrl = "";
+    let resumeAttachment: { filename: string; content: Buffer; contentType: string } | undefined;
+
+    if (resumeFile) {
+      const fileObj = resumeFile as File;
+      const lowerName = fileObj.name.toLowerCase();
+      const hasValidExt = ALLOWED_RESUME_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+      if (!hasValidExt) {
+        return NextResponse.json(
+          { error: "Invalid resume format. Please upload a PDF, DOC, or DOCX file." },
+          { status: 400 }
+        );
+      }
+      if (fileObj.size > MAX_RESUME_BYTES) {
+        return NextResponse.json(
+          { error: "Resume file exceeds the 5 MB size limit." },
+          { status: 400 }
+        );
+      }
+
+      const arrayBuffer = await fileObj.arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      const mimeType = fileObj.type || "application/octet-stream";
+
+      resumeAttachment = {
+        filename: fileObj.name,
+        content: buffer,
+        contentType: mimeType,
+      };
+      finalResumeFileName = fileObj.name;
+
+      if (isGoogleConfigured()) {
+        try {
+          const uploaded = await uploadFileToDrive(buffer, fileObj.name, mimeType);
+          resumeUrl = uploaded.viewUrl;
+          finalResumeFileName = `${fileObj.name} | ${resumeUrl}`;
+        } catch (driveErr) {
+          console.warn("Could not upload resume to Google Drive (still attaching via email):", driveErr);
+        }
+      }
+    }
+
     const application = {
       id: `APP-${Date.now()}`,
       applyingFor: applyingFor || "Product Manager",
@@ -238,7 +305,7 @@ export async function POST(request: Request) {
       currentCtc: currentCtc || "",
       expectedCtc: expectedCtc || "",
       portfolioUrl: portfolioUrl || "",
-      resumeFileName: resumeFileName || "Not attached",
+      resumeFileName: finalResumeFileName,
       coverNote: coverNote || "",
       submittedAt: new Date().toISOString(),
       status: "New",
@@ -281,13 +348,21 @@ export async function POST(request: Request) {
       }
     }
 
-    // Trigger dual automated email delivery: candidate confirmation + HR recruiter alert
-    await sendCareersEmails(application);
+    // Trigger dual automated email delivery: candidate confirmation + HR recruiter alert (with attached CV)
+    await sendCareersEmails({
+      ...application,
+      resumeFileName: resumeFile ? (resumeFile as File).name : application.resumeFileName,
+      resumeUrl,
+      resumeAttachment,
+    });
 
     return NextResponse.json({
       success: true,
       message: "Application submitted successfully! Our talent acquisition team will review your application and contact you soon.",
-      data: application,
+      data: {
+        ...application,
+        resumeUrl: resumeUrl || undefined,
+      },
     });
   } catch (err: any) {
     console.error("Application submission error:", err);

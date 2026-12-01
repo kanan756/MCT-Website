@@ -4,24 +4,87 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MapPin, Phone, Mail, Globe, Send, CheckCircle } from "lucide-react";
+import GoogleRecaptcha from "@/components/GoogleRecaptcha";
 
 export default function Footer() {
   const pathname = usePathname();
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", honeypot: "" });
+  const [showCaptcha, setShowCaptcha] = useState(false);
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [fallbackChecked, setFallbackChecked] = useState(false);
+  const [recaptchaResetTrigger, setRecaptchaResetTrigger] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   if (pathname?.startsWith("/admin")) {
     return null;
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email) return;
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: "", email: "", message: "" });
-    }, 4000);
+    setErrorMessage("");
+
+    if (!formData.name.trim() || !formData.email.trim()) {
+      setErrorMessage("Please enter your name and email address.");
+      return;
+    }
+
+    if (formData.message.trim().length < 5) {
+      setErrorMessage("Please enter a message of at least 5 characters.");
+      return;
+    }
+
+    if (!showCaptcha) {
+      setShowCaptcha(true);
+    }
+
+    if (recaptchaSiteKey) {
+      if (!recaptchaToken) {
+        setErrorMessage("Please complete the reCAPTCHA verification below.");
+        return;
+      }
+    } else if (!fallbackChecked) {
+      setErrorMessage("Please verify that you are not a robot.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          service: "Footer Quick Inquiry",
+          honeypot: formData.honeypot,
+          recaptchaToken,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to send message. Please try again.");
+      }
+
+      setSubmitted(true);
+      setFormData({ name: "", email: "", message: "", honeypot: "" });
+      setRecaptchaToken("");
+      setFallbackChecked(false);
+      setShowCaptcha(false);
+      setRecaptchaResetTrigger((c) => c + 1);
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (err: any) {
+      setErrorMessage(err.message || "Failed to send message. Please try again.");
+      setRecaptchaToken("");
+      setRecaptchaResetTrigger((c) => c + 1);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -90,10 +153,16 @@ export default function Footer() {
               <div className="p-6 rounded-none bg-[#3482b9]/15 border border-[#3482b9]/40 text-center">
                 <CheckCircle className="w-10 h-10 text-[#3482b9] mx-auto mb-2" />
                 <p className="text-white font-bold text-base mb-1 font-['Montserrat',sans-serif]">Thank you for reaching out!</p>
-                <p className="text-xs text-slate-300">We have received your message and will respond shortly.</p>
+                <p className="text-xs text-slate-300">We have received your message and dispatched a confirmation email.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 font-['Source_Sans_3',sans-serif]">
+              <form
+                onSubmit={handleSubmit}
+                onFocus={() => {
+                  if (!showCaptcha) setShowCaptcha(true);
+                }}
+                className="space-y-4 font-['Source_Sans_3',sans-serif]"
+              >
                 <div>
                   <input
                     type="text"
@@ -116,21 +185,61 @@ export default function Footer() {
                   />
                 </div>
 
+                <input
+                  type="text"
+                  name="footer_website_check"
+                  value={formData.honeypot}
+                  onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
                 <div>
                   <textarea
                     rows={4}
-                    placeholder="Your Message"
+                    required
+                    placeholder="Your Message* (at least 5 characters)"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 bg-[#131927] border border-slate-700 rounded-none text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#3482b9] transition-colors resize-y"
                   ></textarea>
                 </div>
 
+                {showCaptcha && (
+                  <GoogleRecaptcha
+                    theme="dark"
+                    resetTrigger={recaptchaResetTrigger}
+                    onVerify={(token) => {
+                      setRecaptchaToken(token);
+                      setErrorMessage("");
+                    }}
+                    onExpire={() => setRecaptchaToken("")}
+                    onError={() => {
+                      setRecaptchaToken("");
+                      setErrorMessage("reCAPTCHA failed to load. Please refresh and try again.");
+                    }}
+                    fallbackChecked={fallbackChecked}
+                    onFallbackChange={(checked) => {
+                      setFallbackChecked(checked);
+                      if (checked) setErrorMessage("");
+                    }}
+                  />
+                )}
+
+                {errorMessage && (
+                  <div className="p-3 rounded-none bg-[#f0624a]/15 border border-[#f0624a]/50 text-[#ff9f8e] text-xs font-medium">
+                    {errorMessage}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full bg-[#3482b9] hover:bg-[#1f6595] text-white py-3.5 rounded-none font-extrabold text-xs sm:text-sm uppercase tracking-widest transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2 font-['Montserrat',sans-serif] hover:-translate-y-0.5"
+                  disabled={isSubmitting}
+                  className="w-full bg-[#3482b9] hover:bg-[#1f6595] text-white py-3.5 rounded-none font-extrabold text-xs sm:text-sm uppercase tracking-widest transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2 font-['Montserrat',sans-serif] hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer"
                 >
-                  <span>SEND</span>
+                  <span>{isSubmitting ? "SENDING..." : "SEND"}</span>
                   <Send className="w-4 h-4" />
                 </button>
               </form>
@@ -156,7 +265,7 @@ export default function Footer() {
                     href={link.href}
                     className="flex items-center gap-2.5 text-slate-300 hover:text-[#5ba6db] transition-colors"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3482b9]" />
+                    <span className="w-1.5 h-1.5 rounded-none bg-[#3482b9]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -175,12 +284,12 @@ export default function Footer() {
             </Link>
           </p>
 
-          <div className="flex items-center gap-3 sm:gap-4 text-xs">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">Support</Link>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs">
+            <Link href="/support" className="hover:text-white transition-colors">Support</Link>
             <span className="text-slate-600">|</span>
             <Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link>
             <span className="text-slate-600">|</span>
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">Disclaimer</Link>
+            <Link href="/disclaimer" className="hover:text-white transition-colors">Disclaimer</Link>
             <span className="text-slate-600">|</span>
             <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
           </div>

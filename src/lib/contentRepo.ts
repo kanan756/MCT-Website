@@ -1,7 +1,18 @@
-import { isGoogleConfigured, getSheetRows } from "@/lib/googleSheets";
+import { isGoogleConfigured, getSheetRows, getSheetsClient, SPREADSHEET_ID } from "@/lib/googleSheets";
 import { INITIAL_BLOGS, BlogPost } from "@/data/blogs";
 import { PROJECTS, Project } from "@/data/projects";
 import { servicesData, ServiceCategory } from "@/data/services";
+
+export interface BlogComment {
+  id: string;
+  slug: string;
+  name: string;
+  email: string;
+  website?: string;
+  message: string;
+  submittedAt: string;
+  status: string;
+}
 
 /**
  * Fetch blogs: reads from Google Sheet when configured, only falls back to static if Google is not configured
@@ -87,4 +98,43 @@ export async function getLiveServices(): Promise<ServiceCategory[]> {
     console.warn("Could not fetch services from Google Sheet, falling back to static:", err);
   }
   return servicesData;
+}
+
+/**
+ * Fetch approved blog comments from Google Sheet when configured
+ */
+export async function getLiveComments(slug?: string): Promise<BlogComment[]> {
+  if (!isGoogleConfigured()) {
+    return [];
+  }
+  try {
+    const sheets = getSheetsClient();
+    const res = await sheets.spreadsheets.values.get({
+      spreadsheetId: SPREADSHEET_ID,
+      range: "Comments!A2:H",
+    });
+    const rows = res.data.values || [];
+    let comments: BlogComment[] = rows
+      .filter((r) => r && r.length > 0 && r[2] && r[5])
+      .map((r) => ({
+        id: String(r[0] || ""),
+        slug: String(r[1] || "general"),
+        name: String(r[2] || ""),
+        email: String(r[3] || ""),
+        website: String(r[4] || ""),
+        message: String(r[5] || ""),
+        submittedAt: String(r[6] || ""),
+        status: String(r[7] || "Approved"),
+      }))
+      .filter((c) => c.status.toLowerCase() !== "rejected" && c.status.toLowerCase() !== "spam");
+
+    if (slug) {
+      comments = comments.filter((c) => c.slug === slug);
+    }
+
+    return comments.reverse();
+  } catch (err) {
+    console.warn("Could not fetch comments from Google Sheet:", err);
+    return [];
+  }
 }

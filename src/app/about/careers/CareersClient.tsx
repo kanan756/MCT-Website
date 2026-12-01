@@ -133,14 +133,29 @@ export default function CareersPage() {
 
     setIsSubmitting(true);
     try {
+      const payload = new FormData();
+      payload.append("fullName", formData.fullName);
+      payload.append("email", formData.email);
+      payload.append("phone", formData.phone);
+      payload.append("currentLocation", formData.currentLocation);
+      payload.append("totalExperience", formData.totalExperience);
+      payload.append("noticePeriod", formData.noticePeriod);
+      payload.append("currentCtc", formData.currentCtc);
+      payload.append("expectedCtc", formData.expectedCtc);
+      payload.append("portfolioUrl", formData.portfolioUrl);
+      payload.append("resumeFileName", formData.resumeFileName);
+      payload.append("coverNote", formData.coverNote);
+      payload.append("website", formData.website);
+      payload.append("consent", String(formData.consent));
+      payload.append("applyingFor", applyJobModal?.title || "Career Position");
+      payload.append("areaOfInterest", applyJobModal?.department || "Consulting");
+      if (selectedFile) {
+        payload.append("resume", selectedFile);
+      }
+
       const res = await fetch("/api/careers/apply", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          applyingFor: applyJobModal?.title || "Career Position",
-          areaOfInterest: applyJobModal?.department || "Consulting",
-        }),
+        body: payload,
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Submission failed");

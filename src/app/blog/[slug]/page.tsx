@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getLiveBlogs, getLiveBlogBySlug } from "@/lib/contentRepo";
+import { getLiveBlogs, getLiveBlogBySlug, getLiveComments } from "@/lib/contentRepo";
 import {
   ChevronRight,
   MessageSquare,
@@ -22,6 +22,7 @@ import {
   ArrowUpRight
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import BlogArticleContent from "@/components/BlogArticleContent";
 import BlogCommentForm from "./BlogCommentForm";
 import SocialShare from "./SocialShare";
 
@@ -63,12 +64,18 @@ export default async function BlogPostDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getLiveBlogBySlug(slug);
-  const allBlogs = await getLiveBlogs();
+  const [post, allBlogs, postComments, allComments] = await Promise.all([
+    getLiveBlogBySlug(slug),
+    getLiveBlogs(),
+    getLiveComments(slug),
+    getLiveComments(),
+  ]);
 
   if (!post) {
     notFound();
   }
+
+  const recentComments = allComments.slice(0, 3);
 
   // Previous and Next Post navigation
   const currentIndex = allBlogs.findIndex((b) => b.slug === slug);
@@ -213,22 +220,19 @@ export default async function BlogPostDetailPage({
                   <span className="font-medium text-slate-600">{post.date}</span>
                 </div>
 
-                {/* Right icons: Comments, Like Heart, Navigation arrows */}
+                {/* Right icons: Comments & Navigation arrows */}
                 <div className="flex items-center gap-4 text-slate-500">
-                  <span className="flex items-center gap-1 hover:text-[#3482b9] cursor-pointer">
-                    <MessageSquare className="w-3.5 h-3.5" /> 0
-                  </span>
-                  <span className="flex items-center gap-1 hover:text-red-500 cursor-pointer">
-                    <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> 0
-                  </span>
+                  <a href="#comments" className="flex items-center gap-1 hover:text-[#3482b9] transition-colors">
+                    <MessageSquare className="w-3.5 h-3.5" /> {postComments.length}
+                  </a>
                   <span className="flex items-center gap-1.5 pl-2 border-l border-slate-200">
                     {prevPost && (
-                      <Link href={`/blog/${prevPost.slug}`} title="Previous post" className="hover:text-[#3482b9] p-1 rounded hover:bg-slate-100 transition-colors">
+                      <Link href={`/blog/${prevPost.slug}`} title="Previous post" className="hover:text-[#3482b9] p-1 rounded-none hover:bg-slate-100 transition-colors">
                         <ChevronLeft className="w-4 h-4" />
                       </Link>
                     )}
                     {nextPost && (
-                      <Link href={`/blog/${nextPost.slug}`} title="Next post" className="hover:text-[#3482b9] p-1 rounded hover:bg-slate-100 transition-colors">
+                      <Link href={`/blog/${nextPost.slug}`} title="Next post" className="hover:text-[#3482b9] p-1 rounded-none hover:bg-slate-100 transition-colors">
                         <ChevronRight className="w-4 h-4" />
                       </Link>
                     )}
@@ -236,204 +240,50 @@ export default async function BlogPostDetailPage({
                 </div>
               </div>
 
-              {/* 3. Main Title in Large Bold Typography matching screenshot */}
+              {/* 3. Main Title in Large Bold Typography */}
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 uppercase tracking-tight leading-[1.25]">
                 {post.title}
               </h2>
 
-              {/* 4. Article Body Content with exact box borders & styling */}
-              <div className="text-slate-700 text-[15px] sm:text-[16px] leading-[1.85] space-y-7 font-normal">
-                {/* Introduction paragraphs */}
-                <p>
-                  Rework is one of the biggest hidden productivity killers in organizations.
-                </p>
-                <p>
-                  Employees spend hours correcting rejected timesheets, rewriting unclear descriptions, or resubmitting duplicate work entries. It slows down approvals, delays payroll, and creates unnecessary frustration for both employees and managers.
-                </p>
-                <p>
-                  This is where AI makes a real difference.
-                </p>
-                <p>
-                  Instead of waiting for manual feedback after submission,{" "}
-                  <Link href="/blog" className="text-[#3482b9] hover:underline font-bold">
-                    AI
-                  </Link>{" "}
-                  can validate timesheet entries instantly, detect issues early, and guide employees before mistakes become rework. In our opinion, this is one of the most practical uses of AI in HRMS because it improves both employee experience and operational efficiency.
-                </p>
-                <p>
-                  If your teams struggle with repetitive corrections, AI-driven timesheet governance can solve it.
-                </p>
+              {/* Summary Lead Callout */}
+              {post.summary && (
+                <div className="p-5 sm:p-6 bg-[#f8fafc] border-l-4 border-[#3482b9] text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                  {post.summary}
+                </div>
+              )}
 
-                {/* ── Boxed Section 1: WHY REWORK HAPPENS IN TIMESHEETS (Teal / Cyan Border #00BCD4) ── */}
-                <ScrollReveal direction="up" duration={700}>
-                  <div className="border-l-4 sm:border-2 border-[#00BCD4] p-8 sm:p-10 my-8 rounded-none bg-white shadow-sm hover:shadow-md transition-shadow">
-                    <h3 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight mb-4">
-                      WHY REWORK HAPPENS IN TIMESHEETS
-                    </h3>
-                    <p className="mb-4 text-slate-600 font-normal">
-                      Most rework happens because employees don’t know there’s an issue until after submission.
-                    </p>
-                    <p className="font-bold text-slate-900 mb-2">Common reasons include:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-slate-700">
-                      <li>Weak or unclear descriptions</li>
-                      <li>Duplicate entries</li>
-                      <li>Incorrect hours logged</li>
-                      <li>Policy compliance issues</li>
-                    </ul>
-                    <p className="mt-6 text-slate-600">
-                      By the time managers reject these entries, employees have to revisit and fix them, wasting valuable time.
-                    </p>
-                  </div>
-                </ScrollReveal>
+              {/* 4. Dynamic Article Body Content */}
+              <BlogArticleContent content={post.content} summary={post.summary} />
 
-                {/* ── Section: HOW AI PREVENTS REWORK BEFORE IT STARTS ── */}
-                <ScrollReveal direction="up" duration={700}>
-                  <div className="pt-4 space-y-6">
-                    <h3 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                      HOW AI PREVENTS REWORK BEFORE IT STARTS
-                    </h3>
-
-                    <div className="space-y-3">
-                      <h4 className="text-lg sm:text-xl font-bold text-slate-900">
-                        1. INSTANT QUALITY VALIDATION
-                      </h4>
-                      <p>
-                        AI reviews work descriptions as soon as the employee submits them.
-                      </p>
-                      <p>
-                        It checks if the description is detailed enough, aligned with the task, and follows company standards. This helps employees improve entries before they move forward.
-                      </p>
-                      <p className="italic font-medium text-slate-500">
-                        Think of it like a real-time quality coach.
-                      </p>
-                    </div>
-
-                    <div className="space-y-3 pt-2">
-                      <h4 className="text-lg sm:text-xl font-bold text-slate-900">
-                        2. DUPLICATE DETECTION
-                      </h4>
-                      <p>
-                        One of the most common mistakes in{" "}
-                        <Link href="/blog" className="text-[#3482b9] hover:underline font-bold">
-                          timesheets
-                        </Link>{" "}
-                        is duplicate submissions.
-                      </p>
-                      <p>
-                        AI can compare entries against historical records and identify semantic duplicates, even if the wording is different.
-                      </p>
-                      <p>
-                        This prevents accidental double-logging and avoids correction cycles later.
-                      </p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-
-                {/* ── Boxed Section 2: 3. RULE COMPLIANCE CHECKS (Blue / Indigo Border #1FA4E0) ── */}
-                <ScrollReveal direction="up" duration={700}>
-                  <div className="border-l-4 sm:border-2 border-[#1FA4E0] p-8 sm:p-10 my-8 rounded-none bg-white shadow-sm hover:shadow-md transition-shadow">
-                    <h3 className="text-xl sm:text-2xl font-black text-slate-900 uppercase tracking-tight mb-4">
-                      3. RULE COMPLIANCE CHECKS
-                    </h3>
-                    <p className="mb-4">
-                      AI validates entries against governance rules like:
-                    </p>
-                    <ul className="list-disc pl-6 space-y-2 text-slate-700">
-                      <li>Maximum work hours</li>
-                      <li>Mandatory fields</li>
-                      <li>Submission frequency</li>
-                      <li>Task category alignment</li>
-                    </ul>
-                    <p className="mt-4">
-                      This reduces the chances of policy-based rejection.
-                    </p>
-                  </div>
-                </ScrollReveal>
-
-                {/* ── Boxed Section 3: PRACTICAL TIPS TO REDUCE REWORK FASTER (Purple Border #7668C1) ── */}
-                <ScrollReveal direction="up" duration={700}>
-                  <div className="border-l-4 sm:border-2 border-[#7668C1] p-8 sm:p-10 my-8 rounded-none bg-white space-y-5 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight mb-6">
-                      PRACTICAL TIPS TO REDUCE REWORK FASTER
-                    </h3>
-
-                    <div>
-                      <h4 className="text-base sm:text-lg font-bold text-slate-900 uppercase">
-                        KEEP DESCRIPTIONS CLEAR
-                      </h4>
-                      <p className="text-sm mt-1 text-slate-600">Train employees to explain work in simple, meaningful terms.</p>
-                    </div>
-
-                    <div>
-                      <h4 className="text-base sm:text-lg font-bold text-slate-900 uppercase">
-                        USE AI FEEDBACK AS GUIDANCE
-                      </h4>
-                      <p className="text-sm mt-1 text-slate-600">
-                        Treat{" "}
-                        <Link href="/blog" className="text-[#3482b9] hover:underline font-bold">
-                          AI validation
-                        </Link>{" "}
-                        as support, not correction.
-                      </p>
-                    </div>
-
-                    <div>
-                      <h4 className="text-base sm:text-lg font-bold text-slate-900 uppercase">
-                        REVIEW PATTERNS REGULARLY
-                      </h4>
-                      <p className="text-sm mt-1 text-slate-600">Look for repeated rejection reasons and improve team training.</p>
-                    </div>
-
-                    <div>
-                      <h4 className="text-base sm:text-lg font-bold text-slate-900 uppercase">
-                        KEEP HUMAN OVERSIGHT
-                      </h4>
-                      <p className="text-sm mt-1 text-slate-600">Managers should still review exceptions where judgment matters.</p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              </div>
-
-              {/* ── 5. CONCLUSION BANNER: Dark Parallax Theme matching mctwebsite-theta ── */}
+              {/* ── 5. DYNAMIC ENTERPRISE CTA BANNER ── */}
               <ScrollReveal direction="up" duration={700}>
-                <div className="relative w-full rounded-none overflow-hidden bg-gradient-to-r from-[#0b1b3d] via-[#152e5d] to-[#0b1b3d] text-white p-10 sm:p-14 my-10 shadow-2xl border border-slate-700">
+                <div className="relative w-full rounded-none overflow-hidden bg-gradient-to-r from-[#0b1b3d] via-[#152e5d] to-[#0b1b3d] text-white p-8 sm:p-12 my-10 shadow-2xl border border-slate-700">
                   <div className="absolute top-0 right-0 w-80 h-80 bg-[#3482b9]/20 rounded-full blur-3xl pointer-events-none" />
-                  
+
                   <div className="relative z-10 space-y-4">
                     <span className="inline-block px-3.5 py-1 rounded-none text-xs font-black tracking-wider uppercase bg-[#3482b9]/30 text-sky-300 border border-sky-400/20 mb-2">
-                      Key Takeaways
+                      {post.category || "Enterprise Architecture"}
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-black uppercase text-white tracking-wider">
-                      CONCLUSION
+                      Ready to Implement This in Your Organization?
                     </h3>
-                    <div className="space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed max-w-3xl">
-                      <p>
-                        AI helps employees avoid rework by catching mistakes before they become approval issues.
-                      </p>
-                      <p>
-                        Instead of fixing rejected entries later, employees can submit cleaner, more accurate timesheets from the start. This improves productivity, reduces frustration, and speeds up the entire approval process.
-                      </p>
-                      <p>
-                        The real benefit isn’t just faster approvals, it’s better work quality at the source.
-                      </p>
-                      <div className="p-4 rounded-none bg-white/10 border border-white/20 backdrop-blur-md">
-                        <p className="text-sky-300 font-bold flex items-center gap-2">
-                          <span>🚀</span>
-                          <span>Want to see how AI can reduce timesheet rework in your HRMS?</span>
-                        </p>
-                        <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                          Book a personalized demo and explore smarter timesheet governance in action.
-                        </p>
-                      </div>
-                      <div className="pt-2">
-                        <Link
-                          href="/contact"
-                          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#3482b9]/30 hover:scale-105"
-                        >
-                          <span>Fix Rejected Timesheets with MCT</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
-                      </div>
+                    <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-3xl">
+                      Partner with MCT IT Solutions to architect, customize, and deploy enterprise Microsoft Dynamics 365, Business Central, Power Platform, and AI workflows tailored to your operations.
+                    </p>
+                    <div className="pt-2 flex flex-wrap gap-3">
+                      <Link
+                        href="/contact"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300 shadow-lg"
+                      >
+                        <span>Talk to Our Experts</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        href="/contact?type=poc"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300"
+                      >
+                        <span>Request 5-Day POC</span>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -449,9 +299,11 @@ export default async function BlogPostDetailPage({
               </ScrollReveal>
 
               {/* ── 6. LEAVE A COMMENT SECTION (Interactive form with Google Sheets sync) ── */}
-              <ScrollReveal direction="up" duration={700}>
-                <BlogCommentForm postSlug={slug} />
-              </ScrollReveal>
+              <div id="comments" className="scroll-mt-24">
+                <ScrollReveal direction="up" duration={700}>
+                  <BlogCommentForm postSlug={slug} />
+                </ScrollReveal>
+              </div>
 
             </article>
 
@@ -480,20 +332,40 @@ export default async function BlogPostDetailPage({
 
               {/* 2. RECENT COMMENTS */}
               <div className="space-y-3 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
-                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2">
-                  RECENT COMMENTS
-                </h3>
-                <p className="text-xs text-slate-400 italic">No comments to show.</p>
+                <div className="flex items-center gap-1.5 border-b border-slate-200 pb-2">
+                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
+                    RECENT COMMENTS
+                  </h3>
+                  <span className="w-1.5 h-1.5 bg-[#f0624a] rounded-none" />
+                </div>
+                {recentComments.length > 0 ? (
+                  <ul className="space-y-3 text-xs text-slate-600">
+                    {recentComments.map((c) => (
+                      <li key={c.id} className="border-b border-slate-200/70 pb-2.5 last:border-0 last:pb-0">
+                        <Link href={`/blog/${c.slug}#comments`} className="block group">
+                          <span className="font-bold text-[#0b1b3d] group-hover:text-[#3482b9] transition-colors">
+                            {c.name}
+                          </span>
+                          <p className="text-slate-500 line-clamp-2 mt-0.5 leading-relaxed">
+                            &ldquo;{c.message}&rdquo;
+                          </p>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-xs text-slate-400 italic">No comments to show.</p>
+                )}
               </div>
 
-              {/* 3. CATEGORIES with red accent indicator */}
+              {/* 3. CATEGORIES with coral accent indicator */}
               <ScrollReveal direction="left" duration={600} delay={100}>
                 <div className="space-y-4 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
                   <div className="flex items-center gap-1.5 border-b border-slate-200 pb-2">
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       CATEGORIES
                     </h3>
-                    <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-[#f0624a] rounded-none" />
                   </div>
 
                   <div className="space-y-2">
@@ -510,14 +382,14 @@ export default async function BlogPostDetailPage({
                 </div>
               </ScrollReveal>
 
-              {/* 4. RECENT POSTS WITH THUMBNAILS (with red accent indicator) */}
+              {/* 4. RECENT POSTS WITH THUMBNAILS (with coral accent indicator) */}
               <ScrollReveal direction="left" duration={600} delay={200}>
                 <div className="space-y-4 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
                   <div className="flex items-center gap-1.5 border-b border-slate-200 pb-2">
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       RECENT POSTS
                     </h3>
-                    <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-[#f0624a] rounded-none" />
                   </div>
 
                   <div className="space-y-4">
@@ -553,14 +425,14 @@ export default async function BlogPostDetailPage({
                 </div>
               </ScrollReveal>
 
-              {/* 5. CONTACT WIDGET (with red accent indicator) */}
+              {/* 5. CONTACT WIDGET (with coral accent indicator) */}
               <ScrollReveal direction="left" duration={600} delay={300}>
                 <div className="space-y-4 p-6 rounded-none bg-[#f8fafc] border border-slate-200/80 shadow-sm">
                   <div className="flex items-center gap-1.5 border-b border-slate-200 pb-2">
                     <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       CONTACT
                     </h3>
-                    <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-[#f0624a] rounded-none" />
                   </div>
 
                   <div className="space-y-3.5 text-xs text-slate-600 leading-relaxed">

@@ -353,9 +353,13 @@ export async function deleteSheetRow(sheetName: string, primaryKey: string, prim
 }
 
 /**
- * Upload image file to Google Drive and return direct web view / direct content link
+ * Upload any file (image, PDF, DOC, DOCX) to Google Drive and return Drive URLs
  */
-export async function uploadImageToDrive(fileBuffer: Buffer, fileName: string, mimeType: string): Promise<string> {
+export async function uploadFileToDrive(
+  fileBuffer: Buffer,
+  fileName: string,
+  mimeType: string
+): Promise<{ fileId: string; viewUrl: string; directImageUrl: string }> {
   if (!isGoogleConfigured()) {
     throw new Error("Google credentials are not configured in environment.");
   }
@@ -385,7 +389,7 @@ export async function uploadImageToDrive(fileBuffer: Buffer, fileName: string, m
     throw new Error("Failed to obtain file ID from Drive upload.");
   }
 
-  // Make file publicly readable so it can display as image on the website
+  // Make file readable via link for HR / website access
   try {
     await drive.permissions.create({
       fileId,
@@ -398,6 +402,17 @@ export async function uploadImageToDrive(fileBuffer: Buffer, fileName: string, m
     console.warn("Could not set anyone-reader permission (check Drive shared folder permissions):", err);
   }
 
-  // Direct thumbnail / preview URL for easy embedding
-  return `https://lh3.googleusercontent.com/d/${fileId}`;
+  return {
+    fileId,
+    viewUrl: file.data.webViewLink || `https://drive.google.com/file/d/${fileId}/view`,
+    directImageUrl: `https://lh3.googleusercontent.com/d/${fileId}`,
+  };
+}
+
+/**
+ * Upload image file to Google Drive and return direct content link
+ */
+export async function uploadImageToDrive(fileBuffer: Buffer, fileName: string, mimeType: string): Promise<string> {
+  const uploaded = await uploadFileToDrive(fileBuffer, fileName, mimeType);
+  return uploaded.directImageUrl;
 }

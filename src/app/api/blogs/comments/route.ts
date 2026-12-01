@@ -4,6 +4,7 @@ import {
   getSheetsClient,
   SPREADSHEET_ID,
 } from "@/lib/googleSheets";
+import { getLiveComments } from "@/lib/contentRepo";
 
 async function ensureCommentsSheet() {
   if (!isGoogleConfigured()) return;
@@ -98,7 +99,7 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const slug = searchParams.get("slug");
+  const slug = searchParams.get("slug") || undefined;
 
   if (!isGoogleConfigured()) {
     return NextResponse.json({ comments: [] });
@@ -106,28 +107,7 @@ export async function GET(request: Request) {
 
   try {
     await ensureCommentsSheet();
-    const sheets = getSheetsClient();
-    const res = await sheets.spreadsheets.values.get({
-      spreadsheetId: SPREADSHEET_ID,
-      range: "Comments!A2:H",
-    });
-
-    const rows = res.data.values || [];
-    let comments = rows.map((r) => ({
-      id: r[0],
-      slug: r[1],
-      name: r[2],
-      email: r[3],
-      website: r[4],
-      message: r[5],
-      submittedAt: r[6],
-      status: r[7] || "Approved",
-    }));
-
-    if (slug) {
-      comments = comments.filter((c) => c.slug === slug);
-    }
-
+    const comments = await getLiveComments(slug);
     return NextResponse.json({ comments });
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });
