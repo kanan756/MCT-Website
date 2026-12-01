@@ -1041,18 +1041,31 @@ function Dashboard({
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              {enquiries.slice(0, 4).map((e) => (
-                <div key={e.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0", borderBottom: "1px solid #f9fafb" }}>
-                  <div style={{ width: 32, height: 32, borderRadius: "0px", background: "#fffbeb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <User size={14} color="#d97706" />
+              {enquiries.slice(0, 4).map((e) => {
+                const st = e.status || "New";
+                const badgeColor =
+                  st === "Replied"
+                    ? "#16a34a"
+                    : st === "In Progress"
+                    ? "#2563eb"
+                    : st === "Closed"
+                    ? "#64748b"
+                    : "#d97706";
+                return (
+                  <div key={e.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0", borderBottom: "1px solid #f9fafb" }}>
+                    <div style={{ width: 32, height: 32, borderRadius: "0px", background: "#fffbeb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                      <User size={14} color="#d97706" />
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600, fontSize: "13px", color: "#111827", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        {e.name}{e.service ? ` — ${e.service}` : ""}
+                      </div>
+                      <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#9ca3af" }}>{formatDate(e.submittedAt)}</div>
+                    </div>
+                    <Badge label={st} color={badgeColor} />
                   </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600, fontSize: "13px", color: "#111827", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{e.name}</div>
-                    <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#9ca3af" }}>{formatDate(e.submittedAt)}</div>
-                  </div>
-                  <Badge label={e.status || "New"} color={e.status === "New" ? "#d97706" : "#16a34a"} />
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -1437,10 +1450,18 @@ export default function AdminPage() {
     a.applyingFor?.toLowerCase().includes(searchQuery.toLowerCase()) ||
     a.phone?.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  const filteredEnquiries = enquiries.filter((e) =>
-    e.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    e.email?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredEnquiries = enquiries.filter((e) => {
+    const q = searchQuery.toLowerCase();
+    return (
+      e.name?.toLowerCase().includes(q) ||
+      e.email?.toLowerCase().includes(q) ||
+      e.service?.toLowerCase().includes(q) ||
+      e.company?.toLowerCase().includes(q) ||
+      e.country?.toLowerCase().includes(q) ||
+      e.message?.toLowerCase().includes(q) ||
+      e.id?.toLowerCase().includes(q)
+    );
+  });
 
   // ─────────────────────────────────────────────────────────────────────────
   // LOADING / AUTH STATES

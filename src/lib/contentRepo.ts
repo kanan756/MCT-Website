@@ -1,4 +1,4 @@
-import { isGoogleConfigured, getSheetRows, getSheetsClient, SPREADSHEET_ID } from "@/lib/googleSheets";
+import { isGoogleConfigured, getSheetRows } from "@/lib/googleSheets";
 import { INITIAL_BLOGS, BlogPost } from "@/data/blogs";
 import { PROJECTS, Project } from "@/data/projects";
 import { servicesData, ServiceCategory } from "@/data/services";
@@ -108,23 +108,18 @@ export async function getLiveComments(slug?: string): Promise<BlogComment[]> {
     return [];
   }
   try {
-    const sheets = getSheetsClient();
-    const res = await sheets.spreadsheets.values.get({
-      spreadsheetId: SPREADSHEET_ID,
-      range: "Comments!A2:H",
-    });
-    const rows = res.data.values || [];
-    let comments: BlogComment[] = rows
-      .filter((r) => r && r.length > 0 && r[2] && r[5])
-      .map((r) => ({
-        id: String(r[0] || ""),
-        slug: String(r[1] || "general"),
-        name: String(r[2] || ""),
-        email: String(r[3] || ""),
-        website: String(r[4] || ""),
-        message: String(r[5] || ""),
-        submittedAt: String(r[6] || ""),
-        status: String(r[7] || "Approved"),
+    const rows = await getSheetRows("Comments");
+    let comments: BlogComment[] = (rows || [])
+      .filter((r: any) => r && r.name && r.message)
+      .map((r: any) => ({
+        id: String(r.id || ""),
+        slug: String(r.slug || "general"),
+        name: String(r.name || ""),
+        email: String(r.email || ""),
+        website: String(r.website || ""),
+        message: String(r.message || ""),
+        submittedAt: String(r.submittedAt || ""),
+        status: String(r.status || "Approved"),
       }))
       .filter((c) => c.status.toLowerCase() !== "rejected" && c.status.toLowerCase() !== "spam");
 

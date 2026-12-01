@@ -64,82 +64,7 @@ export function getDriveClient() {
 export const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID || "";
 export const DRIVE_FOLDER_ID = process.env.GOOGLE_DRIVE_FOLDER_ID || "";
 
-/**
- * Ensures required tabs (Blogs, Projects, Services) exist with headers
- */
-export async function initializeSheetTabs() {
-  if (!isGoogleConfigured()) return;
-  const sheets = getSheetsClient();
-  const spreadsheetId = SPREADSHEET_ID;
-
-  const metadata = await sheets.spreadsheets.get({ spreadsheetId });
-  const existingSheets = metadata.data.sheets?.map(s => s.properties?.title) || [];
-
-  const requiredSheets: { name: string; headers: string[] }[] = [
-    {
-      name: "Blogs",
-      headers: ["slug", "title", "category", "author", "date", "readTime", "image", "summary", "content", "tags", "published"]
-    },
-    {
-      name: "Projects",
-      headers: ["slug", "name", "solutionCategory", "tagline", "client", "location", "duration", "year", "image", "heroImage", "tags", "summary", "overview", "businessChallenges", "solutionDelivered", "capabilities", "businessValues", "technologies"]
-    },
-    {
-      name: "Services",
-      headers: ["id", "number", "title", "slug", "badge", "tagline", "summary", "accentColor", "bgGradient", "iconName", "subgroups", "items", "additionalItems"]
-    },
-    {
-      name: "Careers",
-      headers: ["id", "title", "department", "tags", "experience", "location", "qualification", "roleObjective", "roleResponsibilities", "keyResponsibilities", "whyJoinUs", "published"]
-    },
-    {
-      name: "JobApplications",
-      headers: ["id", "applyingFor", "areaOfInterest", "fullName", "email", "phone", "currentLocation", "totalExperience", "noticePeriod", "currentCtc", "expectedCtc", "portfolioUrl", "resumeFileName", "coverNote", "submittedAt", "status"]
-    },
-    {
-      name: "Enquiries",
-      headers: ["id", "name", "email", "phone", "company", "country", "service", "message", "submittedAt", "status"]
-    }
-  ];
-
-  const addSheetRequests: any[] = [];
-  for (const req of requiredSheets) {
-    if (!existingSheets.includes(req.name)) {
-      addSheetRequests.push({
-        addSheet: {
-          properties: { title: req.name }
-        }
-      });
-    }
-  }
-
-  if (addSheetRequests.length > 0) {
-    await sheets.spreadsheets.batchUpdate({
-      spreadsheetId,
-      requestBody: { requests: addSheetRequests }
-    });
-  }
-
-  // Populate headers if empty
-  for (const req of requiredSheets) {
-    const res = await sheets.spreadsheets.values.get({
-      spreadsheetId,
-      range: `${req.name}!A1:Z1`,
-    });
-    if (!res.data.values || res.data.values.length === 0) {
-      await sheets.spreadsheets.values.update({
-        spreadsheetId,
-        range: `${req.name}!A1`,
-        valueInputOption: "RAW",
-        requestBody: {
-          values: [req.headers]
-        }
-      });
-    }
-  }
-}
-
-const KNOWN_SHEET_HEADERS: Record<string, string[]> = {
+export const KNOWN_SHEET_HEADERS: Record<string, string[]> = {
   Blogs: ["slug", "title", "category", "author", "date", "readTime", "image", "summary", "content", "tags", "published"],
   Projects: ["slug", "name", "solutionCategory", "tagline", "client", "location", "duration", "year", "image", "heroImage", "tags", "summary", "overview", "businessChallenges", "solutionDelivered", "capabilities", "businessValues", "technologies"],
   Services: ["id", "number", "title", "slug", "badge", "tagline", "summary", "accentColor", "bgGradient", "iconName", "subgroups", "items", "additionalItems"],
@@ -147,31 +72,136 @@ const KNOWN_SHEET_HEADERS: Record<string, string[]> = {
   JobApplications: ["id", "applyingFor", "areaOfInterest", "fullName", "email", "phone", "currentLocation", "totalExperience", "noticePeriod", "currentCtc", "expectedCtc", "portfolioUrl", "resumeFileName", "coverNote", "submittedAt", "status"],
   Enquiries: ["id", "name", "email", "phone", "company", "country", "service", "message", "submittedAt", "status"],
   Comments: ["id", "slug", "name", "email", "website", "message", "submittedAt", "status"],
+  JobResumes: ["applicationId", "chunkIndex", "fileName", "mimeType", "data"],
 };
 
-function parseSheetValues(sheetName: string, values: any[][] | null | undefined): Record<string, any>[] {
-  if (!values || values.length === 0) return [];
+const BOOLEAN_FIELDS = new Set(["published"]);
+const ENQUIRY_STATUSES = new Set(["new", "in progress", "replied", "closed"]);
+
+function serializeCellValue(val: any): string {
+  if (val === undefined || val === null) return "";
+  if (typeof val === "object") return JSON.stringify(val);
+  return String(val);
+}
+
+function parseCellValue(header: string, rawVal: any): any {
+  let val = rawVal !== undefined ? rawVal : "";
+  if (typeof val === "string" && (val.startsWith("[") || val.startsWith("{"))) {
+    try {
+      return JSON.parse(val);
+    } catch {
+      return val;
+    }
+  }
+  if (BOOLEAN_FIELDS.has(header) && typeof val === "string") {
+    const lower = val.toLowerCase();
+    if (lower === "true" || val === "1") return true;
+    if (lower === "false" || val === "0") return false;
+  }
+  return val;
+}
+
+function looksLikeIsoDate(val: any): boolean {
+  return typeof val === "string" && /^\d{4}-\d{2}-\d{2}(T|\s)/.test(val.trim());
+}
+
+function looksLikeEnquiryStatus(val: any): boolean {
+  return typeof val === "string" && ENQUIRY_STATUSES.has(val.trim().toLowerCase());
+}
+
+function buildRowObject(headers: string[], row: any[], rowNumber: number): Record<string, any> {
+  const item: Record<string, any> = { _rowIndex: rowNumber };
+  headers.forEach((h, index) => {
+    item[h] = parseCellValue(h, row[index]);
+  });
+  return item;
+}
+
+function normalizeEnquiryRow(
+  headers: string[],
+  row: any[],
+  rowNumber: number
+): { item: Record<string, any>; migratedFromMismatch: boolean } {
+  const canonical = KNOWN_SHEET_HEADERS.Enquiries;
+  const hasCompanyHeader = headers.includes("company") && headers.includes("country");
+
+  // Case 1: Legacy 8-column header row, but this row contains a 10-column payload
+  if (
+    !hasCompanyHeader &&
+    row.length >= 9 &&
+    !looksLikeIsoDate(row[6]) &&
+    (looksLikeIsoDate(row[8]) || looksLikeEnquiryStatus(row[9]))
+  ) {
+    return {
+      item: buildRowObject(canonical, row, rowNumber),
+      migratedFromMismatch: true,
+    };
+  }
+
+  // Case 2: Canonical 10-column header row (or legacy header), and row is a legacy 8-column row
+  if (
+    hasCompanyHeader &&
+    row.length <= 8 &&
+    looksLikeIsoDate(row[6]) &&
+    !looksLikeIsoDate(row[8])
+  ) {
+    const padded = [
+      row[0] ?? "",
+      row[1] ?? "",
+      row[2] ?? "",
+      row[3] ?? "",
+      "",
+      "",
+      row[4] ?? "",
+      row[5] ?? "",
+      row[6] ?? "",
+      row[7] ?? "New",
+    ];
+    return {
+      item: buildRowObject(canonical, padded, rowNumber),
+      migratedFromMismatch: true,
+    };
+  }
+
+  return {
+    item: buildRowObject(headers, row, rowNumber),
+    migratedFromMismatch: false,
+  };
+}
+
+function parseSheetValuesWithMeta(
+  sheetName: string,
+  values: any[][] | null | undefined
+): { rows: Record<string, any>[]; needsSchemaRepair: boolean; headers: string[] } {
+  if (!values || values.length === 0) {
+    return { rows: [], needsSchemaRepair: false, headers: KNOWN_SHEET_HEADERS[sheetName] || [] };
+  }
 
   const defaultHeaders = KNOWN_SHEET_HEADERS[sheetName] || [];
   const firstRow = values[0] as string[];
 
-  const hasValidHeader = defaultHeaders.length > 0 && firstRow && firstRow[0] && (
-    firstRow[0].toLowerCase() === defaultHeaders[0].toLowerCase() ||
-    defaultHeaders.some(dh => dh.toLowerCase() === (firstRow[0] || "").toLowerCase())
-  );
+  const hasValidHeader =
+    defaultHeaders.length > 0 &&
+    firstRow &&
+    firstRow[0] &&
+    (firstRow[0].toLowerCase() === defaultHeaders[0].toLowerCase() ||
+      defaultHeaders.some((dh) => dh.toLowerCase() === (firstRow[0] || "").toLowerCase()));
 
   let headers: string[];
   let startIndex: number;
+  let needsSchemaRepair = false;
 
   if (hasValidHeader) {
     headers = firstRow;
     startIndex = 1;
+    if (defaultHeaders.some((dh) => !headers.includes(dh))) {
+      needsSchemaRepair = true;
+    }
   } else if (defaultHeaders.length > 0) {
     headers = defaultHeaders;
     startIndex = 0;
-    if (!firstRow || firstRow.length === 0 || !hasValidHeader) {
-      console.warn(`[Auto-Recovery] Sheet ${sheetName} was missing row 1 headers. Applying known headers.`);
-    }
+    needsSchemaRepair = true;
+    console.warn(`[Auto-Recovery] Sheet ${sheetName} was missing row 1 headers. Applying known headers.`);
   } else {
     headers = firstRow;
     startIndex = 1;
@@ -182,30 +212,160 @@ function parseSheetValues(sheetName: string, values: any[][] | null | undefined)
   for (let i = startIndex; i < values.length; i++) {
     const row = values[i];
     if (!row || row.length === 0 || !row[0]) continue;
-    const item: Record<string, any> = { _rowIndex: i + 1 };
-    headers.forEach((h, index) => {
-      let val = row[index] !== undefined ? row[index] : "";
-      if (typeof val === "string" && (val.startsWith("[") || val.startsWith("{"))) {
-        try {
-          val = JSON.parse(val);
-        } catch {
-          // Keep as string
-        }
-      } else if (typeof val === "string" && (val.toLowerCase() === "true" || val === "1")) {
-        val = true;
-      } else if (typeof val === "string" && (val.toLowerCase() === "false" || val === "0")) {
-        val = false;
-      }
-      item[h] = val;
-    });
-    rows.push(item);
+
+    if (sheetName === "Enquiries") {
+      const { item, migratedFromMismatch } = normalizeEnquiryRow(headers, row, i + 1);
+      if (migratedFromMismatch) needsSchemaRepair = true;
+      rows.push(item);
+    } else {
+      rows.push(buildRowObject(headers, row, i + 1));
+    }
   }
-  return rows;
+
+  return { rows, needsSchemaRepair, headers };
+}
+
+function parseSheetValues(sheetName: string, values: any[][] | null | undefined): Record<string, any>[] {
+  return parseSheetValuesWithMeta(sheetName, values).rows;
+}
+
+async function repairEnquiriesSheetIfNeeded(values: any[][] | null | undefined) {
+  const canonical = KNOWN_SHEET_HEADERS.Enquiries;
+  const parsed = parseSheetValuesWithMeta("Enquiries", values);
+  if (!parsed.needsSchemaRepair) return;
+
+  try {
+    const sheets = getSheetsClient();
+    const matrix: string[][] = [canonical];
+    for (const item of parsed.rows) {
+      matrix.push(canonical.map((h) => serializeCellValue(item[h])));
+    }
+    await sheets.spreadsheets.values.update({
+      spreadsheetId: SPREADSHEET_ID,
+      range: "Enquiries!A1",
+      valueInputOption: "RAW",
+      requestBody: { values: matrix },
+    });
+    console.log(`[Schema Sync] Migrated Enquiries sheet header and ${parsed.rows.length} row(s) to canonical 10-column schema.`);
+  } catch (err) {
+    console.warn("Could not auto-repair Enquiries sheet schema:", err);
+  }
+}
+
+/**
+ * Ensures a single sheet tab exists and its row 1 headers include all canonical columns.
+ */
+export async function ensureSheetTab(sheetName: string): Promise<string[]> {
+  if (!isGoogleConfigured()) return KNOWN_SHEET_HEADERS[sheetName] || [];
+  const sheets = getSheetsClient();
+  const spreadsheetId = SPREADSHEET_ID;
+  const canonical = KNOWN_SHEET_HEADERS[sheetName] || [];
+
+  const metadata = await sheets.spreadsheets.get({
+    spreadsheetId,
+    fields: "sheets.properties.title",
+  });
+  const existingSheets = metadata.data.sheets?.map((s) => s.properties?.title) || [];
+
+  if (!existingSheets.includes(sheetName)) {
+    await sheets.spreadsheets.batchUpdate({
+      spreadsheetId,
+      requestBody: { requests: [{ addSheet: { properties: { title: sheetName } } }] },
+    });
+    if (canonical.length > 0) {
+      await sheets.spreadsheets.values.update({
+        spreadsheetId,
+        range: `${sheetName}!A1`,
+        valueInputOption: "RAW",
+        requestBody: { values: [canonical] },
+      });
+    }
+    return canonical;
+  }
+
+  if (sheetName === "Enquiries") {
+    const res = await sheets.spreadsheets.values.get({
+      spreadsheetId,
+      range: "Enquiries!A1:ZZ",
+    });
+    const values = res.data.values || [];
+    if (values.length === 0) {
+      await sheets.spreadsheets.values.update({
+        spreadsheetId,
+        range: "Enquiries!A1",
+        valueInputOption: "RAW",
+        requestBody: { values: [canonical] },
+      });
+      return canonical;
+    }
+    await repairEnquiriesSheetIfNeeded(values);
+    return canonical;
+  }
+
+  const headerRes = await sheets.spreadsheets.values.get({
+    spreadsheetId,
+    range: `${sheetName}!A1:ZZ1`,
+  });
+  const currentHeaders = (headerRes.data.values?.[0] as string[]) || [];
+  if (currentHeaders.length === 0 && canonical.length > 0) {
+    await sheets.spreadsheets.values.update({
+      spreadsheetId,
+      range: `${sheetName}!A1`,
+      valueInputOption: "RAW",
+      requestBody: { values: [canonical] },
+    });
+    return canonical;
+  }
+
+  const missingHeaders = canonical.filter((h) => !currentHeaders.includes(h));
+  if (missingHeaders.length > 0) {
+    const updatedHeaders = [...currentHeaders, ...missingHeaders];
+    await sheets.spreadsheets.values.update({
+      spreadsheetId,
+      range: `${sheetName}!A1`,
+      valueInputOption: "RAW",
+      requestBody: { values: [updatedHeaders] },
+    });
+    return updatedHeaders;
+  }
+
+  return currentHeaders;
+}
+
+/**
+ * Ensures required tabs exist with canonical headers
+ */
+export async function initializeSheetTabs() {
+  if (!isGoogleConfigured()) return;
+  const sheets = getSheetsClient();
+  const spreadsheetId = SPREADSHEET_ID;
+
+  const metadata = await sheets.spreadsheets.get({
+    spreadsheetId,
+    fields: "sheets.properties.title",
+  });
+  const existingSheets = metadata.data.sheets?.map((s) => s.properties?.title) || [];
+
+  const requiredNames = ["Blogs", "Projects", "Services", "Careers", "JobApplications", "Enquiries", "Comments"];
+  const addSheetRequests = requiredNames
+    .filter((name) => !existingSheets.includes(name))
+    .map((name) => ({ addSheet: { properties: { title: name } } }));
+
+  if (addSheetRequests.length > 0) {
+    await sheets.spreadsheets.batchUpdate({
+      spreadsheetId,
+      requestBody: { requests: addSheetRequests },
+    });
+  }
+
+  for (const name of requiredNames) {
+    await ensureSheetTab(name);
+  }
 }
 
 /**
  * Fetch rows as array of objects mapping headers -> values
- * Auto-detects if row 1 is data instead of headers and self-heals
+ * Auto-detects if row 1 is missing or misaligned and self-heals
  */
 export async function getSheetRows(sheetName: string): Promise<Record<string, any>[]> {
   if (!isGoogleConfigured()) return [];
@@ -214,7 +374,11 @@ export async function getSheetRows(sheetName: string): Promise<Record<string, an
     spreadsheetId: SPREADSHEET_ID,
     range: `${sheetName}!A1:ZZ`,
   });
-  return parseSheetValues(sheetName, res.data.values);
+  const values = res.data.values;
+  if (sheetName === "Enquiries") {
+    await repairEnquiriesSheetIfNeeded(values);
+  }
+  return parseSheetValues(sheetName, values);
 }
 
 /**
@@ -247,11 +411,38 @@ export async function getBatchSheetRows(
   });
 
   const valueRanges = batchRes.data.valueRanges || [];
-  validSheets.forEach((name, idx) => {
-    result[name] = parseSheetValues(name, valueRanges[idx]?.values);
-  });
+  for (let idx = 0; idx < validSheets.length; idx++) {
+    const name = validSheets[idx];
+    const values = valueRanges[idx]?.values;
+    if (name === "Enquiries") {
+      await repairEnquiriesSheetIfNeeded(values);
+    }
+    result[name] = parseSheetValues(name, values);
+  }
 
   return result;
+}
+
+/**
+ * Append a row strictly aligned to the sheet tab's Row 1 headers (RAW so + phones & text never break)
+ */
+export async function appendSheetRow(sheetName: string, rowData: Record<string, any>) {
+  if (!isGoogleConfigured()) {
+    throw new Error("Google credentials are not configured in environment.");
+  }
+  const headers = await ensureSheetTab(sheetName);
+  const sheets = getSheetsClient();
+  const rowValues = headers.map((header) => serializeCellValue(rowData[header]));
+
+  await sheets.spreadsheets.values.append({
+    spreadsheetId: SPREADSHEET_ID,
+    range: `${sheetName}!A1`,
+    valueInputOption: "RAW",
+    insertDataOption: "INSERT_ROWS",
+    requestBody: {
+      values: [rowValues],
+    },
+  });
 }
 
 /**
@@ -266,6 +457,8 @@ export async function upsertSheetRow(
   if (!isGoogleConfigured()) {
     throw new Error("Google credentials are not configured in environment.");
   }
+  await ensureSheetTab(sheetName);
+
   const sheets = getSheetsClient();
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId: SPREADSHEET_ID,
@@ -283,44 +476,35 @@ export async function upsertSheetRow(
     throw new Error(`Primary key ${primaryKey} not found in headers of ${sheetName}`);
   }
 
-  // Find existing row index
   let foundRowIndex = -1;
   for (let i = 1; i < values.length; i++) {
-    if (values[i] && values[i][keyIndex] === primaryValue) {
-      foundRowIndex = i + 1; // 1-based index in sheet
+    if (values[i] && String(values[i][keyIndex] || "").trim() === String(primaryValue).trim()) {
+      foundRowIndex = i + 1;
       break;
     }
   }
 
-  // Build row array according to headers
-  const rowValues = headers.map(header => {
-    const val = rowData[header];
-    if (val === undefined || val === null) return "";
-    if (typeof val === "object") return JSON.stringify(val);
-    return String(val);
-  });
+  const rowValues = headers.map((header) => serializeCellValue(rowData[header]));
 
   if (foundRowIndex > 0) {
-    // Update existing row (using RAW so phone numbers with + don't trigger formula errors)
     await sheets.spreadsheets.values.update({
       spreadsheetId: SPREADSHEET_ID,
       range: `${sheetName}!A${foundRowIndex}`,
       valueInputOption: "RAW",
       requestBody: {
-        values: [rowValues]
-      }
+        values: [rowValues],
+      },
     });
     return { action: "updated", rowIndex: foundRowIndex };
   } else {
-    // Append new row (using RAW)
     await sheets.spreadsheets.values.append({
       spreadsheetId: SPREADSHEET_ID,
       range: `${sheetName}!A1`,
       valueInputOption: "RAW",
       insertDataOption: "INSERT_ROWS",
       requestBody: {
-        values: [rowValues]
-      }
+        values: [rowValues],
+      },
     });
     return { action: "created" };
   }

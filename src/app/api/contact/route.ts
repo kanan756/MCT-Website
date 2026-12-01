@@ -1,36 +1,10 @@
 import { NextResponse } from "next/server";
 import {
   isGoogleConfigured,
-  getSheetsClient,
-  SPREADSHEET_ID,
+  appendSheetRow,
 } from "@/lib/googleSheets";
 import nodemailer from "nodemailer";
 import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
-
-async function ensureEnquiriesSheet() {
-  if (!isGoogleConfigured()) return;
-  const sheets = getSheetsClient();
-  try {
-    const meta = await sheets.spreadsheets.get({ spreadsheetId: SPREADSHEET_ID });
-    const existing = meta.data.sheets?.map((s) => s.properties?.title) || [];
-    if (!existing.includes("Enquiries")) {
-      await sheets.spreadsheets.batchUpdate({
-        spreadsheetId: SPREADSHEET_ID,
-        requestBody: { requests: [{ addSheet: { properties: { title: "Enquiries" } } }] },
-      });
-      await sheets.spreadsheets.values.update({
-        spreadsheetId: SPREADSHEET_ID,
-        range: "Enquiries!A1",
-        valueInputOption: "RAW",
-        requestBody: {
-          values: [["id", "name", "email", "phone", "company", "country", "service", "message", "submittedAt", "status"]],
-        },
-      });
-    }
-  } catch (err) {
-    console.warn("Could not ensure Enquiries sheet:", err);
-  }
-}
 
 async function sendEnquiryEmails(enquiry: {
   id: string;
@@ -256,31 +230,10 @@ export async function POST(request: Request) {
       status: "New",
     };
 
-    // 3. Save to Google Sheets if configured
+    // 3. Save to Google Sheets (strictly header-aligned) if configured
     if (isGoogleConfigured()) {
       try {
-        await ensureEnquiriesSheet();
-        const sheets = getSheetsClient();
-        await sheets.spreadsheets.values.append({
-          spreadsheetId: SPREADSHEET_ID,
-          range: "Enquiries!A:J",
-          valueInputOption: "USER_ENTERED",
-          insertDataOption: "INSERT_ROWS",
-          requestBody: {
-            values: [[
-              enquiry.id,
-              enquiry.name,
-              enquiry.email,
-              enquiry.phone,
-              enquiry.company,
-              enquiry.country,
-              enquiry.service,
-              enquiry.message,
-              enquiry.submittedAt,
-              enquiry.status,
-            ]],
-          },
-        });
+        await appendSheetRow("Enquiries", enquiry);
       } catch (sheetErr) {
         console.warn("Could not save enquiry to Google Sheets:", sheetErr);
       }

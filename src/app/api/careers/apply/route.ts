@@ -2,11 +2,10 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import {
   isGoogleConfigured,
-  getSheetsClient,
-  SPREADSHEET_ID,
   DRIVE_FOLDER_ID,
   uploadFileToDrive,
   saveResumeToSheet,
+  appendSheetRow,
 } from "@/lib/googleSheets";
 import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
 
@@ -175,50 +174,6 @@ async function sendCareersEmails(application: {
   }
 }
 
-async function ensureApplicationsSheet() {
-  if (!isGoogleConfigured()) return;
-  const sheets = getSheetsClient();
-  try {
-    const meta = await sheets.spreadsheets.get({ spreadsheetId: SPREADSHEET_ID });
-    const existing = meta.data.sheets?.map((s) => s.properties?.title) || [];
-    if (!existing.includes("JobApplications")) {
-      await sheets.spreadsheets.batchUpdate({
-        spreadsheetId: SPREADSHEET_ID,
-        requestBody: { requests: [{ addSheet: { properties: { title: "JobApplications" } } }] },
-      });
-      await sheets.spreadsheets.values.update({
-        spreadsheetId: SPREADSHEET_ID,
-        range: "JobApplications!A1",
-        valueInputOption: "RAW",
-        requestBody: {
-          values: [
-            [
-              "id",
-              "applyingFor",
-              "areaOfInterest",
-              "fullName",
-              "email",
-              "phone",
-              "currentLocation",
-              "totalExperience",
-              "noticePeriod",
-              "currentCtc",
-              "expectedCtc",
-              "portfolioUrl",
-              "resumeFileName",
-              "coverNote",
-              "submittedAt",
-              "status"
-            ]
-          ],
-        },
-      });
-    }
-  } catch (err) {
-    console.warn("Could not ensure JobApplications sheet:", err);
-  }
-}
-
 export async function POST(request: Request) {
   try {
     const contentType = request.headers.get("content-type") || "";
@@ -353,36 +308,7 @@ export async function POST(request: Request) {
 
     if (isGoogleConfigured()) {
       try {
-        await ensureApplicationsSheet();
-        const sheets = getSheetsClient();
-        await sheets.spreadsheets.values.append({
-          spreadsheetId: SPREADSHEET_ID,
-          range: "JobApplications!A:P",
-          valueInputOption: "RAW",
-          insertDataOption: "INSERT_ROWS",
-          requestBody: {
-            values: [
-              [
-                application.id,
-                application.applyingFor,
-                application.areaOfInterest,
-                application.fullName,
-                application.email,
-                application.phone,
-                application.currentLocation,
-                application.totalExperience,
-                application.noticePeriod,
-                application.currentCtc,
-                application.expectedCtc,
-                application.portfolioUrl,
-                application.resumeFileName,
-                application.coverNote,
-                application.submittedAt,
-                application.status,
-              ],
-            ],
-          },
-        });
+        await appendSheetRow("JobApplications", application);
       } catch (sheetErr) {
         console.warn("Failed to save application to Google Sheet:", sheetErr);
       }

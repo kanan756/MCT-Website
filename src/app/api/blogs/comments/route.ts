@@ -1,35 +1,10 @@
 import { NextResponse } from "next/server";
 import {
   isGoogleConfigured,
-  getSheetsClient,
-  SPREADSHEET_ID,
+  appendSheetRow,
+  ensureSheetTab,
 } from "@/lib/googleSheets";
 import { getLiveComments } from "@/lib/contentRepo";
-
-async function ensureCommentsSheet() {
-  if (!isGoogleConfigured()) return;
-  const sheets = getSheetsClient();
-  try {
-    const meta = await sheets.spreadsheets.get({ spreadsheetId: SPREADSHEET_ID });
-    const existing = meta.data.sheets?.map((s) => s.properties?.title) || [];
-    if (!existing.includes("Comments")) {
-      await sheets.spreadsheets.batchUpdate({
-        spreadsheetId: SPREADSHEET_ID,
-        requestBody: { requests: [{ addSheet: { properties: { title: "Comments" } } }] },
-      });
-      await sheets.spreadsheets.values.update({
-        spreadsheetId: SPREADSHEET_ID,
-        range: "Comments!A1",
-        valueInputOption: "RAW",
-        requestBody: {
-          values: [["id", "slug", "name", "email", "website", "message", "submittedAt", "status"]],
-        },
-      });
-    }
-  } catch (err) {
-    console.warn("Could not ensure Comments sheet:", err);
-  }
-}
 
 export async function POST(request: Request) {
   try {
@@ -57,27 +32,7 @@ export async function POST(request: Request) {
     // Save to Google Sheets if configured
     if (isGoogleConfigured()) {
       try {
-        await ensureCommentsSheet();
-        const sheets = getSheetsClient();
-        await sheets.spreadsheets.values.append({
-          spreadsheetId: SPREADSHEET_ID,
-          range: "Comments!A:H",
-          valueInputOption: "USER_ENTERED",
-          requestBody: {
-            values: [
-              [
-                comment.id,
-                comment.slug,
-                comment.name,
-                comment.email,
-                comment.website,
-                comment.message,
-                comment.submittedAt,
-                comment.status,
-              ],
-            ],
-          },
-        });
+        await appendSheetRow("Comments", comment);
       } catch (sheetErr) {
         console.warn("Failed to save comment to Google Sheets:", sheetErr);
       }
@@ -106,7 +61,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    await ensureCommentsSheet();
+    await ensureSheetTab("Comments");
     const comments = await getLiveComments(slug);
     return NextResponse.json({ comments });
   } catch (err: any) {
