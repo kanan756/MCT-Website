@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import { Upload, X, Loader2, CheckCircle2 } from "lucide-react";
+import { Upload, X, Loader2 } from "lucide-react";
 
 interface ImageUploadProps {
   label: string;
@@ -51,13 +50,13 @@ export default function ImageUpload({
 
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">
+      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 font-['Montserrat',sans-serif]">
         {label}
       </label>
 
       {/* Preview if image URL exists */}
       {value && (
-        <div className="relative group w-full h-44 rounded-xl overflow-hidden border border-slate-700 bg-slate-900/50 mb-2">
+        <div className="relative group w-full h-44 rounded-none overflow-hidden border border-slate-200 bg-slate-50 mb-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={value}
@@ -67,7 +66,7 @@ export default function ImageUpload({
           <button
             type="button"
             onClick={() => onChange("")}
-            className="absolute top-2 right-2 p-1.5 rounded-full bg-red-600/90 text-white hover:bg-red-700 transition shadow-lg opacity-90 group-hover:opacity-100"
+            className="absolute top-2 right-2 p-1.5 rounded-none bg-[#f0624a] text-white hover:bg-[#d94d36] transition shadow-md opacity-90 group-hover:opacity-100 cursor-pointer"
             title="Remove image"
           >
             <X className="w-4 h-4" />
@@ -75,16 +74,16 @@ export default function ImageUpload({
         </div>
       )}
 
-      <div className="flex gap-2">
+      <div className="flex flex-col sm:flex-row gap-2">
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="https://... or upload to Google Drive"
-          className="flex-1 bg-slate-900/80 border border-slate-700 rounded-lg px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-[#3482b9] placeholder-slate-500 font-mono"
+          className="flex-1 bg-white border border-slate-300 rounded-none px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#3482b9] placeholder-slate-400 font-mono"
         />
 
-        <label className="relative cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-[#3482b9] to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-xs font-semibold tracking-wide shadow-md transition whitespace-nowrap">
+        <label className="relative cursor-pointer inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-none bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition whitespace-nowrap font-['Montserrat',sans-serif]">
           {uploading ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -106,8 +105,8 @@ export default function ImageUpload({
         </label>
       </div>
 
-      {helper && <p className="text-[11px] text-slate-400">{helper}</p>}
-      {error && <p className="text-[11px] text-red-400 font-medium">{error}</p>}
+      {helper && <p className="text-[11px] text-slate-500">{helper}</p>}
+      {error && <p className="text-[11px] text-[#f0624a] font-semibold">{error}</p>}
     </div>
   );
 }

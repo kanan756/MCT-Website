@@ -142,7 +142,8 @@ type Tab = "dashboard" | "blogs" | "projects" | "services" | "careers" | "applic
 // ─── Constants ───────────────────────────────────────────────────────────────
 
 const MCT_BLUE = "#3482b9";
-const MCT_RED = "#e74c3c";
+const MCT_RED = "#f0624a";
+const MCT_NAVY = "#0b1b3d";
 
 const NAV_ITEMS = [
   { id: "dashboard" as Tab, label: "Dashboard", icon: LayoutDashboard },
@@ -198,7 +199,7 @@ function Toast({ message, type, onClose }: { message: string; type: "success" | 
         background: type === "success" ? "#16a34a" : MCT_RED,
         color: "#fff",
         padding: "14px 20px",
-        borderRadius: "10px",
+        borderRadius: "0px",
         display: "flex",
         alignItems: "center",
         gap: "10px",
@@ -226,7 +227,7 @@ function Badge({ label, color }: { label: string; color?: string }) {
         display: "inline-flex",
         alignItems: "center",
         padding: "3px 10px",
-        borderRadius: "20px",
+        borderRadius: "0px",
         fontSize: "11px",
         fontWeight: 700,
         background: color ? `${color}18` : "#3482b918",
@@ -263,9 +264,9 @@ function ConfirmDialog({
 }) {
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", zIndex: 8000, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ background: "#fff", borderRadius: "16px", padding: "32px", width: "400px", boxShadow: "0 24px 64px rgba(0,0,0,0.15)" }}>
+      <div style={{ background: "#fff", borderRadius: "0px", padding: "32px", width: "400px", boxShadow: "0 24px 64px rgba(0,0,0,0.15)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
-          <div style={{ width: 44, height: 44, borderRadius: "50%", background: "#fef2f2", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 44, height: 44, borderRadius: "0px", background: "#fef2f2", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <AlertCircle size={22} color={MCT_RED} />
           </div>
           <div>
@@ -274,10 +275,10 @@ function ConfirmDialog({
           </div>
         </div>
         <div style={{ display: "flex", gap: "10px", justifyContent: "flex-end" }}>
-          <button onClick={onCancel} style={{ padding: "8px 20px", borderRadius: "8px", border: "1px solid #e5e7eb", background: "#fff", cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600, fontSize: "14px", color: "#374151" }}>
+          <button onClick={onCancel} style={{ padding: "8px 20px", borderRadius: "0px", border: "1px solid #e5e7eb", background: "#fff", cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600, fontSize: "14px", color: "#374151" }}>
             Cancel
           </button>
-          <button onClick={onConfirm} style={{ padding: "8px 20px", borderRadius: "8px", border: "none", background: MCT_RED, color: "#fff", cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "14px" }}>
+          <button onClick={onConfirm} style={{ padding: "8px 20px", borderRadius: "0px", border: "none", background: MCT_RED, color: "#fff", cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "14px" }}>
             Delete
           </button>
         </div>
@@ -352,7 +353,7 @@ function BlogModal({
     width: "100%",
     padding: "10px 14px",
     border: "1.5px solid #e5e7eb",
-    borderRadius: "8px",
+    borderRadius: "0px",
     fontFamily: "'Source Sans 3',sans-serif",
     fontSize: "14px",
     color: "#111827",
@@ -373,12 +374,12 @@ function BlogModal({
   };
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 7000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto" }}>
-      <div className="admin-modal-card" style={{ background: "#fff", borderRadius: "20px", width: "100%", maxWidth: "720px", boxShadow: "0 32px 80px rgba(0,0,0,0.18)", overflow: "hidden" }}>
+    <div className="admin-modal-overlay" style={{ position: "fixed", inset: 0, background: "rgba(11,27,61,0.65)", zIndex: 7000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto" }}>
+      <div className="admin-modal-card" style={{ background: "#fff", borderRadius: "0px", width: "100%", maxWidth: "720px", boxShadow: "0 32px 80px rgba(0,0,0,0.18)", overflow: "hidden" }}>
         {/* Header */}
-        <div style={{ background: `linear-gradient(135deg, ${MCT_BLUE}, #1f6595)`, padding: "24px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ background: MCT_NAVY, borderBottom: `3px solid ${MCT_BLUE}`, padding: "22px 26px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{ width: 40, height: 40, borderRadius: "10px", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: 40, height: 40, borderRadius: "0px", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <FileText size={20} color="#fff" />
             </div>
             <div>
@@ -390,7 +391,7 @@ function BlogModal({
               </div>
             </div>
           </div>
-          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "8px", padding: "8px", cursor: "pointer", color: "#fff", display: "flex" }}>
+          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "0px", padding: "8px", cursor: "pointer", color: "#fff", display: "flex" }}>
             <X size={18} />
           </button>
         </div>
@@ -438,14 +439,14 @@ function BlogModal({
             <label style={labelStyle}>Cover Image</label>
             <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
               <input style={{ ...inputStyle, flex: 1 }} value={form.image} onChange={(e) => set("image", e.target.value)} placeholder="https://... or upload below" />
-              <label style={{ flexShrink: 0, padding: "10px 16px", background: uploading ? "#e5e7eb" : `${MCT_BLUE}15`, border: `1.5px dashed ${MCT_BLUE}`, borderRadius: "8px", cursor: "pointer", color: MCT_BLUE, fontSize: "13px", fontWeight: 700, fontFamily: "'Source Sans 3',sans-serif", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: "6px" }}>
+              <label style={{ flexShrink: 0, padding: "10px 16px", background: uploading ? "#e5e7eb" : `${MCT_BLUE}15`, border: `1.5px dashed ${MCT_BLUE}`, borderRadius: "0px", cursor: "pointer", color: MCT_BLUE, fontSize: "13px", fontWeight: 700, fontFamily: "'Source Sans 3',sans-serif", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: "6px" }}>
                 <Upload size={14} />
                 {uploading ? "Uploading..." : "Upload"}
                 <input type="file" accept="image/*" style={{ display: "none" }} onChange={handleImageFile} disabled={uploading} />
               </label>
             </div>
             {form.image && (
-              <div style={{ marginTop: "8px", borderRadius: "8px", overflow: "hidden", height: "120px", border: "1px solid #e5e7eb" }}>
+              <div style={{ marginTop: "8px", borderRadius: "0px", overflow: "hidden", height: "120px", border: "1px solid #e5e7eb" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={form.image} alt="Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
@@ -462,7 +463,7 @@ function BlogModal({
             <textarea style={{ ...inputStyle, height: "200px", resize: "vertical", fontFamily: "monospace", fontSize: "13px" }} value={form.content} onChange={(e) => set("content", e.target.value)} placeholder="### Heading&#10;&#10;Write your blog content in Markdown format..." />
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 16px", background: "#f0f9f0", borderRadius: "10px", border: "1px solid #bbf7d0" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 16px", background: "#f0f9f0", borderRadius: "0px", border: "1px solid #bbf7d0" }}>
             <input type="checkbox" id="published" checked={!!form.published} onChange={(e) => set("published", e.target.checked)} style={{ width: "18px", height: "18px", accentColor: "#16a34a", cursor: "pointer" }} />
             <label htmlFor="published" style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px", fontWeight: 600, color: "#166534", cursor: "pointer" }}>
               Published — visible on the website
@@ -472,10 +473,10 @@ function BlogModal({
 
         {/* Footer */}
         <div style={{ padding: "16px 28px", borderTop: "1px solid #f0f0f0", display: "flex", justifyContent: "flex-end", gap: "12px", background: "#fafafa" }}>
-          <button onClick={onClose} style={{ padding: "10px 24px", borderRadius: "10px", border: "1.5px solid #e5e7eb", background: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", color: "#374151" }}>
+          <button onClick={onClose} style={{ padding: "10px 24px", borderRadius: "0px", border: "1.5px solid #e5e7eb", background: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", color: "#374151" }}>
             Cancel
           </button>
-          <button onClick={handleSave} disabled={saving || !form.title || !form.slug} style={{ padding: "10px 28px", borderRadius: "10px", border: "none", background: saving ? "#93c5fd" : MCT_BLUE, color: "#fff", cursor: saving ? "not-allowed" : "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", display: "flex", alignItems: "center", gap: "8px" }}>
+          <button onClick={handleSave} disabled={saving || !form.title || !form.slug} style={{ padding: "10px 28px", borderRadius: "0px", border: "none", background: saving ? "#93c5fd" : MCT_BLUE, color: "#fff", cursor: saving ? "not-allowed" : "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", display: "flex", alignItems: "center", gap: "8px" }}>
             <Save size={15} />
             {saving ? "Saving..." : isEdit ? "Update Post" : "Publish Post"}
           </button>
@@ -568,7 +569,7 @@ function ProjectModal({
     width: "100%",
     padding: "10px 14px",
     border: "1.5px solid #e5e7eb",
-    borderRadius: "8px",
+    borderRadius: "0px",
     fontFamily: "'Source Sans 3',sans-serif",
     fontSize: "14px",
     color: "#111827",
@@ -589,18 +590,18 @@ function ProjectModal({
 
   const sectionStyle: React.CSSProperties = {
     background: "#f9fafb",
-    borderRadius: "12px",
+    borderRadius: "0px",
     padding: "18px",
     border: "1px solid #f0f0f0",
   };
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 7000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto" }}>
-      <div className="admin-modal-card" style={{ background: "#fff", borderRadius: "20px", width: "100%", maxWidth: "820px", boxShadow: "0 32px 80px rgba(0,0,0,0.18)", overflow: "hidden" }}>
+    <div className="admin-modal-overlay" style={{ position: "fixed", inset: 0, background: "rgba(11,27,61,0.65)", zIndex: 7000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto" }}>
+      <div className="admin-modal-card" style={{ background: "#fff", borderRadius: "0px", width: "100%", maxWidth: "820px", boxShadow: "0 32px 80px rgba(0,0,0,0.18)", overflow: "hidden" }}>
         {/* Header */}
-        <div style={{ background: `linear-gradient(135deg, #1a3c5e, ${MCT_BLUE})`, padding: "24px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ background: MCT_NAVY, borderBottom: `3px solid ${MCT_BLUE}`, padding: "22px 26px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{ width: 40, height: 40, borderRadius: "10px", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: 40, height: 40, borderRadius: "0px", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Briefcase size={20} color="#fff" />
             </div>
             <div>
@@ -612,7 +613,7 @@ function ProjectModal({
               </div>
             </div>
           </div>
-          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "8px", padding: "8px", cursor: "pointer", color: "#fff", display: "flex" }}>
+          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "0px", padding: "8px", cursor: "pointer", color: "#fff", display: "flex" }}>
             <X size={18} />
           </button>
         </div>
@@ -682,13 +683,13 @@ function ProjectModal({
                   <label style={labelStyle}>{key === "image" ? "Card Image" : "Hero/Banner Image"}</label>
                   <div style={{ display: "flex", gap: "8px" }}>
                     <input style={{ ...inputStyle, flex: 1 }} value={form[key] as string} onChange={(e) => set(key, e.target.value)} placeholder="https://..." />
-                    <label style={{ padding: "10px 12px", background: `${MCT_BLUE}15`, border: `1.5px dashed ${MCT_BLUE}`, borderRadius: "8px", cursor: "pointer", color: MCT_BLUE, display: "flex", alignItems: "center" }}>
+                    <label style={{ padding: "10px 12px", background: `${MCT_BLUE}15`, border: `1.5px dashed ${MCT_BLUE}`, borderRadius: "0px", cursor: "pointer", color: MCT_BLUE, display: "flex", alignItems: "center" }}>
                       <Upload size={14} />
                       <input type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => handleImageFile(key, e)} disabled={!!uploading} />
                     </label>
                   </div>
                   {(form[key] as string) && (
-                    <div style={{ marginTop: "6px", borderRadius: "6px", overflow: "hidden", height: "80px", border: "1px solid #e5e7eb" }}>
+                    <div style={{ marginTop: "6px", borderRadius: "0px", overflow: "hidden", height: "80px", border: "1px solid #e5e7eb" }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={form[key] as string} alt="Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     </div>
@@ -726,10 +727,10 @@ function ProjectModal({
 
         {/* Footer */}
         <div style={{ padding: "16px 28px", borderTop: "1px solid #f0f0f0", display: "flex", justifyContent: "flex-end", gap: "12px", background: "#fafafa" }}>
-          <button onClick={onClose} style={{ padding: "10px 24px", borderRadius: "10px", border: "1.5px solid #e5e7eb", background: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", color: "#374151" }}>
+          <button onClick={onClose} style={{ padding: "10px 24px", borderRadius: "0px", border: "1.5px solid #e5e7eb", background: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", color: "#374151" }}>
             Cancel
           </button>
-          <button onClick={handleSave} disabled={saving || !form.name || !form.slug} style={{ padding: "10px 28px", borderRadius: "10px", border: "none", background: saving ? "#93c5fd" : MCT_BLUE, color: "#fff", cursor: saving ? "not-allowed" : "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", display: "flex", alignItems: "center", gap: "8px" }}>
+          <button onClick={handleSave} disabled={saving || !form.name || !form.slug} style={{ padding: "10px 28px", borderRadius: "0px", border: "none", background: saving ? "#93c5fd" : MCT_BLUE, color: "#fff", cursor: saving ? "not-allowed" : "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", display: "flex", alignItems: "center", gap: "8px" }}>
             <Save size={15} />
             {saving ? "Saving..." : isEdit ? "Update Project" : "Add Project"}
           </button>
@@ -810,7 +811,7 @@ function CareerModal({
     width: "100%",
     padding: "10px 14px",
     border: "1.5px solid #e5e7eb",
-    borderRadius: "8px",
+    borderRadius: "0px",
     fontFamily: "'Source Sans 3',sans-serif",
     fontSize: "14px",
     color: "#111827",
@@ -831,18 +832,18 @@ function CareerModal({
 
   const sectionStyle: React.CSSProperties = {
     background: "#f9fafb",
-    borderRadius: "12px",
+    borderRadius: "0px",
     padding: "18px",
     border: "1px solid #f0f0f0",
   };
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 7000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto" }}>
-      <div className="admin-modal-card" style={{ background: "#fff", borderRadius: "20px", width: "100%", maxWidth: "800px", boxShadow: "0 32px 80px rgba(0,0,0,0.18)", overflow: "hidden" }}>
+    <div className="admin-modal-overlay" style={{ position: "fixed", inset: 0, background: "rgba(11,27,61,0.65)", zIndex: 7000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto" }}>
+      <div className="admin-modal-card" style={{ background: "#fff", borderRadius: "0px", width: "100%", maxWidth: "800px", boxShadow: "0 32px 80px rgba(0,0,0,0.18)", overflow: "hidden" }}>
         {/* Header */}
-        <div style={{ background: `linear-gradient(135deg, #0b1b3d, ${MCT_BLUE})`, padding: "24px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ background: MCT_NAVY, borderBottom: `3px solid ${MCT_BLUE}`, padding: "22px 26px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{ width: 40, height: 40, borderRadius: "10px", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: 40, height: 40, borderRadius: "0px", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <User size={20} color="#fff" />
             </div>
             <div>
@@ -854,7 +855,7 @@ function CareerModal({
               </div>
             </div>
           </div>
-          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "8px", padding: "8px", cursor: "pointer", color: "#fff", display: "flex" }}>
+          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "0px", padding: "8px", cursor: "pointer", color: "#fff", display: "flex" }}>
             <X size={18} />
           </button>
         </div>
@@ -934,7 +935,7 @@ function CareerModal({
           </div>
 
           {/* Published Toggle */}
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 16px", background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: "10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 16px", background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: "0px" }}>
             <input type="checkbox" id="career-published" checked={form.published !== false} onChange={(e) => set("published", e.target.checked)} style={{ width: 16, height: 16, cursor: "pointer" }} />
             <label htmlFor="career-published" style={{ fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600, fontSize: "14px", color: "#166534", cursor: "pointer" }}>
               Active on Career Page (checked = visible to candidates, unchecked = hidden)
@@ -944,10 +945,10 @@ function CareerModal({
 
         {/* Footer */}
         <div style={{ padding: "18px 28px", borderTop: "1px solid #f0f0f0", background: "#fafafa", display: "flex", justifyContent: "flex-end", gap: "10px" }}>
-          <button onClick={onClose} style={{ padding: "10px 22px", borderRadius: "8px", border: "1px solid #e5e7eb", background: "#fff", cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600, fontSize: "14px" }}>
+          <button onClick={onClose} style={{ padding: "10px 22px", borderRadius: "0px", border: "1px solid #e5e7eb", background: "#fff", cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600, fontSize: "14px" }}>
             Cancel
           </button>
-          <button onClick={handleSubmit} disabled={saving} style={{ padding: "10px 24px", borderRadius: "8px", border: "none", background: MCT_BLUE, color: "#fff", cursor: saving ? "not-allowed" : "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+          <button onClick={handleSubmit} disabled={saving} style={{ padding: "10px 24px", borderRadius: "0px", border: "none", background: MCT_BLUE, color: "#fff", cursor: saving ? "not-allowed" : "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
             <Save size={15} />
             {saving ? "Saving..." : isEdit ? "Update Opening" : "Add Opening"}
           </button>
@@ -992,8 +993,8 @@ function Dashboard({
       {/* Stats */}
       <div className="admin-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
         {stats.map((s) => (
-          <div key={s.label} style={{ background: "#fff", borderRadius: "14px", padding: "20px", border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)", display: "flex", alignItems: "center", gap: "16px" }}>
-            <div style={{ width: 48, height: 48, borderRadius: "12px", background: s.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          <div key={s.label} style={{ background: "#fff", borderRadius: "0px", padding: "20px", border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)", display: "flex", alignItems: "center", gap: "16px" }}>
+            <div style={{ width: 48, height: 48, borderRadius: "0px", background: s.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
               <s.icon size={22} color={s.color} />
             </div>
             <div>
@@ -1006,12 +1007,12 @@ function Dashboard({
 
       {/* Google Sheets Status */}
       <div className="admin-two-col-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginTop: "4px" }}>
-        <div style={{ background: "#fff", borderRadius: "14px", padding: "22px", border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "#fff", borderRadius: "0px", padding: "22px", border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
             <Database size={18} color={MCT_BLUE} />
             <span style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "14px", color: "#111827" }}>Google Sheets Status</span>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 16px", borderRadius: "10px", background: googleConfigured ? "#f0fdf4" : "#fef2f2", marginBottom: "12px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 16px", borderRadius: "0px", background: googleConfigured ? "#f0fdf4" : "#fef2f2", marginBottom: "12px" }}>
             {googleConfigured ? <CheckCircle size={18} color="#16a34a" /> : <AlertCircle size={18} color={MCT_RED} />}
             <span style={{ fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600, fontSize: "13px", color: googleConfigured ? "#166534" : "#991b1b" }}>
               {googleConfigured ? "Connected & Active" : "Not Configured — Set up .env.local"}
@@ -1022,13 +1023,13 @@ function Dashboard({
               Sheet ID: <span style={{ fontFamily: "monospace", color: "#374151" }}>{spreadsheetId}</span>
             </div>
           )}
-          <div style={{ fontSize: "12px", color: "#166534", background: "#f0fdf4", padding: "8px 12px", borderRadius: "8px", border: "1px solid #bbf7d0", fontFamily: "'Source Sans 3',sans-serif", display: "flex", alignItems: "center", gap: "6px" }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#16a34a", display: "inline-block" }}></span>
+          <div style={{ fontSize: "12px", color: "#166534", background: "#f0fdf4", padding: "8px 12px", borderRadius: "0px", border: "1px solid #bbf7d0", fontFamily: "'Source Sans 3',sans-serif", display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ width: 6, height: 6, borderRadius: "0px", background: "#16a34a", display: "inline-block" }}></span>
             Live 2-Way Sync Active: Changes made in Google Sheets or Admin reflect directly on the website.
           </div>
         </div>
 
-        <div style={{ background: "#fff", borderRadius: "14px", padding: "22px", border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "#fff", borderRadius: "0px", padding: "22px", border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
             <MessageSquare size={18} color="#d97706" />
             <span style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "14px", color: "#111827" }}>Recent Enquiries</span>
@@ -1042,7 +1043,7 @@ function Dashboard({
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               {enquiries.slice(0, 4).map((e) => (
                 <div key={e.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0", borderBottom: "1px solid #f9fafb" }}>
-                  <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#fffbeb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: "0px", background: "#fffbeb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     <User size={14} color="#d97706" />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -1457,19 +1458,18 @@ export default function AdminPage() {
 
   if (!isAuthenticated) {
     return (
-      <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #0f2540 0%, #1a3c5e 40%, #0f2540 100%)", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px", fontFamily: "'Source Sans 3', sans-serif", position: "relative", overflow: "hidden" }}>
-        {/* Background decorations */}
-        <div style={{ position: "absolute", top: "10%", left: "5%", width: 300, height: 300, borderRadius: "50%", background: `${MCT_BLUE}15`, filter: "blur(60px)" }} />
-        <div style={{ position: "absolute", bottom: "10%", right: "5%", width: 400, height: 400, borderRadius: "50%", background: `${MCT_RED}10`, filter: "blur(80px)" }} />
+      <div style={{ minHeight: "100vh", background: MCT_NAVY, display: "flex", alignItems: "center", justifyContent: "center", padding: "20px", fontFamily: "'Source Sans 3', sans-serif", position: "relative", overflow: "hidden" }}>
+        {/* Subtle Porto Website Pattern Backdrop */}
+        <div style={{ position: "absolute", inset: 0, backgroundImage: "url('/puzzle-and-dots.png')", backgroundRepeat: "repeat", opacity: 0.12, pointerEvents: "none" }} />
 
-        <div className="admin-login-card" style={{ background: "#fff", borderRadius: "24px", width: "100%", maxWidth: "440px", overflow: "hidden", boxShadow: "0 40px 100px rgba(0,0,0,0.35)", position: "relative" }}>
+        <div className="admin-login-card" style={{ background: "#fff", borderRadius: "0px", width: "100%", maxWidth: "440px", overflow: "hidden", boxShadow: "0 32px 80px rgba(0,0,0,0.4)", position: "relative", border: "1px solid rgba(255,255,255,0.12)" }}>
           {/* Top accent */}
-          <div style={{ height: "4px", background: `linear-gradient(90deg, ${MCT_BLUE}, ${MCT_RED})` }} />
+          <div style={{ height: "4px", background: MCT_BLUE }} />
 
           {/* Header section */}
-          <div style={{ background: "linear-gradient(135deg, #0f2540, #1a3c5e)", padding: "36px 32px 28px", textAlign: "center" }}>
+          <div style={{ background: MCT_NAVY, borderBottom: `3px solid ${MCT_BLUE}`, padding: "36px 32px 28px", textAlign: "center" }}>
             <div style={{ marginBottom: "16px", display: "flex", justifyContent: "center" }}>
-              <div style={{ background: "#ffffff", padding: "8px 16px", borderRadius: "12px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 14px rgba(0,0,0,0.15)" }}>
+              <div style={{ background: "#ffffff", padding: "8px 16px", borderRadius: "0px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 14px rgba(0,0,0,0.15)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/mctlogo.png" alt="MCT IT Solutions" style={{ height: "42px", width: "auto", maxWidth: "100%", objectFit: "contain" }} />
               </div>
@@ -1496,7 +1496,7 @@ export default function AdminPage() {
                     onChange={(e) => setUsernameInput(e.target.value)}
                     placeholder="admin@mctitsolutions.com"
                     required
-                    style={{ width: "100%", padding: "12px 14px 12px 42px", border: `1.5px solid ${loginError ? MCT_RED : "#e5e7eb"}`, borderRadius: "10px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px", outline: "none", boxSizing: "border-box", transition: "border 0.2s" }}
+                    style={{ width: "100%", padding: "12px 14px 12px 42px", border: `1.5px solid ${loginError ? MCT_RED : "#e5e7eb"}`, borderRadius: "0px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px", outline: "none", boxSizing: "border-box", transition: "border 0.2s" }}
                   />
                 </div>
               </div>
@@ -1513,7 +1513,7 @@ export default function AdminPage() {
                     onChange={(e) => setPasswordInput(e.target.value)}
                     placeholder="••••••••••••"
                     required
-                    style={{ width: "100%", padding: "12px 44px 12px 14px", border: `1.5px solid ${loginError ? MCT_RED : "#e5e7eb"}`, borderRadius: "10px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px", outline: "none", boxSizing: "border-box" }}
+                    style={{ width: "100%", padding: "12px 44px 12px 14px", border: `1.5px solid ${loginError ? MCT_RED : "#e5e7eb"}`, borderRadius: "0px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px", outline: "none", boxSizing: "border-box" }}
                   />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: "absolute", right: "14px", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#9ca3af", display: "flex" }}>
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -1522,7 +1522,7 @@ export default function AdminPage() {
               </div>
 
               {loginError && (
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "10px 14px", background: "#fef2f2", borderRadius: "8px", border: "1px solid #fecaca" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "10px 14px", background: "#fef2f2", borderRadius: "0px", border: "1px solid #fecaca" }}>
                   <AlertCircle size={14} color={MCT_RED} />
                   <span style={{ fontSize: "13px", color: "#991b1b", fontFamily: "'Source Sans 3',sans-serif" }}>{loginError}</span>
                 </div>
@@ -1532,7 +1532,7 @@ export default function AdminPage() {
                 id="admin-login-btn"
                 type="submit"
                 disabled={loggingIn}
-                style={{ padding: "14px", borderRadius: "10px", border: "none", background: loggingIn ? "#93c5fd" : `linear-gradient(135deg, ${MCT_BLUE}, #1f6595)`, color: "#fff", cursor: loggingIn ? "not-allowed" : "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "14px", letterSpacing: "1px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", transition: "all 0.2s" }}
+                style={{ padding: "14px", borderRadius: "0px", border: "none", background: loggingIn ? "#93c5fd" : `#0b1b3d`, color: "#fff", cursor: loggingIn ? "not-allowed" : "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "14px", letterSpacing: "1px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", transition: "all 0.2s" }}
               >
                 {loggingIn ? (
                   <>
@@ -1605,7 +1605,7 @@ export default function AdminPage() {
                 <img src="/mctlogo.png" alt="MCT IT Solutions" style={{ height: "58px", width: "auto", maxWidth: "100%", objectFit: "contain" }} />
               </div>
             ) : (
-              <div style={{ width: 48, height: 48, borderRadius: "12px", background: "#f8fafc", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", padding: "4px", margin: "0 auto" }}>
+              <div style={{ width: 48, height: 48, borderRadius: "0px", background: "#f8fafc", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", padding: "4px", margin: "0 auto" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/mct_icon.png" alt="MCT" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
               </div>
@@ -1615,7 +1615,7 @@ export default function AdminPage() {
               <button
                 className="admin-mobile-close-btn"
                 onClick={() => setSidebarOpen(false)}
-                style={{ background: "transparent", border: "none", color: "#64748b", cursor: "pointer", display: "none", padding: "4px", borderRadius: "6px" }}
+                style={{ background: "transparent", border: "none", color: "#64748b", cursor: "pointer", display: "none", padding: "4px", borderRadius: "0px" }}
               >
                 <X size={20} />
               </button>
@@ -1623,15 +1623,15 @@ export default function AdminPage() {
           </div>
 
           {sidebarOpen && (
-            <div style={{ marginTop: "14px", padding: "7px 14px", background: "#f0f7fc", borderRadius: "10px", border: "1px solid #dbeafe", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span style={{ color: MCT_BLUE, fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "11px", letterSpacing: "1px" }}>MCT ADMIN</span>
-              <span style={{ color: "#64748b", fontSize: "10px", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600 }}>Portal</span>
+            <div style={{ marginTop: "14px", padding: "8px 14px", background: MCT_NAVY, borderRadius: "0px", borderLeft: `4px solid ${MCT_RED}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ color: "#ffffff", fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "11px", letterSpacing: "1px" }}>MCT ADMIN</span>
+              <span style={{ color: "#93c5fd", fontSize: "10px", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 600 }}>Portal</span>
             </div>
           )}
         </div>
 
-        {/* Navigation - Website style rounded light cards */}
-        <nav style={{ flex: 1, padding: "16px 12px", display: "flex", flexDirection: "column", gap: "8px", overflowY: "auto" }}>
+        {/* Navigation - Square corporate website cards */}
+        <nav style={{ flex: 1, padding: "16px 12px", display: "flex", flexDirection: "column", gap: "6px", overflowY: "auto" }}>
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -1649,17 +1649,20 @@ export default function AdminPage() {
                   alignItems: "center",
                   gap: "12px",
                   padding: sidebarOpen ? "12px 14px" : "12px",
-                  borderRadius: "12px",
-                  border: isActive ? `1.5px solid ${MCT_BLUE}` : "1px solid #f1f5f9",
+                  borderRadius: "0px",
+                  borderTop: isActive ? `1px solid ${MCT_NAVY}` : "1px solid #e2e8f0",
+                  borderRight: isActive ? `1px solid ${MCT_NAVY}` : "1px solid #e2e8f0",
+                  borderBottom: isActive ? `1px solid ${MCT_NAVY}` : "1px solid #e2e8f0",
+                  borderLeft: isActive ? `4px solid ${MCT_BLUE}` : "1px solid #e2e8f0",
                   cursor: "pointer",
-                  background: isActive ? "#eff6ff" : "#f8fafc",
-                  color: isActive ? MCT_BLUE : "#1e293b",
+                  background: isActive ? MCT_NAVY : "#f8fafc",
+                  color: isActive ? "#ffffff" : "#1e293b",
                   transition: "all 0.15s",
                   textAlign: "left",
                   width: "100%",
                   justifyContent: sidebarOpen ? "flex-start" : "center",
                   position: "relative",
-                  boxShadow: isActive ? "0 2px 8px rgba(52,130,185,0.12)" : "none",
+                  boxShadow: isActive ? "0 2px 8px rgba(11,27,61,0.18)" : "none",
                 }}
               >
                 <item.icon size={18} color={isActive ? MCT_BLUE : "#64748b"} style={{ flexShrink: 0 }} />
@@ -1688,7 +1691,7 @@ export default function AdminPage() {
                 justifyContent: "center",
                 gap: "8px",
                 padding: "10px 16px",
-                borderRadius: "9999px",
+                borderRadius: "0px",
                 background: MCT_BLUE,
                 color: "#ffffff",
                 textDecoration: "none",
@@ -1703,7 +1706,7 @@ export default function AdminPage() {
               <span>View Website</span>
             </a>
           ) : (
-            <a href="/" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "10px", borderRadius: "10px", color: MCT_BLUE, background: "#eff6ff" }}>
+            <a href="/" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "10px", borderRadius: "0px", color: MCT_BLUE, background: "#eff6ff" }}>
               <Globe size={18} />
             </a>
           )}
@@ -1714,7 +1717,7 @@ export default function AdminPage() {
               alignItems: "center",
               gap: "8px",
               padding: sidebarOpen ? "8px 14px" : "8px",
-              borderRadius: "8px",
+              borderRadius: "0px",
               border: "none",
               background: "transparent",
               color: "#64748b",
@@ -1754,37 +1757,37 @@ export default function AdminPage() {
 
           {/* Search */}
           {activeTab !== "dashboard" && (
-            <div style={{ position: "relative", width: "260px" }}>
+            <div className="admin-search-box" style={{ position: "relative", width: "260px" }}>
               <Search size={16} color="#9ca3af" style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)" }} />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Search ${activeTab}...`}
-                style={{ width: "100%", padding: "8px 12px 8px 36px", border: "1.5px solid #e5e7eb", borderRadius: "10px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "13px", outline: "none", boxSizing: "border-box" }}
+                style={{ width: "100%", padding: "8px 12px 8px 36px", border: "1.5px solid #cbd5e1", borderRadius: "0px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "13px", outline: "none", boxSizing: "border-box" }}
               />
             </div>
           )}
 
           {/* Action Button */}
           {activeTab === "blogs" && (
-            <button onClick={() => setBlogModal("new")} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "9px 18px", borderRadius: "10px", border: "none", background: MCT_BLUE, color: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px" }}>
+            <button onClick={() => setBlogModal("new")} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "9px 18px", borderRadius: "0px", border: "none", background: MCT_BLUE, color: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", whiteSpace: "nowrap" }}>
               <Plus size={15} /> New Blog
             </button>
           )}
           {activeTab === "projects" && (
-            <button onClick={() => setProjectModal("new")} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "9px 18px", borderRadius: "10px", border: "none", background: MCT_BLUE, color: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px" }}>
+            <button onClick={() => setProjectModal("new")} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "9px 18px", borderRadius: "0px", border: "none", background: MCT_BLUE, color: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", whiteSpace: "nowrap" }}>
               <Plus size={15} /> New Project
             </button>
           )}
           {activeTab === "careers" && (
-            <button onClick={() => setCareerModal("new")} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "9px 18px", borderRadius: "10px", border: "none", background: MCT_BLUE, color: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px" }}>
+            <button onClick={() => setCareerModal("new")} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "9px 18px", borderRadius: "0px", border: "none", background: MCT_BLUE, color: "#fff", cursor: "pointer", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", whiteSpace: "nowrap" }}>
               <Plus size={15} /> New Opening
             </button>
           )}
 
           {/* Refresh */}
-          <button onClick={loadData} title="Refresh data" style={{ background: "#f5f6fa", border: "1.5px solid #e5e7eb", borderRadius: "10px", padding: "8px", cursor: "pointer", color: "#6b7280", display: "flex" }}>
+          <button onClick={loadData} title="Refresh data" style={{ background: "#f5f6fa", border: "1.5px solid #e5e7eb", borderRadius: "0px", padding: "8px", cursor: "pointer", color: "#6b7280", display: "flex" }}>
             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           </button>
         </header>
@@ -1813,7 +1816,7 @@ export default function AdminPage() {
 
               {/* ── Blogs ── */}
               {activeTab === "blogs" && (
-                <div style={{ background: "#fff", borderRadius: "16px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+                <div style={{ background: "#fff", borderRadius: "0px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
                   <div className="admin-table-container" style={{ overflowX: "auto", width: "100%" }}>
                     <table style={{ width: "100%", minWidth: "680px", borderCollapse: "collapse" }}>
                     <thead>
@@ -1842,9 +1845,9 @@ export default function AdminPage() {
                               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                                 {blog.image ? (
                                   // eslint-disable-next-line @next/next/no-img-element
-                                  <img src={blog.image} alt="" style={{ width: 44, height: 44, borderRadius: "8px", objectFit: "cover", border: "1px solid #f0f0f0", flexShrink: 0 }} />
+                                  <img src={blog.image} alt="" style={{ width: 44, height: 44, borderRadius: "0px", objectFit: "cover", border: "1px solid #f0f0f0", flexShrink: 0 }} />
                                 ) : (
-                                  <div style={{ width: 44, height: 44, borderRadius: "8px", background: "#eff6ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                                  <div style={{ width: 44, height: 44, borderRadius: "0px", background: "#eff6ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                                     <FileText size={18} color={MCT_BLUE} />
                                   </div>
                                 )}
@@ -1878,13 +1881,13 @@ export default function AdminPage() {
                               <div style={{ display: "flex", gap: "6px" }}>
                                 <button
                                   onClick={() => setBlogModal(blog)}
-                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                 >
                                   <Pencil size={12} /> Edit
                                 </button>
                                 <button
                                   onClick={() => setConfirmDelete({ entity: "blogs", key: blog.slug, label: blog.title })}
-                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                 >
                                   <Trash2 size={12} /> Delete
                                 </button>
@@ -1901,7 +1904,7 @@ export default function AdminPage() {
 
               {/* ── Projects ── */}
               {activeTab === "projects" && (
-                <div style={{ background: "#fff", borderRadius: "16px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+                <div style={{ background: "#fff", borderRadius: "0px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
                   <div className="admin-table-container" style={{ overflowX: "auto", width: "100%" }}>
                     <table style={{ width: "100%", minWidth: "750px", borderCollapse: "collapse" }}>
                     <thead>
@@ -1930,9 +1933,9 @@ export default function AdminPage() {
                               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                                 {proj.image ? (
                                   // eslint-disable-next-line @next/next/no-img-element
-                                  <img src={proj.image} alt="" style={{ width: 44, height: 44, borderRadius: "8px", objectFit: "cover", border: "1px solid #f0f0f0", flexShrink: 0 }} />
+                                  <img src={proj.image} alt="" style={{ width: 44, height: 44, borderRadius: "0px", objectFit: "cover", border: "1px solid #f0f0f0", flexShrink: 0 }} />
                                 ) : (
-                                  <div style={{ width: 44, height: 44, borderRadius: "8px", background: "#f5f3ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                                  <div style={{ width: 44, height: 44, borderRadius: "0px", background: "#f5f3ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                                     <Briefcase size={18} color="#7c3aed" />
                                   </div>
                                 )}
@@ -1959,13 +1962,13 @@ export default function AdminPage() {
                               <div style={{ display: "flex", gap: "6px" }}>
                                 <button
                                   onClick={() => setProjectModal(proj)}
-                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                 >
                                   <Pencil size={12} /> Edit
                                 </button>
                                 <button
                                   onClick={() => setConfirmDelete({ entity: "projects", key: proj.slug, label: proj.name })}
-                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                 >
                                   <Trash2 size={12} /> Delete
                                 </button>
@@ -1973,7 +1976,7 @@ export default function AdminPage() {
                                   href={`/case-studies/${proj.slug}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: "1px solid #e5e7eb", background: "#f9fafb", color: "#374151", textDecoration: "none", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: "1px solid #e5e7eb", background: "#f9fafb", color: "#374151", textDecoration: "none", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                 >
                                   <ArrowUpRight size={12} /> View
                                 </a>
@@ -1990,7 +1993,7 @@ export default function AdminPage() {
 
               {/* ── Careers ── */}
               {activeTab === "careers" && (
-                <div style={{ background: "#fff", borderRadius: "16px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+                <div style={{ background: "#fff", borderRadius: "0px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
                   <div className="admin-table-container" style={{ overflowX: "auto", width: "100%" }}>
                     <table style={{ width: "100%", minWidth: "750px", borderCollapse: "collapse" }}>
                       <thead>
@@ -2019,7 +2022,7 @@ export default function AdminPage() {
                             >
                               <td style={{ padding: "16px 18px" }}>
                                 <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                                  <div style={{ width: 40, height: 40, borderRadius: "10px", background: "#ecfdf5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                                  <div style={{ width: 40, height: 40, borderRadius: "0px", background: "#ecfdf5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                                     <User size={18} color="#059669" />
                                   </div>
                                   <div>
@@ -2048,13 +2051,13 @@ export default function AdminPage() {
                                 <div style={{ display: "flex", gap: "6px" }}>
                                   <button
                                     onClick={() => setCareerModal(c)}
-                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                   >
                                     <Pencil size={12} /> Edit
                                   </button>
                                   <button
                                     onClick={() => setConfirmDelete({ entity: "careers", key: c.id, label: c.title })}
-                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                   >
                                     <Trash2 size={12} /> Delete
                                   </button>
@@ -2062,7 +2065,7 @@ export default function AdminPage() {
                                     href="/about/careers"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: "1px solid #e5e7eb", background: "#f9fafb", color: "#374151", textDecoration: "none", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: "1px solid #e5e7eb", background: "#f9fafb", color: "#374151", textDecoration: "none", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                   >
                                     <ArrowUpRight size={12} /> View Page
                                   </a>
@@ -2079,7 +2082,7 @@ export default function AdminPage() {
 
               {/* ── Applications ── */}
               {activeTab === "applications" && (
-                <div style={{ background: "#fff", borderRadius: "16px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+                <div style={{ background: "#fff", borderRadius: "0px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
                   <div className="admin-table-container" style={{ overflowX: "auto", width: "100%" }}>
                     <table style={{ width: "100%", minWidth: "900px", borderCollapse: "collapse" }}>
                       <thead>
@@ -2108,7 +2111,7 @@ export default function AdminPage() {
                             >
                               <td style={{ padding: "16px 18px" }}>
                                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                                  <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#f0f9ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                                  <div style={{ width: 36, height: 36, borderRadius: "0px", background: "#f0f9ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                                     <User size={16} color="#0284c7" />
                                   </div>
                                   <div>
@@ -2156,7 +2159,7 @@ export default function AdminPage() {
                                   onChange={(e) => updateApplicationStatus(app, e.target.value)}
                                   style={{
                                     padding: "4px 8px",
-                                    borderRadius: "6px",
+                                    borderRadius: "0px",
                                     border: "1px solid #e5e7eb",
                                     fontSize: "12px",
                                     fontWeight: 700,
@@ -2178,7 +2181,7 @@ export default function AdminPage() {
                                 <div style={{ display: "flex", gap: "6px", flexWrap: "nowrap" }}>
                                   <button
                                     onClick={() => setApplicationModal(app)}
-                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "0px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                   >
                                     <Eye size={12} /> View
                                   </button>
@@ -2190,7 +2193,7 @@ export default function AdminPage() {
                                         href={downloadUrl}
                                         download
                                         title="Download Candidate Resume"
-                                        style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 10px", borderRadius: "7px", border: "1px solid #05966940", background: "#ecfdf5", color: "#059669", textDecoration: "none", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px", whiteSpace: "nowrap" }}
+                                        style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 10px", borderRadius: "0px", border: "1px solid #05966940", background: "#ecfdf5", color: "#059669", textDecoration: "none", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px", whiteSpace: "nowrap" }}
                                       >
                                         <Download size={12} /> CV
                                       </a>
@@ -2198,7 +2201,7 @@ export default function AdminPage() {
                                   })()}
                                   <button
                                     onClick={() => setConfirmDelete({ entity: "applications", key: app.id, label: `${app.fullName} (${app.applyingFor})` })}
-                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 10px", borderRadius: "7px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
+                                    style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 10px", borderRadius: "0px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                   >
                                     <Trash2 size={12} />
                                   </button>
@@ -2215,13 +2218,13 @@ export default function AdminPage() {
 
               {/* ── Services ── */}
               {activeTab === "services" && (
-                <div style={{ background: "#fff", borderRadius: "16px", border: "1px solid #f0f0f0", padding: "24px", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px 20px", background: "#fffbeb", borderRadius: "12px", border: "1px solid #fde68a", marginBottom: "20px" }}>
+                <div style={{ background: "#fff", borderRadius: "0px", border: "1px solid #f0f0f0", padding: "24px", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px 20px", background: "#fffbeb", borderRadius: "0px", border: "1px solid #fde68a", marginBottom: "20px" }}>
                     <AlertCircle size={18} color="#d97706" />
                     <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "13px", color: "#92400e" }}>
                       <strong>Services</strong> have a complex nested structure. Best managed directly in{" "}
                       <a href="https://sheets.google.com" target="_blank" rel="noopener noreferrer" style={{ color: "#d97706" }}>Google Sheets</a>{" "}
-                      or by editing <code style={{ background: "#fef3c7", padding: "2px 6px", borderRadius: "4px" }}>/src/data/services.ts</code> directly.
+                      or by editing <code style={{ background: "#fef3c7", padding: "2px 6px", borderRadius: "0px" }}>/src/data/services.ts</code> directly.
                       Use the <strong>Seed button</strong> on Dashboard to push current static data to Sheets.
                     </div>
                   </div>
@@ -2230,7 +2233,7 @@ export default function AdminPage() {
                       <div style={{ gridColumn: "1/-1", textAlign: "center", color: "#9ca3af", padding: "40px", fontSize: "14px" }}>Load data first</div>
                     ) : (
                       ["Microsoft Dynamics 365", "ERP Solutions", "Custom Development", "Business Intelligence", "Mobile & Web", "Cloud Services"].map((s) => (
-                        <div key={s} style={{ padding: "18px", borderRadius: "12px", border: "1px solid #f0f0f0", background: "#fafafa" }}>
+                        <div key={s} style={{ padding: "18px", borderRadius: "0px", border: "1px solid #f0f0f0", background: "#fafafa" }}>
                           <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", color: "#111827", marginBottom: "6px" }}>{s}</div>
                           <div style={{ fontSize: "12px", color: "#9ca3af" }}>Manage in services.ts</div>
                         </div>
@@ -2244,7 +2247,7 @@ export default function AdminPage() {
               {activeTab === "enquiries" && (
                 <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                   {!googleConfigured && (
-                    <div style={{ padding: "16px 20px", background: "#fef2f2", borderRadius: "12px", border: "1px solid #fecaca", display: "flex", alignItems: "center", gap: "10px" }}>
+                    <div style={{ padding: "16px 20px", background: "#fef2f2", borderRadius: "0px", border: "1px solid #fecaca", display: "flex", alignItems: "center", gap: "10px" }}>
                       <AlertCircle size={16} color={MCT_RED} />
                       <span style={{ fontSize: "13px", color: "#991b1b", fontFamily: "'Source Sans 3',sans-serif" }}>
                         Configure Google Sheets to see enquiries. Contact form submissions will be stored there.
@@ -2253,7 +2256,7 @@ export default function AdminPage() {
                   )}
 
                   {filteredEnquiries.length === 0 ? (
-                    <div style={{ background: "#fff", borderRadius: "16px", padding: "60px 20px", textAlign: "center", border: "1px solid #f0f0f0", color: "#9ca3af", fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px" }}>
+                    <div style={{ background: "#fff", borderRadius: "0px", padding: "60px 20px", textAlign: "center", border: "1px solid #f0f0f0", color: "#9ca3af", fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px" }}>
                       No inquiries found. Submissions from the Contact Us page will appear here.
                     </div>
                   ) : (
@@ -2268,7 +2271,7 @@ export default function AdminPage() {
                           className="admin-stats-card"
                           style={{
                             background: "#ffffff",
-                            borderRadius: "16px",
+                            borderRadius: "0px",
                             border: "1px solid #e5e7eb",
                             boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
                             overflow: "hidden",
@@ -2291,7 +2294,7 @@ export default function AdminPage() {
                                 <h3 style={{ margin: 0, fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "16px", color: "#0f172a" }}>
                                   {enq.service || "General Inquiry"}
                                 </h3>
-                                <span style={{ fontFamily: "monospace", fontSize: "11px", color: "#94a3b8", background: "#f8fafc", padding: "2px 6px", borderRadius: "4px", border: "1px solid #e2e8f0" }}>
+                                <span style={{ fontFamily: "monospace", fontSize: "11px", color: "#94a3b8", background: "#f8fafc", padding: "2px 6px", borderRadius: "0px", border: "1px solid #e2e8f0" }}>
                                   {enq.id}
                                 </span>
                               </div>
@@ -2312,7 +2315,7 @@ export default function AdminPage() {
                                 style={{
                                   display: "inline-block",
                                   padding: "4px 12px",
-                                  borderRadius: "20px",
+                                  borderRadius: "0px",
                                   fontSize: "12px",
                                   fontWeight: 700,
                                   textTransform: "uppercase",
@@ -2347,7 +2350,7 @@ export default function AdminPage() {
                                   onChange={(e) => updateEnquiryStatus(enq, e.target.value)}
                                   style={{
                                     padding: "6px 12px",
-                                    borderRadius: "8px",
+                                    borderRadius: "0px",
                                     border: "1.5px solid #cbd5e1",
                                     fontSize: "13px",
                                     fontFamily: "'Source Sans 3',sans-serif",
@@ -2369,7 +2372,7 @@ export default function AdminPage() {
                             </div>
 
                             {/* Reply Input Box matching screenshot */}
-                            <div style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "16px", background: "#ffffff" }}>
+                            <div style={{ border: "1px solid #e2e8f0", borderRadius: "0px", padding: "16px", background: "#ffffff" }}>
                               <label style={{ display: "block", fontSize: "13px", fontWeight: 700, color: "#1e293b", marginBottom: "8px" }}>
                                 Reply to {enq.name} (<span style={{ color: MCT_BLUE }}>{enq.email}</span>)
                               </label>
@@ -2381,7 +2384,7 @@ export default function AdminPage() {
                                 style={{
                                   width: "100%",
                                   padding: "10px 14px",
-                                  borderRadius: "8px",
+                                  borderRadius: "0px",
                                   border: "1px solid #cbd5e1",
                                   fontSize: "13px",
                                   fontFamily: "'Source Sans 3',sans-serif",
@@ -2397,7 +2400,7 @@ export default function AdminPage() {
                                   onClick={() => sendEnquiryReply(enq)}
                                   style={{
                                     padding: "8px 18px",
-                                    borderRadius: "8px",
+                                    borderRadius: "0px",
                                     border: "none",
                                     background: sendingReplyId === enq.id ? "#94a3b8" : MCT_BLUE,
                                     color: "#ffffff",
@@ -2453,12 +2456,12 @@ export default function AdminPage() {
         />
       )}
       {applicationModal && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(11,27,61,0.65)", zIndex: 7000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto", backdropFilter: "blur(2px)" }}>
-          <div style={{ background: "#fff", borderRadius: "20px", width: "100%", maxWidth: "680px", boxShadow: "0 32px 80px rgba(0,0,0,0.22)", overflow: "hidden" }}>
+        <div className="admin-modal-overlay" style={{ position: "fixed", inset: 0, background: "rgba(11,27,61,0.65)", zIndex: 7000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 16px", overflowY: "auto", backdropFilter: "blur(2px)" }}>
+          <div className="admin-modal-card" style={{ background: "#fff", borderRadius: "0px", width: "100%", maxWidth: "680px", boxShadow: "0 32px 80px rgba(0,0,0,0.22)", overflow: "hidden" }}>
             {/* Header */}
-            <div style={{ background: "linear-gradient(135deg, #0b1b3d, #3482b9)", padding: "24px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ background: MCT_NAVY, borderBottom: `3px solid ${MCT_BLUE}`, padding: "22px 26px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                <div style={{ width: 42, height: 42, borderRadius: "10px", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: 42, height: 42, borderRadius: "0px", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <FileCheck size={22} color="#fff" />
                 </div>
                 <div>
@@ -2470,26 +2473,26 @@ export default function AdminPage() {
                   </div>
                 </div>
               </div>
-              <button onClick={() => setApplicationModal(null)} style={{ background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "8px", padding: "8px", cursor: "pointer", color: "#fff", display: "flex" }}>
+              <button onClick={() => setApplicationModal(null)} style={{ background: "rgba(255,255,255,0.15)", border: "none", borderRadius: "0px", padding: "8px", cursor: "pointer", color: "#fff", display: "flex" }}>
                 <X size={18} />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px", maxHeight: "72vh", overflowY: "auto" }}>
+            <div className="admin-modal-body" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "18px", maxHeight: "72vh", overflowY: "auto" }}>
               {/* Status Bar */}
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#f8fafc", padding: "12px 18px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px", background: "#f8fafc", padding: "12px 18px", borderRadius: "0px", border: "1px solid #e2e8f0" }}>
                 <div style={{ fontSize: "13px", fontWeight: 700, color: "#334155", fontFamily: "'Montserrat',sans-serif" }}>
                   Status: <span style={{ color: MCT_BLUE }}>{applicationModal.status || "New"}</span>
                 </div>
-                <div style={{ display: "flex", gap: "8px" }}>
+                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                   {["New", "Reviewing", "Shortlisted", "Rejected"].map((st) => (
                     <button
                       key={st}
                       onClick={() => updateApplicationStatus(applicationModal, st)}
                       style={{
                         padding: "5px 12px",
-                        borderRadius: "6px",
+                        borderRadius: "0px",
                         fontSize: "11px",
                         fontWeight: 700,
                         border: applicationModal.status === st ? `1px solid ${MCT_BLUE}` : "1px solid #cbd5e1",
@@ -2506,8 +2509,8 @@ export default function AdminPage() {
               </div>
 
               {/* Grid 2-col info */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
-                <div style={{ background: "#f9fafb", padding: "14px", borderRadius: "10px", border: "1px solid #f0f0f0" }}>
+              <div className="admin-modal-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
+                <div style={{ background: "#f9fafb", padding: "14px", borderRadius: "0px", border: "1px solid #f0f0f0" }}>
                   <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", fontFamily: "'Montserrat',sans-serif", marginBottom: "4px" }}>Contact Details</div>
                   <div style={{ fontSize: "14px", fontWeight: 600, color: "#1e293b", fontFamily: "'Source Sans 3',sans-serif" }}>
                     <a href={`mailto:${applicationModal.email}`} style={{ color: MCT_BLUE, textDecoration: "none" }}>{applicationModal.email}</a>
@@ -2520,7 +2523,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div style={{ background: "#f9fafb", padding: "14px", borderRadius: "10px", border: "1px solid #f0f0f0" }}>
+                <div style={{ background: "#f9fafb", padding: "14px", borderRadius: "0px", border: "1px solid #f0f0f0" }}>
                   <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", fontFamily: "'Montserrat',sans-serif", marginBottom: "4px" }}>Experience & Notice</div>
                   <div style={{ fontSize: "13px", color: "#1e293b", fontFamily: "'Source Sans 3',sans-serif" }}>
                     Experience: <strong>{applicationModal.totalExperience || "—"}</strong>
@@ -2535,7 +2538,7 @@ export default function AdminPage() {
               </div>
 
               {/* Resume Info */}
-              <div style={{ background: "#f8fafc", padding: "14px 18px", borderRadius: "10px", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px" }}>
+              <div style={{ background: "#f8fafc", padding: "14px 18px", borderRadius: "0px", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px" }}>
                 <div>
                   <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", fontFamily: "'Montserrat',sans-serif", marginBottom: "2px" }}>Uploaded Resume</div>
                   {(() => {
@@ -2580,7 +2583,7 @@ export default function AdminPage() {
 
               {/* Cover note */}
               {applicationModal.coverNote && (
-                <div style={{ background: "#fff", padding: "16px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
+                <div style={{ background: "#fff", padding: "16px", borderRadius: "0px", border: "1px solid #e2e8f0" }}>
                   <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", fontFamily: "'Montserrat',sans-serif", marginBottom: "6px" }}>Cover Note from Applicant</div>
                   <div style={{ fontSize: "13px", color: "#334155", lineHeight: 1.6, fontFamily: "'Source Sans 3',sans-serif", whiteSpace: "pre-wrap" }}>
                     {applicationModal.coverNote}
@@ -2593,11 +2596,11 @@ export default function AdminPage() {
             <div style={{ padding: "16px 28px", borderTop: "1px solid #f1f5f9", background: "#f8fafc", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <button
                 onClick={() => setConfirmDelete({ entity: "applications", key: applicationModal.id, label: `${applicationModal.fullName} (${applicationModal.applyingFor})` })}
-                style={{ padding: "8px 16px", borderRadius: "8px", border: `1px solid ${MCT_RED}30`, background: "#fff", color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "13px" }}
+                style={{ padding: "8px 16px", borderRadius: "0px", border: `1px solid ${MCT_RED}30`, background: "#fff", color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "13px" }}
               >
                 Delete Application
               </button>
-              <button onClick={() => setApplicationModal(null)} style={{ padding: "8px 22px", borderRadius: "8px", border: "none", background: MCT_BLUE, color: "#fff", cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "13px" }}>
+              <button onClick={() => setApplicationModal(null)} style={{ padding: "8px 22px", borderRadius: "0px", border: "none", background: MCT_BLUE, color: "#fff", cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "13px" }}>
                 Close
               </button>
             </div>
@@ -2657,7 +2660,7 @@ export default function AdminPage() {
         }
         .admin-table-container::-webkit-scrollbar-thumb {
           background: #cbd5e1;
-          border-radius: 9999px;
+          border-radius: 0px;
         }
         .admin-table-container::-webkit-scrollbar-thumb:hover {
           background: #94a3b8;
@@ -2700,13 +2703,26 @@ export default function AdminPage() {
           }
         }
 
+        @media (max-width: 768px) {
+          .admin-header {
+            padding: 10px 16px !important;
+            height: auto !important;
+            min-height: 56px !important;
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+          }
+          .admin-search-box {
+            width: 100% !important;
+            order: 10;
+          }
+        }
+
         @media (max-width: 640px) {
           .admin-header {
-            padding: 0 16px !important;
-            height: 56px !important;
+            padding: 10px 14px !important;
           }
           .admin-page-content {
-            padding: 16px !important;
+            padding: 14px !important;
           }
           .admin-stats-grid {
             grid-template-columns: 1fr !important;
@@ -2717,13 +2733,16 @@ export default function AdminPage() {
           }
           .admin-login-card {
             max-width: 100% !important;
-            border-radius: 16px !important;
+            border-radius: 0px !important;
           }
           .admin-login-body {
             padding: 24px 20px 28px !important;
           }
+          .admin-modal-overlay {
+            padding: 12px 8px !important;
+          }
           .admin-modal-card {
-            border-radius: 16px !important;
+            border-radius: 0px !important;
           }
           .admin-modal-body {
             padding: 18px 16px !important;
