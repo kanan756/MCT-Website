@@ -22,13 +22,15 @@ export async function GET(req: NextRequest) {
 
   const safeFilename = fileData.fileName.replace(/["\r\n\\]/g, "_");
   const isPdf = fileData.mimeType.includes("pdf") || safeFilename.toLowerCase().endsWith(".pdf");
+  const forceDownload = req.nextUrl.searchParams.get("download") === "1";
 
   return new NextResponse(new Uint8Array(fileData.buffer), {
     status: 200,
     headers: {
       "Content-Type": fileData.mimeType || (isPdf ? "application/pdf" : "application/octet-stream"),
-      "Content-Disposition": `${isPdf ? "inline" : "attachment"}; filename="${safeFilename}"`,
+      "Content-Disposition": `${!forceDownload && isPdf ? "inline" : "attachment"}; filename="${safeFilename}"`,
       "Cache-Control": "private, no-store",
     },
   });
 }
+

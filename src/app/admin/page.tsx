@@ -36,7 +36,22 @@ import {
   Save,
   Layers,
   FileCheck,
+  Download,
 } from "lucide-react";
+
+function getResumeLinks(raw?: string): { fileLabel: string; viewUrl: string | null; downloadUrl: string | null } {
+  const value = raw || "Candidate CV attached";
+  const urlMatch = value.match(/((?:https?:\/\/|\/api\/)[^\s|]+)/);
+  const fileLabel = value.split("|")[0].trim();
+  if (!urlMatch) {
+    return { fileLabel, viewUrl: null, downloadUrl: null };
+  }
+  const viewUrl = urlMatch[0];
+  const downloadUrl = viewUrl.startsWith("/api/")
+    ? `${viewUrl}${viewUrl.includes("?") ? "&" : "?"}download=1`
+    : viewUrl;
+  return { fileLabel, viewUrl, downloadUrl };
+}
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -2160,13 +2175,27 @@ export default function AdminPage() {
                                 </select>
                               </td>
                               <td style={{ padding: "16px 18px" }}>
-                                <div style={{ display: "flex", gap: "6px" }}>
+                                <div style={{ display: "flex", gap: "6px", flexWrap: "nowrap" }}>
                                   <button
                                     onClick={() => setApplicationModal(app)}
                                     style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "7px", border: `1px solid ${MCT_BLUE}30`, background: `${MCT_BLUE}08`, color: MCT_BLUE, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
                                   >
                                     <Eye size={12} /> View
                                   </button>
+                                  {(() => {
+                                    const { downloadUrl } = getResumeLinks(app.resumeFileName);
+                                    if (!downloadUrl) return null;
+                                    return (
+                                      <a
+                                        href={downloadUrl}
+                                        download
+                                        title="Download Candidate Resume"
+                                        style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 10px", borderRadius: "7px", border: "1px solid #05966940", background: "#ecfdf5", color: "#059669", textDecoration: "none", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px", whiteSpace: "nowrap" }}
+                                      >
+                                        <Download size={12} /> CV
+                                      </a>
+                                    );
+                                  })()}
                                   <button
                                     onClick={() => setConfirmDelete({ entity: "applications", key: app.id, label: `${app.fullName} (${app.applyingFor})` })}
                                     style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 10px", borderRadius: "7px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontFamily: "'Source Sans 3',sans-serif", fontWeight: 700, fontSize: "12px" }}
@@ -2510,23 +2539,35 @@ export default function AdminPage() {
                 <div>
                   <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", fontFamily: "'Montserrat',sans-serif", marginBottom: "2px" }}>Uploaded Resume</div>
                   {(() => {
-                    const raw = applicationModal.resumeFileName || "Candidate CV attached";
-                    const urlMatch = raw.match(/((?:https?:\/\/|\/api\/)[^\s|]+)/);
-                    const fileLabel = raw.split("|")[0].trim();
+                    const { fileLabel, viewUrl, downloadUrl } = getResumeLinks(applicationModal.resumeFileName);
                     return (
-                      <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                         <div style={{ fontSize: "13px", fontWeight: 700, color: "#0f172a", fontFamily: "'Source Sans 3',sans-serif" }}>
                           📄 {fileLabel}
                         </div>
-                        {urlMatch && (
+                        {viewUrl && (
                           <a
-                            href={urlMatch[0]}
+                            href={viewUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ fontSize: "11px", fontWeight: 700, color: "#ffffff", background: "#3482b9", padding: "4px 10px", textDecoration: "none", fontFamily: "'Montserrat',sans-serif" }}
+                            style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "11px", fontWeight: 700, color: "#ffffff", background: "#3482b9", padding: "5px 10px", textDecoration: "none", fontFamily: "'Montserrat',sans-serif" }}
                           >
-                            View / Download CV ↗
+                            <Eye size={12} /> View CV
                           </a>
+                        )}
+                        {downloadUrl && (
+                          <a
+                            href={downloadUrl}
+                            download
+                            style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "11px", fontWeight: 700, color: "#ffffff", background: "#059669", padding: "5px 10px", textDecoration: "none", fontFamily: "'Montserrat',sans-serif" }}
+                          >
+                            <Download size={12} /> Download CV
+                          </a>
+                        )}
+                        {!viewUrl && (
+                          <span style={{ fontSize: "11px", color: "#64748b", fontStyle: "italic", fontFamily: "'Source Sans 3',sans-serif" }}>
+                            (Legacy submission — new applications include direct CV download)
+                          </span>
                         )}
                       </div>
                     );
