@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { verifyAdminSession } from "@/lib/adminAuth";
 import { isGoogleConfigured, getSheetRows, initializeSheetTabs, upsertSheetRow, deleteSheetRow } from "@/lib/googleSheets";
-import { renderExecutiveEmailTemplate } from "@/lib/emailTemplates";
+import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
 
 export const dynamic = "force-dynamic";
 
@@ -62,8 +62,8 @@ async function sendCandidateStatusEmail(application: {
         <p style="color: #334155; font-size: 15px; line-height: 1.6; margin: 0 0 14px 0;">
           Congratulations! Following our initial review, your profile has been <strong>shortlisted</strong> for the <strong>${application.applyingFor}</strong> position at MCT IT Solutions.
         </p>
-        <div style="background: #f8fafc; border-left: 4px solid #16a34a; padding: 14px 18px; border-radius: 6px; margin: 18px 0;">
-          <strong style="color: #0f172a; font-size: 13px; display: block; margin-bottom: 4px;">Next Stage: Interview Scheduling</strong>
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #16a34a; padding: 14px 18px; border-radius: 0px; margin: 18px 0;">
+          <strong style="color: #0b1b3d; font-size: 13px; display: block; margin-bottom: 4px;">Next Stage: Interview Scheduling</strong>
           <span style="color: #475569; font-size: 13px; line-height: 1.5;">Our talent acquisition team will be in touch via phone or email to coordinate your technical screening interview.</span>
         </div>
       `;
@@ -78,8 +78,8 @@ async function sendCandidateStatusEmail(application: {
         <p style="color: #334155; font-size: 15px; line-height: 1.6; margin: 0 0 14px 0;">
           We are delighted to move forward with your candidacy for <strong>${application.applyingFor}</strong>! An interview has been marked in our recruitment schedule.
         </p>
-        <div style="background: #f0f7ff; border: 1px solid #bfdbfe; padding: 16px; border-radius: 8px; margin: 16px 0;">
-          <strong style="color: #1e40af; font-size: 13px; display: block; margin-bottom: 6px;">Recommended Preparation:</strong>
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #3482b9; padding: 16px; border-radius: 0px; margin: 16px 0;">
+          <strong style="color: #0b1b3d; font-size: 13px; display: block; margin-bottom: 6px;">Recommended Preparation:</strong>
           <ul style="color: #334155; font-size: 13px; line-height: 1.6; margin: 0; padding-left: 18px;">
             <li>Review of previous hands-on implementation and architecture experience.</li>
             <li>Key challenges and real-world project deliveries.</li>
@@ -135,6 +135,7 @@ async function sendCandidateStatusEmail(application: {
     });
 
     const hrReplyTo = process.env.HR_NOTIFICATION_EMAIL || process.env.CONTACT_NOTIFICATION_EMAIL || user;
+    const siteUrl = getMctSiteUrl();
 
     const emailHtml = renderExecutiveEmailTemplate({
       title: subject,
@@ -147,7 +148,7 @@ async function sendCandidateStatusEmail(application: {
       referenceId: application.id,
       ctaButton: {
         label: "View Career Opportunities",
-        url: "https://www.miracle-cloudtechnology.com/about/careers",
+        url: `${siteUrl}/about/careers`,
       },
     });
 
@@ -157,6 +158,7 @@ async function sendCandidateStatusEmail(application: {
       replyTo: hrReplyTo,
       subject,
       html: emailHtml,
+      attachments: getMctEmailAttachments(),
     });
 
     console.log(`Status update email [${application.status}] dispatched to ${application.email}`);

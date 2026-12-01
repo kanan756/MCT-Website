@@ -5,7 +5,7 @@ import {
   SPREADSHEET_ID,
 } from "@/lib/googleSheets";
 import nodemailer from "nodemailer";
-import { renderExecutiveEmailTemplate } from "@/lib/emailTemplates";
+import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
 
 async function ensureEnquiriesSheet() {
   if (!isGoogleConfigured()) return;
@@ -63,37 +63,53 @@ async function sendEnquiryEmails(enquiry: {
       auth: { user, pass },
     });
 
+    const siteUrl = getMctSiteUrl();
+
     // 1. Send Internal Alert Notification to MCT Business Team
+    const internalAlertHtml = renderExecutiveEmailTemplate({
+      title: `[New Inquiry] ${enquiry.service || "Enterprise Service"} - ${enquiry.name}`,
+      badgeText: "New Business Lead",
+      badgeBg: "#fef2f2",
+      badgeColor: "#b91c1c",
+      headerSubtitle: "Enterprise Lead Notification System",
+      recipientName: "Solutions Team",
+      greetingText: `New Business Inquiry — ${enquiry.service || "Enterprise Service"}`,
+      mainContentHtml: `
+        <p style="margin: 0 0 14px 0; font-size: 14px; color: #334155;">
+          An inquiry was submitted via the MCT IT Solutions website by <strong>${enquiry.name}</strong>.
+        </p>
+      `,
+      summaryBoxHtml: `
+        <div style="font-size: 12px; font-weight: 800; color: #0b1b3d; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;">
+          Contact &amp; Requirement Details
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <tr><td style="padding: 6px 0; color: #64748b; width: 135px; border-bottom: 1px solid #e2e8f0;"><strong>Full Name:</strong></td><td style="padding: 6px 0; color: #0b1b3d; font-weight: 700; border-bottom: 1px solid #e2e8f0;">${enquiry.name}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Email:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;"><a href="mailto:${enquiry.email}" style="color: #3482b9; text-decoration: none;">${enquiry.email}</a></td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Phone:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${enquiry.phone || "Not provided"}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Company:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${enquiry.company || "Not provided"}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Country:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${enquiry.country || "Not provided"}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;"><strong>Service:</strong></td><td style="padding: 6px 0; color: #3482b9; font-weight: 700;">${enquiry.service || "General"}</td></tr>
+        </table>
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #cbd5e1;">
+          <strong style="color: #0b1b3d; display: block; margin-bottom: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Client Message:</strong>
+          <p style="color: #334155; margin: 0; line-height: 1.6; white-space: pre-wrap; font-size: 13px;">${enquiry.message}</p>
+        </div>
+      `,
+      referenceId: enquiry.id,
+      ctaButton: {
+        label: "Reply in Admin Portal",
+        url: `${siteUrl}/admin`,
+      },
+    });
+
     await transporter.sendMail({
       from: `"MCT Inquiries" <${user}>`,
       to: targetEmail,
       replyTo: enquiry.email,
       subject: `[New Inquiry] ${enquiry.service || "Enterprise Service"} - ${enquiry.name}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff;">
-          <div style="border-bottom: 2px solid #3482b9; padding-bottom: 12px; margin-bottom: 20px;">
-            <h2 style="color: #0b1b3d; margin: 0 0 6px 0; font-size: 20px;">New Business Inquiry Received</h2>
-            <p style="color: #64748b; font-size: 14px; margin: 0;">An inquiry was submitted via the MCT IT Solutions website.</p>
-          </div>
-          
-          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-            <tr><td style="padding: 8px 0; color: #64748b; width: 150px;"><strong>Inquiry ID:</strong></td><td style="color: #0f172a; font-weight: bold;">${enquiry.id}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Full Name:</strong></td><td style="color: #0f172a; font-weight: 600;">${enquiry.name}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Email:</strong></td><td style="color: #0f172a;"><a href="mailto:${enquiry.email}">${enquiry.email}</a></td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Phone:</strong></td><td style="color: #0f172a;">${enquiry.phone || "Not provided"}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Company:</strong></td><td style="color: #0f172a;">${enquiry.company || "Not provided"}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Country:</strong></td><td style="color: #0f172a;">${enquiry.country || "Not provided"}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Service:</strong></td><td style="color: #3482b9; font-weight: bold;">${enquiry.service || "General"}</td></tr>
-          </table>
-
-          <div style="margin-top: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; border-left: 4px solid #3482b9;">
-            <strong style="color: #0b1b3d; display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase;">Message:</strong>
-            <p style="color: #334155; margin: 0; line-height: 1.6; white-space: pre-wrap; font-size: 14px;">${enquiry.message}</p>
-          </div>
-
-          <p style="font-size: 12px; color: #94a3b8; margin-top: 25px; text-align: center;">MCT IT Solutions • Enterprise Lead Notification</p>
-        </div>
-      `,
+      html: internalAlertHtml,
+      attachments: getMctEmailAttachments(),
     });
 
     // 2. Automated Confirmation Email directly to the Client/User
@@ -129,7 +145,7 @@ async function sendEnquiryEmails(enquiry: {
       referenceId: enquiry.id,
       ctaButton: {
         label: "Explore Case Studies & Solutions",
-        url: "https://www.miracle-cloudtechnology.com/case-studies",
+        url: `${siteUrl}/case-studies`,
       },
     });
 
@@ -139,6 +155,7 @@ async function sendEnquiryEmails(enquiry: {
       replyTo: targetEmail,
       subject: `Thank You for Contacting MCT IT Solutions — Ref: ${enquiry.id}`,
       html: confirmationHtml,
+      attachments: getMctEmailAttachments(),
     });
 
     console.log("Inquiry emails dispatched to team and client successfully for", enquiry.id);

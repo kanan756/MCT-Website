@@ -8,7 +8,7 @@ import {
   uploadFileToDrive,
   saveResumeToSheet,
 } from "@/lib/googleSheets";
-import { renderExecutiveEmailTemplate } from "@/lib/emailTemplates";
+import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
 
 const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"];
 const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5MB
@@ -53,48 +53,72 @@ async function sendCareersEmails(application: {
       auth: { user, pass },
     });
 
+    const siteUrl = getMctSiteUrl();
+    const resolvedResumeUrl = application.resumeUrl
+      ? application.resumeUrl.startsWith("/")
+        ? `${siteUrl}${application.resumeUrl}`
+        : application.resumeUrl
+      : "";
+
     // 1. Notification email to MCT HR / Talent Acquisition
+    const hrNotificationHtml = renderExecutiveEmailTemplate({
+      title: `[New Job Application] ${application.applyingFor} - ${application.fullName}`,
+      badgeText: "New Candidate",
+      badgeBg: "#eff6ff",
+      badgeColor: "#1d4ed8",
+      headerSubtitle: "Internal Talent Acquisition System",
+      recipientName: "HR & Talent Team",
+      greetingText: `New Job Application — ${application.applyingFor}`,
+      mainContentHtml: `
+        <p style="margin: 0 0 14px 0; font-size: 14px; color: #334155;">
+          <strong>${application.fullName}</strong> has submitted a career application for <strong>${application.applyingFor}</strong>.
+        </p>
+      `,
+      summaryBoxHtml: `
+        <div style="font-size: 12px; font-weight: 800; color: #0b1b3d; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;">
+          Candidate Profile Details
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <tr><td style="padding: 6px 0; color: #64748b; width: 155px; border-bottom: 1px solid #e2e8f0;"><strong>Position Applied:</strong></td><td style="padding: 6px 0; color: #3482b9; font-weight: 700; border-bottom: 1px solid #e2e8f0;">${application.applyingFor}</td></tr>
+          ${application.areaOfInterest ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Area of Interest:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${application.areaOfInterest}</td></tr>` : ""}
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Candidate Name:</strong></td><td style="padding: 6px 0; color: #0b1b3d; font-weight: 700; border-bottom: 1px solid #e2e8f0;">${application.fullName}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Email:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;"><a href="mailto:${application.email}" style="color: #3482b9; text-decoration: none;">${application.email}</a></td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Phone:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;"><a href="tel:${application.phone}" style="color: #0b1b3d; text-decoration: none;">${application.phone}</a></td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Current Location:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${application.currentLocation}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Total Experience:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${application.totalExperience}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Notice Period:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${application.noticePeriod}</td></tr>
+          ${application.currentCtc ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Current CTC:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${application.currentCtc}</td></tr>` : ""}
+          ${application.expectedCtc ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Expected CTC:</strong></td><td style="padding: 6px 0; color: #0b1b3d; border-bottom: 1px solid #e2e8f0;">${application.expectedCtc}</td></tr>` : ""}
+          ${application.portfolioUrl ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #e2e8f0;"><strong>Portfolio / LinkedIn:</strong></td><td style="padding: 6px 0; border-bottom: 1px solid #e2e8f0;"><a href="${application.portfolioUrl}" target="_blank" style="color: #3482b9;">${application.portfolioUrl}</a></td></tr>` : ""}
+          <tr><td style="padding: 6px 0; color: #64748b;"><strong>Resume File:</strong></td><td style="padding: 6px 0; color: #0b1b3d;">${application.resumeFileName || "Not specified"}${resolvedResumeUrl ? ` &mdash; <a href="${resolvedResumeUrl}" target="_blank" style="color:#3482b9;font-weight:700;">View / Download CV</a>` : ""}</td></tr>
+        </table>
+        ${
+          application.coverNote
+            ? `
+          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #cbd5e1;">
+            <strong style="color: #0b1b3d; display: block; margin-bottom: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Candidate Cover Note:</strong>
+            <p style="color: #334155; margin: 0; line-height: 1.6; font-size: 13px; white-space: pre-wrap;">${application.coverNote}</p>
+          </div>
+        `
+            : ""
+        }
+      `,
+      referenceId: application.id,
+      ctaButton: {
+        label: "Open Applicant in Admin Portal",
+        url: `${siteUrl}/admin`,
+      },
+    });
+
     await transporter.sendMail({
       from: `"MCT Careers" <${user}>`,
       to: hrEmail,
       replyTo: application.email,
       subject: `[New Job Application] ${application.applyingFor} - ${application.fullName}`,
-      attachments: application.resumeAttachment ? [application.resumeAttachment] : undefined,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 650px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff;">
-          <div style="border-bottom: 2px solid #3482b9; padding-bottom: 12px; margin-bottom: 20px;">
-            <h2 style="color: #0b1b3d; margin: 0 0 6px 0; font-size: 20px;">New Job Application Received</h2>
-            <p style="color: #64748b; font-size: 14px; margin: 0;">An applicant has submitted their profile for <strong>${application.applyingFor}</strong>.</p>
-          </div>
-          
-          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-            <tr><td style="padding: 8px 0; color: #64748b; width: 160px;"><strong>Application ID:</strong></td><td style="color: #0f172a; font-weight: bold;">${application.id}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Position Applied:</strong></td><td style="color: #3482b9; font-weight: bold;">${application.applyingFor}</td></tr>
-            ${application.areaOfInterest ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Area of Interest:</strong></td><td style="color: #0f172a;">${application.areaOfInterest}</td></tr>` : ""}
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Candidate Name:</strong></td><td style="color: #0f172a; font-weight: 600;">${application.fullName}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Email:</strong></td><td style="color: #0f172a;"><a href="mailto:${application.email}">${application.email}</a></td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Phone:</strong></td><td style="color: #0f172a;"><a href="tel:${application.phone}">${application.phone}</a></td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Current Location:</strong></td><td style="color: #0f172a;">${application.currentLocation}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Total Experience:</strong></td><td style="color: #0f172a;">${application.totalExperience}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Notice Period:</strong></td><td style="color: #0f172a;">${application.noticePeriod}</td></tr>
-            ${application.currentCtc ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Current CTC:</strong></td><td style="color: #0f172a;">${application.currentCtc}</td></tr>` : ""}
-            ${application.expectedCtc ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Expected CTC:</strong></td><td style="color: #0f172a;">${application.expectedCtc}</td></tr>` : ""}
-            ${application.portfolioUrl ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Portfolio / LinkedIn:</strong></td><td style="color: #3482b9;"><a href="${application.portfolioUrl}" target="_blank">${application.portfolioUrl}</a></td></tr>` : ""}
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Resume:</strong></td><td style="color: #0f172a;">${application.resumeFileName || "Not specified"}${application.resumeUrl ? ` &mdash; <a href="${application.resumeUrl.startsWith("/") ? `https://www.miracle-cloudtechnology.com${application.resumeUrl}` : application.resumeUrl}" target="_blank" style="color:#3482b9;font-weight:bold;">View / Download CV</a>` : ""}</td></tr>
-          </table>
-
-          ${application.coverNote ? `
-            <div style="margin-top: 20px; padding: 14px 18px; background: #f8fafc; border-radius: 8px; border-left: 4px solid #3482b9;">
-              <strong style="color: #0b1b3d; display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Candidate Cover Note:</strong>
-              <p style="color: #334155; margin: 0; line-height: 1.6; font-size: 14px; white-space: pre-wrap;">${application.coverNote}</p>
-            </div>
-          ` : ""}
-
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12px; color: #94a3b8;">
-            MCT IT Solutions • Internal Talent Acquisition System
-          </div>
-        </div>
-      `,
+      attachments: getMctEmailAttachments(
+        application.resumeAttachment ? [application.resumeAttachment] : []
+      ),
+      html: hrNotificationHtml,
     });
 
     // 2. Automated Confirmation email to the Candidate
@@ -126,13 +150,13 @@ async function sendCareersEmails(application: {
       `,
       nextStepsHtml: `
         1. <strong>Profile Assessment:</strong> Matching against technical architecture needs.<br>
-        2. <strong>Recruiter Screening:</strong> An initial discussion on your goals & experience.<br>
+        2. <strong>Recruiter Screening:</strong> An initial discussion on your goals &amp; experience.<br>
         3. <strong>Technical Evaluation:</strong> In-depth interaction with our practice leaders.
       `,
       referenceId: application.id,
       ctaButton: {
         label: "Discover Life & Careers at MCT",
-        url: "https://www.miracle-cloudtechnology.com/about/careers",
+        url: `${siteUrl}/about/careers`,
       },
     });
 
@@ -142,6 +166,7 @@ async function sendCareersEmails(application: {
       replyTo: hrEmail,
       subject: `Application Confirmation: ${application.applyingFor} at MCT IT Solutions`,
       html: candidateConfirmHtml,
+      attachments: getMctEmailAttachments(),
     });
 
     console.log("Candidate confirmation and HR notification emails dispatched successfully for", application.id);

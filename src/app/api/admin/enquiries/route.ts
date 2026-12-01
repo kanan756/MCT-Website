@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { verifyAdminSession } from "@/lib/adminAuth";
 import { isGoogleConfigured, getSheetRows, initializeSheetTabs, upsertSheetRow, deleteSheetRow } from "@/lib/googleSheets";
-import { renderExecutiveEmailTemplate } from "@/lib/emailTemplates";
+import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
 
 export const dynamic = "force-dynamic";
 
@@ -66,7 +66,7 @@ async function sendAdminReplyEmail(enquiry: {
         <p style="margin: 0 0 16px 0; font-size: 15px; color: #334155;">
           Thank you for following up with MCT IT Solutions. Our solutions team has reviewed your query:
         </p>
-        <div style="margin: 20px 0; padding: 20px 22px; background-color: #f8fafc; border-left: 4px solid #3482b9; border-radius: 8px;">
+        <div style="margin: 20px 0; padding: 20px 22px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #3482b9; border-radius: 0px;">
           <strong style="display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-bottom: 8px;">Official Response:</strong>
           <p style="color: #1e293b; font-size: 14px; line-height: 1.7; margin: 0; white-space: pre-wrap;">${enquiry.replyMessage}</p>
         </div>
@@ -78,14 +78,16 @@ async function sendAdminReplyEmail(enquiry: {
         <p style="margin: 0 0 16px 0; font-size: 15px; color: #334155;">
           We are pleased to inform you that the status of your inquiry regarding <strong>${enquiry.service || "our enterprise solutions"}</strong> has been updated.
         </p>
-        <div style="margin: 18px 0; padding: 16px 20px; background-color: #f0f7ff; border: 1px solid #bfdbfe; border-radius: 10px;">
-          <div style="font-size: 12px; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Current Workflow Status:</div>
+        <div style="margin: 18px 0; padding: 16px 20px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #3482b9; border-radius: 0px;">
+          <div style="font-size: 12px; font-weight: 700; color: #3482b9; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Current Workflow Status:</div>
           <div style="font-size: 16px; font-weight: 800; color: #0b1b3d;">${enquiry.status}</div>
         </div>
         <p style="font-size: 13px; color: #64748b; line-height: 1.6; margin: 0;">
           Our technical consulting specialists are actively handling your requirements according to our enterprise service commitments.
         </p>
       `;
+
+    const siteUrl = getMctSiteUrl();
 
     const emailHtml = renderExecutiveEmailTemplate({
       title: subject,
@@ -97,7 +99,7 @@ async function sendAdminReplyEmail(enquiry: {
       referenceId: enquiry.id,
       ctaButton: {
         label: "Visit Client Portal & Solutions",
-        url: "https://www.miracle-cloudtechnology.com",
+        url: siteUrl,
       },
     });
 
@@ -107,6 +109,7 @@ async function sendAdminReplyEmail(enquiry: {
       replyTo: process.env.CONTACT_NOTIFICATION_EMAIL || user,
       subject,
       html: emailHtml,
+      attachments: getMctEmailAttachments(),
     });
 
     console.log(`Executive admin email dispatched to client ${enquiry.email} successfully.`);
