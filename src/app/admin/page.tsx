@@ -1356,6 +1356,11 @@ export default function AdminPage() {
 
   const [replyTexts, setReplyTexts] = useState<Record<string, string>>({});
   const [sendingReplyId, setSendingReplyId] = useState<string | null>(null);
+  const [expandedEnquiries, setExpandedEnquiries] = useState<Record<string, boolean>>({});
+
+  const toggleEnquiryExpanded = (id: string) => {
+    setExpandedEnquiries((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const updateEnquiryStatus = async (enquiry: Enquiry, newStatus: string) => {
     // Optimistic UI update
@@ -2256,7 +2261,7 @@ export default function AdminPage() {
                   )}
 
                   {filteredEnquiries.length === 0 ? (
-                    <div style={{ background: "#fff", borderRadius: "0px", padding: "60px 20px", textAlign: "center", border: "1px solid #f0f0f0", color: "#9ca3af", fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px" }}>
+                    <div style={{ background: "#fff", borderRadius: "0px", padding: "60px 20px", textAlign: "center", border: "1px solid #e2e8f0", color: "#9ca3af", fontFamily: "'Source Sans 3',sans-serif", fontSize: "14px" }}>
                       No inquiries found. Submissions from the Contact Us page will appear here.
                     </div>
                   ) : (
@@ -2264,62 +2269,67 @@ export default function AdminPage() {
                       const isReplied = enq.status === "Replied";
                       const isClosed = enq.status === "Closed";
                       const isInProgress = enq.status === "In Progress";
+                      const isExpanded = Boolean(expandedEnquiries[enq.id]);
 
                       return (
                         <div
                           key={enq.id}
-                          className="admin-stats-card"
                           style={{
                             background: "#ffffff",
                             borderRadius: "0px",
-                            border: "1px solid #e5e7eb",
-                            boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
+                            border: isExpanded ? `1px solid ${MCT_BLUE}` : "1px solid #cbd5e1",
+                            borderLeft: isExpanded ? `4px solid ${MCT_BLUE}` : "1px solid #cbd5e1",
+                            boxShadow: isExpanded ? "0 4px 16px rgba(11,27,61,0.08)" : "0 1px 4px rgba(0,0,0,0.03)",
                             overflow: "hidden",
+                            transition: "all 0.15s ease",
                           }}
                         >
-                          {/* Card Header matching reference image */}
-                          <div
+                          {/* Collapsible Accordion Header Row */}
+                          <button
+                            type="button"
+                            onClick={() => toggleEnquiryExpanded(enq.id)}
+                            aria-expanded={isExpanded}
                             style={{
-                              padding: "20px 24px",
-                              borderBottom: "1px solid #f1f5f9",
+                              width: "100%",
+                              textAlign: "left",
+                              background: isExpanded ? "#f8fafc" : "#ffffff",
+                              border: "none",
+                              borderBottom: isExpanded ? "1px solid #e2e8f0" : "none",
+                              padding: "16px 22px",
                               display: "flex",
-                              alignItems: "flex-start",
+                              alignItems: "center",
                               justifyContent: "space-between",
                               gap: "16px",
                               flexWrap: "wrap",
+                              cursor: "pointer",
+                              borderRadius: "0px",
                             }}
                           >
-                            <div>
-                              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px" }}>
-                                <h3 style={{ margin: 0, fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "16px", color: "#0f172a" }}>
+                            <div style={{ minWidth: 0, flex: "1 1 240px" }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "4px" }}>
+                                <span style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "15px", color: MCT_NAVY }}>
                                   {enq.service || "General Inquiry"}
-                                </h3>
-                                <span style={{ fontFamily: "monospace", fontSize: "11px", color: "#94a3b8", background: "#f8fafc", padding: "2px 6px", borderRadius: "0px", border: "1px solid #e2e8f0" }}>
+                                </span>
+                                <span style={{ fontFamily: "monospace", fontSize: "11px", color: "#64748b", background: "#f1f5f9", padding: "2px 6px", borderRadius: "0px", border: "1px solid #cbd5e1" }}>
                                   {enq.id}
                                 </span>
                               </div>
-                              <div style={{ fontSize: "13px", color: "#475569", fontFamily: "'Source Sans 3',sans-serif" }}>
-                                <strong style={{ color: "#1e293b" }}>{enq.name}</strong> •{" "}
-                                <a href={`mailto:${enq.email}`} style={{ color: MCT_BLUE, textDecoration: "none" }}>{enq.email}</a>
-                                {enq.phone && ` • ${enq.phone}`}
+                              <div style={{ fontSize: "13px", color: "#475569", fontFamily: "'Source Sans 3',sans-serif", wordBreak: "break-word" }}>
+                                <strong style={{ color: "#1e293b" }}>{enq.name}</strong> &bull; {enq.email}
+                                {enq.phone ? ` • ${enq.phone}` : ""}
                               </div>
-                              {(enq.company || enq.country) && (
-                                <div style={{ fontSize: "12px", color: "#64748b", marginTop: "3px" }}>
-                                  🏢 {enq.company || "Company N/A"} {enq.country ? `(${enq.country})` : ""}
-                                </div>
-                              )}
                             </div>
 
-                            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: "14px", flexShrink: 0 }}>
                               <span
                                 style={{
                                   display: "inline-block",
                                   padding: "4px 12px",
                                   borderRadius: "0px",
-                                  fontSize: "12px",
+                                  fontSize: "11px",
                                   fontWeight: 700,
                                   textTransform: "uppercase",
-                                  letterSpacing: "0.5px",
+                                  letterSpacing: "0.6px",
                                   background: isReplied ? "#f0fdf4" : isClosed ? "#f1f5f9" : isInProgress ? "#eff6ff" : "#fffbeb",
                                   color: isReplied ? "#15803d" : isClosed ? "#475569" : isInProgress ? "#1d4ed8" : "#d97706",
                                   border: `1px solid ${isReplied ? "#bbf7d0" : isClosed ? "#cbd5e1" : isInProgress ? "#bfdbfe" : "#fde68a"}`,
@@ -2327,99 +2337,132 @@ export default function AdminPage() {
                               >
                                 {enq.status || "New"}
                               </span>
-                            </div>
-                          </div>
-
-                          {/* Message Body Block */}
-                          <div style={{ padding: "24px", background: "#fafafa", borderBottom: "1px solid #f1f5f9" }}>
-                            <div style={{ fontSize: "11px", textTransform: "uppercase", fontWeight: 700, color: "#64748b", letterSpacing: "0.5px", marginBottom: "8px" }}>
-                              Client Message:
-                            </div>
-                            <p style={{ margin: 0, fontSize: "14px", lineHeight: "1.7", color: "#334155", fontFamily: "'Source Sans 3',sans-serif", whiteSpace: "pre-wrap" }}>
-                              {enq.message}
-                            </p>
-                          </div>
-
-                          {/* Status and Action Footer */}
-                          <div style={{ padding: "20px 24px", background: "#ffffff" }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "18px", flexWrap: "wrap" }}>
-                              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                                <span style={{ fontSize: "13px", fontWeight: 700, color: "#374151" }}>Status:</span>
-                                <select
-                                  value={enq.status || "New"}
-                                  onChange={(e) => updateEnquiryStatus(enq, e.target.value)}
-                                  style={{
-                                    padding: "6px 12px",
-                                    borderRadius: "0px",
-                                    border: "1.5px solid #cbd5e1",
-                                    fontSize: "13px",
-                                    fontFamily: "'Source Sans 3',sans-serif",
-                                    fontWeight: 600,
-                                    background: "#ffffff",
-                                    cursor: "pointer",
-                                  }}
-                                >
-                                  <option value="New">New</option>
-                                  <option value="In Progress">In Progress</option>
-                                  <option value="Replied">Replied</option>
-                                  <option value="Closed">Closed</option>
-                                </select>
-                              </div>
-
-                              <span style={{ fontSize: "12px", color: "#94a3b8" }}>
-                                Submitted on: {formatDate(enq.submittedAt)}
+                              <span
+                                aria-hidden="true"
+                                style={{
+                                  color: isExpanded ? MCT_BLUE : "#475569",
+                                  fontSize: "12px",
+                                  lineHeight: 1,
+                                  userSelect: "none",
+                                }}
+                              >
+                                {isExpanded ? "▲" : "▼"}
                               </span>
                             </div>
+                          </button>
 
-                            {/* Reply Input Box matching screenshot */}
-                            <div style={{ border: "1px solid #e2e8f0", borderRadius: "0px", padding: "16px", background: "#ffffff" }}>
-                              <label style={{ display: "block", fontSize: "13px", fontWeight: 700, color: "#1e293b", marginBottom: "8px" }}>
-                                Reply to {enq.name} (<span style={{ color: MCT_BLUE }}>{enq.email}</span>)
-                              </label>
-                              <textarea
-                                value={replyTexts[enq.id] || ""}
-                                onChange={(e) => setReplyTexts((prev) => ({ ...prev, [enq.id]: e.target.value }))}
-                                placeholder="Write your email reply here..."
-                                rows={3}
-                                style={{
-                                  width: "100%",
-                                  padding: "10px 14px",
-                                  borderRadius: "0px",
-                                  border: "1px solid #cbd5e1",
-                                  fontSize: "13px",
-                                  fontFamily: "'Source Sans 3',sans-serif",
-                                  outline: "none",
-                                  resize: "vertical",
-                                  boxSizing: "border-box",
-                                }}
-                              />
-                              <div style={{ display: "flex", justifyContent: "flex-start", marginTop: "10px" }}>
-                                <button
-                                  type="button"
-                                  disabled={sendingReplyId === enq.id}
-                                  onClick={() => sendEnquiryReply(enq)}
-                                  style={{
-                                    padding: "8px 18px",
-                                    borderRadius: "0px",
-                                    border: "none",
-                                    background: sendingReplyId === enq.id ? "#94a3b8" : MCT_BLUE,
-                                    color: "#ffffff",
-                                    cursor: sendingReplyId === enq.id ? "not-allowed" : "pointer",
-                                    fontSize: "13px",
-                                    fontWeight: 700,
-                                    fontFamily: "'Montserrat',sans-serif",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: "6px",
-                                    transition: "all 0.15s",
-                                  }}
-                                >
-                                  <Mail size={14} />
-                                  <span>{sendingReplyId === enq.id ? "Sending Reply..." : "Send Reply"}</span>
-                                </button>
+                          {/* Expandable Inquiry Body + Status + Reply */}
+                          {isExpanded && (
+                            <div>
+                              {/* Client Metadata & Message Body */}
+                              <div style={{ padding: "20px 22px", background: "#ffffff", borderBottom: "1px solid #e2e8f0" }}>
+                                {(enq.company || enq.country || enq.phone) && (
+                                  <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", marginBottom: "14px", fontSize: "12px", color: "#475569", fontFamily: "'Source Sans 3',sans-serif" }}>
+                                    <span>
+                                      Email:{" "}
+                                      <a href={`mailto:${enq.email}`} style={{ color: MCT_BLUE, fontWeight: 600, textDecoration: "none" }}>
+                                        {enq.email}
+                                      </a>
+                                    </span>
+                                    {enq.phone && <span>Phone: <strong style={{ color: "#0f172a" }}>{enq.phone}</strong></span>}
+                                    {enq.company && <span>Company: <strong style={{ color: "#0f172a" }}>{enq.company}</strong></span>}
+                                    {enq.country && <span>Country: <strong style={{ color: "#0f172a" }}>{enq.country}</strong></span>}
+                                  </div>
+                                )}
+
+                                <div style={{ padding: "16px 18px", background: "#f8fafc", border: "1px solid #cbd5e1", borderLeft: `4px solid ${MCT_BLUE}`, borderRadius: "0px" }}>
+                                  <div style={{ fontSize: "11px", textTransform: "uppercase", fontWeight: 700, color: "#64748b", letterSpacing: "0.5px", marginBottom: "8px" }}>
+                                    Client Message:
+                                  </div>
+                                  <p style={{ margin: 0, fontSize: "14px", lineHeight: "1.7", color: "#334155", fontFamily: "'Source Sans 3',sans-serif", whiteSpace: "pre-wrap" }}>
+                                    {enq.message}
+                                  </p>
+                                </div>
+                              </div>
+
+                              {/* Status and Action Footer */}
+                              <div style={{ padding: "18px 22px 22px", background: "#ffffff" }}>
+                                <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "16px", flexWrap: "wrap" }}>
+                                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                                    <span style={{ fontSize: "13px", fontWeight: 700, color: "#374151" }}>Status:</span>
+                                    <select
+                                      value={enq.status || "New"}
+                                      onChange={(e) => updateEnquiryStatus(enq, e.target.value)}
+                                      style={{
+                                        padding: "6px 12px",
+                                        borderRadius: "0px",
+                                        border: "1.5px solid #cbd5e1",
+                                        fontSize: "13px",
+                                        fontFamily: "'Source Sans 3',sans-serif",
+                                        fontWeight: 600,
+                                        background: "#ffffff",
+                                        cursor: "pointer",
+                                      }}
+                                    >
+                                      <option value="New">New</option>
+                                      <option value="In Progress">In Progress</option>
+                                      <option value="Replied">Replied</option>
+                                      <option value="Closed">Closed</option>
+                                    </select>
+                                  </div>
+
+                                  <span style={{ fontSize: "12px", color: "#94a3b8" }}>
+                                    Submitted on: {formatDate(enq.submittedAt)}
+                                  </span>
+                                </div>
+
+                                {/* Reply Input Box */}
+                                <div style={{ border: "1px solid #cbd5e1", borderRadius: "0px", padding: "16px", background: "#f8fafc" }}>
+                                  <label style={{ display: "block", fontSize: "13px", fontWeight: 700, color: "#1e293b", marginBottom: "8px" }}>
+                                    Reply to {enq.name} (<span style={{ color: MCT_BLUE }}>{enq.email}</span>)
+                                  </label>
+                                  <textarea
+                                    value={replyTexts[enq.id] || ""}
+                                    onChange={(e) => setReplyTexts((prev) => ({ ...prev, [enq.id]: e.target.value }))}
+                                    placeholder="Write your email reply here..."
+                                    rows={3}
+                                    style={{
+                                      width: "100%",
+                                      padding: "10px 14px",
+                                      borderRadius: "0px",
+                                      border: "1px solid #cbd5e1",
+                                      background: "#ffffff",
+                                      fontSize: "13px",
+                                      fontFamily: "'Source Sans 3',sans-serif",
+                                      outline: "none",
+                                      resize: "vertical",
+                                      boxSizing: "border-box",
+                                    }}
+                                  />
+                                  <div style={{ display: "flex", justifyContent: "flex-start", marginTop: "10px" }}>
+                                    <button
+                                      type="button"
+                                      disabled={sendingReplyId === enq.id}
+                                      onClick={() => sendEnquiryReply(enq)}
+                                      style={{
+                                        padding: "8px 18px",
+                                        borderRadius: "0px",
+                                        border: "none",
+                                        background: sendingReplyId === enq.id ? "#94a3b8" : MCT_BLUE,
+                                        color: "#ffffff",
+                                        cursor: sendingReplyId === enq.id ? "not-allowed" : "pointer",
+                                        fontSize: "13px",
+                                        fontWeight: 700,
+                                        fontFamily: "'Montserrat',sans-serif",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        gap: "6px",
+                                        transition: "all 0.15s",
+                                      }}
+                                    >
+                                      <Mail size={14} />
+                                      <span>{sendingReplyId === enq.id ? "Sending Reply..." : "Send Reply"}</span>
+                                    </button>
+                                  </div>
+                                </div>
                               </div>
                             </div>
-                          </div>
+                          )}
                         </div>
                       );
                     })
