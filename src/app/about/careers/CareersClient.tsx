@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import GoogleRecaptcha from "@/components/GoogleRecaptcha";
 import {
   ChevronRight,
   ArrowRight,
@@ -62,7 +63,11 @@ export default function CareersPage() {
     website: "", // honeypot
     consent: false,
   });
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [fallbackChecked, setFallbackChecked] = useState(false);
+  const [recaptchaResetTrigger, setRecaptchaResetTrigger] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -131,6 +136,16 @@ export default function CareersPage() {
       return;
     }
 
+    if (recaptchaSiteKey) {
+      if (!recaptchaToken) {
+        setErrorMessage("Please complete the reCAPTCHA verification.");
+        return;
+      }
+    } else if (!fallbackChecked) {
+      setErrorMessage("Please confirm you are not a robot.");
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const payload = new FormData();
@@ -149,6 +164,7 @@ export default function CareersPage() {
       payload.append("consent", String(formData.consent));
       payload.append("applyingFor", applyJobModal?.title || "Career Position");
       payload.append("areaOfInterest", applyJobModal?.department || "Consulting");
+      payload.append("recaptchaToken", recaptchaToken);
       if (selectedFile) {
         payload.append("resume", selectedFile);
       }
@@ -160,8 +176,13 @@ export default function CareersPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Submission failed");
       setSubmitSuccess(true);
+      setRecaptchaToken("");
+      setFallbackChecked(false);
+      setRecaptchaResetTrigger((n) => n + 1);
     } catch (err: any) {
       setErrorMessage(err.message || "Failed to submit. Please email your CV directly.");
+      setRecaptchaToken("");
+      setRecaptchaResetTrigger((n) => n + 1);
     } finally {
       setIsSubmitting(false);
     }
@@ -1332,6 +1353,25 @@ export default function CareersPage() {
                           I agree that MCT IT Solutions may store and process my details to evaluate my application, as described in the Privacy Policy.
                         </span>
                       </label>
+                    </div>
+
+                    {/* Google reCAPTCHA v2 */}
+                    <div className="pt-1">
+                      <GoogleRecaptcha
+                        theme="dark"
+                        resetTrigger={recaptchaResetTrigger}
+                        fallbackChecked={fallbackChecked}
+                        onFallbackChange={(checked) => {
+                          setFallbackChecked(checked);
+                          if (checked && errorMessage) setErrorMessage("");
+                        }}
+                        onVerify={(token) => {
+                          setRecaptchaToken(token);
+                          if (errorMessage) setErrorMessage("");
+                        }}
+                        onExpire={() => setRecaptchaToken("")}
+                        onError={() => setRecaptchaToken("")}
+                      />
                     </div>
 
                     {/* Submit Button */}

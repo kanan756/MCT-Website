@@ -8,6 +8,7 @@ import {
   appendSheetRow,
 } from "@/lib/googleSheets";
 import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
+import { verifyRecaptchaToken } from "@/lib/recaptcha";
 
 const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"];
 const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5MB
@@ -210,11 +211,21 @@ export async function POST(request: Request) {
       coverNote,
       website, // honeypot
       consent,
+      recaptchaToken,
     } = fields;
 
     // Honeypot spam protection
     if (website) {
       return NextResponse.json({ success: true, message: "Application received." });
+    }
+
+    // Google reCAPTCHA v2 server-side verification
+    const recaptchaCheck = await verifyRecaptchaToken(recaptchaToken);
+    if (!recaptchaCheck.valid) {
+      return NextResponse.json(
+        { error: recaptchaCheck.error || "reCAPTCHA verification failed." },
+        { status: 400 }
+      );
     }
 
     if (!fullName || !email || !phone || !currentLocation || !applyingFor || !totalExperience || !noticePeriod) {

@@ -5,11 +5,20 @@ import {
   ensureSheetTab,
 } from "@/lib/googleSheets";
 import { getLiveComments } from "@/lib/contentRepo";
+import { verifyRecaptchaToken } from "@/lib/recaptcha";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { slug, name, email, website, message } = body;
+    const { slug, name, email, website, message, recaptchaToken } = body;
+
+    const recaptchaCheck = await verifyRecaptchaToken(recaptchaToken);
+    if (!recaptchaCheck.valid) {
+      return NextResponse.json(
+        { error: recaptchaCheck.error || "reCAPTCHA verification failed." },
+        { status: 400 }
+      );
+    }
 
     if (!message || !name || !email) {
       return NextResponse.json(

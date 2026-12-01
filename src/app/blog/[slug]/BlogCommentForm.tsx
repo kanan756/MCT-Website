@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { MessageSquare, User, Mail, Globe, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import GoogleRecaptcha from "@/components/GoogleRecaptcha";
 
 interface BlogCommentFormProps {
   postSlug: string;
@@ -15,6 +16,8 @@ interface CommentItem {
 }
 
 export default function BlogCommentForm({ postSlug }: BlogCommentFormProps) {
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+
   const [formData, setFormData] = useState({
     message: "",
     name: "",
@@ -23,6 +26,9 @@ export default function BlogCommentForm({ postSlug }: BlogCommentFormProps) {
     saveInfo: false,
   });
 
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [fallbackChecked, setFallbackChecked] = useState(false);
+  const [recaptchaResetTrigger, setRecaptchaResetTrigger] = useState(0);
   const [comments, setComments] = useState<CommentItem[]>([]);
   const [loadingComments, setLoadingComments] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -75,6 +81,16 @@ export default function BlogCommentForm({ postSlug }: BlogCommentFormProps) {
       return;
     }
 
+    if (recaptchaSiteKey) {
+      if (!recaptchaToken) {
+        setStatusMessage({ type: "error", text: "Please complete the reCAPTCHA verification." });
+        return;
+      }
+    } else if (!fallbackChecked) {
+      setStatusMessage({ type: "error", text: "Please confirm you are not a robot." });
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -87,6 +103,7 @@ export default function BlogCommentForm({ postSlug }: BlogCommentFormProps) {
           name: formData.name,
           email: formData.email,
           website: formData.website,
+          recaptchaToken,
         }),
       });
 
@@ -120,13 +137,18 @@ export default function BlogCommentForm({ postSlug }: BlogCommentFormProps) {
         },
       ]);
 
-      // Clear only message
+      // Clear only message & reset captcha
       setFormData((prev) => ({ ...prev, message: "" }));
+      setRecaptchaToken("");
+      setFallbackChecked(false);
+      setRecaptchaResetTrigger((n) => n + 1);
     } catch (err: any) {
       setStatusMessage({
         type: "error",
         text: err.message || "Failed to submit your comment. Please try again.",
       });
+      setRecaptchaToken("");
+      setRecaptchaResetTrigger((n) => n + 1);
     } finally {
       setIsSubmitting(false);
     }
@@ -248,6 +270,25 @@ export default function BlogCommentForm({ postSlug }: BlogCommentFormProps) {
           <label htmlFor="save-comment-info" className="cursor-pointer select-none">
             Save my name, email, and website in this browser for the next time I comment.
           </label>
+        </div>
+
+        {/* Google reCAPTCHA v2 */}
+        <div className="pt-1">
+          <GoogleRecaptcha
+            theme="light"
+            resetTrigger={recaptchaResetTrigger}
+            fallbackChecked={fallbackChecked}
+            onFallbackChange={(checked) => {
+              setFallbackChecked(checked);
+              if (checked && statusMessage?.type === "error") setStatusMessage(null);
+            }}
+            onVerify={(token) => {
+              setRecaptchaToken(token);
+              if (statusMessage?.type === "error") setStatusMessage(null);
+            }}
+            onExpire={() => setRecaptchaToken("")}
+            onError={() => setRecaptchaToken("")}
+          />
         </div>
 
         <div className="pt-2 font-['Montserrat',sans-serif]">

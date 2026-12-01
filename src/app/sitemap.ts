@@ -1,37 +1,109 @@
 import { MetadataRoute } from "next";
+import { getLiveBlogs, getLiveProjects, getLiveServices } from "@/lib/contentRepo";
+import { INDUSTRIES_DATA } from "@/data/industries";
+import { getAllServiceItems } from "@/data/servicesHelpers";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.miracle-cloudtechnology.com";
   const now = new Date();
 
-  const routes = [
-    "",
-    "/about",
-    "/about/leadership",
-    "/about/careers",
-    "/about/projects",
-    "/about/projects/appsource-real-estate-property-management-business-central",
-    "/about/projects/enterprise-business-central-on-premises-development-cicd",
-    "/about/projects/pet-import-service-and-delivery-management",
-    "/about/projects/uae-e-invoicing-integration-dynamics-365-business-central",
-    "/about/testimonials",
-    "/services",
-    "/products",
-    "/products/crm/cleanmail-pro",
-    "/products/crm/multiselect",
-    "/products/crm/salespro",
-    "/products/ai/intellikb",
-    "/products/erp/taxinvoicepro",
-    "/blog",
-    "/contact",
-    "/privacy-policy",
-    "/terms-and-conditions",
+  const staticRoutes: Array<{
+    path: string;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    priority: number;
+  }> = [
+    { path: "", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/about/leadership", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/about/careers", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/about/testimonials", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/case-studies", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/industries", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/products", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/products/crm", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/products/crm/cleanmail-pro", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/products/crm/multiselect", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/products/crm/salespro", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/products/ai", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/products/ai/intellikb", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/products/erp", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/products/erp/taxinvoicepro", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/support", changeFrequency: "monthly", priority: 0.7 },
+    { path: "/disclaimer", changeFrequency: "yearly", priority: 0.5 },
+    { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.5 },
+    { path: "/terms-and-conditions", changeFrequency: "yearly", priority: 0.5 },
   ];
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: now,
-    changeFrequency: route === "" || route.startsWith("/products") || route === "/blog" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : route.startsWith("/products") || route === "/services" ? 0.9 : 0.8,
-  }));
+  const [blogs, projects, serviceCategories] = await Promise.all([
+    getLiveBlogs().catch(() => []),
+    getLiveProjects().catch(() => []),
+    getLiveServices().catch(() => []),
+  ]);
+
+  const serviceItems = getAllServiceItems(serviceCategories);
+
+  const entries = new Map<string, MetadataRoute.Sitemap[number]>();
+
+  for (const r of staticRoutes) {
+    const url = `${baseUrl}${r.path}`;
+    entries.set(url, {
+      url,
+      lastModified: now,
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+    });
+  }
+
+  for (const ind of INDUSTRIES_DATA) {
+    if (!ind.slug) continue;
+    const url = `${baseUrl}/industries/${ind.slug}`;
+    entries.set(url, {
+      url,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    });
+  }
+
+  for (const svc of serviceItems) {
+    if (!svc.id) continue;
+    const url = `${baseUrl}/services/${svc.id}`;
+    entries.set(url, {
+      url,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    });
+  }
+
+  for (const project of projects) {
+    if (!project.slug) continue;
+    const url = `${baseUrl}/case-studies/${project.slug}`;
+    entries.set(url, {
+      url,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    });
+  }
+
+  for (const post of blogs) {
+    if (!post.slug || post.published === false) continue;
+    const parsedDate = post.date ? new Date(post.date) : now;
+    const lastModified = isNaN(parsedDate.getTime()) ? now : parsedDate;
+    const url = `${baseUrl}/blog/${post.slug}`;
+    entries.set(url, {
+      url,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
+
+  return Array.from(entries.values());
 }

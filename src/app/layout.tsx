@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MCT IT Solutions | Digital Transformation Experts",
     description: "Expert-led innovation in Microsoft Dynamics 365, Cloud Architecture, and Enterprise AI.",
-    url: "https://www.miraclecloud-technology.com/",
+    url: "https://www.miracle-cloudtechnology.com/",
     siteName: "MCT IT Solutions",
     images: [
       {
