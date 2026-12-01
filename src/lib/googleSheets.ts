@@ -149,25 +149,12 @@ const KNOWN_SHEET_HEADERS: Record<string, string[]> = {
   Comments: ["id", "slug", "name", "email", "website", "message", "submittedAt", "status"],
 };
 
-/**
- * Fetch rows as array of objects mapping headers -> values
- * Auto-detects if row 1 is data instead of headers and self-heals
- */
-export async function getSheetRows(sheetName: string): Promise<Record<string, any>[]> {
-  if (!isGoogleConfigured()) return [];
-  const sheets = getSheetsClient();
-  const res = await sheets.spreadsheets.values.get({
-    spreadsheetId: SPREADSHEET_ID,
-    range: `${sheetName}!A1:ZZ`,
-  });
-
-  const values = res.data.values;
+function parseSheetValues(sheetName: string, values: any[][] | null | undefined): Record<string, any>[] {
   if (!values || values.length === 0) return [];
 
   const defaultHeaders = KNOWN_SHEET_HEADERS[sheetName] || [];
-  let firstRow = values[0] as string[];
+  const firstRow = values[0] as string[];
 
-  // Determine if row 1 contains actual headers or data
   const hasValidHeader = defaultHeaders.length > 0 && firstRow && firstRow[0] && (
     firstRow[0].toLowerCase() === defaultHeaders[0].toLowerCase() ||
     defaultHeaders.some(dh => dh.toLowerCase() === (firstRow[0] || "").toLowerCase())
@@ -180,11 +167,8 @@ export async function getSheetRows(sheetName: string): Promise<Record<string, an
     headers = firstRow;
     startIndex = 1;
   } else if (defaultHeaders.length > 0) {
-    // Row 1 is actually data! Use known headers and parse starting from row 0
     headers = defaultHeaders;
     startIndex = 0;
-
-    // Self-heal: insert proper headers into Row 1 in the background if empty or data
     if (!firstRow || firstRow.length === 0 || !hasValidHeader) {
       console.warn(`[Auto-Recovery] Sheet ${sheetName} was missing row 1 headers. Applying known headers.`);
     }
@@ -201,7 +185,6 @@ export async function getSheetRows(sheetName: string): Promise<Record<string, an
     const item: Record<string, any> = { _rowIndex: i + 1 };
     headers.forEach((h, index) => {
       let val = row[index] !== undefined ? row[index] : "";
-      // Parse JSON if valid
       if (typeof val === "string" && (val.startsWith("[") || val.startsWith("{"))) {
         try {
           val = JSON.parse(val);
@@ -218,6 +201,57 @@ export async function getSheetRows(sheetName: string): Promise<Record<string, an
     rows.push(item);
   }
   return rows;
+}
+
+/**
+ * Fetch rows as array of objects mapping headers -> values
+ * Auto-detects if row 1 is data instead of headers and self-heals
+ */
+export async function getSheetRows(sheetName: string): Promise<Record<string, any>[]> {
+  if (!isGoogleConfigured()) return [];
+  const sheets = getSheetsClient();
+  const res = await sheets.spreadsheets.values.get({
+    spreadsheetId: SPREADSHEET_ID,
+    range: `${sheetName}!A1:ZZ`,
+  });
+  return parseSheetValues(sheetName, res.data.values);
+}
+
+/**
+ * Fetch multiple sheets in a single Google Sheets batchGet API call (avoids 429 rate limits).
+ */
+export async function getBatchSheetRows(
+  sheetNames: string[]
+): Promise<Record<string, Record<string, any>[]>> {
+  const result: Record<string, Record<string, any>[]> = {};
+  sheetNames.forEach((n) => {
+    result[n] = [];
+  });
+  if (!isGoogleConfigured() || sheetNames.length === 0) return result;
+
+  const sheets = getSheetsClient();
+  const meta = await sheets.spreadsheets.get({
+    spreadsheetId: SPREADSHEET_ID,
+    fields: "sheets.properties.title",
+  });
+  const existingTitles = new Set(
+    (meta.data.sheets || []).map((s) => s.properties?.title).filter(Boolean) as string[]
+  );
+
+  const validSheets = sheetNames.filter((n) => existingTitles.has(n));
+  if (validSheets.length === 0) return result;
+
+  const batchRes = await sheets.spreadsheets.values.batchGet({
+    spreadsheetId: SPREADSHEET_ID,
+    ranges: validSheets.map((n) => `${n}!A1:ZZ`),
+  });
+
+  const valueRanges = batchRes.data.valueRanges || [];
+  validSheets.forEach((name, idx) => {
+    result[name] = parseSheetValues(name, valueRanges[idx]?.values);
+  });
+
+  return result;
 }
 
 /**

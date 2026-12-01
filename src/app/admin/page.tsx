@@ -1165,28 +1165,20 @@ export default function AdminPage() {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [blogsRes, projectsRes, careersRes, applicationsRes, enquiriesRes] = await Promise.all([
-        fetch("/api/admin/blogs", { cache: "no-store" }),
-        fetch("/api/admin/projects", { cache: "no-store" }),
-        fetch("/api/admin/careers", { cache: "no-store" }),
-        fetch("/api/admin/applications", { cache: "no-store" }),
-        fetch("/api/admin/enquiries", { cache: "no-store" }),
-      ]);
-      if (blogsRes.ok) setBlogs((await blogsRes.json()).data || []);
-      if (projectsRes.ok) setProjects((await projectsRes.json()).data || []);
-      if (careersRes.ok) setCareers((await careersRes.json()).data || []);
-      if (applicationsRes.ok) {
-        setApplications((await applicationsRes.json()).data || []);
-      } else {
-        showToast("Could not refresh Job Applications (Google Sheets busy — retry in 10s).", "error");
+      const res = await fetch("/api/admin/overview", { cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast(data.error || "Could not refresh Google Sheets data. Please retry in a few seconds.", "error");
+        return;
       }
-      if (enquiriesRes.ok) {
-        setEnquiries((await enquiriesRes.json()).data || []);
-      } else {
-        showToast("Could not refresh Enquiries (Google Sheets busy — retry in 10s).", "error");
-      }
+      setBlogs(data.blogs || []);
+      setProjects(data.projects || []);
+      setCareers(data.careers || []);
+      setApplications(data.applications || []);
+      setEnquiries(data.enquiries || []);
     } catch (err) {
       console.error("Load error:", err);
+      showToast("Connection error while refreshing data.", "error");
     } finally {
       setLoading(false);
     }
