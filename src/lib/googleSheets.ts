@@ -416,3 +416,95 @@ export async function uploadImageToDrive(fileBuffer: Buffer, fileName: string, m
   const uploaded = await uploadFileToDrive(fileBuffer, fileName, mimeType);
   return uploaded.directImageUrl;
 }
+
+const RESUME_CHUNK_SIZE = 40000;
+
+async function ensureJobResumesSheet() {
+  const sheets = getSheetsClient();
+  const meta = await sheets.spreadsheets.get({ spreadsheetId: SPREADSHEET_ID });
+  const existing = meta.data.sheets?.map((s) => s.properties?.title) || [];
+  if (!existing.includes("JobResumes")) {
+    await sheets.spreadsheets.batchUpdate({
+      spreadsheetId: SPREADSHEET_ID,
+      requestBody: { requests: [{ addSheet: { properties: { title: "JobResumes" } } }] },
+    });
+    await sheets.spreadsheets.values.update({
+      spreadsheetId: SPREADSHEET_ID,
+      range: "JobResumes!A1",
+      valueInputOption: "RAW",
+      requestBody: {
+        values: [["applicationId", "chunkIndex", "fileName", "mimeType", "data"]],
+      },
+    });
+  }
+}
+
+/**
+ * Store a candidate's resume file in Google Sheets ("JobResumes" tab) as base64 chunks
+ * so HR/Admin can view & download resumes directly even without a Google Drive Shared Drive.
+ */
+export async function saveResumeToSheet(
+  applicationId: string,
+  fileName: string,
+  mimeType: string,
+  fileBuffer: Buffer
+): Promise<void> {
+  if (!isGoogleConfigured()) {
+    throw new Error("Google credentials are not configured in environment.");
+  }
+  await ensureJobResumesSheet();
+  const sheets = getSheetsClient();
+  const base64 = fileBuffer.toString("base64");
+  const rows: string[][] = [];
+
+  for (let i = 0, chunkIdx = 0; i < base64.length; i += RESUME_CHUNK_SIZE, chunkIdx++) {
+    rows.push([
+      applicationId,
+      String(chunkIdx),
+      chunkIdx === 0 ? fileName : "",
+      chunkIdx === 0 ? mimeType : "",
+      base64.slice(i, i + RESUME_CHUNK_SIZE),
+    ]);
+  }
+
+  await sheets.spreadsheets.values.append({
+    spreadsheetId: SPREADSHEET_ID,
+    range: "JobResumes!A:E",
+    valueInputOption: "RAW",
+    insertDataOption: "INSERT_ROWS",
+    requestBody: { values: rows },
+  });
+}
+
+/**
+ * Retrieve and reassemble a candidate's resume Buffer from the "JobResumes" sheet tab.
+ */
+export async function getResumeFromSheet(
+  applicationId: string
+): Promise<{ fileName: string; mimeType: string; buffer: Buffer } | null> {
+  if (!isGoogleConfigured()) return null;
+  try {
+    const sheets = getSheetsClient();
+    const res = await sheets.spreadsheets.values.get({
+      spreadsheetId: SPREADSHEET_ID,
+      range: "JobResumes!A2:E",
+    });
+    const rows = (res.data.values || [])
+      .filter((r) => r && r[0] === applicationId)
+      .sort((a, b) => Number(a[1] || 0) - Number(b[1] || 0));
+
+    if (rows.length === 0) return null;
+
+    const fileName = String(rows[0][2] || "resume.pdf");
+    const mimeType = String(rows[0][3] || "application/pdf");
+    const base64 = rows.map((r) => String(r[4] || "")).join("");
+    return {
+      fileName,
+      mimeType,
+      buffer: Buffer.from(base64, "base64"),
+    };
+  } catch (err) {
+    console.warn("Failed to read resume from JobResumes sheet:", err);
+    return null;
+  }
+}

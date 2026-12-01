@@ -4,7 +4,9 @@ import {
   isGoogleConfigured,
   getSheetsClient,
   SPREADSHEET_ID,
+  DRIVE_FOLDER_ID,
   uploadFileToDrive,
+  saveResumeToSheet,
 } from "@/lib/googleSheets";
 import { renderExecutiveEmailTemplate } from "@/lib/emailTemplates";
 
@@ -78,7 +80,7 @@ async function sendCareersEmails(application: {
             ${application.currentCtc ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Current CTC:</strong></td><td style="color: #0f172a;">${application.currentCtc}</td></tr>` : ""}
             ${application.expectedCtc ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Expected CTC:</strong></td><td style="color: #0f172a;">${application.expectedCtc}</td></tr>` : ""}
             ${application.portfolioUrl ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Portfolio / LinkedIn:</strong></td><td style="color: #3482b9;"><a href="${application.portfolioUrl}" target="_blank">${application.portfolioUrl}</a></td></tr>` : ""}
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Resume:</strong></td><td style="color: #0f172a;">${application.resumeFileName || "Not specified"}${application.resumeUrl ? ` &mdash; <a href="${application.resumeUrl}" target="_blank" style="color:#3482b9;font-weight:bold;">Open in Google Drive</a>` : ""}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Resume:</strong></td><td style="color: #0f172a;">${application.resumeFileName || "Not specified"}${application.resumeUrl ? ` &mdash; <a href="${application.resumeUrl.startsWith("/") ? `https://www.miracle-cloudtechnology.com${application.resumeUrl}` : application.resumeUrl}" target="_blank" style="color:#3482b9;font-weight:bold;">View / Download CV</a>` : ""}</td></tr>
           </table>
 
           ${application.coverNote ? `
@@ -249,6 +251,7 @@ export async function POST(request: Request) {
       );
     }
 
+    const applicationId = `APP-${Date.now()}`;
     let finalResumeFileName = resumeFileName || "Not attached";
     let resumeUrl = "";
     let resumeAttachment: { filename: string; content: Buffer; contentType: string } | undefined;
@@ -282,18 +285,30 @@ export async function POST(request: Request) {
       finalResumeFileName = fileObj.name;
 
       if (isGoogleConfigured()) {
-        try {
-          const uploaded = await uploadFileToDrive(buffer, fileObj.name, mimeType);
-          resumeUrl = uploaded.viewUrl;
-          finalResumeFileName = `${fileObj.name} | ${resumeUrl}`;
-        } catch (driveErr) {
-          console.warn("Could not upload resume to Google Drive (still attaching via email):", driveErr);
+        if (DRIVE_FOLDER_ID) {
+          try {
+            const uploaded = await uploadFileToDrive(buffer, fileObj.name, mimeType);
+            resumeUrl = uploaded.viewUrl;
+            finalResumeFileName = `${fileObj.name} | ${resumeUrl}`;
+          } catch (driveErr) {
+            console.warn("Could not upload resume to Google Drive, falling back to Google Sheets storage:", driveErr);
+          }
+        }
+
+        if (!resumeUrl) {
+          try {
+            await saveResumeToSheet(applicationId, fileObj.name, mimeType, buffer);
+            resumeUrl = `/api/admin/applications/resume?id=${applicationId}`;
+            finalResumeFileName = `${fileObj.name} | ${resumeUrl}`;
+          } catch (sheetSaveErr) {
+            console.warn("Could not store resume in JobResumes sheet (still attached via email):", sheetSaveErr);
+          }
         }
       }
     }
 
     const application = {
-      id: `APP-${Date.now()}`,
+      id: applicationId,
       applyingFor: applyingFor || "Product Manager",
       areaOfInterest: areaOfInterest || "",
       fullName,

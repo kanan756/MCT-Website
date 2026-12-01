@@ -2511,7 +2511,7 @@ export default function AdminPage() {
                   <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", fontFamily: "'Montserrat',sans-serif", marginBottom: "2px" }}>Uploaded Resume</div>
                   {(() => {
                     const raw = applicationModal.resumeFileName || "Candidate CV attached";
-                    const urlMatch = raw.match(/https?:\/\/[^\s|]+/);
+                    const urlMatch = raw.match(/((?:https?:\/\/|\/api\/)[^\s|]+)/);
                     const fileLabel = raw.split("|")[0].trim();
                     return (
                       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
