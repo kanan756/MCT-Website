@@ -127,7 +127,6 @@ export async function GET() {
   }
 
   try {
-    await initializeSheetTabs();
     const rows = await getSheetRows("Enquiries");
     // Sort newest first
     const sorted = [...(rows || [])].reverse();
@@ -137,9 +136,15 @@ export async function GET() {
     );
   } catch (err: any) {
     console.error("GET /enquiries error:", err);
+    if (String(err?.message || "").includes("Unable to parse range")) {
+      return NextResponse.json(
+        { data: [], source: "empty", count: 0 },
+        { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+      );
+    }
     return NextResponse.json(
-      { data: [], source: "empty", count: 0 },
-      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+      { error: "Temporary Google Sheets error. Please wait a few seconds and click Refresh." },
+      { status: 503, headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
     );
   }
 }

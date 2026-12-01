@@ -177,7 +177,6 @@ export async function GET() {
   }
 
   try {
-    await initializeSheetTabs();
     const rows = await getSheetRows("JobApplications");
     // Sort by submittedAt descending (newest first)
     const sorted = [...(rows || [])].reverse();
@@ -187,9 +186,15 @@ export async function GET() {
     );
   } catch (err: any) {
     console.error("GET /api/admin/applications error:", err);
+    if (String(err?.message || "").includes("Unable to parse range")) {
+      return NextResponse.json(
+        { data: [], source: "empty", count: 0 },
+        { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+      );
+    }
     return NextResponse.json(
-      { data: [], source: "empty", count: 0 },
-      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+      { error: "Temporary Google Sheets error. Please wait a few seconds and click Refresh." },
+      { status: 503, headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
     );
   }
 }

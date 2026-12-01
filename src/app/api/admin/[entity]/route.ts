@@ -63,7 +63,6 @@ export async function GET(
   try {
     if (isGoogleConfigured()) {
       try {
-        await initializeSheetTabs();
         const rows = await getSheetRows(SHEET_MAP[entity]);
         return NextResponse.json(
           {

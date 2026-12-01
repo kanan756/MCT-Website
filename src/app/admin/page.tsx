@@ -1175,8 +1175,16 @@ export default function AdminPage() {
       if (blogsRes.ok) setBlogs((await blogsRes.json()).data || []);
       if (projectsRes.ok) setProjects((await projectsRes.json()).data || []);
       if (careersRes.ok) setCareers((await careersRes.json()).data || []);
-      if (applicationsRes.ok) setApplications((await applicationsRes.json()).data || []);
-      if (enquiriesRes.ok) setEnquiries((await enquiriesRes.json()).data || []);
+      if (applicationsRes.ok) {
+        setApplications((await applicationsRes.json()).data || []);
+      } else {
+        showToast("Could not refresh Job Applications (Google Sheets busy — retry in 10s).", "error");
+      }
+      if (enquiriesRes.ok) {
+        setEnquiries((await enquiriesRes.json()).data || []);
+      } else {
+        showToast("Could not refresh Enquiries (Google Sheets busy — retry in 10s).", "error");
+      }
     } catch (err) {
       console.error("Load error:", err);
     } finally {
