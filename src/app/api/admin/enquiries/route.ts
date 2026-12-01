@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { verifyAdminSession } from "@/lib/adminAuth";
-import { isGoogleConfigured, getSheetRows, initializeSheetTabs, upsertSheetRow, deleteSheetRow } from "@/lib/googleSheets";
+import { isGoogleConfigured, getSheetRows, ensureSheetTab, upsertSheetRow, deleteSheetRow } from "@/lib/googleSheets";
 import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,7 @@ async function sendAdminReplyEmail(enquiry: {
   status?: string;
   service?: string;
   id?: string;
-}) {
+}): Promise<{ sent: boolean; error?: string }> {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
@@ -25,7 +25,7 @@ async function sendAdminReplyEmail(enquiry: {
       replyMessage: enquiry.replyMessage,
       status: enquiry.status,
     });
-    return;
+    return { sent: false, error: "SMTP not configured (SMTP_HOST / SMTP_USER / SMTP_PASS missing)" };
   }
 
   try {
@@ -113,8 +113,10 @@ async function sendAdminReplyEmail(enquiry: {
     });
 
     console.log(`Executive admin email dispatched to client ${enquiry.email} successfully.`);
-  } catch (err) {
+    return { sent: true };
+  } catch (err: any) {
     console.warn("Failed to dispatch admin inquiry email:", err);
+    return { sent: false, error: err?.message || "Failed to send inquiry email" };
   }
 }
 
@@ -165,25 +167,27 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing enquiry ID" }, { status: 400 });
     }
 
-    await initializeSheetTabs();
+    await ensureSheetTab("Enquiries");
     await upsertSheetRow("Enquiries", "id", body.id, body);
 
-    // If a direct email reply was written or status was changed, send email to client
-    if (body.email && (body.replyMessage || (body.status && body.status !== "New"))) {
-      sendAdminReplyEmail({
+    // Must await before returning so Vercel serverless does not terminate SMTP mid-flight
+    let emailResult: { sent: boolean; error?: string } = { sent: false };
+    const clientEmail = typeof body.email === "string" ? body.email.trim() : "";
+    if (clientEmail && (body.replyMessage || body.status)) {
+      emailResult = await sendAdminReplyEmail({
         id: body.id,
         name: body.name || "Client",
-        email: body.email,
+        email: clientEmail,
         replyMessage: body.replyMessage,
         status: body.status,
         service: body.service,
-      }).catch((mailErr) => {
-        console.warn("Background admin reply email dispatch error:", mailErr);
       });
     }
 
     return NextResponse.json({
       success: true,
+      emailSent: emailResult.sent,
+      emailWarning: emailResult.error,
       message: body.replyMessage ? "Reply sent to client successfully!" : `Status updated to ${body.status}`,
     });
   } catch (err: any) {
@@ -206,7 +210,7 @@ export async function DELETE(req: Request) {
   }
 
   try {
-    await initializeSheetTabs();
+    await ensureSheetTab("Enquiries");
     await deleteSheetRow("Enquiries", "id", id);
     return NextResponse.json({ success: true, message: "Enquiry deleted successfully" });
   } catch (err: any) {

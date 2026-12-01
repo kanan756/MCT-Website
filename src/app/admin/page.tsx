@@ -1344,7 +1344,13 @@ export default function AdminPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to update status");
-      showToast(`Status updated to "${newStatus}"!`);
+      if (data.emailSent) {
+        showToast(`Status updated to "${newStatus}" & email sent to ${app.email}!`);
+      } else if (data.emailWarning) {
+        showToast(`Status updated to "${newStatus}" (${data.emailWarning})`, "error");
+      } else {
+        showToast(`Status updated to "${newStatus}"!`);
+      }
     } catch (err: any) {
       showToast(err.message || "Update failed", "error");
       await loadData(); // Revert on actual failure
@@ -1386,7 +1392,13 @@ export default function AdminPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to update status");
-      showToast(`Inquiry status updated to "${newStatus}"!`);
+      if (data.emailSent) {
+        showToast(`Inquiry updated to "${newStatus}" & email sent to ${enquiry.email}!`);
+      } else if (data.emailWarning) {
+        showToast(`Inquiry updated to "${newStatus}" (${data.emailWarning})`, "error");
+      } else {
+        showToast(`Inquiry status updated to "${newStatus}"!`);
+      }
     } catch (err: any) {
       showToast(err.message || "Failed to update inquiry", "error");
       await loadData();
@@ -1414,7 +1426,11 @@ export default function AdminPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to send email");
 
-      showToast(`Reply sent to ${enquiry.email}!`);
+      if (data.emailWarning && !data.emailSent) {
+        showToast(`Reply saved, but email failed: ${data.emailWarning}`, "error");
+      } else {
+        showToast(`Reply sent to ${enquiry.email}!`);
+      }
       // Update status to Replied locally
       setEnquiries((prev) =>
         prev.map((e) => (e.id === enquiry.id ? { ...e, status: "Replied" } : e))
@@ -2531,7 +2547,7 @@ export default function AdminPage() {
                   Status: <span style={{ color: MCT_BLUE }}>{applicationModal.status || "New"}</span>
                 </div>
                 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                  {["New", "Reviewing", "Shortlisted", "Rejected"].map((st) => (
+                  {["New", "Reviewing", "Shortlisted", "Interview Scheduled", "Hired", "Rejected"].map((st) => (
                     <button
                       key={st}
                       onClick={() => updateApplicationStatus(applicationModal, st)}

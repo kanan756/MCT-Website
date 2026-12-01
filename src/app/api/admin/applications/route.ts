@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { verifyAdminSession } from "@/lib/adminAuth";
-import { isGoogleConfigured, getSheetRows, initializeSheetTabs, upsertSheetRow, deleteSheetRow } from "@/lib/googleSheets";
+import { isGoogleConfigured, getSheetRows, ensureSheetTab, upsertSheetRow, deleteSheetRow } from "@/lib/googleSheets";
 import { renderExecutiveEmailTemplate, getMctEmailAttachments, getMctSiteUrl } from "@/lib/emailTemplates";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ async function sendCandidateStatusEmail(application: {
   applyingFor: string;
   status: string;
   id?: string;
-}) {
+}): Promise<{ sent: boolean; error?: string }> {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
@@ -27,7 +27,7 @@ async function sendCandidateStatusEmail(application: {
       role: application.applyingFor,
       status: application.status,
     });
-    return;
+    return { sent: false, error: "SMTP not configured (SMTP_HOST / SMTP_USER / SMTP_PASS missing)" };
   }
 
   // Define subject and personalized messaging based on status
@@ -38,6 +38,21 @@ async function sendCandidateStatusEmail(application: {
   let messageContent = "";
 
   switch (application.status) {
+    case "New":
+      subject = `Application Received / Active: ${application.applyingFor} — MCT IT Solutions`;
+      badgeText = "New / Active";
+      badgeBg = "#fffbeb";
+      badgeColor = "#b45309";
+      messageContent = `
+        <p style="color: #334155; font-size: 15px; line-height: 1.6; margin: 0 0 14px 0;">
+          Your application for the <strong>${application.applyingFor}</strong> position is active in our recruitment queue at MCT IT Solutions.
+        </p>
+        <p style="color: #475569; font-size: 14px; line-height: 1.6; margin: 0;">
+          Our talent acquisition team has your profile on file and will keep you informed as our review progresses.
+        </p>
+      `;
+      break;
+
     case "Reviewing":
       subject = `Application Update: In Review for ${application.applyingFor} — MCT IT Solutions`;
       badgeText = "In Review";
@@ -123,7 +138,19 @@ async function sendCandidateStatusEmail(application: {
       break;
 
     default:
-      return; // Do not send email for 'New' or unrecognized status
+      subject = `Application Status Update (${application.status}): ${application.applyingFor} — MCT IT Solutions`;
+      badgeText = application.status || "Status Update";
+      badgeBg = "#eff6ff";
+      badgeColor = "#1d4ed8";
+      messageContent = `
+        <p style="color: #334155; font-size: 15px; line-height: 1.6; margin: 0 0 14px 0;">
+          Your application status for the <strong>${application.applyingFor}</strong> position at MCT IT Solutions has been updated to <strong>${application.status}</strong>.
+        </p>
+        <p style="color: #475569; font-size: 14px; line-height: 1.6; margin: 0;">
+          Our talent acquisition team will reach out if any additional steps or information are required.
+        </p>
+      `;
+      break;
   }
 
   try {
@@ -162,8 +189,10 @@ async function sendCandidateStatusEmail(application: {
     });
 
     console.log(`Status update email [${application.status}] dispatched to ${application.email}`);
-  } catch (mailErr) {
+    return { sent: true };
+  } catch (mailErr: any) {
     console.warn("Failed to dispatch status email:", mailErr);
+    return { sent: false, error: mailErr?.message || "Failed to send status email" };
   }
 }
 
@@ -214,23 +243,28 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing application ID" }, { status: 400 });
     }
 
-    await initializeSheetTabs();
+    await ensureSheetTab("JobApplications");
     await upsertSheetRow("JobApplications", "id", body.id, body);
 
-    // Background email dispatch (non-blocking) so HTTP response returns immediately without timing out
-    if (body.email && body.status && body.status !== "New") {
-      sendCandidateStatusEmail({
+    // Must await before returning so Vercel serverless does not terminate SMTP mid-flight
+    let emailResult: { sent: boolean; error?: string } = { sent: false };
+    const candidateEmail = typeof body.email === "string" ? body.email.trim() : "";
+    if (candidateEmail && body.status) {
+      emailResult = await sendCandidateStatusEmail({
         fullName: body.fullName || "Candidate",
-        email: body.email,
+        email: candidateEmail,
         applyingFor: body.applyingFor || "Position",
         status: body.status,
         id: body.id,
-      }).catch((mailErr) => {
-        console.warn("Background email dispatch failed:", mailErr);
       });
     }
 
-    return NextResponse.json({ success: true, message: `Application updated to ${body.status}` });
+    return NextResponse.json({
+      success: true,
+      emailSent: emailResult.sent,
+      emailWarning: emailResult.error,
+      message: `Application updated to ${body.status}`,
+    });
   } catch (err: any) {
     console.error("POST /api/admin/applications error:", err);
     return NextResponse.json({ error: err.message || "Failed to update" }, { status: 500 });
@@ -251,7 +285,7 @@ export async function DELETE(req: Request) {
   }
 
   try {
-    await initializeSheetTabs();
+    await ensureSheetTab("JobApplications");
     await deleteSheetRow("JobApplications", "id", id);
     return NextResponse.json({ success: true, message: "Application deleted successfully" });
   } catch (err: any) {
