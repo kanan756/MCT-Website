@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MapPin, Phone, Mail, Globe, Send, CheckCircle } from "lucide-react";
 import GoogleRecaptcha from "@/components/GoogleRecaptcha";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -72,6 +73,7 @@ export default function Footer() {
       }
 
       setSubmitted(true);
+      trackEvent("generate_lead", { source: "footer_form" });
       setFormData({ name: "", email: "", message: "", honeypot: "" });
       setRecaptchaToken("");
       setFallbackChecked(false);

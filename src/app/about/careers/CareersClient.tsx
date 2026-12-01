@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import GoogleRecaptcha from "@/components/GoogleRecaptcha";
+import { trackEvent } from "@/lib/analytics";
 import {
   ChevronRight,
   ArrowRight,
@@ -176,6 +177,9 @@ export default function CareersPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Submission failed");
       setSubmitSuccess(true);
+      trackEvent("submit_application", {
+        position: applyJobModal?.title || "Career Position",
+      });
       setRecaptchaToken("");
       setFallbackChecked(false);
       setRecaptchaResetTrigger((n) => n + 1);

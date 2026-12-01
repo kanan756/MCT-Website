@@ -14,10 +14,15 @@ import {
   Filter,
   TrendingUp,
   Tag,
-  ArrowUpRight
+  ArrowUpRight,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  Mail
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import { BlogPost } from "@/data/blogs";
+import { trackEvent } from "@/lib/analytics";
 
 interface BlogListClientProps {
   initialBlogs: BlogPost[];
@@ -26,6 +31,43 @@ interface BlogListClientProps {
 export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [subName, setSubName] = useState("");
+  const [subEmail, setSubEmail] = useState("");
+  const [subHoneypot, setSubHoneypot] = useState("");
+  const [submittingSub, setSubmittingSub] = useState(false);
+  const [subStatus, setSubStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubStatus(null);
+    if (!subEmail.trim()) {
+      setSubStatus({ type: "error", text: "Please enter a valid email address." });
+      return;
+    }
+    setSubmittingSub(true);
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: subEmail.trim(),
+          name: subName.trim(),
+          source: "blog",
+          honeypot: subHoneypot,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Subscription failed");
+      trackEvent("newsletter_signup", { source: "blog" });
+      setSubStatus({ type: "success", text: data.message || "Subscribed! Check your inbox for confirmation." });
+      setSubEmail("");
+      setSubName("");
+    } catch (err: any) {
+      setSubStatus({ type: "error", text: err.message || "Could not subscribe right now." });
+    } finally {
+      setSubmittingSub(false);
+    }
+  };
 
   const categories = ["All", ...Array.from(new Set(initialBlogs.map((b) => b.category).filter(Boolean)))];
 
@@ -374,15 +416,74 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
           <p className="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
             Subscribe to our periodic technical bulletins covering Dynamics 365 AL developments, compliance standards (ZATCA / UAE), and Copilot AI automation.
           </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-4 font-['Montserrat',sans-serif]">
-            <Link
-              href="/contact"
-              className="bg-[#3482b9] hover:bg-[#1f6595] text-white px-8 py-3.5 rounded-none font-bold text-xs uppercase tracking-widest transition-all shadow-md inline-flex items-center gap-2"
-            >
-              <span>Subscribe to Insights</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+
+          <form onSubmit={handleSubscribe} className="max-w-xl mx-auto pt-2 space-y-3 text-left">
+            <input
+              type="text"
+              name="website"
+              value={subHoneypot}
+              onChange={(e) => setSubHoneypot(e.target.value)}
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
+
+            {subStatus && (
+              <div
+                className={`p-3.5 rounded-none text-xs sm:text-sm flex items-center gap-2 font-medium ${
+                  subStatus.type === "success"
+                    ? "bg-emerald-950/80 text-emerald-200 border border-emerald-500/60"
+                    : "bg-red-950/80 text-red-200 border border-red-500/60"
+                }`}
+              >
+                {subStatus.type === "success" ? (
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                ) : (
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                )}
+                <span>{subStatus.text}</span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input
+                type="text"
+                placeholder="Your Name (optional)"
+                value={subName}
+                onChange={(e) => setSubName(e.target.value)}
+                className="sm:col-span-4 px-4 py-3.5 rounded-none bg-white/10 border border-slate-600 text-white placeholder:text-slate-400 text-sm focus:outline-none focus:border-[#3482b9]"
+              />
+              <div className="sm:col-span-5 relative">
+                <input
+                  type="email"
+                  required
+                  placeholder="Enter your business email *"
+                  value={subEmail}
+                  onChange={(e) => setSubEmail(e.target.value)}
+                  className="w-full px-4 py-3.5 rounded-none bg-white text-slate-900 placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-[#3482b9] pr-9"
+                />
+                <Mail className="w-4 h-4 text-slate-400 absolute right-3 top-4" />
+              </div>
+              <button
+                type="submit"
+                disabled={submittingSub}
+                className="sm:col-span-3 bg-[#3482b9] hover:bg-[#1f6595] text-white px-5 py-3.5 rounded-none font-bold text-xs uppercase tracking-widest transition-all shadow-md inline-flex items-center justify-center gap-2 font-['Montserrat',sans-serif] cursor-pointer disabled:opacity-60"
+              >
+                {submittingSub ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <>
+                    <span>Subscribe</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </div>
+            <p className="text-[11px] text-slate-400 text-center">
+              Zero spam. Enterprise Microsoft insights only — unsubscribe anytime.
+            </p>
+          </form>
         </div>
       </section>
 

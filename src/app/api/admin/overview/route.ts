@@ -21,6 +21,8 @@ export async function GET() {
         careers: INITIAL_CAREERS,
         applications: [],
         enquiries: [],
+        comments: [],
+        subscribers: [],
         source: "static_fallback",
       },
       { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
@@ -34,6 +36,8 @@ export async function GET() {
       "Careers",
       "JobApplications",
       "Enquiries",
+      "Comments",
+      "Subscribers",
     ]);
 
     return NextResponse.json(
@@ -43,6 +47,8 @@ export async function GET() {
         careers: batch.Careers || [],
         applications: [...(batch.JobApplications || [])].reverse(),
         enquiries: [...(batch.Enquiries || [])].reverse(),
+        comments: [...(batch.Comments || [])].reverse(),
+        subscribers: [...(batch.Subscribers || [])].reverse(),
         source: "google_sheets",
       },
       { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }

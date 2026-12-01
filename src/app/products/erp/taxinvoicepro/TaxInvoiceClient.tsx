@@ -78,6 +78,31 @@ export default function TaxInvoiceProProductPage() {
           style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
         />
 
+        {/* Structured Schema for Search Engines */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              name: "TaxInvoicePro INTX",
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Windows, Cloud, Enterprise ERP",
+              description: "All-in-One ERP with Integrated Inventory, Real-Time Accounting & GST-Ready E-Invoicing compliance.",
+              offers: {
+                "@type": "Offer",
+                price: "Contact for pricing",
+                priceCurrency: "USD",
+              },
+              provider: {
+                "@type": "Organization",
+                name: "MCT IT Solutions Pvt. Ltd.",
+                url: "https://www.miracle-cloudtechnology.com",
+              },
+            }),
+          }}
+        />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           
           {/* Breadcrumb Navigation: Home -> Products -> ERP -> TaxInvoicePro */}

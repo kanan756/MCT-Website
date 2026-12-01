@@ -136,7 +136,27 @@ interface CareerOpening {
   published?: boolean;
 }
 
-type Tab = "dashboard" | "blogs" | "projects" | "careers" | "applications" | "enquiries";
+interface BlogCommentItem {
+  id: string;
+  slug: string;
+  name: string;
+  email: string;
+  website?: string;
+  message: string;
+  submittedAt: string;
+  status?: string;
+}
+
+interface SubscriberItem {
+  id: string;
+  email: string;
+  name?: string;
+  source?: string;
+  subscribedAt: string;
+  status?: string;
+}
+
+type Tab = "dashboard" | "blogs" | "projects" | "careers" | "applications" | "comments" | "subscribers" | "enquiries";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
@@ -150,7 +170,9 @@ const NAV_ITEMS = [
   { id: "projects" as Tab, label: "Projects", icon: Briefcase },
   { id: "careers" as Tab, label: "Career Openings", icon: User },
   { id: "applications" as Tab, label: "Job Applications", icon: FileCheck },
-  { id: "enquiries" as Tab, label: "Enquiries", icon: MessageSquare },
+  { id: "comments" as Tab, label: "Comments", icon: MessageSquare },
+  { id: "subscribers" as Tab, label: "Subscribers", icon: Mail },
+  { id: "enquiries" as Tab, label: "Enquiries", icon: Phone },
 ];
 
 // ─── Utility ─────────────────────────────────────────────────────────────────
@@ -963,6 +985,8 @@ function Dashboard({
   projects,
   careers,
   applications,
+  comments,
+  subscribers,
   enquiries,
   googleConfigured,
   spreadsheetId,
@@ -971,6 +995,8 @@ function Dashboard({
   projects: Project[];
   careers?: CareerOpening[];
   applications?: JobApplication[];
+  comments?: BlogCommentItem[];
+  subscribers?: SubscriberItem[];
   enquiries: Enquiry[];
   googleConfigured: boolean;
   spreadsheetId?: string | null;
@@ -980,7 +1006,9 @@ function Dashboard({
     { label: "Projects", value: projects.length, icon: Briefcase, color: "#7c3aed", bg: "#f5f3ff" },
     { label: "Open Positions", value: (careers || []).length, icon: User, color: "#059669", bg: "#ecfdf5" },
     { label: "Job Applications", value: (applications || []).length, icon: FileCheck, color: "#0284c7", bg: "#f0f9ff" },
-    { label: "Enquiries", value: enquiries.length, icon: MessageSquare, color: "#d97706", bg: "#fffbeb" },
+    { label: "Blog Comments", value: (comments || []).length, icon: MessageSquare, color: "#0b1b3d", bg: "#f1f5f9" },
+    { label: "Subscribers", value: (subscribers || []).length, icon: Mail, color: "#16a34a", bg: "#f0fdf4" },
+    { label: "Enquiries", value: enquiries.length, icon: Phone, color: "#d97706", bg: "#fffbeb" },
   ];
 
   const newEnquiries = enquiries.filter((e) => e.status === "New").length;
@@ -1097,6 +1125,8 @@ export default function AdminPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [careers, setCareers] = useState<CareerOpening[]>([]);
   const [applications, setApplications] = useState<JobApplication[]>([]);
+  const [comments, setComments] = useState<BlogCommentItem[]>([]);
+  const [subscribers, setSubscribers] = useState<SubscriberItem[]>([]);
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -1184,6 +1214,8 @@ export default function AdminPage() {
     setProjects([]);
     setCareers([]);
     setApplications([]);
+    setComments([]);
+    setSubscribers([]);
     setEnquiries([]);
   };
 
@@ -1202,6 +1234,8 @@ export default function AdminPage() {
       setProjects(data.projects || []);
       setCareers(data.careers || []);
       setApplications(data.applications || []);
+      setComments(data.comments || []);
+      setSubscribers(data.subscribers || []);
       setEnquiries(data.enquiries || []);
     } catch (err) {
       console.error("Load error:", err);
@@ -1443,6 +1477,68 @@ export default function AdminPage() {
     }
   };
 
+  // ── Comment Moderation & Newsletter Subscribers ─────────────────────────────
+
+  const updateCommentStatus = async (comment: BlogCommentItem, newStatus: string) => {
+    setComments((prev) =>
+      prev.map((c) => (c.id === comment.id ? { ...c, status: newStatus } : c))
+    );
+    try {
+      const res = await fetch("/api/admin/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...comment, status: newStatus }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update comment");
+      showToast(`Comment marked as "${newStatus}"!`);
+    } catch (err: any) {
+      showToast(err.message || "Failed to update comment", "error");
+      await loadData();
+    }
+  };
+
+  const deleteComment = async (id: string) => {
+    const res = await fetch(`/api/admin/comments?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    const data = await res.json();
+    if (!res.ok) {
+      showToast(data.error || "Delete failed", "error");
+      return;
+    }
+    showToast("Comment deleted successfully!");
+    await loadData();
+  };
+
+  const updateSubscriberStatus = async (sub: SubscriberItem, newStatus: string) => {
+    setSubscribers((prev) =>
+      prev.map((s) => (s.id === sub.id ? { ...s, status: newStatus } : s))
+    );
+    try {
+      const res = await fetch("/api/admin/subscribers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...sub, status: newStatus }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update subscriber");
+      showToast(`Subscriber marked as "${newStatus}"!`);
+    } catch (err: any) {
+      showToast(err.message || "Failed to update subscriber", "error");
+      await loadData();
+    }
+  };
+
+  const deleteSubscriber = async (id: string) => {
+    const res = await fetch(`/api/admin/subscribers?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    const data = await res.json();
+    if (!res.ok) {
+      showToast(data.error || "Delete failed", "error");
+      return;
+    }
+    showToast("Subscriber deleted successfully!");
+    await loadData();
+  };
+
   // ── Filter ────────────────────────────────────────────────────────────────
 
   const filteredBlogs = blogs.filter((b) =>
@@ -1464,6 +1560,23 @@ export default function AdminPage() {
     a.applyingFor?.toLowerCase().includes(searchQuery.toLowerCase()) ||
     a.phone?.toLowerCase().includes(searchQuery.toLowerCase())
   );
+  const filteredComments = comments.filter((c) => {
+    const q = searchQuery.toLowerCase();
+    return (
+      c.name?.toLowerCase().includes(q) ||
+      c.email?.toLowerCase().includes(q) ||
+      c.slug?.toLowerCase().includes(q) ||
+      c.message?.toLowerCase().includes(q)
+    );
+  });
+  const filteredSubscribers = subscribers.filter((s) => {
+    const q = searchQuery.toLowerCase();
+    return (
+      s.email?.toLowerCase().includes(q) ||
+      s.name?.toLowerCase().includes(q) ||
+      s.source?.toLowerCase().includes(q)
+    );
+  });
   const filteredEnquiries = enquiries.filter((e) => {
     const q = searchQuery.toLowerCase();
     return (
@@ -1858,6 +1971,8 @@ export default function AdminPage() {
                   projects={projects}
                   careers={careers}
                   applications={applications}
+                  comments={comments}
+                  subscribers={subscribers}
                   enquiries={enquiries}
                   googleConfigured={googleConfigured}
                   spreadsheetId={spreadsheetId}
@@ -2259,6 +2374,187 @@ export default function AdminPage() {
                               </td>
                             </tr>
                           ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ── Blog Comments Moderation ── */}
+              {activeTab === "comments" && (
+                <div style={{ background: "#fff", borderRadius: "0px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+                  <div className="admin-table-container" style={{ overflowX: "auto", width: "100%" }}>
+                    <table style={{ width: "100%", minWidth: "760px", borderCollapse: "collapse" }}>
+                      <thead>
+                        <tr style={{ background: "#f9fafb", borderBottom: "1px solid #f0f0f0" }}>
+                          {["Author", "Article Slug", "Comment", "Submitted", "Status", "Actions"].map((h) => (
+                            <th key={h} style={{ padding: "14px 18px", textAlign: "left", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "11px", color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.7px" }}>
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredComments.length === 0 ? (
+                          <tr>
+                            <td colSpan={6} style={{ padding: "48px", textAlign: "center", color: "#9ca3af", fontSize: "14px" }}>
+                              No blog comments found. Reader comments submitted on blog posts will appear here for moderation.
+                            </td>
+                          </tr>
+                        ) : (
+                          filteredComments.map((c) => {
+                            const st = c.status || "Pending";
+                            const stColor =
+                              st === "Approved"
+                                ? "#16a34a"
+                                : st === "Rejected" || st === "Spam"
+                                ? MCT_RED
+                                : "#d97706";
+                            return (
+                              <tr key={c.id} style={{ borderBottom: "1px solid #f9fafb" }}>
+                                <td style={{ padding: "16px 18px" }}>
+                                  <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", color: "#111827" }}>
+                                    {c.name}
+                                  </div>
+                                  <div style={{ fontSize: "12px", color: MCT_BLUE }}>
+                                    <a href={`mailto:${c.email}`} style={{ color: MCT_BLUE, textDecoration: "none" }}>{c.email}</a>
+                                  </div>
+                                </td>
+                                <td style={{ padding: "16px 18px", fontSize: "12px", fontFamily: "monospace", color: "#334155" }}>
+                                  <a
+                                    href={`/blog/${c.slug}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{ color: MCT_BLUE, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}
+                                  >
+                                    <span>{c.slug}</span>
+                                    <ArrowUpRight size={12} />
+                                  </a>
+                                </td>
+                                <td style={{ padding: "16px 18px", maxWidth: "300px", fontSize: "13px", color: "#334155", lineHeight: 1.5, fontFamily: "'Source Sans 3',sans-serif" }}>
+                                  {c.message}
+                                </td>
+                                <td style={{ padding: "16px 18px", fontSize: "12px", color: "#6b7280", whiteSpace: "nowrap" }}>
+                                  {formatDate(c.submittedAt)}
+                                </td>
+                                <td style={{ padding: "16px 18px" }}>
+                                  <select
+                                    value={st}
+                                    onChange={(e) => updateCommentStatus(c, e.target.value)}
+                                    style={{
+                                      padding: "5px 10px",
+                                      borderRadius: "0px",
+                                      border: "1px solid #cbd5e1",
+                                      fontSize: "12px",
+                                      fontWeight: 700,
+                                      color: stColor,
+                                      background: "#f8fafc",
+                                      cursor: "pointer",
+                                    }}
+                                  >
+                                    <option value="Pending">Pending</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Rejected">Rejected</option>
+                                    <option value="Spam">Spam</option>
+                                  </select>
+                                </td>
+                                <td style={{ padding: "16px 18px" }}>
+                                  <div style={{ display: "flex", gap: "6px", flexWrap: "nowrap" }}>
+                                    {st !== "Approved" && (
+                                      <button
+                                        onClick={() => updateCommentStatus(c, "Approved")}
+                                        style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 10px", borderRadius: "0px", border: "1px solid #bbf7d0", background: "#f0fdf4", color: "#15803d", cursor: "pointer", fontWeight: 700, fontSize: "12px" }}
+                                      >
+                                        <CheckCircle size={12} /> Approve
+                                      </button>
+                                    )}
+                                    <button
+                                      onClick={() => setConfirmDelete({ entity: "comments", key: c.id, label: `Comment by ${c.name}` })}
+                                      style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 10px", borderRadius: "0px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontWeight: 700, fontSize: "12px" }}
+                                    >
+                                      <Trash2 size={12} />
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                            );
+                          })
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ── Newsletter Subscribers ── */}
+              {activeTab === "subscribers" && (
+                <div style={{ background: "#fff", borderRadius: "0px", border: "1px solid #f0f0f0", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+                  <div className="admin-table-container" style={{ overflowX: "auto", width: "100%" }}>
+                    <table style={{ width: "100%", minWidth: "680px", borderCollapse: "collapse" }}>
+                      <thead>
+                        <tr style={{ background: "#f9fafb", borderBottom: "1px solid #f0f0f0" }}>
+                          {["Email Address", "Name", "Source", "Subscribed Date", "Status", "Actions"].map((h) => (
+                            <th key={h} style={{ padding: "14px 18px", textAlign: "left", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "11px", color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.7px" }}>
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredSubscribers.length === 0 ? (
+                          <tr>
+                            <td colSpan={6} style={{ padding: "48px", textAlign: "center", color: "#9ca3af", fontSize: "14px" }}>
+                              No newsletter subscribers yet. Subscriptions from the Blog page will appear here.
+                            </td>
+                          </tr>
+                        ) : (
+                          filteredSubscribers.map((sub) => {
+                            const st = sub.status || "Active";
+                            return (
+                              <tr key={sub.id || sub.email} style={{ borderBottom: "1px solid #f9fafb" }}>
+                                <td style={{ padding: "16px 18px", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "13px", color: MCT_BLUE }}>
+                                  <a href={`mailto:${sub.email}`} style={{ color: MCT_BLUE, textDecoration: "none" }}>{sub.email}</a>
+                                </td>
+                                <td style={{ padding: "16px 18px", fontSize: "13px", color: "#111827" }}>
+                                  {sub.name || "—"}
+                                </td>
+                                <td style={{ padding: "16px 18px" }}>
+                                  <Badge label={sub.source || "blog"} color={MCT_BLUE} />
+                                </td>
+                                <td style={{ padding: "16px 18px", fontSize: "12px", color: "#6b7280", whiteSpace: "nowrap" }}>
+                                  {formatDate(sub.subscribedAt)}
+                                </td>
+                                <td style={{ padding: "16px 18px" }}>
+                                  <select
+                                    value={st}
+                                    onChange={(e) => updateSubscriberStatus(sub, e.target.value)}
+                                    style={{
+                                      padding: "5px 10px",
+                                      borderRadius: "0px",
+                                      border: "1px solid #cbd5e1",
+                                      fontSize: "12px",
+                                      fontWeight: 700,
+                                      color: st === "Active" ? "#16a34a" : "#64748b",
+                                      background: "#f8fafc",
+                                      cursor: "pointer",
+                                    }}
+                                  >
+                                    <option value="Active">Active</option>
+                                    <option value="Unsubscribed">Unsubscribed</option>
+                                  </select>
+                                </td>
+                                <td style={{ padding: "16px 18px" }}>
+                                  <button
+                                    onClick={() => setConfirmDelete({ entity: "subscribers", key: sub.id, label: sub.email })}
+                                    style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 10px", borderRadius: "0px", border: `1px solid ${MCT_RED}30`, background: `${MCT_RED}08`, color: MCT_RED, cursor: "pointer", fontWeight: 700, fontSize: "12px" }}
+                                  >
+                                    <Trash2 size={12} />
+                                  </button>
+                                </td>
+                              </tr>
+                            );
+                          })
                         )}
                       </tbody>
                     </table>
@@ -2676,6 +2972,8 @@ export default function AdminPage() {
             if (confirmDelete.entity === "projects") await deleteProject(confirmDelete.key);
             if (confirmDelete.entity === "careers") await deleteCareer(confirmDelete.key);
             if (confirmDelete.entity === "applications") await deleteApplication(confirmDelete.key);
+            if (confirmDelete.entity === "comments") await deleteComment(confirmDelete.key);
+            if (confirmDelete.entity === "subscribers") await deleteSubscriber(confirmDelete.key);
             setConfirmDelete(null);
           }}
           onCancel={() => setConfirmDelete(null)}

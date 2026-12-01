@@ -123,15 +123,15 @@ export default function BlogCommentForm({ postSlug }: BlogCommentFormProps) {
 
       setStatusMessage({
         type: "success",
-        text: "Thank you! Your comment has been submitted and posted successfully.",
+        text: "Thank you! Your comment has been submitted and is awaiting moderation.",
       });
 
-      // Append comment to local state immediately
+      // Append comment preview locally with pending status badge
       setComments((prev) => [
         ...prev,
         {
           id: result.comment?.id || `temp-${Date.now()}`,
-          name: formData.name,
+          name: `${formData.name} (Pending Review)`,
           message: formData.message,
           submittedAt: new Date().toISOString(),
         },

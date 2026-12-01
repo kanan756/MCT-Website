@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import GoogleRecaptcha from "@/components/GoogleRecaptcha";
+import { trackEvent } from "@/lib/analytics";
 import {
   MapPin,
   Phone,
@@ -45,6 +46,11 @@ function ContactFormInner() {
   const [recaptchaResetTrigger, setRecaptchaResetTrigger] = useState(0);
 
   useEffect(() => {
+    const productParam = searchParams.get("product");
+    const actionParam = searchParams.get("action");
+    if (productParam && actionParam === "demo") {
+      trackEvent("product_demo_click", { product: productParam });
+    }
     if (isPocInquiry) {
       setFormData((prev) => ({
         ...prev,
@@ -53,7 +59,7 @@ function ContactFormInner() {
         message: prev.message || "Hi MCT Team, I would like to request a 5-Day Miniature POC to validate architecture and turnaround time before formal commitment.",
       }));
     }
-  }, [isPocInquiry]);
+  }, [isPocInquiry, searchParams]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -258,6 +264,10 @@ function ContactFormInner() {
       }
 
       setSubmitted(true);
+      trackEvent("generate_lead", {
+        source: formData.inquiryType === "poc" ? "contact_poc" : "contact_form",
+        service: formData.service || "General Inquiry",
+      });
       setRecaptchaToken("");
       setRecaptchaResetTrigger((c) => c + 1);
       setFormData({

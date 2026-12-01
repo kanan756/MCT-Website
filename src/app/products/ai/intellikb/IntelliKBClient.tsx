@@ -82,9 +82,33 @@ export default function IntelliKBProductPage() {
         </div>
 
         {/* Puzzle watermark */}
-        <div
-          className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
+      <div className="absolute -top-10 -right-10 w-[500px] h-[500px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
           style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
+        />
+
+        {/* Structured Schema for Search Engines */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              name: "IntelliKB AI — Enterprise Knowledge Base",
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Cloud, Web, Microsoft Azure / Dynamics 365",
+              description: "AI-Powered Enterprise Knowledge Base & Secure Document Intelligence built for enterprise search and citation-backed answers.",
+              offers: {
+                "@type": "Offer",
+                price: "Contact for pricing",
+                priceCurrency: "USD",
+              },
+              provider: {
+                "@type": "Organization",
+                name: "MCT IT Solutions Pvt. Ltd.",
+                url: "https://www.miracle-cloudtechnology.com",
+              },
+            }),
+          }}
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">

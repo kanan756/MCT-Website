@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       website: website || "",
       message,
       submittedAt: new Date().toISOString(),
-      status: "Approved",
+      status: "Pending",
     };
 
     // Save to Google Sheets if configured

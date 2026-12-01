@@ -105,6 +105,37 @@ export default async function BlogPostDetailPage({
 
   return (
     <div id="page" className="flex flex-col w-full bg-[#fbfcfd] text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white">
+      {/* Structured Article Schema for Google Rich Results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: post.title,
+            description: post.summary || post.title,
+            image: post.image ? [post.image] : ["https://www.miracle-cloudtechnology.com/mctlogo.png"],
+            datePublished: post.date || undefined,
+            author: {
+              "@type": "Person",
+              name: post.author || "MCT IT Solutions Team",
+            },
+            publisher: {
+              "@type": "Organization",
+              name: "MCT IT Solutions (P) Ltd.",
+              url: "https://www.miracle-cloudtechnology.com",
+              logo: {
+                "@type": "ImageObject",
+                url: "https://www.miracle-cloudtechnology.com/mctlogo.png",
+              },
+            },
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": `https://www.miracle-cloudtechnology.com/blog/${slug}`,
+            },
+          }),
+        }}
+      />
 
       {/* ============================================================== */}
       {/* 1. HERO BANNER: Aligned with mctwebsite-theta.vercel.app Theme */}

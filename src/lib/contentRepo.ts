@@ -121,7 +121,10 @@ export async function getLiveComments(slug?: string): Promise<BlogComment[]> {
         submittedAt: String(r.submittedAt || ""),
         status: String(r.status || "Approved"),
       }))
-      .filter((c) => c.status.toLowerCase() !== "rejected" && c.status.toLowerCase() !== "spam");
+      .filter((c) => {
+        const st = c.status.trim().toLowerCase();
+        return st === "" || st === "approved";
+      });
 
     if (slug) {
       comments = comments.filter((c) => c.slug === slug);

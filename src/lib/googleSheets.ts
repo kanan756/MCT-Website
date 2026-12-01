@@ -72,6 +72,7 @@ export const KNOWN_SHEET_HEADERS: Record<string, string[]> = {
   JobApplications: ["id", "applyingFor", "areaOfInterest", "fullName", "email", "phone", "currentLocation", "totalExperience", "noticePeriod", "currentCtc", "expectedCtc", "portfolioUrl", "resumeFileName", "coverNote", "submittedAt", "status"],
   Enquiries: ["id", "name", "email", "phone", "company", "country", "service", "message", "submittedAt", "status"],
   Comments: ["id", "slug", "name", "email", "website", "message", "submittedAt", "status"],
+  Subscribers: ["id", "email", "name", "source", "subscribedAt", "status"],
   JobResumes: ["applicationId", "chunkIndex", "fileName", "mimeType", "data"],
 };
 
@@ -346,7 +347,7 @@ export async function initializeSheetTabs() {
   });
   const existingSheets = metadata.data.sheets?.map((s) => s.properties?.title) || [];
 
-  const requiredNames = ["Blogs", "Projects", "Services", "Careers", "JobApplications", "Enquiries", "Comments"];
+  const requiredNames = ["Blogs", "Projects", "Services", "Careers", "JobApplications", "Enquiries", "Comments", "Subscribers"];
   const addSheetRequests = requiredNames
     .filter((name) => !existingSheets.includes(name))
     .map((name) => ({ addSheet: { properties: { title: name } } }));
