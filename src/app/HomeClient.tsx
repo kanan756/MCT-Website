@@ -395,13 +395,10 @@ export default function Home() {
       {/* ============================================================== */}
       <section className="w-full py-12 sm:py-14 bg-slate-50 border-y border-slate-200/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
-              MCT IT Solutions
+          <div className="text-center mb-8">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
+              TRUSTED BY FORWARD-THINKING ENTERPRISES WORLDWIDE
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b1b3d] tracking-tight mt-1 font-['Montserrat',sans-serif]">
-              Our Clients
-            </h2>
           </div>
 
           <div className="border-t border-slate-200">
