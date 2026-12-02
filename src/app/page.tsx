@@ -4,6 +4,16 @@ import HomeClient from "./HomeClient";
 export const metadata: Metadata = {
   title: "MCT IT Solutions | Microsoft Dynamics 365, Cloud & AI Experts",
   description: "Expert-led Microsoft Dynamics 365 consulting, ERP, CRM, Power Platform, Cloud Architecture, and Enterprise AI solutions. Accelerate your digital transformation.",
+  keywords: [
+    "Microsoft Dynamics 365 Partner",
+    "Dynamics 365 Business Central",
+    "Dynamics 365 CRM Consulting",
+    "Power Platform Development",
+    "Enterprise AI Solutions",
+    "UAE E-Invoicing Integration",
+    "ZATCA E-Invoicing",
+    "MCT IT Solutions",
+  ],
   alternates: {
     canonical: "/",
   },
