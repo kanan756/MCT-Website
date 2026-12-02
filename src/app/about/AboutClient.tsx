@@ -108,7 +108,7 @@ export default function AboutPage() {
       name: "Ravi Brahmbhatt",
       role: "Founder India, Chairman & CEO",
       image: "/ravi-brahmbhatt.png",
-      bio: "Microsoft certified leader with 8+ years of enterprise engineering experience, architecting global CRM/ERP transformations across multinational enterprises.",
+      bio: "Microsoft certified leader with 16+ years of enterprise engineering experience, architecting global CRM/ERP transformations across multinational enterprises.",
       email: "rmb@miraclecloud-technology.com",
     },
   ];
@@ -616,7 +616,7 @@ export default function AboutPage() {
                 </h2>
 
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  Our Founder &amp; CEO brings over 8+ years of leadership expertise across Microsoft Dynamics 365, enterprise ERP/CRM modernization, cloud infrastructure, and AI engineering. Discover the leader shaping our technology strategy and client delivery worldwide.
+                  Our Founder &amp; CEO brings over 16+ years of Microsoft leadership expertise across Microsoft Dynamics 365, enterprise ERP/CRM modernization, cloud infrastructure, and AI engineering. Discover the leader shaping our technology strategy and client delivery worldwide.
                 </p>
 
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 font-['Montserrat',sans-serif]">

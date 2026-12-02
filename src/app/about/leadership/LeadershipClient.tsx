@@ -10,7 +10,7 @@ export default function LeadershipPage() {
       name: "Ravi Brahmbhatt",
       role: "Founder India, Chairman & CEO",
       image: "/ravi-brahmbhatt.png",
-      bio: "Ravi is a B.Tech. graduate in computer science and a Microsoft certified with 8+ yrs of experience in providing enterprise level of solutions to various MNC’s across the globe. With his leadership vision he founded India office 4 years ago with only one client on board. With his vision, leadership and guidance MCT IT Solutions Pvt. Ltd. has reached many heights with branches across the globe.",
+      bio: "Ravi is a B.Tech. graduate in computer science and a Microsoft certified with 16+ years of experience in providing enterprise level of solutions to various MNC’s across the globe. With his leadership vision he founded India office 4 years ago with only one client on board. With his vision, leadership and guidance MCT IT Solutions Pvt. Ltd. has reached many heights with branches across the globe.",
       email: "rmb@miraclecloud-technology.com",
     },
   ];
