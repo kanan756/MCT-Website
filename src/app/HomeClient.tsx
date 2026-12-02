@@ -403,65 +403,69 @@ export default function Home() {
 
           <div className="border-t border-slate-200">
             {/* B2B Partners Row */}
-            <div className="py-6 sm:py-7 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-              <div className="sm:w-24 shrink-0 sm:border-r-2 sm:border-[#3482b9] sm:pr-6">
+            <div className="py-6 sm:py-8 border-b border-slate-200 flex flex-col md:flex-row md:items-start gap-5 md:gap-8">
+              <div className="md:w-24 shrink-0 md:border-r-2 md:border-[#3482b9] md:pr-6 md:pt-2">
                 <span className="text-xl sm:text-2xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
                   B2B
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 flex-1 items-stretch">
-                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-5 py-3 h-24 sm:h-28 rounded-none overflow-hidden">
-                  <Image
-                    src="/client3.png"
-                    alt="Cygnet.One"
-                    width={220}
-                    height={90}
-                    className="max-h-16 sm:max-h-20 w-auto object-contain"
-                  />
-                </div>
-                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-5 py-3 h-24 sm:h-28 rounded-none overflow-hidden">
-                  <Image
-                    src="/client1.jpg"
-                    alt="Sensiple"
-                    width={240}
-                    height={100}
-                    className="max-h-16 sm:max-h-20 w-auto object-contain scale-125"
-                  />
-                </div>
-                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-5 py-3 h-24 sm:h-28 rounded-none">
-                  <span className="text-xl sm:text-2xl font-black text-[#0b1b3d] tracking-tight font-['Montserrat',sans-serif]">
-                    Beyondkey
-                  </span>
-                </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 flex-1 items-stretch">
+                {[
+                  { src: "/client1.jpg", alt: "Sensiple" },
+                  { src: "/client2.png", alt: "BlueRidge IT" },
+                  { src: "/client3.png", alt: "Cygnet.One" },
+                  { src: "/client7.png", alt: "Intelegain Technologies" },
+                  { src: "/client8.png", alt: "Invorg" },
+                  { src: "/client10.png", alt: "AccelInfo" },
+                  { src: "/client11.png", alt: "Advanced In-Cloud" },
+                  { src: "/client13.png", alt: "Techspine" },
+                  { src: "/client15.png", alt: "MIAC Analytics" },
+                ].map((client) => (
+                  <div
+                    key={client.alt}
+                    className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-4 py-3 h-24 rounded-none overflow-hidden"
+                  >
+                    <Image
+                      src={client.src}
+                      alt={client.alt}
+                      width={200}
+                      height={80}
+                      className="max-h-14 sm:max-h-16 w-auto max-w-full object-contain"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* B2C Partners Row */}
-            <div className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-              <div className="sm:w-24 shrink-0 sm:border-r-2 sm:border-[#3482b9] sm:pr-6">
+            <div className="py-6 sm:py-8 flex flex-col md:flex-row md:items-start gap-5 md:gap-8">
+              <div className="md:w-24 shrink-0 md:border-r-2 md:border-[#3482b9] md:pr-6 md:pt-2">
                 <span className="text-xl sm:text-2xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
                   B2C
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 flex-1 items-stretch">
-                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-5 py-3 h-24 sm:h-28 rounded-none overflow-hidden">
-                  <Image
-                    src="/client6.png"
-                    alt="Avangrid"
-                    width={240}
-                    height={100}
-                    className="max-h-16 sm:max-h-20 w-auto object-contain scale-125"
-                  />
-                </div>
-                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-5 py-3 h-24 sm:h-28 rounded-none overflow-hidden">
-                  <Image
-                    src="/client12.png"
-                    alt="CDM"
-                    width={240}
-                    height={100}
-                    className="max-h-16 sm:max-h-20 w-auto object-contain scale-125"
-                  />
-                </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 flex-1 items-stretch">
+                {[
+                  { src: "/client4.png", alt: "Magic Bus" },
+                  { src: "/client5.png", alt: "Vistas" },
+                  { src: "/client6.png", alt: "Avangrid" },
+                  { src: "/client9.png", alt: "Minuteflyer" },
+                  { src: "/client12.png", alt: "CDM Inc." },
+                  { src: "/client14.png", alt: "myRFQ" },
+                ].map((client) => (
+                  <div
+                    key={client.alt}
+                    className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-4 py-3 h-24 rounded-none overflow-hidden"
+                  >
+                    <Image
+                      src={client.src}
+                      alt={client.alt}
+                      width={200}
+                      height={80}
+                      className="max-h-14 sm:max-h-16 w-auto max-w-full object-contain"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
