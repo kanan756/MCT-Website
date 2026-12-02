@@ -665,10 +665,10 @@ export default function AboutPage() {
                   {/* Eyebrow & Names matching exact typography & styling */}
                   <div className="space-y-2 px-2 max-w-md">
                     <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#38bdf8] font-['Montserrat',sans-serif]">
-                      5 EXECUTIVE DIRECTORS &amp; HEADS
+                      FOUNDER, CHAIRMAN &amp; CEO
                     </p>
                     <p className="text-sm sm:text-base text-slate-200 font-medium leading-relaxed font-['Source_Sans_3',sans-serif]">
-                      Ravi Brahmbhatt • Nihal Bhatasna • Sunny Macwan • Nilesh Kalma • Kaushal Lalani
+                      Ravi Brahmbhatt
                     </p>
                   </div>
 
