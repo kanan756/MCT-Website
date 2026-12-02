@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, Mail } from "lucide-react";
+import { ChevronRight, Mail, User } from "lucide-react";
 
 export default function LeadershipPage() {
   const leaders = [
@@ -128,7 +128,7 @@ export default function LeadershipPage() {
                     </p>
                   </div>
 
-                  <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-4">
+                  <div className="pt-5 border-t border-slate-100 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                     <a
                       href={`mailto:${leader.email}`}
                       className="inline-flex items-center justify-center gap-2.5 py-3 px-5 rounded-none bg-[#0b1b3d] hover:bg-[#3482b9] text-white text-xs font-bold transition-all duration-300 font-['Montserrat',sans-serif]"
@@ -136,6 +136,14 @@ export default function LeadershipPage() {
                       <Mail className="w-4 h-4 shrink-0" />
                       <span>{leader.email}</span>
                     </a>
+                    <Link
+                      href="/about/leadership/ravi-brahmbhatt"
+                      className="inline-flex items-center justify-center gap-2.5 py-3 px-5 rounded-none bg-[#0b1b3d] hover:bg-[#3482b9] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 font-['Montserrat',sans-serif]"
+                    >
+                      <User className="w-4 h-4 text-[#7dd3fc] shrink-0" />
+                      <span>View Professional Profile</span>
+                      <ChevronRight className="w-4 h-4 shrink-0" />
+                    </Link>
                   </div>
                 </div>
               </div>

@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "", changeFrequency: "weekly", priority: 1.0 },
     { path: "/about", changeFrequency: "monthly", priority: 0.8 },
     { path: "/about/leadership", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/about/leadership/ravi-brahmbhatt", changeFrequency: "monthly", priority: 0.8 },
     { path: "/about/careers", changeFrequency: "weekly", priority: 0.8 },
     { path: "/about/testimonials", changeFrequency: "monthly", priority: 0.8 },
     { path: "/case-studies", changeFrequency: "weekly", priority: 0.9 },

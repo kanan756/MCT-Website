@@ -675,7 +675,7 @@ export default function AboutPage() {
                   {/* Read detailed executive bios link */}
                   <div className="pt-2">
                     <Link
-                      href="/about/leadership"
+                      href="/about/leadership/ravi-brahmbhatt"
                       className="text-xs sm:text-sm font-bold text-[#00b4d8] hover:text-[#38bdf8] inline-flex items-center justify-center gap-1.5 group transition-colors font-['Montserrat',sans-serif]"
                     >
                       <span>Read detailed executive bio &amp; vision</span>
