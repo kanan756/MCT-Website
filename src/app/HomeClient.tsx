@@ -423,14 +423,14 @@ export default function Home() {
                 ].map((client) => (
                   <div
                     key={client.alt}
-                    className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-4 py-3 h-24 rounded-none overflow-hidden"
+                    className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-3 py-2 h-28 sm:h-32 rounded-none overflow-hidden"
                   >
                     <Image
                       src={client.src}
                       alt={client.alt}
-                      width={200}
-                      height={80}
-                      className="max-h-14 sm:max-h-16 w-auto max-w-full object-contain"
+                      width={240}
+                      height={100}
+                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110"
                     />
                   </div>
                 ))}
@@ -455,14 +455,14 @@ export default function Home() {
                 ].map((client) => (
                   <div
                     key={client.alt}
-                    className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-4 py-3 h-24 rounded-none overflow-hidden"
+                    className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-3 py-2 h-28 sm:h-32 rounded-none overflow-hidden"
                   >
                     <Image
                       src={client.src}
                       alt={client.alt}
-                      width={200}
-                      height={80}
-                      className="max-h-14 sm:max-h-16 w-auto max-w-full object-contain"
+                      width={240}
+                      height={100}
+                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110"
                     />
                   </div>
                 ))}
