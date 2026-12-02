@@ -13,34 +13,6 @@ export default function LeadershipPage() {
       bio: "Ravi is a B.Tech. graduate in computer science and a Microsoft certified with 8+ yrs of experience in providing enterprise level of solutions to various MNC’s across the globe. With his leadership vision he founded India office 4 years ago with only one client on board. With his vision, leadership and guidance MCT IT Solutions Pvt. Ltd. has reached many heights with branches across the globe.",
       email: "rmb@miraclecloud-technology.com",
     },
-    {
-      name: "Nihal Bhatasna",
-      role: "Chief Technology Officer",
-      image: "/nihal.png",
-      bio: "Nihal is the Chief Technology Officer at MCT IT Solutions. Lead the strategy for technology platforms, partnerships and external relationships. Represent the technological agenda in staff meetings and when making hiring decisions. Identify, compare, select and implement technology solutions to meet current and future needs. Develop, track and control the development of annual operating and capital budgets for purchasing, staffing and operations. Manage and optimize infrastructure assets to satisfy internal financial targets.",
-      email: "nbhatasna@miraclecloud-technology.com",
-    },
-    {
-      name: "Sunny Macwan",
-      role: "Chief Information Officer",
-      image: "/sunny_01.png",
-      bio: "Sunny is the Chief Information Officer at MCT IT Solutions. Communicates goals, projects, and timelines of the company to the department; plans ways to execute those goals within the department. Researching new systems to improve infrastructure. Selecting and implementing suitable technology to streamline all internal operations and help optimize their strategic benefits. Designing and customizing technological systems and platforms to improve customer experience. Collaborating with vendors and suppliers to acquire the best business solutions.",
-      email: "sunnym@miraclecloud-technology.com",
-    },
-    {
-      name: "Kaushal Lalani",
-      role: "Resource Manager",
-      image: "/kaushal-scaled-thegem-person.jpg",
-      bio: "Kaushal is the Resource Manager at MCT IT Solutions. Assigning available staff to projects based on their skills and experience. Providing project managers with ongoing resource management and related support. Monitoring employee utilization, workload. Collaborating on resource management with internal departments. Documenting processes and maintaining records.",
-      email: "klalani@miraclecloud-technology.com",
-    },
-    {
-      name: "Nilesh Kalma",
-      role: "Chief Financial Officer",
-      image: "/nilesh-scaled-thegem-person.jpg",
-      bio: "Nilesh is the Chief Financial Officer at MCT IT Solutions. Manage the company’s financial planning. Plan and perform risk management duties. Analyze and manage the organization’s liabilities and investments. Plan, implement and manage investment strategies. Prepare current reports. Adhere to the law and company’s policies. Driving our company’s financial planning. Deciding on investment strategies by considering cash and liquidity risks.",
-      email: "nkalma@miraclecloud-technology.com",
-    },
   ];
 
   return (

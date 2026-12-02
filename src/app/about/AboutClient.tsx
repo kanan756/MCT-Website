@@ -111,34 +111,6 @@ export default function AboutPage() {
       bio: "Microsoft certified leader with 8+ years of enterprise engineering experience, architecting global CRM/ERP transformations across multinational enterprises.",
       email: "rmb@miraclecloud-technology.com",
     },
-    {
-      name: "Nihal Bhatasna",
-      role: "Chief Technology Officer",
-      image: "/nihal.png",
-      bio: "Leads technical strategy, architecture governance, and modern cloud platforms, driving rigorous delivery standards across all client deployments.",
-      email: "nbhatasna@miraclecloud-technology.com",
-    },
-    {
-      name: "Sunny Macwan",
-      role: "Chief Information Officer",
-      image: "/sunny_01.png",
-      bio: "Oversees enterprise systems architecture, security infrastructure, and vendor technology alignment to ensure seamless operational continuity.",
-      email: "sunnym@miraclecloud-technology.com",
-    },
-    {
-      name: "Nilesh Kalma",
-      role: "Chief Financial Officer",
-      image: "/nilesh-scaled-thegem-person.jpg",
-      bio: "Heads corporate financial governance, capital planning, and commercial risk management to ensure long-term stability and sustainable growth.",
-      email: "nkalma@miraclecloud-technology.com",
-    },
-    {
-      name: "Kaushal Lalani",
-      role: "Resource Manager",
-      image: "/kaushal-scaled-thegem-person.jpg",
-      bio: "Specializes in talent orchestration, agile pod allocations, and sprint workload balancing to guarantee on-time project execution.",
-      email: "klalani@miraclecloud-technology.com",
-    },
   ];
 
   const credentials = [
