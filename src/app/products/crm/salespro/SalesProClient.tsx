@@ -512,7 +512,7 @@ export default function SalesProClient() {
               <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between text-white drop-shadow-md">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-none bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
-                    <img src="/mctlogo.png" alt="MCT Logo" className="w-6 h-6 object-contain" />
+                    <img src="/mct_icon.png" alt="MCT Logo" className="w-6 h-6 object-contain" />
                   </div>
                   <div>
                     <p className="text-xs sm:text-sm font-bold leading-tight">SalesPro: Boost Sales Productivity</p>

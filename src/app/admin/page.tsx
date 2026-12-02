@@ -1624,7 +1624,7 @@ export default function AdminPage() {
             <div style={{ marginBottom: "16px", display: "flex", justifyContent: "center" }}>
               <div style={{ background: "#ffffff", padding: "8px 16px", borderRadius: "0px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 14px rgba(0,0,0,0.15)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/mctlogo.png" alt="MCT IT Solutions" style={{ height: "42px", width: "auto", maxWidth: "100%", objectFit: "contain" }} />
+                <img src="/mct_icon.png" alt="MCT IT Solutions" style={{ height: "44px", width: "auto", maxWidth: "100%", objectFit: "contain" }} />
               </div>
             </div>
             <div style={{ color: "#fff", fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "22px", letterSpacing: "2px", marginBottom: "6px" }}>
@@ -1755,7 +1755,7 @@ export default function AdminPage() {
             {sidebarOpen ? (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", padding: "4px 0" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/mctlogo.png" alt="MCT IT Solutions" style={{ height: "58px", width: "auto", maxWidth: "100%", objectFit: "contain" }} />
+                <img src="/mct_icon.png" alt="MCT IT Solutions" style={{ height: "54px", width: "auto", maxWidth: "100%", objectFit: "contain" }} />
               </div>
             ) : (
               <div style={{ width: 48, height: 48, borderRadius: "0px", background: "#f8fafc", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", padding: "4px", margin: "0 auto" }}>

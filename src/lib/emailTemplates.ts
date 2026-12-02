@@ -24,7 +24,7 @@ export function getMctSiteUrl(): string {
 
 function getLocalMctLogoPath(): string | null {
   try {
-    const logoPath = path.join(process.cwd(), "public", "mctlogo.png");
+    const logoPath = path.join(process.cwd(), "public", "mct_icon.png");
     if (fs.existsSync(logoPath)) {
       return logoPath;
     }
@@ -41,7 +41,7 @@ export function getMctEmailAttachments(
   const logoPath = getLocalMctLogoPath();
   if (logoPath) {
     attachments.push({
-      filename: "mctlogo.png",
+      filename: "mct_icon.png",
       path: logoPath,
       cid: MCT_LOGO_CID,
       contentDisposition: "inline",
@@ -85,7 +85,7 @@ export function renderExecutiveEmailTemplate({
   const siteUrl = getMctSiteUrl();
   const logoSrc = getLocalMctLogoPath()
     ? `cid:${MCT_LOGO_CID}`
-    : `${siteUrl}/mctlogo.png`;
+    : `${siteUrl}/mct_icon.png`;
   const greetingLine = greetingText ?? `Dear ${recipientName},`;
 
   return `

@@ -192,9 +192,9 @@ export default function Navbar() {
           {/* Logo - Perfectly scaled so contact info and logo co-exist without truncation */}
           <Link href="/" className="flex items-center group py-2 shrink-0">
             <img
-              src="/mctlogo.png"
+              src="/mct_icon.png"
               alt="MCT IT Solutions (P) Ltd."
-              className="h-8 min-[380px]:h-9 sm:h-12 md:h-14 lg:h-16 w-auto max-w-[125px] min-[380px]:max-w-[145px] sm:max-w-[220px] md:max-w-none object-contain transition-transform group-hover:scale-[1.02]"
+              className="h-10 min-[380px]:h-11 sm:h-12 md:h-14 w-auto object-contain transition-transform group-hover:scale-[1.02]"
             />
           </Link>
 
