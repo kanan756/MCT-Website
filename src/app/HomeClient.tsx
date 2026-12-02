@@ -369,18 +369,18 @@ export default function Home() {
                 </div>
 
                 {/* Responsive Trust Indicators */}
-                <div className="pt-3 border-t border-white/30 grid grid-cols-3 gap-2 sm:gap-4 max-w-sm sm:max-w-md bg-[#002f75]/60 sm:bg-transparent p-2.5 sm:p-0 rounded-none backdrop-blur-sm sm:backdrop-blur-none border border-white/15 sm:border-0">
-                  <div className="text-left">
-                    <div className="text-lg sm:text-2xl font-black text-white font-mono tracking-tight leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">10+</div>
-                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1">Years Experience</div>
+                <div className="pt-4 border-t border-white/30 grid grid-cols-3 gap-4 sm:gap-8 max-w-md sm:max-w-xl bg-[#002f75]/60 sm:bg-transparent p-3 sm:p-0 rounded-none backdrop-blur-sm sm:backdrop-blur-none border border-white/15 sm:border-0">
+                  <div className="text-left pr-2 sm:pr-4">
+                    <div className="text-lg sm:text-2xl font-black text-white font-mono tracking-normal leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">10 +</div>
+                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1.5">Years Experience</div>
                   </div>
-                  <div className="text-left border-l border-white/25 pl-2 sm:pl-4">
-                    <div className="text-lg sm:text-2xl font-black text-white font-mono tracking-tight leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">50+</div>
-                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1">Global Clients</div>
+                  <div className="text-left border-l border-white/25 pl-4 sm:pl-8 pr-2 sm:pr-4">
+                    <div className="text-lg sm:text-2xl font-black text-white font-mono tracking-normal leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">50 +</div>
+                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1.5">Global Clients</div>
                   </div>
-                  <div className="text-left border-l border-white/25 pl-2 sm:pl-4">
-                    <div className="text-lg sm:text-2xl font-black text-sky-300 font-mono tracking-tight leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">&lt; 4h</div>
-                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1">P0/P1 SLA</div>
+                  <div className="text-left border-l border-white/25 pl-4 sm:pl-8">
+                    <div className="text-lg sm:text-2xl font-black text-sky-300 font-mono tracking-normal leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">&lt; 4h</div>
+                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1.5">P0/P1 SLA</div>
                   </div>
                 </div>
 
