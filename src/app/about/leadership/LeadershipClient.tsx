@@ -61,80 +61,82 @@ export default function LeadershipPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl mx-auto font-normal">
-            Visionary leaders driving enterprise excellence, Microsoft Dynamics specialization, and forward-thinking engineering.
+            Visionary leadership driving enterprise excellence, Microsoft Dynamics specialization, and forward-thinking engineering.
           </p>
         </div>
       </section>
 
       {/* ============================================================== */}
-      {/* 2. OUR LEADERS: PORTO SQUARE SHARP CARDS GRID                   */}
+      {/* 2. OUR LEADER: CENTERED EXECUTIVE PROFILE                      */}
       {/* ============================================================== */}
       <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
 
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
-              EXECUTIVE BOARD
+              EXECUTIVE LEADERSHIP
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b1b3d] tracking-tight uppercase font-['Montserrat',sans-serif]">
-              Our Leaders
+              Our Leader
             </h2>
             <div className="w-12 h-1 bg-[#f1c40f] mx-auto mt-2" />
           </div>
 
-          {/* Leaders Grid: Square Boxed Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
+          {/* Centered Executive Split Card */}
+          <div className="max-w-4xl mx-auto">
             {leaders.map((leader, idx) => (
               <div
                 key={idx}
-                className="relative rounded-none bg-white border border-slate-200 shadow-sm hover:shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#0042a5] p-7 flex flex-col justify-between items-center text-center transition-all duration-300 group"
+                className="grid grid-cols-1 md:grid-cols-12 rounded-none bg-white border border-slate-200 border-t-4 border-t-[#3482b9] shadow-[0_12px_36px_rgba(11,27,61,0.06)] overflow-hidden transition-all duration-300 group"
               >
-                <div className="space-y-5 flex flex-col items-center w-full">
-                  {/* Executive Portrait with Sharp Border */}
-                  <div className="relative w-36 h-36 rounded-none overflow-hidden border-2 border-slate-200 group-hover:border-[#0042a5] shadow-md bg-slate-100 shrink-0 transition-colors duration-300">
+                {/* Left Portrait Column */}
+                <div className="md:col-span-4 bg-[#f8fafc] border-b md:border-b-0 md:border-r border-slate-200 p-8 flex flex-col items-center justify-center">
+                  <div className="relative w-44 h-44 sm:w-48 sm:h-48 rounded-none overflow-hidden border-2 border-[#0b1b3d]/15 group-hover:border-[#3482b9] shadow-md bg-white shrink-0 transition-colors duration-300">
                     {leader.image && leader.image !== "/" ? (
                       <Image
                         src={leader.image}
                         alt={leader.name}
                         fill
-                        sizes="144px"
+                        sizes="192px"
                         className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
                       <div className="w-full h-full bg-[#0b1b3d] flex flex-col items-center justify-center text-white">
                         <span className="text-2xl font-bold tracking-wider font-['Montserrat',sans-serif]">
-                          {leader.name.split(" ").map(n => n[0]).join("")}
+                          {leader.name.split(" ").map((n) => n[0]).join("")}
                         </span>
                         <span className="text-[10px] font-bold text-[#f1c40f] uppercase tracking-widest mt-0.5">MCT</span>
                       </div>
                     )}
                   </div>
-
-                  {/* Name & Role Badge */}
-                  <div className="space-y-2 w-full">
-                    <h3 className="text-lg font-bold text-[#0b1b3d] uppercase tracking-tight group-hover:text-[#0042a5] transition-colors font-['Montserrat',sans-serif]">
-                      {leader.name}
-                    </h3>
-                    <div className="inline-block px-3 py-1 bg-slate-50 border border-slate-200 text-xs font-bold text-[#0042a5] tracking-wide uppercase font-['Montserrat',sans-serif]">
-                      {leader.role}
-                    </div>
-                  </div>
-
-                  {/* Bio */}
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed text-center font-normal pt-1">
-                    {leader.bio}
-                  </p>
                 </div>
 
-                {/* Email Footer Link */}
-                <div className="pt-6 border-t border-slate-100 w-full flex justify-center mt-6">
-                  <a
-                    href={`mailto:${leader.email}`}
-                    className="w-full py-2.5 px-4 rounded-none bg-slate-50 border border-slate-200 hover:border-[#0042a5] hover:bg-[#0042a5] hover:text-white text-xs font-bold text-[#0042a5] transition-all duration-300 flex items-center justify-center gap-2 group/btn break-all font-['Montserrat',sans-serif]"
-                  >
-                    <Mail className="w-4 h-4 shrink-0" />
-                    <span className="truncate">{leader.email}</span>
-                  </a>
+                {/* Right Bio & Contact Column */}
+                <div className="md:col-span-8 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#0b1b3d] uppercase tracking-tight font-['Montserrat',sans-serif]">
+                        {leader.name}
+                      </h3>
+                      <div className="inline-block px-3.5 py-1.5 bg-[#f0f9ff] border border-[#bae6fd] border-l-4 border-l-[#3482b9] text-xs font-bold text-[#0b1b3d] tracking-wide uppercase font-['Montserrat',sans-serif]">
+                        {leader.role}
+                      </div>
+                    </div>
+
+                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
+                      {leader.bio}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-4">
+                    <a
+                      href={`mailto:${leader.email}`}
+                      className="inline-flex items-center justify-center gap-2.5 py-3 px-5 rounded-none bg-[#0b1b3d] hover:bg-[#3482b9] text-white text-xs font-bold transition-all duration-300 font-['Montserrat',sans-serif]"
+                    >
+                      <Mail className="w-4 h-4 shrink-0" />
+                      <span>{leader.email}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}

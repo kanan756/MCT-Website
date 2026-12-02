@@ -609,14 +609,14 @@ export default function AboutPage() {
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight font-['Montserrat',sans-serif]">
-                  Guided by Experienced Enterprise{" "}
+                  Guided by an Experienced Enterprise{" "}
                   <span className="text-[#3482b9]">
-                    Architects &amp; Visionaries
+                    Architect &amp; Visionary
                   </span>
                 </h2>
 
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  Our executive team combines over 25+ years of cumulative expertise across Microsoft Dynamics 365, enterprise ERP/CRM modernization, cloud infrastructure, and AI engineering. Discover the leaders shaping our technology strategy and client delivery worldwide.
+                  Our Founder &amp; CEO brings over 8+ years of leadership expertise across Microsoft Dynamics 365, enterprise ERP/CRM modernization, cloud infrastructure, and AI engineering. Discover the leader shaping our technology strategy and client delivery worldwide.
                 </p>
 
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 font-['Montserrat',sans-serif]">
@@ -624,7 +624,7 @@ export default function AboutPage() {
                     href="/about/leadership"
                     className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-none bg-[#0042a5] hover:bg-[#003380] text-white text-xs font-bold uppercase tracking-widest transition-all shadow-md"
                   >
-                    <span>Meet the Full Leadership Team</span>
+                    <span>Meet Our Founder &amp; CEO</span>
                     <ChevronRight className="w-4 h-4 shrink-0" />
                   </Link>
 
@@ -678,7 +678,7 @@ export default function AboutPage() {
                       href="/about/leadership"
                       className="text-xs sm:text-sm font-bold text-[#00b4d8] hover:text-[#38bdf8] inline-flex items-center justify-center gap-1.5 group transition-colors font-['Montserrat',sans-serif]"
                     >
-                      <span>Read detailed executive bios &amp; roles</span>
+                      <span>Read detailed executive bio &amp; vision</span>
                       <ChevronRight className="w-4 h-4 text-[#00b4d8] group-hover:translate-x-1 transition-transform shrink-0" />
                     </Link>
                   </div>
