@@ -391,39 +391,82 @@ export default function Home() {
       </section>
 
       {/* ============================================================== */}
-      {/* 1.1 TRUSTED BY ENTERPRISES - INFINITE CLIENT LOGO MARQUEE     */}
+      {/* 1.1 OUR CLIENTS - STATIC B2B & B2C PARTNERS                    */}
       {/* ============================================================== */}
-      <section className="w-full py-12 bg-slate-50 border-y border-slate-200/80 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-6">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
-            TRUSTED BY FORWARD-THINKING ENTERPRISES WORLDWIDE
-          </span>
-        </div>
+      <section className="w-full py-12 sm:py-14 bg-slate-50 border-y border-slate-200/80">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+              MCT IT Solutions
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0b1b3d] tracking-tight mt-1 font-['Montserrat',sans-serif]">
+              Our Clients
+            </h2>
+          </div>
 
-        {/* Marquee Container with Gradient Fade Edges */}
-        <div className="relative w-full overflow-hidden py-2">
-          {/* Left and right fade overlays */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-32 bg-gradient-to-r from-slate-50 via-slate-50/80 to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-32 bg-gradient-to-l from-slate-50 via-slate-50/80 to-transparent z-10 pointer-events-none" />
-
-          {/* Marquee Track */}
-          <div className="animate-marquee flex items-center gap-3 sm:gap-4">
-            {[...clientLogos, ...clientLogos].map((client, idx) => (
-              <div
-                key={idx}
-                className="group relative flex items-center justify-center w-36 sm:w-44 md:w-48 h-20 sm:h-24 px-2 py-1 bg-transparent rounded-none shadow-none transition-all duration-300 shrink-0"
-              >
-                <div className="relative w-full h-full flex items-center justify-center">
+          <div className="border-t border-slate-200">
+            {/* B2B Partners Row */}
+            <div className="py-6 sm:py-7 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+              <div className="sm:w-24 shrink-0 sm:border-r sm:border-slate-300 sm:pr-6">
+                <span className="text-lg sm:text-xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
+                  B2B
+                </span>
+              </div>
+              <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-4 sm:gap-6 flex-1 items-center">
+                <div className="flex items-center justify-center sm:justify-start bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
                   <Image
-                    src={client.src}
-                    alt={client.alt}
-                    width={200}
-                    height={90}
-                    className="max-h-16 sm:max-h-20 max-w-[150px] sm:max-w-[170px] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    src="/client3.png"
+                    alt="Cygnet.One"
+                    width={160}
+                    height={60}
+                    className="max-h-12 w-auto object-contain"
+                  />
+                </div>
+                <div className="flex items-center justify-center sm:justify-start bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
+                  <Image
+                    src="/client1.jpg"
+                    alt="Sensiple"
+                    width={160}
+                    height={60}
+                    className="max-h-12 w-auto object-contain"
+                  />
+                </div>
+                <div className="flex items-center justify-center bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
+                  <span className="text-base sm:text-lg font-extrabold text-[#0b1b3d] tracking-tight font-['Montserrat',sans-serif]">
+                    Beyondkey
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* B2C Partners Row */}
+            <div className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+              <div className="sm:w-24 shrink-0 sm:border-r sm:border-slate-300 sm:pr-6">
+                <span className="text-lg sm:text-xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
+                  B2C
+                </span>
+              </div>
+              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 flex-1 items-center">
+                <div className="flex items-center justify-center sm:justify-start bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
+                  <Image
+                    src="/client6.png"
+                    alt="Avangrid"
+                    width={160}
+                    height={60}
+                    className="max-h-12 w-auto object-contain"
+                  />
+                </div>
+                <div className="flex items-center justify-center sm:justify-start bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
+                  <Image
+                    src="/client12.png"
+                    alt="CDM"
+                    width={160}
+                    height={60}
+                    className="max-h-12 w-auto object-contain"
                   />
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
