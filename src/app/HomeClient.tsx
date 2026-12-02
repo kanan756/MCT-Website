@@ -406,33 +406,33 @@ export default function Home() {
 
           <div className="border-t border-slate-200">
             {/* B2B Partners Row */}
-            <div className="py-6 sm:py-7 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-              <div className="sm:w-24 shrink-0 sm:border-r sm:border-slate-300 sm:pr-6">
-                <span className="text-lg sm:text-xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
+            <div className="py-7 sm:py-8 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+              <div className="sm:w-28 shrink-0 sm:border-r-2 sm:border-[#3482b9] sm:pr-6">
+                <span className="text-xl sm:text-2xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
                   B2B
                 </span>
               </div>
-              <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-4 sm:gap-6 flex-1 items-center">
-                <div className="flex items-center justify-center sm:justify-start bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 flex-1 items-stretch">
+                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-6 py-4 h-28 sm:h-32 rounded-none">
                   <Image
                     src="/client3.png"
                     alt="Cygnet.One"
-                    width={160}
-                    height={60}
-                    className="max-h-12 w-auto object-contain"
+                    width={220}
+                    height={90}
+                    className="max-h-16 sm:max-h-20 w-auto max-w-[180px] sm:max-w-[200px] object-contain"
                   />
                 </div>
-                <div className="flex items-center justify-center sm:justify-start bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
+                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-6 py-4 h-28 sm:h-32 rounded-none">
                   <Image
                     src="/client1.jpg"
                     alt="Sensiple"
-                    width={160}
-                    height={60}
-                    className="max-h-12 w-auto object-contain"
+                    width={220}
+                    height={90}
+                    className="max-h-16 sm:max-h-20 w-auto max-w-[180px] sm:max-w-[200px] object-contain"
                   />
                 </div>
-                <div className="flex items-center justify-center bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
-                  <span className="text-base sm:text-lg font-extrabold text-[#0b1b3d] tracking-tight font-['Montserrat',sans-serif]">
+                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-6 py-4 h-28 sm:h-32 rounded-none">
+                  <span className="text-xl sm:text-2xl font-black text-[#0b1b3d] tracking-tight font-['Montserrat',sans-serif]">
                     Beyondkey
                   </span>
                 </div>
@@ -440,29 +440,29 @@ export default function Home() {
             </div>
 
             {/* B2C Partners Row */}
-            <div className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-              <div className="sm:w-24 shrink-0 sm:border-r sm:border-slate-300 sm:pr-6">
-                <span className="text-lg sm:text-xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
+            <div className="py-7 sm:py-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+              <div className="sm:w-28 shrink-0 sm:border-r-2 sm:border-[#3482b9] sm:pr-6">
+                <span className="text-xl sm:text-2xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
                   B2C
                 </span>
               </div>
-              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 flex-1 items-center">
-                <div className="flex items-center justify-center sm:justify-start bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 flex-1 items-stretch">
+                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-6 py-4 h-28 sm:h-32 rounded-none">
                   <Image
                     src="/client6.png"
                     alt="Avangrid"
-                    width={160}
-                    height={60}
-                    className="max-h-12 w-auto object-contain"
+                    width={220}
+                    height={90}
+                    className="max-h-16 sm:max-h-20 w-auto max-w-[190px] sm:max-w-[220px] object-contain"
                   />
                 </div>
-                <div className="flex items-center justify-center sm:justify-start bg-white border border-slate-200 px-5 py-3.5 h-20 rounded-none">
+                <div className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-6 py-4 h-28 sm:h-32 rounded-none">
                   <Image
                     src="/client12.png"
                     alt="CDM"
-                    width={160}
-                    height={60}
-                    className="max-h-12 w-auto object-contain"
+                    width={220}
+                    height={90}
+                    className="max-h-16 sm:max-h-20 w-auto max-w-[190px] sm:max-w-[220px] object-contain"
                   />
                 </div>
               </div>
