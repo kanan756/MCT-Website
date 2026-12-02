@@ -21,10 +21,10 @@ import {
 
 export default function RaviProfileClient() {
   const cumulativeStats = [
-    { label: "Job Success", value: "100%", sub: "Top Rated Badge", icon: Award },
-    { label: "Cumulative Rating", value: "5.0 ★", sub: "Verified Client Score", icon: Star },
-    { label: "Total Jobs & Hours", value: "7 / 1.5K+", sub: "Completed & Delivered", icon: Clock },
-    { label: "Experience", value: "16+ Years", sub: "Microsoft & Enterprise", icon: ShieldCheck },
+    { label: "Upwork Job Success", value: "100%", sub: "Top Rated on Upwork", icon: Award, accent: "#16a34a" },
+    { label: "Upwork Rating", value: "5.0 ★", sub: "Cumulative Client Score", icon: Star, accent: "#f1c40f" },
+    { label: "Upwork Jobs & Hours", value: "7 / 1.5K+", sub: "Completed & Delivered", icon: Clock, accent: "#3482b9" },
+    { label: "Experience", value: "16+ Years", sub: "Microsoft & Enterprise", icon: ShieldCheck, accent: "#f0624a" },
   ];
 
   const coreExpertise = [
@@ -141,7 +141,7 @@ export default function RaviProfileClient() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs font-bold tracking-widest text-slate-100 uppercase font-['Montserrat',sans-serif]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#f1c40f]" />
-                  <span>Top Rated &bull; 100% Job Success</span>
+                  <span>Top Rated on Upwork &bull; 100% Job Success</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#3482b9]/20 border border-[#3482b9] text-xs font-bold text-[#7dd3fc] font-['Montserrat',sans-serif]">
                   <MapPin className="w-3.5 h-3.5" />
@@ -191,10 +191,11 @@ export default function RaviProfileClient() {
               return (
                 <div
                   key={stat.label}
-                  className="p-5 sm:p-6 bg-[#f8fafc] border border-slate-200 border-l-4 border-l-[#3482b9] rounded-none flex items-center gap-4"
+                  className="p-5 sm:p-6 bg-[#f8fafc] border border-slate-200 rounded-none flex items-center gap-4"
+                  style={{ borderLeft: `4px solid ${stat.accent}` }}
                 >
                   <div className="w-11 h-11 bg-[#0b1b3d] text-white flex items-center justify-center shrink-0 rounded-none">
-                    <Icon className="w-5 h-5 text-[#7dd3fc]" />
+                    <Icon className="w-5 h-5" style={{ color: stat.accent }} />
                   </div>
                   <div>
                     <div className="text-xl sm:text-2xl font-black text-[#0b1b3d] font-['Montserrat',sans-serif]">
@@ -308,12 +309,12 @@ export default function RaviProfileClient() {
               <div className="flex items-center gap-2.5">
                 <Briefcase className="w-5 h-5 text-[#3482b9]" />
                 <h2 className="text-base font-extrabold text-[#0b1b3d] uppercase tracking-wider font-['Montserrat',sans-serif]">
-                  Verified Work History &amp; Ratings
+                  Verified Upwork Work History &amp; Ratings
                 </h2>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#f0fdf4] border border-[#bbf7d0] text-xs font-bold text-[#15803d] rounded-none">
-                <Star className="w-3.5 h-3.5 fill-[#15803d]" />
-                <span>5.0 Cumulative Rating (4 Completed Jobs)</span>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#fefce8] border border-[#fde047] text-xs font-bold text-[#854d0e] rounded-none">
+                <Star className="w-3.5 h-3.5 fill-[#f1c40f] text-[#f1c40f]" />
+                <span>5.0 Upwork Cumulative Rating (4 Completed Jobs)</span>
               </div>
             </div>
 
