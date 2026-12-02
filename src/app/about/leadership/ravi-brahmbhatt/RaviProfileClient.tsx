@@ -11,61 +11,99 @@ import {
   MapPin,
   Briefcase,
   Clock,
-  Globe2,
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
   Code2,
+  Layers,
+  Building2,
 } from "lucide-react";
 
 export default function RaviProfileClient() {
   const cumulativeStats = [
-    { label: "Job Success Score", value: "100%", sub: "Consistent Delivery", icon: Award },
-    { label: "Cumulative Rating", value: "5.0 / 5.0", sub: "Client Satisfaction", icon: Star },
-    { label: "Experience", value: "16+ Years", sub: "Microsoft & Enterprise", icon: Clock },
-    { label: "Global Reach", value: "MNCs", sub: "US, UK, UAE, India, AU", icon: Globe2 },
+    { label: "Job Success", value: "100%", sub: "Top Rated Badge", icon: Award },
+    { label: "Cumulative Rating", value: "5.0 ★", sub: "Verified Client Score", icon: Star },
+    { label: "Total Jobs & Hours", value: "7 / 1.5K+", sub: "Completed & Delivered", icon: Clock },
+    { label: "Experience", value: "16+ Years", sub: "Microsoft & Enterprise", icon: ShieldCheck },
   ];
 
-  const coreSkills = [
-    "Microsoft Dynamics 365 Business Central",
-    "Dynamics 365 CRM / Customer Engagement",
-    "AL Language & Extension Architecture",
-    "Power Platform (Power Apps & Power Automate)",
-    "UAE & ZATCA E-Invoicing Integration",
-    "Azure Cloud & CI/CD DevOps",
-    "Enterprise ERP Modernization",
-    "AI & Document Intelligence (IntelliKB)",
+  const coreExpertise = [
+    {
+      title: "Dynamics 365 & Power Platform Architecture",
+      desc: "Designing and deploying comprehensive solutions across Dynamics 365 CE (Sales, Customer Service, Marketing), Power Apps, Power Automate, and Power BI.",
+    },
+    {
+      title: "AI-Enabled CRM Solutions",
+      desc: "Integrating advanced AI capabilities to automate processes, predict customer behavior, and drive intelligent decision-making within your CRM.",
+    },
+    {
+      title: "CRM Integrations & Migrations",
+      desc: "Expertly connecting Dynamics 365 with third-party systems and executing flawless data migrations from legacy platforms.",
+    },
+    {
+      title: "Business Central & ERP Consulting",
+      desc: "Providing strategic guidance and technical implementation for Business Central, ensuring integrated financial and operational management.",
+    },
+    {
+      title: "Advanced Customization & Development",
+      desc: "Crafting bespoke workflows, plugins, and custom applications to meet unique business requirements.",
+    },
   ];
 
-  const clientHighlights = [
+  const workHistory = [
     {
-      title: "Enterprise Dynamics 365 Business Central & CI/CD Automation",
-      region: "Global Enterprise",
+      title: "Support for D365 CRM Customer Service Workspace",
+      period: "Sep 12, 2025 – Mar 16, 2026",
       rating: 5,
-      feedback:
-        "Exceptional technical depth in Microsoft Dynamics 365 Business Central on-premises and cloud architecture. Delivered automated CI/CD pipelines and clean AL extensions ahead of schedule.",
+      tags: ["JavaScript", "Implementation", "Microsoft Dynamics CRM", "C#"],
+      summary:
+        "Enterprise support and configuration for Dynamics 365 Customer Service Workspace, including Security Roles architecture and workspace customization.",
     },
     {
-      title: "UAE E-Invoicing & Compliance Integration for Business Central",
-      region: "Middle East (UAE)",
+      title: "Dynamics 365 - Customer Service Support",
+      period: "Aug 7, 2024 – Mar 11, 2026",
       rating: 5,
-      feedback:
-        "Deep domain understanding of regulatory e-invoicing workflows and ERP integration. Clear communication, reliable milestones, and zero-downtime deployment.",
-    },
-    {
-      title: "Dynamics 365 CRM Sales & Customer Service Modernization",
-      region: "North America",
-      rating: 5,
-      feedback:
-        "Transformed our legacy CRM into a unified Dynamics 365 platform with custom validation tools and automated reporting. Highly recommended for complex enterprise builds.",
+      tags: ["Microsoft Dynamics 365", "Customer Service", "Ongoing Support"],
+      summary:
+        "Long-term enterprise Dynamics 365 Customer Service consulting, optimization, and technical support engagement.",
     },
   ];
+
+  const portfolioHighlights = [
+    {
+      title: "Legacy CRM Data Migration & Modernization Solution with Power Apps",
+      tag: "Microsoft PowerApps • +4",
+      desc: "End-to-end legacy CRM migration and modernization engineered with Power Apps and automated data pipelines.",
+    },
+    {
+      title: "Power Apps Automated Customer Onboarding for Dynamics 365 & Business Central",
+      tag: "Microsoft PowerApps • +4",
+      desc: "Automated customer onboarding solution integrating Dynamics 365 CRM and Business Central ERP workflows.",
+    },
+  ];
+
+  const skills = [
+    "Microsoft Dynamics 365",
+    "Microsoft Dynamics CRM",
+    "Microsoft Dynamics ERP",
+    "Microsoft Dynamics Development",
+    "CRM Automation",
+    "Omnichannel Automation",
+    "Azure DevOps",
+    "ASP.NET / ASP.NET MVC",
+    ".NET Core",
+    "Salesforce CPQ",
+    "CPQ Apttus",
+    "Intuit QuickBooks",
+  ];
+
+  const sectors = ["Banking", "Insurance", "Retail", "Real Estate"];
 
   return (
     <div id="page" className="flex flex-col w-full bg-[#fbfcfd] text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white font-['Source_Sans_3',sans-serif]">
 
       {/* 1. HERO / EXECUTIVE HEADER */}
-      <section className="relative w-full py-16 sm:py-20 lg:py-24 text-white overflow-hidden bg-[#0b1b3d] border-b-4 border-[#3482b9]">
+      <section className="relative w-full py-14 sm:py-20 text-white overflow-hidden bg-[#0b1b3d] border-b-4 border-[#3482b9]">
         <div
           className="absolute -top-10 -right-10 w-[420px] h-[420px] opacity-15 pointer-events-none z-0 bg-no-repeat bg-contain"
           style={{ backgroundImage: `url('/puzzle-and-dots.png')` }}
@@ -100,21 +138,27 @@ export default function RaviProfileClient() {
 
             {/* Executive Identity */}
             <div className="lg:col-span-9 space-y-4 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs font-bold tracking-widest text-slate-100 uppercase font-['Montserrat',sans-serif]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#f1c40f]" />
-                <span>Verified Public Executive Profile</span>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-white/10 border-l-4 border-[#f1c40f] text-xs font-bold tracking-widest text-slate-100 uppercase font-['Montserrat',sans-serif]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#f1c40f]" />
+                  <span>Top Rated &bull; 100% Job Success</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#3482b9]/20 border border-[#3482b9] text-xs font-bold text-[#7dd3fc] font-['Montserrat',sans-serif]">
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>Ahmedabad, India</span>
+                </span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase font-['Montserrat',sans-serif]">
                 Ravi <span className="text-[#3482b9]">Brahmbhatt</span>
               </h1>
 
-              <p className="text-sm sm:text-base font-bold uppercase tracking-wider text-[#7dd3fc] font-['Montserrat',sans-serif]">
-                Founder India, Chairman &amp; CEO &bull; Microsoft Certified Solutions Architect
+              <p className="text-sm sm:text-base font-bold text-[#7dd3fc] font-['Montserrat',sans-serif]">
+                Microsoft Dynamics 365 &amp; Power Platform Architect &bull; Driving Business Transformation with AI-Enabled CRM Solutions
               </p>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl mx-auto lg:mx-0">
-                B.Tech. Computer Science graduate and Microsoft Certified leader with 16+ years of experience delivering enterprise-grade Dynamics 365, ERP/CRM, Cloud, and AI solutions for multinational organizations worldwide.
+                Founder India, Chairman &amp; CEO at MCT IT Solutions (P) Ltd. With over 16 years of deep expertise, empowering businesses to achieve significant growth and operational efficiency through Microsoft Dynamics 365, Power Platform, and Business Central solutions.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 font-['Montserrat',sans-serif]">
@@ -122,7 +166,7 @@ export default function RaviProfileClient() {
                   href="/contact"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md"
                 >
-                  <span>Schedule a Consultation</span>
+                  <span>Connect &amp; Discuss Your Project</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
@@ -138,8 +182,8 @@ export default function RaviProfileClient() {
         </div>
       </section>
 
-      {/* 2. CUMULATIVE RATINGS & PERFORMANCE BAR */}
-      <section className="py-12 bg-white border-b border-slate-200">
+      {/* 2. CUMULATIVE RATINGS & STATS BAR */}
+      <section className="py-10 bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {cumulativeStats.map((stat) => {
@@ -147,7 +191,7 @@ export default function RaviProfileClient() {
               return (
                 <div
                   key={stat.label}
-                  className="p-6 bg-[#f8fafc] border border-slate-200 border-l-4 border-l-[#3482b9] rounded-none flex items-center gap-4"
+                  className="p-5 sm:p-6 bg-[#f8fafc] border border-slate-200 border-l-4 border-l-[#3482b9] rounded-none flex items-center gap-4"
                 >
                   <div className="w-11 h-11 bg-[#0b1b3d] text-white flex items-center justify-center shrink-0 rounded-none">
                     <Icon className="w-5 h-5 text-[#7dd3fc]" />
@@ -168,85 +212,187 @@ export default function RaviProfileClient() {
         </div>
       </section>
 
-      {/* 3. CORE SPECIALIZATIONS & CLIENT RATINGS */}
-      <section className="py-16 sm:py-20 bg-[#fbfcfd] border-b border-slate-200">
+      {/* 3. ABOUT & CORE EXPERTISE */}
+      <section className="py-14 sm:py-16 bg-[#fbfcfd] border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left: Expertise */}
+          {/* Left: Executive Overview & Sectors */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-slate-200 p-7 rounded-none shadow-sm space-y-5">
+            <div className="bg-white border border-slate-200 p-6 sm:p-7 rounded-none shadow-sm space-y-4">
+              <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                <Building2 className="w-5 h-5 text-[#3482b9]" />
+                <h2 className="text-base font-extrabold text-[#0b1b3d] uppercase tracking-wider font-['Montserrat',sans-serif]">
+                  Executive Overview
+                </h2>
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                My focus is on delivering scalable, AI-enabled CRM strategies that enhance sales, elevate customer service, streamline operations, and provide robust reporting capabilities.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                I partner with organizations seeking a visionary architect and lead consultant for complex Dynamics 365 implementations, seamless CRM integrations, data migrations, and continuous system optimization.
+              </p>
+              <div className="pt-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 font-['Montserrat',sans-serif]">
+                  Industries Delivered
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {sectors.map((sec) => (
+                    <span
+                      key={sec}
+                      className="px-3 py-1 bg-[#f0f9ff] border border-[#bae6fd] text-xs font-bold text-[#0b1b3d] rounded-none"
+                    >
+                      {sec}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Skills Matrix */}
+            <div className="bg-white border border-slate-200 p-6 sm:p-7 rounded-none shadow-sm space-y-4">
               <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
                 <Code2 className="w-5 h-5 text-[#3482b9]" />
                 <h2 className="text-base font-extrabold text-[#0b1b3d] uppercase tracking-wider font-['Montserrat',sans-serif]">
-                  Technical Specializations
+                  Verified Skills
                 </h2>
               </div>
-
-              <div className="space-y-2.5">
-                {coreSkills.map((skill) => (
-                  <div key={skill} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0 mt-0.5" />
-                    <span>{skill}</span>
-                  </div>
+              <div className="flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-2.5 py-1 bg-[#f8fafc] border border-slate-200 text-xs font-semibold text-slate-700 rounded-none"
+                  >
+                    {skill}
+                  </span>
                 ))}
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-                <MapPin className="w-4 h-4 text-[#3482b9]" />
-                <span>Headquarters: Ahmedabad, India &bull; Global Delivery</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Cumulative Client Reviews */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2.5">
-                <Briefcase className="w-5 h-5 text-[#3482b9]" />
-                <h2 className="text-base font-extrabold text-[#0b1b3d] uppercase tracking-wider font-['Montserrat',sans-serif]">
-                  Client Feedback &amp; Cumulative Ratings
-                </h2>
-              </div>
-              <div className="inline-flex items-center gap-1 px-3 py-1 bg-[#f0fdf4] border border-[#bbf7d0] text-xs font-bold text-[#15803d] rounded-none">
-                <Star className="w-3.5 h-3.5 fill-[#15803d]" />
-                <span>5.0 Average Rating</span>
-              </div>
+          {/* Right: 5 Core Expertise Pillars */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-center gap-2.5 mb-2">
+              <Layers className="w-5 h-5 text-[#3482b9]" />
+              <h2 className="text-base font-extrabold text-[#0b1b3d] uppercase tracking-wider font-['Montserrat',sans-serif]">
+                Core Expertise
+              </h2>
             </div>
 
-            <div className="space-y-4">
-              {clientHighlights.map((item, idx) => (
+            <div className="space-y-3.5">
+              {coreExpertise.map((item) => (
                 <div
-                  key={idx}
-                  className="bg-white border border-slate-200 border-l-4 border-l-[#0b1b3d] hover:border-l-[#3482b9] p-6 rounded-none shadow-sm space-y-3 transition-colors"
+                  key={item.title}
+                  className="bg-white border border-slate-200 border-l-4 border-l-[#3482b9] p-5 rounded-none shadow-sm space-y-1.5"
                 >
-                  <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div>
-                      <h3 className="text-sm sm:text-base font-bold text-[#0b1b3d] font-['Montserrat',sans-serif]">
-                        {item.title}
-                      </h3>
-                      <span className="text-xs font-semibold text-[#3482b9]">{item.region}</span>
-                    </div>
-                    <div className="flex items-center gap-0.5 text-[#f59e0b]">
-                      {Array.from({ length: item.rating }).map((_, sIdx) => (
-                        <Star key={sIdx} className="w-4 h-4 fill-[#f59e0b]" />
-                      ))}
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#3482b9] shrink-0" />
+                    <h3 className="text-sm sm:text-base font-bold text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                      {item.title}
+                    </h3>
                   </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    &ldquo;{item.feedback}&rdquo;
+                  <p className="text-sm text-slate-600 leading-relaxed pl-6">
+                    {item.desc}
                   </p>
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="pt-2">
-              <Link
-                href="/about/leadership"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3482b9] hover:text-[#0b1b3d] transition-colors font-['Montserrat',sans-serif]"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Back to Leadership Overview</span>
-              </Link>
+      {/* 4. VERIFIED WORK HISTORY & PORTFOLIO HIGHLIGHTS */}
+      <section className="py-14 sm:py-16 bg-white border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          {/* Work History */}
+          <div className="space-y-5">
+            <div className="flex items-center justify-between flex-wrap gap-3">
+              <div className="flex items-center gap-2.5">
+                <Briefcase className="w-5 h-5 text-[#3482b9]" />
+                <h2 className="text-base font-extrabold text-[#0b1b3d] uppercase tracking-wider font-['Montserrat',sans-serif]">
+                  Verified Work History &amp; Ratings
+                </h2>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#f0fdf4] border border-[#bbf7d0] text-xs font-bold text-[#15803d] rounded-none">
+                <Star className="w-3.5 h-3.5 fill-[#15803d]" />
+                <span>5.0 Cumulative Rating (4 Completed Jobs)</span>
+              </div>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {workHistory.map((job) => (
+                <div
+                  key={job.title}
+                  className="bg-[#f8fafc] border border-slate-200 border-t-4 border-t-[#0b1b3d] p-6 rounded-none space-y-3 flex flex-col justify-between"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-sm sm:text-base font-bold text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                        {job.title}
+                      </h3>
+                      <div className="flex items-center gap-0.5 text-[#f59e0b] shrink-0">
+                        {Array.from({ length: job.rating }).map((_, sIdx) => (
+                          <Star key={sIdx} className="w-3.5 h-3.5 fill-[#f59e0b]" />
+                        ))}
+                      </div>
+                    </div>
+                    <div className="text-xs font-semibold text-slate-500">{job.period}</div>
+                    <p className="text-sm text-slate-600 leading-relaxed">{job.summary}</p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {job.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-0.5 bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 rounded-none"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Featured Portfolio */}
+          <div className="space-y-5 pt-4 border-t border-slate-100">
+            <h2 className="text-base font-extrabold text-[#0b1b3d] uppercase tracking-wider font-['Montserrat',sans-serif]">
+              Featured Portfolio Solutions (44+ Delivered)
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {portfolioHighlights.map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-white border border-slate-200 border-l-4 border-l-[#3482b9] p-6 rounded-none shadow-sm space-y-2"
+                >
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#3482b9] font-['Montserrat',sans-serif]">
+                    {item.tag}
+                  </span>
+                  <h3 className="text-sm sm:text-base font-bold text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Back & CTA */}
+          <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100">
+            <Link
+              href="/about/leadership"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3482b9] hover:text-[#0b1b3d] transition-colors font-['Montserrat',sans-serif]"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Leadership</span>
+            </Link>
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#0b1b3d] hover:bg-[#3482b9] text-white text-xs font-bold uppercase tracking-wider transition-colors font-['Montserrat',sans-serif]"
+            >
+              <span>Elevate Your CRM Strategy</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
