@@ -1034,6 +1034,50 @@ function Dashboard({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+      {/* Executive Summary Banner */}
+      <div
+        style={{
+          background: MCT_NAVY,
+          color: "#fff",
+          borderRadius: "0px",
+          padding: "20px 24px",
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "16px",
+          borderLeft: `4px solid ${MCT_BLUE}`,
+        }}
+      >
+        <div>
+          <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#93c5fd" }}>
+            MCT Admin Portal
+          </div>
+          <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "18px", fontWeight: 700, margin: "4px 0 2px", color: "#fff" }}>
+            Executive Analytics Overview
+          </h2>
+          <p style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "13px", color: "#cbd5e1", margin: 0 }}>
+            Real-time snapshot of website content, recruitment pipeline, and client enquiries.
+          </p>
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
+          <div style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.14)", padding: "8px 14px", borderRadius: "0px" }}>
+            <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "16px", fontWeight: 800, color: "#fbbf24", lineHeight: 1 }}>{newEnquiries}</div>
+            <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#cbd5e1", marginTop: "2px" }}>New Enquiries</div>
+          </div>
+          <div style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.14)", padding: "8px 14px", borderRadius: "0px" }}>
+            <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "16px", fontWeight: 800, color: "#38bdf8", lineHeight: 1 }}>{newApplications}</div>
+            <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#cbd5e1", marginTop: "2px" }}>New Applications</div>
+          </div>
+          <div style={{ background: googleConfigured ? "rgba(22,163,74,0.18)" : "rgba(240,98,74,0.18)", border: `1px solid ${googleConfigured ? "rgba(34,197,94,0.4)" : "rgba(240,98,74,0.4)"}`, padding: "8px 14px", borderRadius: "0px" }}>
+            <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "12px", fontWeight: 700, color: googleConfigured ? "#4ade80" : "#fca5a5", lineHeight: 1.2 }}>
+              {googleConfigured ? "Sheets Connected" : "Sheets Offline"}
+            </div>
+            <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#cbd5e1", marginTop: "2px" }}>2-Way Sync</div>
+          </div>
+        </div>
+      </div>
+
       {/* Executive KPI Cards */}
       <div className="admin-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
         {stats.map((s) => (
@@ -1080,29 +1124,41 @@ function Dashboard({
             </span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "10px", height: "190px", paddingTop: "16px", borderBottom: "1px solid #e5e7eb", marginTop: "auto" }}>
-            {stats.map((s) => {
-              const pct = Math.max(Math.round((s.value / maxStat) * 100), s.value > 0 ? 12 : 4);
-              return (
-                <div key={s.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", height: "100%", justifyContent: "flex-end", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "12px", fontWeight: 700, color: MCT_NAVY }}>{s.value}</span>
-                  <div
-                    title={`${s.label}: ${s.value}`}
-                    style={{
-                      width: "100%",
-                      maxWidth: "38px",
-                      height: `${pct}%`,
-                      background: s.color,
-                      borderRadius: "0px",
-                      transition: "height 0.3s ease",
-                      opacity: s.value === 0 ? 0.25 : 0.92,
-                    }}
-                  />
+          <div style={{ position: "relative", height: "200px", marginTop: "auto", paddingTop: "16px", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+            {/* Subtle horizontal gridlines */}
+            <div style={{ position: "absolute", inset: "16px 0 0 0", display: "flex", flexDirection: "column", justifyContent: "space-between", pointerEvents: "none" }}>
+              {[maxStat, Math.ceil(maxStat / 2), 0].map((tick, idx) => (
+                <div key={idx} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <span style={{ width: "22px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "10.5px", color: "#9ca3af", textAlign: "right" }}>{tick}</span>
+                  <div style={{ flex: 1, borderBottom: idx === 2 ? "1px solid #d1d5db" : "1px dashed #e5e7eb" }} />
                 </div>
-              );
-            })}
+              ))}
+            </div>
+
+            <div style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "10px", height: "100%", paddingLeft: "30px" }}>
+              {stats.map((s) => {
+                const pct = Math.max(Math.round((s.value / maxStat) * 100), s.value > 0 ? 12 : 4);
+                return (
+                  <div key={s.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", height: "100%", justifyContent: "flex-end", gap: "6px" }}>
+                    <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "12px", fontWeight: 700, color: MCT_NAVY }}>{s.value}</span>
+                    <div
+                      title={`${s.label}: ${s.value}`}
+                      style={{
+                        width: "100%",
+                        maxWidth: "36px",
+                        height: `${pct}%`,
+                        background: s.color,
+                        borderRadius: "0px",
+                        transition: "height 0.3s ease",
+                        opacity: s.value === 0 ? 0.25 : 0.92,
+                      }}
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", paddingTop: "8px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", paddingTop: "8px", paddingLeft: "30px" }}>
             {stats.map((s) => (
               <div key={s.label} style={{ flex: 1, textAlign: "center", fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#6b7280", fontWeight: 600, lineHeight: 1.2 }}>
                 {s.label.split(" ")[0]}
