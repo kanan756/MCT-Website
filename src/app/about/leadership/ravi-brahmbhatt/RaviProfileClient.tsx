@@ -84,7 +84,6 @@ export default function RaviProfileClient() {
 
   const skills = [
     "Microsoft Dynamics 365",
-    "Microsoft Dynamics ERP",
     "Microsoft Dynamics Development",
     "CRM Automation",
     "Omnichannel Automation",
