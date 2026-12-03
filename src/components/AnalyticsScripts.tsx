@@ -14,7 +14,7 @@ export const COOKIE_CONSENT_EVENT = "mct-cookie-consent-updated";
  */
 export default function AnalyticsScripts() {
   const pathname = usePathname();
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-L611P7PL8C";
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || "";
   const [consented, setConsented] = useState(false);
 
