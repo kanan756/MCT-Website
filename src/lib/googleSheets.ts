@@ -67,7 +67,6 @@ export const DRIVE_FOLDER_ID = process.env.GOOGLE_DRIVE_FOLDER_ID || "";
 export const KNOWN_SHEET_HEADERS: Record<string, string[]> = {
   Blogs: ["slug", "title", "category", "author", "date", "readTime", "image", "summary", "content", "tags", "published"],
   Projects: ["slug", "name", "solutionCategory", "tagline", "client", "location", "duration", "year", "image", "heroImage", "tags", "summary", "overview", "businessChallenges", "solutionDelivered", "capabilities", "businessValues", "technologies"],
-  Services: ["id", "number", "title", "slug", "badge", "tagline", "summary", "accentColor", "bgGradient", "iconName", "subgroups", "items", "additionalItems"],
   Careers: ["id", "title", "department", "tags", "experience", "location", "qualification", "roleObjective", "roleResponsibilities", "keyResponsibilities", "whyJoinUs", "published"],
   JobApplications: ["id", "applyingFor", "areaOfInterest", "fullName", "email", "phone", "currentLocation", "totalExperience", "noticePeriod", "currentCtc", "expectedCtc", "portfolioUrl", "resumeFileName", "coverNote", "submittedAt", "status"],
   Enquiries: ["id", "name", "email", "phone", "company", "country", "service", "message", "submittedAt", "status"],
@@ -347,7 +346,7 @@ export async function initializeSheetTabs() {
   });
   const existingSheets = metadata.data.sheets?.map((s) => s.properties?.title) || [];
 
-  const requiredNames = ["Blogs", "Projects", "Services", "Careers", "JobApplications", "Enquiries", "Comments", "Subscribers"];
+  const requiredNames = ["Blogs", "Projects", "Careers", "JobApplications", "Enquiries", "Comments", "Subscribers"];
   const addSheetRequests = requiredNames
     .filter((name) => !existingSheets.includes(name))
     .map((name) => ({ addSheet: { properties: { title: name } } }));

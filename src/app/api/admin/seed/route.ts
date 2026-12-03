@@ -7,7 +7,6 @@ import {
 } from "@/lib/googleSheets";
 import { INITIAL_BLOGS } from "@/data/blogs";
 import { PROJECTS } from "@/data/projects";
-import { servicesData } from "@/data/services";
 import { INITIAL_CAREERS } from "@/data/careers";
 
 export async function POST() {
@@ -39,12 +38,6 @@ export async function POST() {
       projectsCount++;
     }
 
-    let servicesCount = 0;
-    for (const service of servicesData) {
-      await upsertSheetRow("Services", "id", service.id, service);
-      servicesCount++;
-    }
-
     let careersCount = 0;
     for (const career of INITIAL_CAREERS) {
       await upsertSheetRow("Careers", "id", career.id, career);
@@ -53,7 +46,7 @@ export async function POST() {
 
     return NextResponse.json({
       success: true,
-      message: `Successfully seeded Google Sheet with ${blogsCount} blogs, ${projectsCount} projects, ${servicesCount} services categories, and ${careersCount} careers.`,
+      message: `Successfully seeded Google Sheet with ${blogsCount} blogs, ${projectsCount} projects, and ${careersCount} careers.`,
     });
   } catch (err: any) {
     console.error("Seeding error:", err);

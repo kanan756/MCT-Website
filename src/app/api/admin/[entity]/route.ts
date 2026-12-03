@@ -9,34 +9,30 @@ import {
 } from "@/lib/googleSheets";
 import { INITIAL_BLOGS } from "@/data/blogs";
 import { PROJECTS } from "@/data/projects";
-import { servicesData } from "@/data/services";
 import { INITIAL_CAREERS } from "@/data/careers";
 
-type Entity = "blogs" | "projects" | "services" | "careers";
+type Entity = "blogs" | "projects" | "careers";
 
 const SHEET_MAP: Record<Entity, string> = {
   blogs: "Blogs",
   projects: "Projects",
-  services: "Services",
   careers: "Careers",
 };
 
 const PRIMARY_KEY_MAP: Record<Entity, string> = {
   blogs: "slug",
   projects: "slug",
-  services: "id",
   careers: "id",
 };
 
 const STATIC_DATA_MAP: Record<Entity, any[]> = {
   blogs: INITIAL_BLOGS,
   projects: PROJECTS,
-  services: servicesData,
   careers: INITIAL_CAREERS,
 };
 
 function resolveEntity(param: string): Entity | null {
-  if (param === "blogs" || param === "projects" || param === "services" || param === "careers") {
+  if (param === "blogs" || param === "projects" || param === "careers") {
     return param as Entity;
   }
   return null;

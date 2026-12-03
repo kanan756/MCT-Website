@@ -86,17 +86,9 @@ export async function getLiveProjectBySlug(slug: string): Promise<Project | unde
 }
 
 /**
- * Fetch services: reads directly from Google Sheet when configured
+ * Fetch services: always returns static hardcoded servicesData (no Google Sheets dependency)
  */
 export async function getLiveServices(): Promise<ServiceCategory[]> {
-  try {
-    if (isGoogleConfigured()) {
-      const rows = await getSheetRows("Services");
-      return (rows || []) as ServiceCategory[];
-    }
-  } catch (err) {
-    console.warn("Could not fetch services from Google Sheet, falling back to static:", err);
-  }
   return servicesData;
 }
 
