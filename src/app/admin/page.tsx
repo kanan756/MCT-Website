@@ -1002,13 +1002,13 @@ function Dashboard({
   spreadsheetId?: string | null;
 }) {
   const stats = [
-    { label: "Blog Posts", value: blogs.length, icon: FileText, color: MCT_BLUE, bg: "#eff6ff" },
-    { label: "Projects", value: projects.length, icon: Briefcase, color: "#7c3aed", bg: "#f5f3ff" },
-    { label: "Open Positions", value: (careers || []).length, icon: User, color: "#059669", bg: "#ecfdf5" },
-    { label: "Job Applications", value: (applications || []).length, icon: FileCheck, color: "#0284c7", bg: "#f0f9ff" },
-    { label: "Blog Comments", value: (comments || []).length, icon: MessageSquare, color: MCT_NAVY, bg: "#f1f5f9" },
-    { label: "Subscribers", value: (subscribers || []).length, icon: Mail, color: "#16a34a", bg: "#f0fdf4" },
-    { label: "Enquiries", value: enquiries.length, icon: Phone, color: "#d97706", bg: "#fffbeb" },
+    { label: "Blog Posts", shortLabel: "Blogs", value: blogs.length, icon: FileText, color: MCT_BLUE, bg: "#eff6ff" },
+    { label: "Projects", shortLabel: "Projects", value: projects.length, icon: Briefcase, color: MCT_NAVY, bg: "#f1f5f9" },
+    { label: "Open Positions", shortLabel: "Careers", value: (careers || []).length, icon: User, color: "#0d9488", bg: "#f0fdfa" },
+    { label: "Job Applications", shortLabel: "Apps", value: (applications || []).length, icon: FileCheck, color: MCT_BLUE, bg: "#eff6ff" },
+    { label: "Blog Comments", shortLabel: "Comments", value: (comments || []).length, icon: MessageSquare, color: MCT_NAVY, bg: "#f1f5f9" },
+    { label: "Subscribers", shortLabel: "Subs", value: (subscribers || []).length, icon: Mail, color: "#16a34a", bg: "#f0fdf4" },
+    { label: "Enquiries", shortLabel: "Enquiries", value: enquiries.length, icon: Phone, color: MCT_RED, bg: "#fef2f2" },
   ];
 
   const appList = applications || [];
@@ -1017,16 +1017,16 @@ function Dashboard({
   const maxStat = Math.max(...stats.map((s) => s.value), 1);
 
   const enquiryStatuses = [
-    { label: "New", count: enquiries.filter((e) => e.status === "New").length, color: "#d97706" },
+    { label: "New", count: enquiries.filter((e) => e.status === "New").length, color: MCT_RED },
     { label: "In Progress", count: enquiries.filter((e) => e.status === "In Progress").length, color: MCT_BLUE },
     { label: "Replied", count: enquiries.filter((e) => e.status === "Replied").length, color: "#16a34a" },
-    { label: "Closed", count: enquiries.filter((e) => e.status === "Closed").length, color: "#6b7280" },
+    { label: "Closed", count: enquiries.filter((e) => e.status === "Closed").length, color: "#64748b" },
   ];
 
   const appStatuses = [
-    { label: "New", count: appList.filter((a) => !a.status || a.status === "New").length, color: "#0284c7" },
-    { label: "Reviewing", count: appList.filter((a) => a.status === "Reviewing").length, color: "#7c3aed" },
-    { label: "Shortlisted", count: appList.filter((a) => a.status === "Shortlisted").length, color: "#059669" },
+    { label: "New", count: appList.filter((a) => !a.status || a.status === "New").length, color: MCT_BLUE },
+    { label: "Reviewing", count: appList.filter((a) => a.status === "Reviewing").length, color: MCT_NAVY },
+    { label: "Shortlisted", count: appList.filter((a) => a.status === "Shortlisted").length, color: "#0d9488" },
     { label: "Interview Scheduled", count: appList.filter((a) => a.status === "Interview Scheduled").length, color: "#d97706" },
     { label: "Hired", count: appList.filter((a) => a.status === "Hired").length, color: "#16a34a" },
     { label: "Rejected", count: appList.filter((a) => a.status === "Rejected").length, color: MCT_RED },
@@ -1160,8 +1160,8 @@ function Dashboard({
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", paddingTop: "8px", paddingLeft: "30px" }}>
             {stats.map((s) => (
-              <div key={s.label} style={{ flex: 1, textAlign: "center", fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#6b7280", fontWeight: 600, lineHeight: 1.2 }}>
-                {s.label.split(" ")[0]}
+              <div key={s.label} style={{ flex: 1, textAlign: "center", fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#475569", fontWeight: 600, lineHeight: 1.2 }}>
+                {s.shortLabel}
               </div>
             ))}
           </div>
