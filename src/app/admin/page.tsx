@@ -1006,29 +1006,158 @@ function Dashboard({
     { label: "Projects", value: projects.length, icon: Briefcase, color: "#7c3aed", bg: "#f5f3ff" },
     { label: "Open Positions", value: (careers || []).length, icon: User, color: "#059669", bg: "#ecfdf5" },
     { label: "Job Applications", value: (applications || []).length, icon: FileCheck, color: "#0284c7", bg: "#f0f9ff" },
-    { label: "Blog Comments", value: (comments || []).length, icon: MessageSquare, color: "#0b1b3d", bg: "#f1f5f9" },
+    { label: "Blog Comments", value: (comments || []).length, icon: MessageSquare, color: MCT_NAVY, bg: "#f1f5f9" },
     { label: "Subscribers", value: (subscribers || []).length, icon: Mail, color: "#16a34a", bg: "#f0fdf4" },
     { label: "Enquiries", value: enquiries.length, icon: Phone, color: "#d97706", bg: "#fffbeb" },
   ];
 
+  const appList = applications || [];
   const newEnquiries = enquiries.filter((e) => e.status === "New").length;
-  const newApplications = (applications || []).filter((a) => !a.status || a.status === "New").length;
+  const newApplications = appList.filter((a) => !a.status || a.status === "New").length;
+  const maxStat = Math.max(...stats.map((s) => s.value), 1);
+
+  const enquiryStatuses = [
+    { label: "New", count: enquiries.filter((e) => e.status === "New").length, color: "#d97706" },
+    { label: "In Progress", count: enquiries.filter((e) => e.status === "In Progress").length, color: MCT_BLUE },
+    { label: "Replied", count: enquiries.filter((e) => e.status === "Replied").length, color: "#16a34a" },
+    { label: "Closed", count: enquiries.filter((e) => e.status === "Closed").length, color: "#6b7280" },
+  ];
+
+  const appStatuses = [
+    { label: "New", count: appList.filter((a) => !a.status || a.status === "New").length, color: "#0284c7" },
+    { label: "Reviewing", count: appList.filter((a) => a.status === "Reviewing").length, color: "#7c3aed" },
+    { label: "Shortlisted", count: appList.filter((a) => a.status === "Shortlisted").length, color: "#059669" },
+    { label: "Interview Scheduled", count: appList.filter((a) => a.status === "Interview Scheduled").length, color: "#d97706" },
+    { label: "Hired", count: appList.filter((a) => a.status === "Hired").length, color: "#16a34a" },
+    { label: "Rejected", count: appList.filter((a) => a.status === "Rejected").length, color: MCT_RED },
+  ];
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-      {/* Stats */}
+      {/* Executive KPI Cards */}
       <div className="admin-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
         {stats.map((s) => (
-          <div key={s.label} style={{ background: "#fff", borderRadius: "0px", padding: "20px", border: "1px solid #f0f0f0", boxShadow: "0 2px 8px rgba(0,0,0,0.04)", display: "flex", alignItems: "center", gap: "16px" }}>
-            <div style={{ width: 48, height: 48, borderRadius: "0px", background: s.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-              <s.icon size={22} color={s.color} />
+          <div
+            key={s.label}
+            style={{
+              background: "#fff",
+              borderRadius: "0px",
+              padding: "18px 20px",
+              border: "1px solid #e5e7eb",
+              borderTop: `3px solid ${s.color}`,
+              boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+              display: "flex",
+              alignItems: "center",
+              gap: "16px",
+            }}
+          >
+            <div style={{ width: 46, height: 46, borderRadius: "0px", background: s.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <s.icon size={21} color={s.color} />
             </div>
             <div>
-              <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "28px", color: "#111827", lineHeight: 1 }}>{s.value}</div>
-              <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "13px", color: "#6b7280", marginTop: "4px" }}>{s.label}</div>
+              <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: "26px", color: MCT_NAVY, lineHeight: 1 }}>{s.value}</div>
+              <div style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "13px", color: "#6b7280", marginTop: "4px", fontWeight: 600 }}>{s.label}</div>
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Analytics Row: Activity Bar Chart & Pipeline Breakdown */}
+      <div className="admin-two-col-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
+        {/* Content & Lead Distribution Bar Chart */}
+        <div style={{ background: "#fff", borderRadius: "0px", padding: "24px", border: "1px solid #e5e7eb", boxShadow: "0 2px 8px rgba(0,0,0,0.04)", display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "18px" }}>
+            <div>
+              <h3 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "15px", color: MCT_NAVY, margin: 0 }}>
+                Platform Activity Overview
+              </h3>
+              <p style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "12.5px", color: "#6b7280", margin: "2px 0 0" }}>
+                Total records across content, careers, and leads
+              </p>
+            </div>
+            <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "11px", fontWeight: 700, color: MCT_BLUE, background: "#eff6ff", padding: "4px 10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+              Live Data
+            </span>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "10px", height: "190px", paddingTop: "16px", borderBottom: "1px solid #e5e7eb", marginTop: "auto" }}>
+            {stats.map((s) => {
+              const pct = Math.max(Math.round((s.value / maxStat) * 100), s.value > 0 ? 12 : 4);
+              return (
+                <div key={s.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", height: "100%", justifyContent: "flex-end", gap: "6px" }}>
+                  <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "12px", fontWeight: 700, color: MCT_NAVY }}>{s.value}</span>
+                  <div
+                    title={`${s.label}: ${s.value}`}
+                    style={{
+                      width: "100%",
+                      maxWidth: "38px",
+                      height: `${pct}%`,
+                      background: s.color,
+                      borderRadius: "0px",
+                      transition: "height 0.3s ease",
+                      opacity: s.value === 0 ? 0.25 : 0.92,
+                    }}
+                  />
+                </div>
+              );
+            })}
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", paddingTop: "8px" }}>
+            {stats.map((s) => (
+              <div key={s.label} style={{ flex: 1, textAlign: "center", fontFamily: "'Source Sans 3',sans-serif", fontSize: "11px", color: "#6b7280", fontWeight: 600, lineHeight: 1.2 }}>
+                {s.label.split(" ")[0]}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Pipeline Status Breakdown */}
+        <div style={{ background: "#fff", borderRadius: "0px", padding: "24px", border: "1px solid #e5e7eb", boxShadow: "0 2px 8px rgba(0,0,0,0.04)", display: "flex", flexDirection: "column", gap: "18px" }}>
+          <div>
+            <h3 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: "15px", color: MCT_NAVY, margin: 0 }}>
+              Pipeline Status Breakdown
+            </h3>
+            <p style={{ fontFamily: "'Source Sans 3',sans-serif", fontSize: "12.5px", color: "#6b7280", margin: "2px 0 0" }}>
+              Enquiries &amp; Job Applications by current stage
+            </p>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "11px", fontWeight: 700, color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              Enquiries ({enquiries.length})
+            </div>
+            {enquiryStatuses.map((st) => {
+              const pct = enquiries.length > 0 ? Math.round((st.count / enquiries.length) * 100) : 0;
+              return (
+                <div key={st.label} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <span style={{ width: "84px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "12.5px", color: "#374151", fontWeight: 600 }}>{st.label}</span>
+                  <div style={{ flex: 1, height: "8px", background: "#f3f4f6", borderRadius: "0px", overflow: "hidden" }}>
+                    <div style={{ width: `${pct}%`, height: "100%", background: st.color }} />
+                  </div>
+                  <span style={{ width: "28px", textAlign: "right", fontFamily: "'Montserrat',sans-serif", fontSize: "12px", fontWeight: 700, color: MCT_NAVY }}>{st.count}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "6px", borderTop: "1px solid #f0f0f0" }}>
+            <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: "11px", fontWeight: 700, color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              Job Applications ({appList.length})
+            </div>
+            {appStatuses.map((st) => {
+              const pct = appList.length > 0 ? Math.round((st.count / appList.length) * 100) : 0;
+              return (
+                <div key={st.label} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <span style={{ width: "120px", fontFamily: "'Source Sans 3',sans-serif", fontSize: "12.5px", color: "#374151", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{st.label}</span>
+                  <div style={{ flex: 1, height: "8px", background: "#f3f4f6", borderRadius: "0px", overflow: "hidden" }}>
+                    <div style={{ width: `${pct}%`, height: "100%", background: st.color }} />
+                  </div>
+                  <span style={{ width: "28px", textAlign: "right", fontFamily: "'Montserrat',sans-serif", fontSize: "12px", fontWeight: 700, color: MCT_NAVY }}>{st.count}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* Google Sheets Status */}
