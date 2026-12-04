@@ -27,6 +27,7 @@ const TABLE_MAP: Record<string, string> = {
   projects: "projects",
   careers: "careers",
   applications: "applications",
+  jobapplications: "applications",
   comments: "comments",
   subscribers: "subscribers",
   enquiries: "enquiries",
