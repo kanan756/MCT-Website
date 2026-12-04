@@ -76,6 +76,9 @@ export async function getSheetRows(sheetName: string): Promise<Record<string, an
         }
       }
     }
+    if (table === "applications" && !out.resumeFileName && out.resumeUrl) {
+      out.resumeFileName = out.resumeUrl;
+    }
     return out;
   });
 }
