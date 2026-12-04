@@ -60,7 +60,24 @@ export async function initializeSheetTabs() {
 export async function getSheetRows(sheetName: string): Promise<Record<string, any>[]> {
   const table = resolveTable(sheetName);
   const rows = await queryRows<Record<string, any>>(`SELECT * FROM \`${table}\` ORDER BY \`created_at\` DESC`);
-  return rows;
+  return rows.map((r) => {
+    const out = { ...r };
+    for (const key of ["tags", "technologies"]) {
+      if (typeof out[key] === "string") {
+        const raw = out[key].trim();
+        if (raw.startsWith("[")) {
+          try {
+            out[key] = JSON.parse(raw);
+          } catch {
+            out[key] = raw ? raw.split(",").map((s: string) => s.trim()).filter(Boolean) : [];
+          }
+        } else {
+          out[key] = raw ? raw.split(",").map((s: string) => s.trim()).filter(Boolean) : [];
+        }
+      }
+    }
+    return out;
+  });
 }
 
 export async function getBatchSheetRows(
