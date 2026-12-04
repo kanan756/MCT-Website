@@ -164,11 +164,12 @@ export async function uploadFileToDrive(
 }
 
 export async function uploadImageToDrive(
-  _fileBuffer: Buffer,
-  fileName: string,
-  _mimeType: string
+  fileBuffer: Buffer,
+  _fileName: string,
+  mimeType: string
 ): Promise<string> {
-  return `/uploads/${fileName}`;
+  const safeMime = mimeType || "image/png";
+  return `data:${safeMime};base64,${fileBuffer.toString("base64")}`;
 }
 
 export async function saveResumeToSheet(
