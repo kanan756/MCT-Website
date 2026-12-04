@@ -169,18 +169,48 @@ export async function uploadImageToDrive(
 }
 
 export async function saveResumeToSheet(
-  _applicationId: string,
-  _fileName: string,
-  _mimeType: string,
-  _base64Data: Buffer | string
+  applicationId: string,
+  fileName: string,
+  mimeType: string,
+  fileData: Buffer | string
 ) {
+  await executeQuery(`
+    CREATE TABLE IF NOT EXISTS \`resumes\` (
+      \`applicationId\` VARCHAR(100) PRIMARY KEY,
+      \`fileName\` VARCHAR(255) NOT NULL,
+      \`mimeType\` VARCHAR(150) NOT NULL,
+      \`base64Data\` LONGTEXT NOT NULL,
+      \`created_at\` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+  const b64 = Buffer.isBuffer(fileData) ? fileData.toString("base64") : String(fileData);
+  await executeQuery(
+    `INSERT INTO \`resumes\` (\`applicationId\`, \`fileName\`, \`mimeType\`, \`base64Data\`)
+     VALUES (?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE \`fileName\` = VALUES(\`fileName\`), \`mimeType\` = VALUES(\`mimeType\`), \`base64Data\` = VALUES(\`base64Data\`)`,
+    [applicationId, fileName, mimeType, b64]
+  );
   return { ok: true };
 }
 
-export async function getResumeFromSheet(_applicationId: string): Promise<{
+export async function getResumeFromSheet(applicationId: string): Promise<{
   fileName: string;
   mimeType: string;
   buffer: Buffer;
 } | null> {
-  return null;
+  try {
+    const rows = await queryRows<Record<string, any>>(
+      "SELECT `fileName`, `mimeType`, `base64Data` FROM `resumes` WHERE `applicationId` = ? LIMIT 1",
+      [applicationId]
+    );
+    if (!rows.length) return null;
+    const row = rows[0];
+    return {
+      fileName: String(row.fileName || "resume.pdf"),
+      mimeType: String(row.mimeType || "application/pdf"),
+      buffer: Buffer.from(String(row.base64Data || ""), "base64"),
+    };
+  } catch {
+    return null;
+  }
 }
