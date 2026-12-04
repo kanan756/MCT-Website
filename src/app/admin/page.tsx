@@ -3088,7 +3088,7 @@ export default function AdminPage() {
                     return (
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                         <div style={{ fontSize: "13px", fontWeight: 700, color: "#0f172a", fontFamily: "'Source Sans 3',sans-serif" }}>
-                          📄 {fileLabel}
+                          📄 {fileLabel.startsWith("/api/") || fileLabel.startsWith("http") ? "Candidate CV" : fileLabel}
                         </div>
                         {viewUrl && (
                           <a
