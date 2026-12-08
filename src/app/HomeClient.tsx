@@ -20,19 +20,19 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
   // Hero text slider: Only the text slides automatically, keeping all background, layout, & CTAs unchanged
   const heroSlides = [
     {
-      badge: "Customer Engagement",
-      heading: "Empower Your Business with Dynamics 365 CRM",
-      description: "Delivering customized Microsoft Dynamics 365 CRM solutions to streamline your sales, service, and marketing processes effortlessly."
+      badge: "Microsoft Dynamics 365 CRM",
+      heading: "Microsoft Dynamics 365 CRM Consulting & Solutions",
+      description: "Improve customer engagement and streamline sales, service, and marketing operations with tailored Microsoft Dynamics 365 CRM solutions."
     },
     {
-      badge: "PowerApps Innovation",
-      heading: "Tailored PowerApps Solutions",
-      description: "Create custom apps to automate processes and enhance business efficiency with expert PowerApps development."
+      badge: "Microsoft Power Platform",
+      heading: "Custom Power Apps & Power Platform Development",
+      description: "Automate business processes and improve productivity with custom Power Apps and Microsoft Power Platform solutions."
     },
     {
-      badge: "ERP Transformation",
-      heading: "Transform with Business Central",
-      description: "Delivering tailored Microsoft Dynamics 365 Business Central solutions to optimize your business processes seamlessly."
+      badge: "Microsoft Dynamics 365 ERP",
+      heading: "Microsoft Dynamics 365 Business Central Solutions",
+      description: "Simplify finance, operations, inventory, and business management with Microsoft Dynamics 365 Business Central solutions."
     }
   ];
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
@@ -573,13 +573,13 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
 
               <ScrollReveal direction="up" delay={200} duration={700}>
                 <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-slate-900 leading-[1.2] font-['Montserrat',sans-serif]">
-                  Empowering Enterprises with High-Impact Microsoft Cloud &amp; ERP Solutions
+                  Microsoft Dynamics 365, ERP &amp; Power Platform Solutions for Businesses
                 </h2>
               </ScrollReveal>
 
               <ScrollReveal direction="up" delay={300} duration={700}>
                 <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
-                  MCT IT Solutions Pvt Ltd is a specialized Microsoft technology partner delivering end-to-end consulting, customization, system integration, and 24/7 managed support. We architect robust enterprise workflows across Microsoft Dynamics 365, Business Central, and the Power Platform, turning fragmented processes into unified, revenue-generating operations.
+                  MCT IT Solutions Pvt Ltd helps businesses plan, implement, customize, and integrate Microsoft Dynamics 365, Dynamics 365 Business Central, and Microsoft Power Platform solutions. We support organizations with CRM, ERP, business process automation, custom development, and managed IT support.
                 </p>
               </ScrollReveal>
 
@@ -1085,18 +1085,18 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 </span>
 
                 <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-6 tracking-tight font-['Montserrat',sans-serif]">
-                  We deliver solutions and perspective
+                  Microsoft Technology Consulting for Business Growth
                 </h2>
 
                 <div className="space-y-4 text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
                   <p>
-                    As MCT IT Solutions continues to grow, we are recognized for our focus on delivering innovative solutions, technical excellence, and client-driven success. We’ve consistently delivered measurable results, including a 20% increase in operational efficiency for our clients, along with improved system reliability and seamless integrations that optimize business processes.
+                    MCT IT Solutions works with businesses to address technology and operational challenges through Microsoft business applications, custom software development, system integration, and ongoing support. Our focus is on practical solutions that improve workflows, connect business systems, and support business growth.
                   </p>
                   <p>
-                    We aim to build strong partnerships and nurture talent within our team of experts. Our goal is to empower businesses to thrive by offering solutions that align with their unique goals. Whether you’re a business owner seeking to enhance operations or a potential employee eager to innovate, we’re dedicated to providing the support and resources you need to succeed.
+                    We aim to build long-term client partnerships by understanding each organization’s goals and recommending technology solutions that fit its business processes. Our services support organizations seeking to modernize operations, improve customer engagement, and make better use of their business data.
                   </p>
                   <p className="font-semibold text-slate-900 pt-3 border-l-2 border-[#0042a5] pl-4 bg-slate-50 py-3">
-                    At MCT IT Solutions, we don’t just offer solutions—we offer valuable insights and perspectives that help your business grow and succeed.
+                    At MCT IT Solutions, we combine technology expertise with a business-focused approach to help organizations make informed decisions about their digital transformation.
                   </p>
                 </div>
               </ScrollReveal>
@@ -1230,12 +1230,12 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
               </ScrollReveal>
               <ScrollReveal direction="up" delay={150}>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-[1.15] font-['Montserrat',sans-serif]">
-                  We focus on bringing value and solve business main challenges
+                  Microsoft Dynamics 365 &amp; ERP Projects That Address Business Challenges
                 </h2>
               </ScrollReveal>
               <ScrollReveal direction="up" delay={250}>
                 <p className="text-slate-500 text-sm leading-relaxed font-['Source_Sans_3',sans-serif]">
-                  MCT IT Solutions Pvt Ltd delivers end-to-end consulting, customization, system integration, and 24/7 managed support across Microsoft Dynamics 365, Business Central, and the Power Platform.
+                  Explore how MCT IT Solutions applies Microsoft Dynamics 365, Business Central, and Power Platform technologies to solve business challenges through consulting, customization, and system integration.
                 </p>
               </ScrollReveal>
               <ScrollReveal direction="up" delay={350}>
