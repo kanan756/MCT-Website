@@ -1,5 +1,5 @@
 import React from "react";
-import { getLiveBlogs } from "@/lib/contentRepo";
+import { getLiveBlogs, sortBlogsNewestFirst } from "@/lib/contentRepo";
 import BlogListClient from "./BlogListClient";
 
 export const dynamic = "force-dynamic";
@@ -22,14 +22,7 @@ export const metadata = {
 
 export default async function BlogIndexPage() {
   const blogs = await getLiveBlogs();
-  const liveBlogs = blogs
-    .filter((b) => b.published !== false)
-    .sort((a, b) => {
-      const dateA = Date.parse(a.date);
-      const dateB = Date.parse(b.date);
-      return (Number.isNaN(dateB) ? 0 : dateB) - (Number.isNaN(dateA) ? 0 : dateA);
-    })
-    .slice(0, 3);
+  const liveBlogs = sortBlogsNewestFirst(blogs);
 
   return <BlogListClient initialBlogs={liveBlogs} />;
 }

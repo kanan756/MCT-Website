@@ -14,6 +14,16 @@ export interface BlogComment {
   status: string;
 }
 
+export function sortBlogsNewestFirst(blogs: BlogPost[]): BlogPost[] {
+  return [...blogs]
+    .filter((blog) => blog.published !== false)
+    .sort((a, b) => {
+      const dateA = Date.parse(a.date);
+      const dateB = Date.parse(b.date);
+      return (Number.isNaN(dateB) ? 0 : dateB) - (Number.isNaN(dateA) ? 0 : dateA);
+    });
+}
+
 /**
  * Fetch blogs: reads from Google Sheet when configured, falling back to static INITIAL_BLOGS
  */

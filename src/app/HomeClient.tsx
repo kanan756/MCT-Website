@@ -14,8 +14,9 @@ import {
   Calendar, Smartphone, LayoutGrid, MousePointer
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import type { BlogPost } from "@/data/blogs";
 
-export default function Home() {
+export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
   // Hero text slider: Only the text slides automatically, keeping all background, layout, & CTAs unchanged
   const heroSlides = [
     {
@@ -1380,79 +1381,38 @@ export default function Home() {
             </ScrollReveal>
           </div>
 
-          {/* 3 Seamless Side-by-Side Cards: Middle card extends taller and drops lower */}
+          {/* Latest three published posts, sorted by date on the server */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 items-start">
-            {[
-              {
-                title: "How To Deliver 24/7 Customer Service Using Intelligent Copilot Agents",
-                date: "FEBRUARY 4, 2026",
-                comments: "3 COMMENTS",
-                author: "JOHN DOE",
-                slug: "how-to-deliver-24-7-customer-service-using-intelligent-copilot-agents",
-                image: "/solutions-perspective.jpg",
-                description: "Work smarter and empower your service teams with Microsoft Copilot Studio agents that identify and automate common customer questions seamlessly.",
-                isCenter: false
-              },
-              {
-                title: "How To Use HRMS AI Timesheet To Reduce Employee Rework & Improve Accuracy",
-                date: "FEBRUARY 4, 2026",
-                comments: "3 COMMENTS",
-                author: "JOHN DOE",
-                slug: "how-to-use-hrms-ai-timesheet-to-reduce-employee-rework-and-improve-accuracy",
-                image: "/The MCT IT Solutions Culture.png",
-                description: "Rework is one of the biggest hidden productivity killers in modern organizations. Discover how AI timesheet validation catches mistakes early.",
-                isCenter: true // Middle card is taller and drops down exactly like Porto
-              },
-              {
-                title: "How To Ensure Statutory GDPR Compliance With Microsoft Dynamics CRM",
-                date: "FEBRUARY 4, 2026",
-                comments: "3 COMMENTS",
-                author: "JOHN DOE",
-                slug: "how-to-ensure-gdpr-compliance-with-dynamics-crm",
-                image: "/aboutsusbanner.png",
-                description: "Turn compliance into operational discipline and build customer trust by auditing data collection, enforcing secure access, and lifecycle governance.",
-                isCenter: false
-              }
-            ].map((post, idx) => (
-              <ScrollReveal key={idx} direction="up" delay={idx * 120 + 80}>
+            {latestBlogs.map((post, idx) => (
+              <ScrollReveal key={post.slug} direction="up" delay={idx * 120 + 80}>
                 <div className="bg-white group flex flex-col justify-between h-full">
                   <div>
-                    {/* Full-bleed seamless image: center card is aspect-[16/14] taller and drops down */}
                     <div className={`relative w-full overflow-hidden bg-[#0b1b3d] shadow-sm ${
-                      post.isCenter ? "aspect-[16/14] md:aspect-[16/14]" : "aspect-[16/11]"
+                      idx === 1 ? "aspect-[16/14] md:aspect-[16/14]" : "aspect-[16/11]"
                     }`}>
-                      <Image
-                        src={post.image}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={post.image || ["/solutions-perspective.jpg", "/The MCT IT Solutions Culture.png", "/aboutsusbanner.png"][idx % 3]}
                         alt={post.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-60 contrast-110 group-hover:brightness-100"
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-60 contrast-110 group-hover:brightness-100"
                       />
-                      {/* Deep dark tint overlay by default; completely clears (opacity-0) on hover to reveal the bright white/natural image */}
                       <div className="absolute inset-0 bg-[#0b1b3d]/65 group-hover:opacity-0 transition-opacity duration-500 pointer-events-none" />
-
-                      {/* Dark gradient for text readability at the bottom, smooth transition on hover */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 sm:p-7 group-hover:from-black/85 transition-all duration-300">
-                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif] group-hover:text-white transition-colors">
-                          <Link href={`/blogs/${post.slug}`}>
-                            {post.title}
-                          </Link>
+                        <h3 className="text-white font-extrabold text-lg sm:text-xl leading-snug tracking-tight font-['Montserrat',sans-serif]">
+                          <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                         </h3>
                       </div>
                     </div>
 
-                    {/* Metadata & Paragraph with left padding */}
                     <div className="pt-6 pb-3 px-5 sm:px-7">
                       <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-['Montserrat',sans-serif] mb-3">
-                        {post.date} &nbsp;|&nbsp; {post.comments} &nbsp;|&nbsp; {post.author}
+                        {post.date} &nbsp;|&nbsp; {post.author}
                       </div>
-
                       <p className="text-slate-500 text-xs sm:text-sm leading-relaxed font-['Source_Sans_3',sans-serif] mb-4 line-clamp-3">
-                        {post.description}
+                        {post.summary}
                       </p>
-
                       <Link
-                        href={`/blogs/${post.slug}`}
+                        href={`/blog/${post.slug}`}
                         className="inline-block text-xs font-bold text-[#0042a5] hover:text-[#3482b9] underline transition-colors font-['Montserrat',sans-serif]"
                       >
                         Read More...
@@ -1463,6 +1423,20 @@ export default function Home() {
               </ScrollReveal>
             ))}
           </div>
+
+          {latestBlogs.length > 0 && (
+            <div className="text-center pt-10">
+              <ScrollReveal direction="up" delay={200}>
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white px-7 py-3.5 text-xs font-black uppercase tracking-widest transition-colors shadow-md font-['Montserrat',sans-serif]"
+                >
+                  LOAD MORE BLOG POSTS
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </ScrollReveal>
+            </div>
+          )}
         </div>
       </section>
 

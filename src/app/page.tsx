@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { getLiveBlogs, sortBlogsNewestFirst } from "@/lib/contentRepo";
 import HomeClient from "./HomeClient";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "MCT IT Solutions | Microsoft Dynamics 365, Cloud & AI Experts",
@@ -27,6 +30,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
-  return <HomeClient />;
+export default async function Page() {
+  const latestBlogs = sortBlogsNewestFirst(await getLiveBlogs()).slice(0, 3);
+  return <HomeClient latestBlogs={latestBlogs} />;
 }

@@ -31,6 +31,7 @@ interface BlogListClientProps {
 export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [visibleBlogCount, setVisibleBlogCount] = useState(3);
   const [subName, setSubName] = useState("");
   const [subEmail, setSubEmail] = useState("");
   const [subHoneypot, setSubHoneypot] = useState("");
@@ -82,7 +83,10 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
   });
 
   const featuredBlog = filteredBlogs[0] || initialBlogs[0];
-  const gridBlogs = filteredBlogs.length > 0 ? (searchQuery ? filteredBlogs : filteredBlogs.slice(1)) : [];
+  const gridBlogs = filteredBlogs.length > 0
+    ? (searchQuery ? filteredBlogs.slice(0, visibleBlogCount) : filteredBlogs.slice(1, visibleBlogCount))
+    : [];
+  const hasMoreBlogs = filteredBlogs.length > visibleBlogCount;
 
   return (
     <div id="page" className="flex flex-col w-full bg-white text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white font-['Source_Sans_3',sans-serif]">
@@ -141,7 +145,10 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setVisibleBlogCount(3);
+                }}
                 placeholder="Search articles by topic, keyword, or technology..."
                 className="w-full pl-12 pr-4 py-3.5 rounded-none bg-white text-slate-900 placeholder-slate-400 text-xs font-medium border border-slate-200 shadow-md focus:outline-none focus:border-[#3482b9]"
               />
@@ -173,7 +180,10 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => {
+                    setSelectedCategory(cat);
+                    setVisibleBlogCount(3);
+                  }}
                   className={`px-4 py-2 rounded-none text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer border ${
                     selectedCategory.toLowerCase() === cat.toLowerCase()
                       ? "bg-[#3482b9] border-[#3482b9] text-white shadow-sm"
@@ -311,7 +321,7 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {(searchQuery ? filteredBlogs : gridBlogs).map((post) => (
+              {gridBlogs.map((post) => (
                 <article
                   key={post.slug}
                   className="bg-white rounded-none overflow-hidden border border-slate-200 shadow-sm hover:shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#3482b9] transition-all duration-300 flex flex-col justify-between group h-full"
@@ -396,6 +406,19 @@ export default function BlogListClient({ initialBlogs }: BlogListClientProps) {
                   </div>
                 </article>
               ))}
+            </div>
+          )}
+
+          {hasMoreBlogs && (
+            <div className="text-center mt-10">
+              <button
+                type="button"
+                onClick={() => setVisibleBlogCount((count) => count + 3)}
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs font-bold uppercase tracking-widest transition-colors shadow-md"
+              >
+                <span>Load More Blog Posts</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           )}
 
