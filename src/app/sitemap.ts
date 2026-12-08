@@ -6,7 +6,7 @@ import { getAllServiceItems } from "@/data/servicesHelpers";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://www.miracle-cloudtechnology.com";
+  const baseUrl = "https://mctwebsite-theta.vercel.app/";
   const now = new Date();
 
   const staticRoutes: Array<{
