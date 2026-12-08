@@ -1,5 +1,4 @@
 import { isGoogleConfigured, getSheetRows } from "@/lib/googleSheets";
-// import { isMySQLConfigured, queryRows } from "@/lib/mysql";
 import { INITIAL_BLOGS, BlogPost } from "@/data/blogs";
 import { PROJECTS, Project } from "@/data/projects";
 import { servicesData, ServiceCategory } from "@/data/services";
