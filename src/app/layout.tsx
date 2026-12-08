@@ -9,7 +9,7 @@ import AnalyticsScripts from "@/components/AnalyticsScripts";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.miracle-cloudtechnology.com"),
+  metadataBase: new URL("https://mctwebsite-theta.vercel.app"),
   title: "MCT IT Solutions | Microsoft Dynamics 365 Partner",
   description: "MCT IT Solutions provides expert-led innovation in Microsoft Dynamics 365, Cloud Architecture, ERP, CRM, and Enterprise AI. Let us drive your digital transformation.",
   keywords: "Microsoft Dynamics 365, ERP, CRM, Power Platform, AI Integration, MCT IT Solutions",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MCT IT Solutions | Digital Transformation Experts",
     description: "Expert-led innovation in Microsoft Dynamics 365, Cloud Architecture, and Enterprise AI.",
-    url: "https://www.miracle-cloudtechnology.com/",
+    url: "https://mctwebsite-theta.vercel.app/",
     siteName: "MCT IT Solutions",
     images: [
       {
@@ -57,8 +57,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "MCT IT Solutions (P) Ltd.",
-              url: "https://www.miracle-cloudtechnology.com",
-              logo: "https://www.miracle-cloudtechnology.com/mctlogo.png",
+              url: "https://mctwebsite-theta.vercel.app",
+              logo: "https://mctwebsite-theta.vercel.app/mctlogo.png",
               email: "mct@miraclecloud-technology.com",
               sameAs: [
                 "https://www.trustpilot.com/review/miracle-cloudtechnology.com",

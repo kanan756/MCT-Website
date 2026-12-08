@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     "ZATCA E-Invoicing",
     "MCT IT Solutions",
   ],
-  alternates: {
-    canonical: "/",
-  },
+ alternates: {
+  canonical: "https://mctwebsite-theta.vercel.app/",
+},
   openGraph: {
     title: "MCT IT Solutions | Microsoft Dynamics 365, Cloud & AI Experts",
     description: "Expert-led Microsoft Dynamics 365 consulting, ERP, CRM, Power Platform, Cloud Architecture, and Enterprise AI solutions. Accelerate your digital transformation.",
-    url: "https://www.miracle-cloudtechnology.com" + "/",
+    url: "https://mctwebsite-theta.vercel.app" + "/",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",
