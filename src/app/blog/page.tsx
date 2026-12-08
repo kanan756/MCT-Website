@@ -22,7 +22,14 @@ export const metadata = {
 
 export default async function BlogIndexPage() {
   const blogs = await getLiveBlogs();
-  const liveBlogs = blogs.filter((b) => b.published !== false);
+  const liveBlogs = blogs
+    .filter((b) => b.published !== false)
+    .sort((a, b) => {
+      const dateA = Date.parse(a.date);
+      const dateB = Date.parse(b.date);
+      return (Number.isNaN(dateB) ? 0 : dateB) - (Number.isNaN(dateA) ? 0 : dateA);
+    })
+    .slice(0, 3);
 
   return <BlogListClient initialBlogs={liveBlogs} />;
 }
