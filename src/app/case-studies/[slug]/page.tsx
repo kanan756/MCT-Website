@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ChevronRight,
   ArrowLeft,
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
     openGraph: {
       title: `${project.name} | Enterprise Case Study | MCT IT Solutions`,
       description: project.summary,
-      url: `https://www.miracle-cloudtechnology.com/case-studies/${slug}`,
+      url: `https://mctwebsite-theta.vercel.app/case-studies/${slug}`,
       siteName: "MCT IT Solutions",
       type: "article",
     },
@@ -72,6 +72,8 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
 
 export default async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
   const { slug } = await params;
+  // Case Studies detail pages hidden for now
+  if (slug) redirect("/");
   const project = await getLiveProjectBySlug(slug);
 
   if (!project) {

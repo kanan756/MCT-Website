@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/about/leadership/ravi-brahmbhatt", changeFrequency: "monthly", priority: 0.8 },
     { path: "/about/careers", changeFrequency: "weekly", priority: 0.8 },
     { path: "/about/testimonials", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/case-studies", changeFrequency: "weekly", priority: 0.9 },
+    // { path: "/case-studies", changeFrequency: "weekly", priority: 0.9 },
     { path: "/services", changeFrequency: "monthly", priority: 0.9 },
     { path: "/industries", changeFrequency: "monthly", priority: 0.9 },
     { path: "/products", changeFrequency: "weekly", priority: 0.9 },
@@ -82,6 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  /* Case Studies hidden for now
   for (const project of projects) {
     if (!project.slug) continue;
     const url = `${baseUrl}/case-studies/${project.slug}`;
@@ -92,6 +93,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     });
   }
+  */
 
   for (const post of blogs) {
     if (!post.slug || post.published === false) continue;

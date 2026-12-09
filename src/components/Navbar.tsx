@@ -111,7 +111,7 @@ export default function Navbar() {
     { label: "Products", href: "/products", hasDropdown: "products" },
     { label: "Services", href: "/services", hasDropdown: "services" },
     { label: "Industries", href: "/industries" },
-    { label: "Case Studies", href: "/case-studies" },
+    // { label: "Case Studies", href: "/case-studies" },
     { label: "About us", href: "/about", hasDropdown: "about" },
     { label: "Contact Us", href: "/contact" },
   ];

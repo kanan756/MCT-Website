@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import CaseStudiesClient from "./CaseStudiesClient";
+import { redirect } from "next/navigation";
+// import CaseStudiesClient from "./CaseStudiesClient";
 
 export const metadata: Metadata = {
   title: "Case Studies & Project Portfolio | MCT IT Solutions",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     title: "Case Studies & Project Portfolio | MCT IT Solutions",
     description:
       "Explore our enterprise case studies across Microsoft Dynamics 365, Business Central, E-Invoicing integrations, and workflow automation.",
-    url: "https://www.miracle-cloudtechnology.com/case-studies",
+    url: "https://mctwebsite-theta.vercel.app/case-studies",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",
@@ -20,5 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function CaseStudiesPage() {
-  return <CaseStudiesClient />;
+  // Case Studies page hidden for now
+  redirect("/");
+  // return <CaseStudiesClient />;
 }
