@@ -394,23 +394,29 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
       {/* ============================================================== */}
       {/* 1.1 OUR CLIENTS - STATIC B2B & B2C PARTNERS                    */}
       {/* ============================================================== */}
-      <section className="w-full py-12 sm:py-14 bg-slate-50 border-y border-slate-200/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif]">
+      <section className="w-full py-14 sm:py-16 bg-[#F7F8FA] border-y border-[#E5E7EB]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif] block mb-2">
               TRUSTED BY FORWARD-THINKING ENTERPRISES WORLDWIDE
             </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101E3D] font-['Montserrat',sans-serif]">
+              Our Clients &amp; Partners
+            </h2>
+            <p className="text-sm text-slate-500 mt-2 font-['Source_Sans_3',sans-serif]">
+              Building trusted relationships across industries.
+            </p>
           </div>
 
-          <div className="border-t border-slate-200">
+          <div className="border-t border-[#E5E7EB]">
             {/* B2B Partners Row */}
-            <div className="py-6 sm:py-8 border-b border-slate-200 flex flex-col md:flex-row md:items-start gap-5 md:gap-8">
+            <div className="py-7 sm:py-8 border-b border-[#E5E7EB] flex flex-col md:flex-row md:items-start gap-5 md:gap-8">
               <div className="md:w-24 shrink-0 md:border-r-2 md:border-[#3482b9] md:pr-6 md:pt-2">
-                <span className="text-xl sm:text-2xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
+                <span className="text-xl sm:text-2xl font-black text-[#101E3D] tracking-wide font-['Montserrat',sans-serif]">
                   B2B
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 flex-1 items-stretch">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 flex-1 items-stretch">
                 {[
                   { src: "/client1.jpg", alt: "Sensiple" },
                   { src: "/client2.png", alt: "BlueRidge IT" },
@@ -424,14 +430,14 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 ].map((client) => (
                   <div
                     key={client.alt}
-                    className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-3 py-2 h-28 sm:h-32 rounded-none overflow-hidden"
+                    className="group flex items-center justify-center bg-white border border-[#E5E7EB] hover:border-slate-300 hover:shadow-sm transition-all duration-300 px-4 py-3 h-24 sm:h-28 rounded-[5px] overflow-hidden"
                   >
                     <Image
                       src={client.src}
                       alt={client.alt}
                       width={240}
                       height={100}
-                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110 grayscale opacity-70 hover:opacity-100 transition-all duration-300"
+                      className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain grayscale opacity-75 contrast-110 group-hover:opacity-95 transition-all duration-300"
                     />
                   </div>
                 ))}
@@ -456,14 +462,14 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 ].map((client) => (
                   <div
                     key={client.alt}
-                    className="flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all px-3 py-2 h-28 sm:h-32 rounded-none overflow-hidden"
+                    className="group flex items-center justify-center bg-white border border-[#E5E7EB] hover:border-slate-300 hover:shadow-sm transition-all duration-300 px-4 py-3 h-24 sm:h-28 rounded-[5px] overflow-hidden"
                   >
                     <Image
                       src={client.src}
                       alt={client.alt}
                       width={240}
                       height={100}
-                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110 grayscale opacity-70 hover:opacity-100 transition-all duration-300"
+                      className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain grayscale opacity-75 contrast-110 group-hover:opacity-95 transition-all duration-300"
                     />
                   </div>
                 ))}
