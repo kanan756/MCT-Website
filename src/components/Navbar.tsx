@@ -190,11 +190,11 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-20 gap-2">
 
           {/* Logo - Perfectly scaled so contact info and logo co-exist without truncation */}
-          <Link href="/" className="flex items-center group py-2 shrink-0 lg:ml-6 xl:ml-10">
+          <Link href="/" className="flex items-center group py-1 shrink-0 lg:ml-12 xl:ml-20">
             <img
               src="/mct_icon.png"
               alt="MCT IT Solutions (P) Ltd."
-              className="h-11 min-[380px]:h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              className="h-12 min-[380px]:h-14 sm:h-16 md:h-[72px] w-auto object-contain transition-transform group-hover:scale-[1.02]"
             />
           </Link>
 
