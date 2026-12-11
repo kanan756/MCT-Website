@@ -416,7 +416,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                   B2B
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 flex-1 items-stretch">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-10 gap-4 flex-1 items-stretch">
                 {[
                   { src: "/client1.jpg", alt: "Sensiple" },
                   { src: "/client2.png", alt: "BlueRidge IT" },
@@ -427,10 +427,10 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                   { src: "/client11.png", alt: "Advanced In-Cloud" },
                   { src: "/client13.png", alt: "Techspine" },
                   { src: "/client15.png", alt: "MIAC Analytics" },
-                ].map((client) => (
+                ].map((client, idx) => (
                   <div
                     key={client.alt}
-                    className="group flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all duration-300 px-3 py-2 h-28 sm:h-32 rounded-none overflow-hidden"
+                    className={`lg:col-span-2 ${idx === 5 ? "lg:col-start-2" : ""} group flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all duration-300 px-3 py-2 h-28 sm:h-32 rounded-none overflow-hidden`}
                   >
                     <Image
                       src={client.src}
@@ -473,6 +473,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                     />
                   </div>
                 ))}
+                </div>
               </div>
             </div>
           </div>
