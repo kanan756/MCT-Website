@@ -451,7 +451,8 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                   B2C
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 flex-1 items-stretch">
+              <div className="flex-1 flex justify-center">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full max-w-3xl items-stretch">
                 {[
                   { src: "/client4.png", alt: "Magic Bus" },
                   { src: "/client5.png", alt: "Vistas" },
