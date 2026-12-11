@@ -431,7 +431,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                       alt={client.alt}
                       width={240}
                       height={100}
-                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110"
+                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110 grayscale opacity-70 hover:opacity-100 transition-all duration-300"
                     />
                   </div>
                 ))}
@@ -463,7 +463,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                       alt={client.alt}
                       width={240}
                       height={100}
-                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110"
+                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110 grayscale opacity-70 hover:opacity-100 transition-all duration-300"
                     />
                   </div>
                 ))}
