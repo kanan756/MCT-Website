@@ -28,379 +28,412 @@ export interface Industry {
     category: string;
     items: string[];
   }[];
+  benefits?: string[];
   caseStudy: IndustryCaseStudyRef;
   measurableBenefits: string[];
 }
 
-export const INDUSTRIES_DATA: Industry[] = [
+export const INDUSTRIES: Industry[] = [
   {
-    slug: "manufacturing",
-    name: "Manufacturing",
-    tagline: "Synchronize Shop-Floor Operations, Supply Chain & Financials",
+    slug: "education",
+    name: "Education",
+    tagline: "Connected Student Lifecycle, Admissions & Campus Operations",
     heroDescription:
-      "Modern manufacturing operations demand real-time visibility from raw material intake to post-sale equipment servicing. MCT delivers Microsoft Dynamics 365 Supply Chain & Business Central architectures that eliminate production bottlenecks, reduce scrap rates, and empower predictive maintenance.",
-    iconName: "Factory",
-    bottlenecks: [
-      {
-        title: "Disconnected Shop-Floor & ERP Silos",
-        description:
-          "Production scheduling operates on legacy spreadsheets while inventory and finance run on separate systems, causing delays and inaccurate delivery forecasts."
-      },
-      {
-        title: "Unpredictable Material Shortages & Scrap Rates",
-        description:
-          "Lack of dynamic multi-level Bill of Materials (BOM) tracking leads to inventory stockouts, sudden downtime, and untracked material wastage."
-      },
-      {
-        title: "Opaque Quality Control & Audit Tracing",
-        description:
-          "Manual batch logging creates compliance exposure and slows down non-conformance root-cause investigations during quality audits."
-      }
-    ],
-    solutions: [
-      {
-        title: "Dynamics 365 Supply Chain & MRP Automation",
-        description:
-          "Automated Material Requirements Planning (MRP) aligned with real-time shop-floor capacity planning and multi-plant demand forecasting.",
-        features: [
-          "Dynamic multi-level BOM and scrap rate computation",
-          "Automated replenishment triggers based on lead-time buffers",
-          "Production order routing with machine and labor capacity leveling"
-        ]
-      },
-      {
-        title: "AI-Powered Predictive Maintenance & IoT Insights",
-        description:
-          "Telemetry integration connecting production assets to Azure IoT and Dynamics 365 Field Service for condition-based maintenance before breakdowns occur.",
-        features: [
-          "Real-time machine performance alerts and telemetry ingestion",
-          "Automated dispatching of preventive maintenance work orders",
-          "Spare parts availability checks integrated directly into work schedules"
-        ]
-      }
-    ],
-    technologies: [
-      {
-        category: "Enterprise Core",
-        items: ["Microsoft Dynamics 365 Supply Chain", "Business Central", "Dynamics 365 Finance"]
-      },
-      {
-        category: "Automation & Analytics",
-        items: ["Power Automate", "Power BI Manufacturing Dashboards", "Azure IoT Hub"]
-      },
-      {
-        category: "Edge & Mobile",
-        items: ["Dynamics 365 Warehouse Mobile App", "Barcode & RFID Scanners"]
-      }
-    ],
-    caseStudy: {
-      title: "UAE E-Invoicing & Supply Chain Integration for Enterprise Operations",
-      slug: "uae-e-invoicing-integration-dynamics-365-business-central",
-      clientContext: "Leading regional distribution and assembly enterprise in the UAE managing multi-warehouse supply channels.",
-      outcome: "Eliminated manual invoice reconciliation, guaranteed 100% statutory e-invoicing compliance, and reduced billing cycle times by 40%."
-    },
-    measurableBenefits: [
-      "Up to 30% reduction in production cycle lead times",
-      "99.4% inventory accuracy across distributed warehouse locations",
-      "45% faster resolution of supplier non-conformance queries",
-      "Immediate statutory compliance with automated electronic tax reporting"
-    ]
-  },
-  {
-    slug: "financial-services",
-    name: "Financial Services",
-    tagline: "Compliant Client Onboarding, Risk Governance & Audit Automation",
-    heroDescription:
-      "In highly regulated financial ecosystems, institutions must balance hyper-personalized customer advisory with rigorous AML/KYC governance. MCT implements hardened Microsoft Dynamics 365 architectures that automate compliance validation while elevating client relationship lifecycles.",
-    iconName: "Landmark",
-    bottlenecks: [
-      {
-        title: "High-Friction Client Onboarding & KYC Cycles",
-        description:
-          "Disjointed identity verification, document requests, and manual AML checks delay account activations and lead to customer attrition."
-      },
-      {
-        title: "Fragmented Client Financial Profiles",
-        description:
-          "Advisors spend significant time aggregating client portfolios across disparate banking, lending, and insurance legacy software."
-      },
-      {
-        title: "Strict Statutory Reporting & Audit Compliance",
-        description:
-          "Evolving mandates such as Peppol e-invoicing, regional tax reporting, and audit trail requirements create severe operational overhead."
-      }
-    ],
-    solutions: [
-      {
-        title: "Dynamics 365 Client 360 & Advisory Workspaces",
-        description:
-          "Unified relationship management with consolidated financial holdings, interaction history, and automated wealth management workflows.",
-        features: [
-          "Comprehensive 360-degree client financial profiles and household views",
-          "Automated suitability scoring and compliant meeting audit logging",
-          "Secure client collaboration portals built on Microsoft Power Pages"
-        ]
-      },
-      {
-        title: "Automated Regulatory Compliance & Statutory Invoicing",
-        description:
-          "End-to-end integration with regional e-invoicing gateways, automated tax calculations, and real-time validation checks.",
-        features: [
-          "Pre-submission compliance validation for commercial invoices",
-          "Automated audit trails with immutable timestamp logging",
-          "Peppol and government tax portal synchronization"
-        ]
-      }
-    ],
-    technologies: [
-      {
-        category: "Enterprise Core",
-        items: ["Dynamics 365 Customer Service", "Dynamics 365 Sales", "Business Central"]
-      },
-      {
-        category: "Compliance & Integrations",
-        items: ["UAE E-Invoicing Engine", "Peppol Access Point APIs", "Tax Authority Gateways"]
-      },
-      {
-        category: "Security & Workflow",
-        items: ["Microsoft Entra ID Role-Based Access", "Power Automate Verification Pipelines"]
-      }
-    ],
-    caseStudy: {
-      title: "UAE E-Invoicing Integration for Microsoft Dynamics 365 Business Central",
-      slug: "uae-e-invoicing-integration-dynamics-365-business-central",
-      clientContext: "Commercial enterprises and corporate entities navigating statutory tax transparency mandates.",
-      outcome: "100% audit-proof transaction validation with automated PEPPOL status acknowledgements and error reconciliation."
-    },
-    measurableBenefits: [
-      "70% faster corporate client onboarding turnaround time",
-      "Zero manual data re-entry across statutory tax submissions",
-      "Complete role-based security meeting international financial standards",
-      "Real-time audit traceability for all customer financial transactions"
-    ]
-  },
-  {
-    slug: "public-sector",
-    name: "Public Sector & Government",
-    tagline: "Citizen Services, Program Accountability & Inter-Agency Coordination",
-    heroDescription:
-      "Public sector institutions require transparent, accessible, and highly secure digital platforms to serve citizens efficiently. MCT crafts citizen portals, case management workflows, and inter-agency data fabrics powered by Microsoft Power Platform and Dynamics 365.",
+      "Streamline student admissions, alumni engagement, faculty coordination, and financial aid workflows with Microsoft Dynamics 365 CRM and Business Central.",
     iconName: "Building",
     bottlenecks: [
       {
-        title: "Manual, Paper-Based Citizen Application Processes",
-        description:
-          "In-person queues and fragmented web forms create lengthy resolution cycles for permits, licenses, and public welfare requests."
+        title: "Fragmented Admissions Tracking",
+        description: "Prospective student inquiries across web, email, and events often fall through the cracks without centralized CRM tracking.",
       },
       {
-        title: "Inter-Departmental Data Silos & Redundant Verification",
-        description:
-          "Agencies fail to share live status data, forcing citizens and businesses to submit duplicate documentation across ministries."
+        title: "Manual Fee & Grant Reconciliation",
+        description: "Disconnected finance spreadsheets slow down tuition billing, scholarship tracking, and audit reporting.",
       },
-      {
-        title: "Grant Disbursement & Public Fund Transparency",
-        description:
-          "Tracking program fund utilization across multiple contractors and NGOs lacks real-time auditable verification."
-      }
     ],
     solutions: [
       {
-        title: "Omnichannel Citizen Engagement & Case Management",
-        description:
-          "Accessible, multilingual self-service portals with automated routing to specialized department officers based on SLA criteria.",
-        features: [
-          "Self-service citizen portals for permits, licenses, and requests",
-          "Automated business process flows with SLA escalation timers",
-          "Instant status tracking via automated SMS and email notifications"
-        ]
+        title: "Admissions & Student CRM",
+        description: "Track every applicant from inquiry to enrollment with automated follow-ups and counselor dashboards.",
+        features: ["Lead & Applicant Scoring", "Automated Email & Portal Updates", "Alumni & Donor Engagement"],
       },
       {
-        title: "Grant, Project & Expenditure Governance",
-        description:
-          "Centralized program budgeting, milestone verification, and multi-tier approval hierarchies with real-time audit dashboards.",
-        features: [
-          "Multi-level approval workflows with digital signature validation",
-          "Automated disbursement tracking against verified project milestones",
-          "Public transparency reporting powered by Microsoft Power BI"
-        ]
-      }
+        title: "Campus ERP & Finance",
+        description: "Automate tuition invoicing, vendor procurement, and grant accounting in Dynamics 365 Business Central.",
+        features: ["Automated Fee Invoicing", "Budget & Grant Tracking", "Real-Time Financial Reporting"],
+      },
     ],
     technologies: [
-      {
-        category: "Public Portals",
-        items: ["Microsoft Power Pages", "Power Virtual Agents / Copilot Studio"]
-      },
-      {
-        category: "Case Management",
-        items: ["Dynamics 365 Customer Service", "Dynamics 365 Case Lifecycle Management"]
-      },
-      {
-        category: "Governance & Reporting",
-        items: ["Power BI Executive Dashboards", "Power Automate Government Cloud"]
-      }
+      { category: "Microsoft Stack", items: ["Dynamics 365 CRM", "Business Central", "Power Automate", "Power Pages"] },
     ],
     caseStudy: {
-      title: "Pet Import Service and Delivery Management",
-      slug: "pet-import-service-and-delivery-management",
-      clientContext: "Cross-border regulated service coordination involving customs permits, documentation approvals, and operational inspection.",
-      outcome: "Cut end-to-end permit processing time by 55% with automated status notifications and driver field coordination."
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
     },
     measurableBenefits: [
-      "50% reduction in citizen inquiry and permit turnaround time",
-      "100% auditable documentation tracking across all approval stages",
-      "Seamless mobile field agent connectivity with instant sync",
-      "Significant reduction in physical counter visits through digital self-service"
-    ]
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
   },
   {
-    slug: "retail-logistics",
-    name: "Retail & Logistics",
-    tagline: "Omnichannel Order Orchestration, Fleet Telemetry & Warehouse Flow",
+    slug: "medical",
+    name: "Medical",
+    tagline: "Compliant Patient Engagement & Healthcare Operations",
     heroDescription:
-      "Retailers and logistics operators face unforgiving expectations for rapid fulfillment, accurate stock levels, and transparent delivery milestones. MCT integrates Dynamics 365 ERP, CRM, and driver mobile solutions to build unified, agile supply chain ecosystems.",
-    iconName: "Truck",
-    bottlenecks: [
-      {
-        title: "Disjointed Online and In-Store Inventory",
-        description:
-          "Divergence between POS records and warehouse inventory causes stockouts, delayed fulfillment, and negative customer experiences."
-      },
-      {
-        title: "Field Driver Disconnect & Lack of Delivery Telemetry",
-        description:
-          "Dispatch teams lack real-time visibility into driver routes, pickup statuses, and digital proof-of-delivery receipts."
-      },
-      {
-        title: "Inefficient Customer Communication & Post-Purchase Tracking",
-        description:
-          "Customers flood support channels seeking order status updates due to lack of automated milestone messaging."
-      }
-    ],
-    solutions: [
-      {
-        title: "Connected Field Service & Driver Mobile Apps",
-        description:
-          "Custom mobile solutions syncing real-time driver actions with Dynamics 365 via high-speed Web APIs.",
-        features: [
-          "Driver mobile apps for barcode scanning, pickup, and drop-off confirmation",
-          "Automated geolocation updates and digital signature capture",
-          "Instant synchronization with backend order and service cases"
-        ]
-      },
-      {
-        title: "Unified Omnichannel ERP & Inventory Sync",
-        description:
-          "Single-source-of-truth inventory management bridging e-commerce platforms, retail points-of-sale, and central distribution hubs.",
-        features: [
-          "Real-time bin-level warehouse inventory tracking and reservations",
-          "Automated customer notifications across email and messaging channels",
-          "Streamlined return merchandise authorization (RMA) workflows"
-        ]
-      }
-    ],
-    technologies: [
-      {
-        category: "Core Applications",
-        items: ["Dynamics 365 Business Central", "Dynamics 365 Customer Service / Field Service"]
-      },
-      {
-        category: "Mobile & Integration",
-        items: ["React Native Driver Mobile Apps", "Dynamics 365 Web API", "Azure Service Bus"]
-      },
-      {
-        category: "Customer Engagement",
-        items: ["Automated Email Notification Engine", "Customer Status Tracking Portals"]
-      }
-    ],
-    caseStudy: {
-      title: "Pet Import Service and Delivery Management",
-      slug: "pet-import-service-and-delivery-management",
-      clientContext: "UAE Pet Logistics & Relocation Services requiring synchronized airport pickup, customs clearance, and residential delivery.",
-      outcome: "Connected field drivers directly to CRM, enabled automated customer status alerts, and achieved 100% chain-of-custody tracking."
-    },
-    measurableBenefits: [
-      "35% improvement in dispatch turnaround and delivery fulfillment speed",
-      "100% real-time delivery milestone visibility for customers",
-      "Near-zero inventory and parcel tracking discrepancies",
-      "Seamless integration between field operations and back-office customer support"
-    ]
-  },
-  {
-    slug: "healthcare",
-    name: "Healthcare",
-    tagline: "HIPAA-Aware Patient Portals, Asset Tracking & Care Coordination",
-    heroDescription:
-      "Healthcare institutions require modern digital systems that balance clinical excellence, patient data privacy, and efficient resource allocation. MCT designs secure Microsoft cloud solutions for care coordination, medical equipment tracking, and automated patient communication.",
+      "Unify patient scheduling, referral management, medical supply inventory, and compliance workflows with Microsoft Dynamics 365.",
     iconName: "HeartPulse",
     bottlenecks: [
       {
-        title: "Fragmented Patient Communication & High No-Show Rates",
-        description:
-          "Disjointed scheduling systems and manual outreach cause high appointment no-shows and inconsistent post-discharge follow-ups."
+        title: "Disconnected Patient Records",
+        description: "Siloed intake forms and appointment logs delay care coordination and follow-up.",
       },
       {
-        title: "Opaque Medical Asset & Equipment Lifecycle Tracking",
-        description:
-          "Critical medical devices and specialized diagnostic tools lack preventative calibration tracking and location visibility."
+        title: "Medical Inventory & Compliance",
+        description: "Tracking consumables, equipment maintenance, and strict privacy compliance manually creates operational risk.",
       },
-      {
-        title: "Strict Regulatory Privacy & Multi-Provider Data Silos",
-        description:
-          "Ensuring stringent compliance (HIPAA, local health authorities) while facilitating secure inter-departmental collaboration remains a challenge."
-      }
     ],
     solutions: [
       {
-        title: "Patient Engagement & Care Coordination Portals",
-        description:
-          "Secure Power Pages portals enabling patient appointment booking, tele-consultation check-ins, and automated clinical notifications.",
-        features: [
-          "Role-restricted self-service patient appointment & record access",
-          "Automated SMS/email appointment reminders and prep instructions",
-          "Post-treatment feedback collection with automated clinician escalation"
-        ]
+        title: "Patient & Referral CRM",
+        description: "Centralize patient inquiries, doctor referrals, and omnichannel support with role-based access control.",
+        features: ["HIPAA/GDPR-Ready Access Controls", "Automated Appointment Reminders", "Referral Pipeline Tracking"],
       },
       {
-        title: "Medical Asset Management & Compliance Automation",
-        description:
-          "Centralized tracking of hospital equipment, maintenance schedules, warranty lifecycles, and sterilization compliance logs.",
-        features: [
-          "Preventative calibration scheduling with automatic technician dispatch",
-          "Barcode & RFID asset tagging with maintenance history logging",
-          "Regulatory compliance dashboards with role-based access audits"
-        ]
-      }
+        title: "Medical Supply & Billing ERP",
+        description: "Manage pharmacy/clinic stock levels, vendor orders, and e-invoicing seamlessly.",
+        features: ["Lot & Expiry Tracking", "Automated Reorder Alerts", "Compliant Billing & E-Invoicing"],
+      },
     ],
     technologies: [
-      {
-        category: "Cloud & Portals",
-        items: ["Microsoft Power Pages (Healthcare)", "Dynamics 365 Customer Service"]
-      },
-      {
-        category: "Workflow & Field Ops",
-        items: ["Dynamics 365 Field Service", "Power Automate Healthcare Connectors"]
-      },
-      {
-        category: "Compliance & Security",
-        items: ["Microsoft Cloud for Healthcare", "Azure Health Data Services"]
-      }
+      { category: "Microsoft Stack", items: ["Dynamics 365 Customer Service", "Business Central", "Power Platform", "Azure"] },
     ],
     caseStudy: {
-      title: "Pet Import Service and Delivery Management",
-      slug: "pet-import-service-and-delivery-management",
-      clientContext: "Regulated veterinary care, logistics quarantine, and health clearance compliance across international transit borders.",
-      outcome: "Secured documentation compliance, automated stakeholder milestone updates, and eliminated administrative delays."
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
     },
     measurableBenefits: [
-      "40% reduction in patient appointment no-shows through automated communication",
-      "Complete regulatory audit compliance with role-based clinical logs",
-      "Extended lifespan and reliable uptime for critical medical equipment",
-      "Enhanced patient satisfaction with seamless digital inquiry handling"
-    ]
-  }
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
+  },
+  {
+    slug: "transportation",
+    name: "Transportation",
+    tagline: "Real-Time Fleet, Dispatch & Logistics Coordination",
+    heroDescription:
+      "Optimize fleet scheduling, shipment tracking, customer service, and freight billing with integrated Dynamics 365 CRM and ERP.",
+    iconName: "Truck",
+    bottlenecks: [
+      {
+        title: "Delayed Shipment Visibility",
+        description: "Lack of real-time dispatch and delivery status updates increases support calls and SLA misses.",
+      },
+      {
+        title: "Manual Freight & Route Billing",
+        description: "Reconciling trip logs, fuel expenses, and customer invoices manually slows cash flow.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Dispatch & Field Service",
+        description: "Coordinate drivers, routes, and live delivery milestones with automated customer notifications.",
+        features: ["Live Dispatch Scheduling", "Automated SLA Alerts", "Customer Status Portals"],
+      },
+      {
+        title: "Fleet Finance & E-Invoicing",
+        description: "Automate trip-based invoicing, maintenance costing, and multi-region tax compliance.",
+        features: ["Automated Freight Invoicing", "Fleet Maintenance Costing", "Multi-Currency Settlement"],
+      },
+    ],
+    technologies: [
+      { category: "Microsoft Stack", items: ["Dynamics 365 Field Service", "Business Central", "Power Automate", "Power BI"] },
+    ],
+    caseStudy: {
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
+    },
+    measurableBenefits: [
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
+  },
+  {
+    slug: "law-firms",
+    name: "Law Firms",
+    tagline: "Client Matter Management, Timekeeping & Secure Billing",
+    heroDescription:
+      "Empower legal teams with structured client intake, conflict checks, matter tracking, and automated trust/retainer billing on Dynamics 365.",
+    iconName: "Building",
+    bottlenecks: [
+      {
+        title: "Manual Client Intake & Conflict Checks",
+        description: "Slow email-based intake delays matter onboarding and risks missed conflict checks.",
+      },
+      {
+        title: "Unbilled Time & Retainer Leakage",
+        description: "Disconnected timesheets and billing systems cause revenue leakage and delayed invoices.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Legal CRM & Matter Intake",
+        description: "Standardize client onboarding, NDA tracking, and secure document workflows.",
+        features: ["Automated Conflict Checks", "Matter & Case Pipeline", "Role-Based Confidentiality"],
+      },
+      {
+        title: "Legal Time & Billing ERP",
+        description: "Capture billable hours accurately and automate retainer, milestone, and tax-compliant invoicing.",
+        features: ["Timesheet Governance", "Retainer & Trust Accounting", "Automated Client Invoicing"],
+      },
+    ],
+    technologies: [
+      { category: "Microsoft Stack", items: ["Dynamics 365 Sales", "Business Central", "Power Automate", "SharePoint"] },
+    ],
+    caseStudy: {
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
+    },
+    measurableBenefits: [
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
+  },
+  {
+    slug: "insurance-companies",
+    name: "Insurance Companies",
+    tagline: "Policyholder CRM, Claims Automation & Compliance",
+    heroDescription:
+      "Accelerate policy quotes, claims resolution, agent productivity, and regulatory compliance with Microsoft Dynamics 365.",
+    iconName: "Landmark",
+    bottlenecks: [
+      {
+        title: "Slow Claims & Underwriting Handoffs",
+        description: "Manual document collection and email approvals lengthen claim turnaround times.",
+      },
+      {
+        title: "Fragmented Policyholder History",
+        description: "Agents lack a unified 360-degree view of policies, renewals, and service tickets.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Policyholder & Agent CRM",
+        description: "Give agents a complete view of policies, renewals, and omnichannel claims support.",
+        features: ["Renewal & Cross-Sell Automation", "Omnichannel Claims Desk", "Agent Performance Dashboards"],
+      },
+      {
+        title: "Claims Workflow & Compliance",
+        description: "Automate claim triage, approvals, and audit trails with Power Automate.",
+        features: ["Automated Claims Routing", "Audit-Ready Compliance Logs", "SLA Escalation Rules"],
+      },
+    ],
+    technologies: [
+      { category: "Microsoft Stack", items: ["Dynamics 365 Customer Service", "Dynamics 365 Sales", "Power Automate", "Power BI"] },
+    ],
+    caseStudy: {
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
+    },
+    measurableBenefits: [
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
+  },
+  {
+    slug: "banking",
+    name: "Banking",
+    tagline: "Secure Relationship Management & Financial Operations",
+    heroDescription:
+      "Deliver personalized wealth and commercial banking experiences with enterprise-grade security, KYC workflows, and Dynamics 365.",
+    iconName: "Landmark",
+    bottlenecks: [
+      {
+        title: "Siloed Customer & Loan Pipelines",
+        description: "Relationship managers struggle to track cross-product leads, KYC status, and service requests.",
+      },
+      {
+        title: "Strict Audit & Data Governance",
+        description: "Manual compliance checks and spreadsheets expose institutions to regulatory risk.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Financial Services CRM",
+        description: "Unify retail, commercial, and wealth client profiles with strict role-based security.",
+        features: ["KYC & Onboarding Workflows", "Lead & Loan Pipeline", "360° Client Portfolio View"],
+      },
+      {
+        title: "Automated Governance & Reporting",
+        description: "Enforce field-level auditing, retention policies, and real-time executive KPIs.",
+        features: ["Field-Level Audit History", "Automated Compliance Alerts", "Executive Power BI Dashboards"],
+      },
+    ],
+    technologies: [
+      { category: "Microsoft Stack", items: ["Dynamics 365 CRM", "Power Platform", "Power BI", "Azure"] },
+    ],
+    caseStudy: {
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
+    },
+    measurableBenefits: [
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
+  },
+  {
+    slug: "restaurants",
+    name: "Restaurants",
+    tagline: "Multi-Outlet Inventory, Vendor Procurement & POS Finance",
+    heroDescription:
+      "Control food costs, centralize supplier purchasing, and automate multi-branch accounting with Dynamics 365 Business Central.",
+    iconName: "Factory",
+    bottlenecks: [
+      {
+        title: "Ingredient Waste & Stockouts",
+        description: "Manual inventory counts across outlets lead to over-ordering, spoilage, or menu stockouts.",
+      },
+      {
+        title: "Delayed Multi-Outlet Reconciliation",
+        description: "Consolidating daily POS sales, vendor bills, and tax filings across locations takes days.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Centralized Kitchen & Inventory ERP",
+        description: "Track raw ingredients, recipes, and automated vendor purchase orders across every outlet.",
+        features: ["Recipe & BOM Costing", "Automated Vendor Reordering", "Multi-Outlet Stock Transfers"],
+      },
+      {
+        title: "POS Consolidation & E-Invoicing",
+        description: "Sync daily sales, automate supplier payments, and stay compliant with e-invoicing.",
+        features: ["Automated Daily Sales Sync", "Vendor Bill & AP Automation", "GST / VAT E-Invoicing"],
+      },
+    ],
+    technologies: [
+      { category: "Microsoft Stack", items: ["Dynamics 365 Business Central", "Power Automate", "Power BI"] },
+    ],
+    caseStudy: {
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
+    },
+    measurableBenefits: [
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
+  },
+  {
+    slug: "retail",
+    name: "Retail",
+    tagline: "Omnichannel Inventory, Loyalty & Store Operations",
+    heroDescription:
+      "Connect in-store POS, warehouse stock, customer loyalty, and financial reporting on Microsoft Dynamics 365.",
+    iconName: "Factory",
+    bottlenecks: [
+      {
+        title: "Inaccurate Store & Warehouse Stock",
+        description: "Disconnected POS and ERP systems cause overselling and delayed replenishment.",
+      },
+      {
+        title: "Generic Customer Engagement",
+        description: "Without unified purchase history, retailers miss repeat-purchase and loyalty opportunities.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Omnichannel Retail ERP",
+        description: "Synchronize inventory, pricing, and promotions across every store and warehouse.",
+        features: ["Real-Time Stock Visibility", "Automated Replenishment", "Multi-Store Financial Consolidation"],
+      },
+      {
+        title: "Customer Insights & Loyalty CRM",
+        description: "Segment shoppers by purchase behavior and automate personalized campaigns.",
+        features: ["Unified Customer Profiles", "Loyalty & Return Tracking", "Targeted Marketing Lists"],
+      },
+    ],
+    technologies: [
+      { category: "Microsoft Stack", items: ["Dynamics 365 Business Central", "Customer Insights", "Power BI"] },
+    ],
+    caseStudy: {
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
+    },
+    measurableBenefits: [
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
+  },
+  {
+    slug: "ecommerce",
+    name: "Ecommerce",
+    tagline: "Automated Order-to-Cash, Fulfillment & Marketplace Sync",
+    heroDescription:
+      "Integrate your online storefront with Dynamics 365 Business Central and CRM for real-time inventory, automated invoicing, and fast fulfillment.",
+    iconName: "Truck",
+    bottlenecks: [
+      {
+        title: "Manual Order & Invoice Entry",
+        description: "Copying orders from storefronts into accounting/ERP systems creates errors and shipping delays.",
+      },
+      {
+        title: "Inventory & Return Sync Delays",
+        description: "Out-of-sync stock counts and slow refund/return workflows hurt customer reviews.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Storefront-to-ERP Automation",
+        description: "Sync orders, payments, inventory, and shipping updates automatically in real time.",
+        features: ["Real-Time Order & Stock Sync", "Automated Tax & E-Invoicing", "Multi-Warehouse Fulfillment"],
+      },
+      {
+        title: "E-Commerce Customer Support CRM",
+        description: "Resolve order inquiries, returns, and exchanges faster with unified order context.",
+        features: ["Automated Order Status Updates", "Returns & RMA Workflows", "CleanMail Pro Data Hygiene"],
+      },
+    ],
+    technologies: [
+      { category: "Microsoft Stack", items: ["Dynamics 365 Business Central", "Dynamics 365 Customer Service", "Power Automate"] },
+    ],
+    caseStudy: {
+      title: "Enterprise Digital Transformation",
+      slug: "",
+      clientContext: "Enterprise Operations",
+      outcome: "Unified CRM and ERP automation with measurable ROI.",
+    },
+    measurableBenefits: [
+      "Faster operational turnaround",
+      "Unified customer and financial visibility",
+      "Automated compliance and reporting",
+    ],
+  },
 ];
 
-export function getIndustryBySlug(slug: string): Industry | undefined {
-  return INDUSTRIES_DATA.find((ind) => ind.slug === slug);
-}
+export const INDUSTRIES_DATA: Industry[] = INDUSTRIES;
 
+export function getIndustryBySlug(slug: string): Industry | undefined {
+  return INDUSTRIES.find((ind) => ind.slug === slug);
+}
