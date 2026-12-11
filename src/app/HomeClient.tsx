@@ -11,12 +11,14 @@ import {
   Sparkles, Clock, CheckCircle2, AlertTriangle,
   Flame, ShieldAlert, Rocket, Layers, Workflow,
   Factory, Landmark, ShoppingCart, Truck, HeartPulse, Building,
-  Calendar, Smartphone, LayoutGrid, MousePointer
+  Calendar, Smartphone, LayoutGrid, MousePointer, Play
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import type { BlogPost } from "@/data/blogs";
 
 export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+
   // Hero text slider: Only the text slides automatically, keeping all background, layout, & CTAs unchanged
   const heroSlides = [
     {
@@ -477,6 +479,57 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* 1.15 EXPERT VIDEO SHOWCASE (Ravi Brahmbhatt - YouTube)        */}
+      {/* ============================================================== */}
+      <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F7F8FA] border-b border-slate-200/80">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-[#0070e0] mb-3">
+              Meet Our Microsoft Dynamics Expert
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#101E3D] tracking-tight mb-3">
+              Expertise That Drives Business Transformation
+            </h2>
+            <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
+              Watch Ravi Brahmbhatt share insights on Microsoft Dynamics 365 &amp; Power Platform consulting.
+            </p>
+          </div>
+
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-900">
+            {isVideoPlaying ? (
+              <iframe
+                className="w-full h-full"
+                src="https://www.youtube.com/embed/YoIfaNWRXpk?autoplay=1&rel=0"
+                title="Ravi Brahmbhatt - Microsoft Dynamics 365 & Power Platform Expert"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsVideoPlaying(true)}
+                aria-label="Play Ravi Brahmbhatt YouTube Video"
+                className="group relative w-full h-full block cursor-pointer focus:outline-none"
+              >
+                <Image
+                  src="/ravi-video-thumbnail.png"
+                  alt="Dynamics 365 & Power Platform Expert - Ravi Brahmbhatt"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  priority
+                />
+                <div className="absolute inset-0 bg-slate-900/15 group-hover:bg-slate-900/25 transition-colors flex items-center justify-center">
+                  <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600 group-hover:bg-red-700 text-white flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-110">
+                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1" />
+                  </span>
+                </div>
+              </button>
+            )}
           </div>
         </div>
       </section>
