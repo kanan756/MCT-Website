@@ -79,24 +79,6 @@ export default function Navbar() {
         { label: "India E-Invoicing Integration", href: "/services/india-e-invoicing" },
         { label: "UAE E-Invoicing Integration", href: "/services/uae-e-invoicing" },
       ]
-    },
-    {
-      id: "web",
-      label: "WEB",
-      href: "/services#web",
-      items: [
-        { label: "Node.js", href: "/services/nodejs" },
-        { label: "React.js", href: "/services/reactjs" },
-      ]
-    },
-    {
-      id: "mobile",
-      label: "Mobile",
-      href: "/services#mobile",
-      items: [
-        { label: "React Native (Android)", href: "/services/react-native-android" },
-        { label: "Swift (iOS)", href: "/services/swift-ios" },
-      ]
     }
   ];
 
