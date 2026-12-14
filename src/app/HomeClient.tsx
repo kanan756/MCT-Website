@@ -394,92 +394,150 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
       </section>
 
       {/* ============================================================== */}
-      {/* 1.1 OUR CLIENTS - STATIC B2B & B2C PARTNERS                    */}
+      {/* 1.1 OUR PARTNERS & CUSTOMERS - B2B & B2C SHOWCASE              */}
       {/* ============================================================== */}
-      <section className="w-full py-12 sm:py-16 bg-slate-50 border-y border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 font-['Montserrat',sans-serif] block mb-2">
-              TRUSTED BY FORWARD-THINKING ENTERPRISES WORLDWIDE
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Montserrat',sans-serif]">
-              Our Clients &amp; Partners
-            </h2>
-            <p className="text-sm text-slate-500 mt-2 font-['Source_Sans_3',sans-serif]">
-              Building trusted relationships across industries.
-            </p>
-          </div>
+      <section className="mct-showcase" aria-labelledby="mct-heading">
+        <style>{`
+          .mct-showcase, .mct-showcase * { box-sizing: border-box; }
+          .mct-showcase {
+            --line: #dce4ef;
+            background: #ffffff;
+            color: #061637;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            padding: clamp(32px, 4vw, 64px) 5%;
+          }
+          .mct-showcase .mct-wrap { max-width: 1240px; margin: auto; }
+          .mct-showcase h2 {
+            font-size: clamp(30px, 3.5vw, 48px);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            text-align: center;
+            margin: 0;
+            text-wrap: balance;
+          }
+          .mct-showcase p {
+            text-align: center;
+            font: 400 clamp(16px, 1.45vw, 20px)/1.5 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+            margin: 14px auto 0;
+            color: #394e68;
+            text-wrap: balance;
+          }
+          .mct-showcase section {
+            border-top: 1px solid var(--line);
+            margin-top: clamp(24px, 3vw, 40px);
+            padding-top: clamp(20px, 2vw, 30px);
+          }
+          .mct-showcase h3 {
+            margin: 0 0 20px;
+            border-left: 5px solid #0783dc;
+            padding-left: 16px;
+            font-size: clamp(22px, 2.2vw, 30px);
+            font-weight: 800;
+            line-height: 1.24;
+            letter-spacing: -0.025em;
+          }
+          .mct-showcase ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            --cols: 5;
+          }
+          .mct-showcase .mct-customers { --cols: 3; }
+          .mct-showcase li {
+            width: calc(100% / var(--cols));
+            height: clamp(108px, 10vw, 144px);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            outline: 1px solid var(--line);
+            outline-offset: -0.5px;
+            position: relative;
+            background: #ffffff;
+          }
+          .mct-showcase img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(80%, var(--size, 180px));
+            height: auto;
+            max-width: none;
+            filter: grayscale(1);
+            transition: filter 0.25s ease;
+          }
+          .mct-showcase li:hover img { filter: none; }
+          @media (max-width: 950px) {
+            .mct-showcase ul { --cols: 3; }
+          }
+          @media (max-width: 600px) {
+            .mct-showcase ul, .mct-showcase .mct-customers { --cols: 2; }
+            .mct-showcase li { height: 100px; }
+          }
+          @media (hover: none) {
+            .mct-showcase img { filter: none; }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .mct-showcase img { transition: none; }
+          }
+        `}</style>
+        <div className="mct-wrap">
+          <h2 id="mct-heading">Our Partners &amp; Customers</h2>
+          <p>We work with technology partners and customers to implement Microsoft Dynamics 365 and Power Platform.</p>
 
-          <div className="border-t border-slate-200">
-            {/* B2B Partners Row */}
-            <div className="py-7 sm:py-8 border-b border-slate-200 flex flex-col md:flex-row md:items-start gap-5 md:gap-8">
-              <div className="md:w-24 shrink-0 md:border-r-2 md:border-[#3482b9] md:pr-6 md:pt-2">
-                <span className="text-xl sm:text-2xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
-                  B2B
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-10 gap-4 flex-1 items-stretch">
-                {[
-                  { src: "/client1.jpg", alt: "Sensiple" },
-                  { src: "/client2.png", alt: "BlueRidge IT" },
-                  { src: "/client3.png", alt: "Cygnet.One" },
-                  { src: "/client7.png", alt: "Intelegain Technologies" },
-                  { src: "/client8.png", alt: "Invorg" },
-                  { src: "/client10.png", alt: "AccelInfo" },
-                  { src: "/client11.png", alt: "Advanced In-Cloud" },
-                  { src: "/client13.png", alt: "Techspine" },
-                  { src: "/client15.png", alt: "MIAC Analytics" },
-                ].map((client, idx) => (
-                  <div
-                    key={client.alt}
-                    className={`lg:col-span-2 ${idx === 5 ? "lg:col-start-2" : ""} group flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all duration-300 px-3 py-2 h-28 sm:h-32 rounded-none overflow-hidden`}
-                  >
-                    <Image
-                      src={client.src}
-                      alt={client.alt}
-                      width={240}
-                      height={100}
-                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110 grayscale opacity-75 contrast-110 group-hover:opacity-100 transition-all duration-300"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+          <section>
+            <h3>Our Partners</h3>
+            <ul className="mct-partners" role="list">
+              {[
+                { src: "/client1.jpg", alt: "Sensiple", size: "184px" },
+                { src: "/client2.png", alt: "BlueRidge IT", size: "122px" },
+                { src: "/client3.png", alt: "Cygnet.One", size: "90px" },
+                { src: "/client7.png", alt: "Intelegain Technologies", size: "184px" },
+                { src: "/client8.png", alt: "Invorg", size: "116px" },
+                { src: "/client10.png", alt: "AccelInfo", size: "176px" },
+                { src: "/client11.png", alt: "Advanced In-Cloud", size: "179px" },
+                { src: "/client13.png", alt: "Techspine", size: "178px" },
+                { src: "/client15.png", alt: "MIAC Analytics", size: "180px" },
+              ].map((client) => (
+                <li key={client.alt}>
+                  <Image
+                    src={client.src}
+                    alt={client.alt}
+                    width={288}
+                    height={144}
+                    style={{ ["--size" as string]: client.size }}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
 
-            {/* B2C Partners Row */}
-            <div className="py-6 sm:py-8 flex flex-col md:flex-row md:items-start gap-5 md:gap-8">
-              <div className="md:w-24 shrink-0 md:border-r-2 md:border-[#3482b9] md:pr-6 md:pt-2">
-                <span className="text-xl sm:text-2xl font-black text-[#3482b9] tracking-wide font-['Montserrat',sans-serif]">
-                  B2C
-                </span>
-              </div>
-              <div className="flex-1 flex justify-center">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full max-w-3xl items-stretch">
-                {[
-                  { src: "/client4.png", alt: "Magic Bus" },
-                  { src: "/client5.png", alt: "Vistas" },
-                  { src: "/client6.png", alt: "Avangrid" },
-                  { src: "/client9.png", alt: "Minuteflyer" },
-                  { src: "/client12.png", alt: "CDM Inc." },
-                  { src: "/client14.png", alt: "myRFQ" },
-                ].map((client) => (
-                  <div
-                    key={client.alt}
-                    className="group flex items-center justify-center bg-white border border-slate-200 hover:border-[#3482b9] hover:shadow-md transition-all duration-300 px-3 py-2 h-28 sm:h-32 rounded-none overflow-hidden"
-                  >
-                    <Image
-                      src={client.src}
-                      alt={client.alt}
-                      width={240}
-                      height={100}
-                      className="max-h-20 sm:max-h-24 w-auto max-w-full object-contain scale-110 grayscale opacity-75 contrast-110 group-hover:opacity-100 transition-all duration-300"
-                    />
-                  </div>
-                ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <section>
+            <h3>Our Customers</h3>
+            <ul className="mct-customers" role="list">
+              {[
+                { src: "/client4.png", alt: "Magic Bus", size: "90px" },
+                { src: "/client5.png", alt: "Vistas", size: "288px" },
+                { src: "/client6.png", alt: "Avangrid", size: "208px" },
+                { src: "/client9.png", alt: "Minuteflyer", size: "215px" },
+                { src: "/client12.png", alt: "CDM Inc.", size: "215px" },
+                { src: "/client14.png", alt: "myRFQ", size: "200px" },
+              ].map((client) => (
+                <li key={client.alt}>
+                  <Image
+                    src={client.src}
+                    alt={client.alt}
+                    width={288}
+                    height={144}
+                    style={{ ["--size" as string]: client.size }}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </section>
 
