@@ -573,14 +573,33 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
             <h3>Our Customers</h3>
             <ul className="mct-customers" role="list">
               {[
-                { src: "/client4.png", alt: "Magic Bus", size: "90px" },
-                { src: "/client5.png", alt: "Vistas", size: "288px" },
-                { src: "/client6.png", alt: "Avangrid", size: "208px" },
+                { src: "/client4.png", alt: "Magic Bus", size: "90px", country: "IN", countryName: "India" },
+                { src: "/client5.png", alt: "Vistas", size: "288px", country: "US", countryName: "USA" },
+                { src: "/client6.png", alt: "Avangrid", size: "208px", country: "US", countryName: "USA" },
                 { src: "/client9.png", alt: "Minuteflyer", size: "215px" },
-                { src: "/client12.png", alt: "CDM Inc.", size: "215px" },
+                { src: "/client12.png", alt: "CDM Inc.", size: "215px", country: "US", countryName: "USA" },
                 { src: "/client14.png", alt: "myRFQ", size: "200px" },
               ].map((client) => (
                 <li key={client.alt}>
+                  {client.country && (
+                    <span className="mct-flag" title={client.countryName} aria-label={client.countryName}>
+                      {client.country === "US" && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                          <rect width="24" height="16" fill="#B22234" />
+                          <path d="M0 2h24M0 4.5h24M0 7h24M0 9.5h24M0 12h24M0 14.5h24" stroke="#FFF" strokeWidth="1.2" />
+                          <rect width="10" height="8.5" fill="#3C3B6E" />
+                        </svg>
+                      )}
+                      {client.country === "IN" && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                          <rect width="24" height="5.33" y="0" fill="#FF9933" />
+                          <rect width="24" height="5.33" y="5.33" fill="#FFF" />
+                          <rect width="24" height="5.34" y="10.66" fill="#138808" />
+                          <circle cx="12" cy="8" r="2" fill="none" stroke="#000080" strokeWidth="0.6" />
+                        </svg>
+                      )}
+                    </span>
+                  )}
                   <Image
                     src={client.src}
                     alt={client.alt}
