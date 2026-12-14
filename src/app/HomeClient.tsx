@@ -542,6 +542,80 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
       </section>
 
       {/* ============================================================== */}
+      {/* 1.12 OUR TECHNOLOGY PARTNERS                                   */}
+      {/* ============================================================== */}
+      <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200/80">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-[#0070e0] mb-3">
+              OUR TECHNOLOGY ECOSYSTEM
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#101E3D] tracking-tight mb-3">
+              Our Technology Partners
+            </h2>
+            <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
+              Collaborating to deliver innovative enterprise solutions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {[
+              {
+                name: "Abrus Digital",
+                logo: "/abrus-logo-main.svg",
+                description:
+                  "Enterprise AI, Odoo ERP and Digital Transformation.",
+                url: "https://abrusdigital.com/",
+              },
+              {
+                name: "Beyond Key",
+                logo: "/beyondkey-company-logo.webp",
+                description:
+                  "AI, Data Analytics, ERP/CRM, Microsoft 365 and Cloud solutions.",
+                url: "https://www.beyondkey.com/",
+              },
+              {
+                name: "The Code Vision",
+                logo: "/codevision-logo.svg",
+                description:
+                  "Technology partner information and solutions.",
+                url: "https://thecodevision.com/",
+              },
+            ].map((partner) => (
+              <div
+                key={partner.name}
+                className="group bg-white border border-slate-200 rounded-xl p-8 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-[#0070e0]/40 transition-all duration-300"
+              >
+                <div className="h-16 w-full flex items-center justify-center mb-5">
+                  <Image
+                    src={partner.logo}
+                    alt={partner.name}
+                    width={180}
+                    height={64}
+                    className="max-h-14 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+                  />
+                </div>
+                <h3 className="text-xl font-bold text-[#101E3D] mb-2.5">
+                  {partner.name}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
+                  {partner.description}
+                </p>
+                <a
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[#0070e0] hover:text-[#005bb5] transition-colors"
+                >
+                  VISIT WEBSITE <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
       {/* 1.15 EXPERT VIDEO SHOWCASE (Ravi Brahmbhatt - YouTube)        */}
       {/* ============================================================== */}
       <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F7F8FA] border-b border-slate-200/80">
