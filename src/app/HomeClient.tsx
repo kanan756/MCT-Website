@@ -460,8 +460,9 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
           }
           .mct-showcase .mct-flag {
             position: absolute;
-            top: 8px;
-            right: 8px;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
             z-index: 2;
             display: inline-flex;
             align-items: center;
