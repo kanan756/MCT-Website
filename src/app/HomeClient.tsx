@@ -458,6 +458,17 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
             position: relative;
             background: #ffffff;
           }
+          .mct-showcase .mct-flag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
+          }
           .mct-showcase img {
             position: absolute;
             top: 50%;
@@ -492,20 +503,59 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
             <h3>B2B Partners</h3>
             <ul className="mct-partners" role="list">
               {[
-                { src: "/client1.jpg", alt: "Sensiple", size: "184px" },
-                { src: "/client2.png", alt: "BlueRidge IT", size: "122px" },
-                { src: "/client3.png", alt: "Cygnet.One", size: "90px" },
-                { src: "/client7.png", alt: "Intelegain Technologies", size: "184px" },
-                { src: "/client8.png", alt: "Invorg", size: "116px" },
-                { src: "/client10.png", alt: "AccelInfo", size: "176px" },
-                { src: "/client11.png", alt: "Advanced In-Cloud", size: "179px" },
-                { src: "/client13.png", alt: "Techspine", size: "178px" },
-                { src: "/client15.png", alt: "MIAC Analytics", size: "180px" },
-                { src: "/abrus-logo-main.svg", alt: "Abrus Digital", size: "180px" },
-                { src: "/beyondkey-company-logo.webp", alt: "Beyond Key", size: "200px" },
-                { src: "/codevision-logo.svg", alt: "The Code Vision", size: "180px" },
+                { src: "/client1.jpg", alt: "Sensiple", size: "184px", country: "US", countryName: "USA" },
+                { src: "/client2.png", alt: "BlueRidge IT", size: "122px", country: "AE", countryName: "UAE" },
+                { src: "/client3.png", alt: "Cygnet.One", size: "90px", country: "IN", countryName: "India" },
+                { src: "/client7.png", alt: "Intelegain Technologies", size: "184px", country: "IN", countryName: "India" },
+                { src: "/client8.png", alt: "Invorg", size: "116px", country: "CA", countryName: "Canada" },
+                { src: "/client10.png", alt: "AccelInfo", size: "176px", country: "CA", countryName: "Canada" },
+                { src: "/client11.png", alt: "Advanced In-Cloud", size: "179px", country: "US", countryName: "USA" },
+                { src: "/client13.png", alt: "Techspine", size: "178px", country: "QA", countryName: "Qatar" },
+                { src: "/client15.png", alt: "MIAC Analytics", size: "180px", country: "US", countryName: "USA" },
+                { src: "/abrus-logo-main.svg", alt: "Abrus Digital", size: "180px", country: "AE", countryName: "UAE" },
+                { src: "/beyondkey-company-logo.webp", alt: "Beyond Key", size: "200px", country: "US", countryName: "USA" },
+                { src: "/codevision-logo.svg", alt: "The Code Vision", size: "180px", country: "IN", countryName: "India" },
               ].map((client) => (
                 <li key={client.alt}>
+                  <span className="mct-flag" title={client.countryName} aria-label={client.countryName}>
+                    {client.country === "US" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                        <rect width="24" height="16" fill="#B22234" />
+                        <path d="M0 2h24M0 4.5h24M0 7h24M0 9.5h24M0 12h24M0 14.5h24" stroke="#FFF" strokeWidth="1.2" />
+                        <rect width="10" height="8.5" fill="#3C3B6E" />
+                      </svg>
+                    )}
+                    {client.country === "AE" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                        <rect width="24" height="5.33" y="0" fill="#00732F" />
+                        <rect width="24" height="5.33" y="5.33" fill="#FFF" />
+                        <rect width="24" height="5.34" y="10.66" fill="#000" />
+                        <rect width="6" height="16" x="0" fill="#FF0000" />
+                      </svg>
+                    )}
+                    {client.country === "IN" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                        <rect width="24" height="5.33" y="0" fill="#FF9933" />
+                        <rect width="24" height="5.33" y="5.33" fill="#FFF" />
+                        <rect width="24" height="5.34" y="10.66" fill="#138808" />
+                        <circle cx="12" cy="8" r="2" fill="none" stroke="#000080" strokeWidth="0.6" />
+                      </svg>
+                    )}
+                    {client.country === "CA" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                        <rect width="6" height="16" x="0" fill="#D80621" />
+                        <rect width="12" height="16" x="6" fill="#FFF" />
+                        <rect width="6" height="16" x="18" fill="#D80621" />
+                        <path d="M12 3.5l1 2.2 2.2-.5-.8 2 1.8 1.2-2 .7.3 1.9-2.5-.6-2.5.6.3-1.9-2-.7 1.8-1.2-.8-2 2.2.5z" fill="#D80621" />
+                      </svg>
+                    )}
+                    {client.country === "QA" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                        <rect width="24" height="16" fill="#8A1538" />
+                        <path d="M0 0h7.5l2 1.6-2 1.6 2 1.6-2 1.6 2 1.6-2 1.6 2 1.6-2 1.6 2 1.6-2 1.6H0z" fill="#FFF" />
+                      </svg>
+                    )}
+                  </span>
                   <Image
                     src={client.src}
                     alt={client.alt}
