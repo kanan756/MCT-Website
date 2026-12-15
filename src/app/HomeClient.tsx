@@ -581,9 +581,9 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 { src: "/client14.png", alt: "myRFQ", size: "200px", country: "SG", countryName: "Singapore" },
                 { alt: "Bayonet Ventures", country: "GB", countryName: "UK" },
                 { alt: "Superior Harness", country: "US", countryName: "USA" },
-                { alt: "Prevol Technics" },
-                { alt: "Aksh Engineering" },
-                { alt: "BMM Engineering" },
+                { src: "/Preevol-Tech-Logo.png", alt: "Prevol Technics", size: "180px" },
+                { src: "/logo-aksh-white.webp", alt: "Aksh Engineering", size: "180px" },
+                { src: "/bmme-logo.png", alt: "BMM Engineering", size: "180px" },
               ].map((client) => (
                 <li key={client.alt}>
                   {client.country && (
