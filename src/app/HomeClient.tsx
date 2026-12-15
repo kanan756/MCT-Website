@@ -1363,6 +1363,14 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {[
               {
+                id: "real-estate",
+                name: "Real Estate",
+                subtitle: "Property & Lease ERP",
+                icon: Landmark,
+                challenge: "Disconnected property records, lease renewals, and construction costing.",
+                outcome: "Centralized Business Central ERP for billing, costing, and profitability."
+              },
+              {
                 id: "manufacturing",
                 name: "Manufacturing",
                 subtitle: "Production & Supply Chain",
@@ -1393,22 +1401,6 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 icon: ShoppingCart,
                 challenge: "Inventory drift across store POS, high cart abandonment, and sync lag.",
                 outcome: "Real-time multi-warehouse stock sync with high-deliverability messaging."
-              },
-              {
-                id: "professional-services",
-                name: "Professional Services",
-                subtitle: "Consulting, Legal & IT",
-                icon: Users,
-                challenge: "Time tracking, resource allocation, and delayed milestone billing.",
-                outcome: "Dynamics 365 Project Operations with automated client invoicing."
-              },
-              {
-                id: "real-estate",
-                name: "Real Estate",
-                subtitle: "Property & Lease ERP",
-                icon: Landmark,
-                challenge: "Disconnected property records, lease renewals, and construction costing.",
-                outcome: "Centralized Business Central ERP for billing, costing, and profitability."
               }
             ].map((ind, idx) => {
               const Icon = ind.icon;

@@ -154,7 +154,7 @@ export default function IndustriesOverviewPage() {
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="px-3 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-widest bg-white/15 text-[#f1c40f] font-['Montserrat',sans-serif]">
-                            Sector 0{index + 1}
+                            Sector {index + 1}
                           </span>
                         </div>
                         <h3 className="text-2xl sm:text-3xl font-extrabold text-white uppercase font-['Montserrat',sans-serif]">
