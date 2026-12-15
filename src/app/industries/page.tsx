@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Industry Solutions & Sector Frameworks | MCT IT Solutions",
     description:
       "Tailored Microsoft Dynamics 365, Business Central, and Power Platform solutions built for Manufacturing, Financial Services, Public Sector, Retail & Logistics, and Healthcare.",
-    url: "https://www.miracle-cloudtechnology.com/industries",
+    url: "https://mctwebsite-theta.vercel.app/industries",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",
@@ -241,15 +241,6 @@ export default function IndustriesOverviewPage() {
                         ))}
                       </div>
 
-                      {ind.caseStudy && (
-                        <Link
-                          href={`/case-studies/${ind.caseStudy.slug}`}
-                          className="text-xs font-bold text-[#0042a5] hover:text-[#003380] uppercase tracking-wider inline-flex items-center gap-1.5"
-                        >
-                          <span>Explore {ind.name} Case Study</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      )}
                     </div>
                   </div>
                 </div>

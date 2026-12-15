@@ -1401,6 +1401,14 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 icon: Users,
                 challenge: "Time tracking, resource allocation, and delayed milestone billing.",
                 outcome: "Dynamics 365 Project Operations with automated client invoicing."
+              },
+              {
+                id: "real-estate",
+                name: "Real Estate",
+                subtitle: "Property & Lease ERP",
+                icon: Landmark,
+                challenge: "Disconnected property records, lease renewals, and construction costing.",
+                outcome: "Centralized Business Central ERP for billing, costing, and profitability."
               }
             ].map((ind, idx) => {
               const Icon = ind.icon;
