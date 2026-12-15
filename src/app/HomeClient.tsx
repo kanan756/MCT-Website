@@ -576,9 +576,14 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 { src: "/client4.png", alt: "Magic Bus", size: "90px", country: "IN", countryName: "India" },
                 { src: "/client5.png", alt: "Vistas", size: "288px", country: "US", countryName: "USA" },
                 { src: "/client6.png", alt: "Avangrid", size: "208px", country: "US", countryName: "USA" },
-                { src: "/client9.png", alt: "Minuteflyer", size: "215px" },
+                { src: "/client9.png", alt: "Minuteflyer", size: "215px", country: "FR", countryName: "France" },
                 { src: "/client12.png", alt: "CDM Inc.", size: "215px", country: "US", countryName: "USA" },
-                { src: "/client14.png", alt: "myRFQ", size: "200px" },
+                { src: "/client14.png", alt: "myRFQ", size: "200px", country: "SG", countryName: "Singapore" },
+                { alt: "Bayonet Ventures", country: "GB", countryName: "UK" },
+                { alt: "Superior Harness", country: "US", countryName: "USA" },
+                { alt: "Prevol Technics" },
+                { alt: "Aksh Engineering" },
+                { alt: "BMM Engineering" },
               ].map((client) => (
                 <li key={client.alt}>
                   {client.country && (
@@ -598,15 +603,45 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                           <circle cx="12" cy="8" r="2" fill="none" stroke="#000080" strokeWidth="0.6" />
                         </svg>
                       )}
+                      {client.country === "FR" && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                          <rect width="8" height="16" x="0" fill="#002395" />
+                          <rect width="8" height="16" x="8" fill="#FFF" />
+                          <rect width="8" height="16" x="16" fill="#ED2939" />
+                        </svg>
+                      )}
+                      {client.country === "SG" && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                          <rect width="24" height="8" y="0" fill="#EF3340" />
+                          <rect width="24" height="8" y="8" fill="#FFF" />
+                          <circle cx="5.5" cy="4" r="2.3" fill="#FFF" />
+                          <circle cx="6.5" cy="4" r="2" fill="#EF3340" />
+                        </svg>
+                      )}
+                      {client.country === "GB" && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+                          <rect width="24" height="16" fill="#012169" />
+                          <path d="M0 0l24 16M24 0L0 16" stroke="#FFF" strokeWidth="2.6" />
+                          <path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" strokeWidth="1.4" />
+                          <path d="M12 0v16M0 8h24" stroke="#FFF" strokeWidth="4.2" />
+                          <path d="M12 0v16M0 8h24" stroke="#C8102E" strokeWidth="2.4" />
+                        </svg>
+                      )}
                     </span>
                   )}
-                  <Image
-                    src={client.src}
-                    alt={client.alt}
-                    width={288}
-                    height={144}
-                    style={{ ["--size" as string]: client.size }}
-                  />
+                  {client.src ? (
+                    <Image
+                      src={client.src}
+                      alt={client.alt}
+                      width={288}
+                      height={144}
+                      style={{ ["--size" as string]: client.size }}
+                    />
+                  ) : (
+                    <span className="px-4 text-center text-sm sm:text-base font-bold tracking-tight text-slate-600">
+                      {client.alt}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
