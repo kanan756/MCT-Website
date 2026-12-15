@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: IndustryDetailPageProps): Pro
     openGraph: {
       title: `${industry.name} Industry Solutions | MCT IT Solutions`,
       description: industry.heroDescription,
-      url: `https://www.miracle-cloudtechnology.com/industries/${slug}`,
+      url: `https://mctwebsite-theta.vercel.app/industries/${slug}`,
       siteName: "MCT IT Solutions",
       locale: "en_US",
       type: "website",
@@ -358,15 +358,6 @@ export default async function IndustryDetailPage({ params }: IndustryDetailPageP
                   </p>
                   <div className="p-4 rounded-none bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-emerald-200">
                     <strong>Measured Result:</strong> {industry.caseStudy.outcome}
-                  </div>
-                  <div className="pt-2 font-['Montserrat',sans-serif]">
-                    <Link
-                      href={`/case-studies/${industry.caseStudy.slug}`}
-                      className="inline-flex items-center gap-2 bg-[#3482b9] hover:bg-[#1f6595] text-white px-5 py-2.5 rounded-none font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
-                    >
-                      <span>Read Complete Case Study</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </Link>
                   </div>
                 </div>
 
