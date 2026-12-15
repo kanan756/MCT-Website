@@ -514,7 +514,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 { src: "/client13.png", alt: "Techspine", size: "178px", country: "QA", countryName: "Qatar" },
                 { src: "/client15.png", alt: "MIAC Analytics", size: "180px", country: "US", countryName: "USA" },
                 { src: "/abrus-logo-main.svg", alt: "Abrus Digital", size: "180px", country: "AE", countryName: "UAE" },
-                { src: "/beyondkey-company-logo.webp", alt: "Beyond Key", size: "200px", country: "US", countryName: "USA" },
+                { src: "/beyondkey logo.webp", alt: "Beyond Key", size: "200px", country: "US", countryName: "USA" },
                 { src: "/codevision-logo.svg", alt: "The Code Vision", size: "180px", country: "IN", countryName: "India" },
               ].map((client) => (
                 <li key={client.alt}>
