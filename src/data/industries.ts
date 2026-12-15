@@ -430,6 +430,82 @@ export const INDUSTRIES: Industry[] = [
       "Automated compliance and reporting",
     ],
   },
+  {
+    slug: "real-estate",
+    name: "Real Estate",
+    tagline: "Property Management, Lease Administration & Financial Operations",
+    heroDescription:
+      "Empower real estate developers, property management companies, and asset owners with centralized property management, automated rental billing, construction project costing, and integrated financial operations powered by Microsoft Dynamics 365 Business Central.",
+    iconName: "Building",
+    bottlenecks: [
+      {
+        title: "Manual Property & Lease Management",
+        description:
+          "Disconnected property records, tenant agreements, rental schedules, and manual payment tracking lead to delayed collections, missed lease renewals, and revenue leakage.",
+      },
+      {
+        title: "Inefficient Project Costing & Financial Control",
+        description:
+          "Fragmented construction expenses, procurement processes, contractor payments, and financial records result in budget overruns, inaccurate project costing, and limited visibility into property-level profitability.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Property & Lease Management ERP",
+        description:
+          "Centralize property and unit information, streamline tenant onboarding, manage lease agreements, and automate rental billing and collection processes within an integrated Business Central environment.",
+        features: [
+          "Property & Unit Management",
+          "Tenant & Lease Agreement Management",
+          "Automated Rental & Service Charge Billing",
+          "Security Deposit Management",
+          "Lease Renewal & Expiry Notifications",
+          "Property Booking & Installment Management",
+          "Outstanding Payment & Collection Tracking",
+        ],
+      },
+      {
+        title: "Real Estate Project & Financial ERP",
+        description:
+          "Gain complete financial visibility across real estate development projects through integrated budgeting, construction costing, procurement, contractor management, and automated financial reporting.",
+        features: [
+          "Construction Project Costing & Budget Control",
+          "Procurement & Material Management",
+          "Contractor & Subcontractor Payment Management",
+          "Milestone-Based Customer Billing",
+          "Budget vs. Actual Cost Analysis",
+          "Fixed Asset & Maintenance Cost Management",
+          "Property-Wise Profitability & Financial Reporting",
+        ],
+      },
+    ],
+    technologies: [
+      {
+        category: "Microsoft Stack",
+        items: [
+          "Dynamics 365 Business Central",
+          "Power BI",
+          "Power Automate",
+          "SharePoint",
+        ],
+      },
+    ],
+    caseStudy: {
+      title: "Real Estate Digital Transformation",
+      slug: "",
+      clientContext: "Real Estate Developers & Property Management Enterprises",
+      outcome:
+        "Unified property operations, automated rental billing, construction project costing, procurement, and financial management through Microsoft Dynamics 365 Business Central.",
+    },
+    measurableBenefits: [
+      "Streamlined property and lease operations",
+      "Improved rental revenue and collection management",
+      "Enhanced construction project cost control",
+      "Reduced manual billing and administrative effort",
+      "Real-time property-wise financial visibility",
+      "Automated financial reporting and approval workflows",
+    ],
+  },
 ];
 
 export const INDUSTRIES_DATA: Industry[] = INDUSTRIES;
