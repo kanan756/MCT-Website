@@ -579,11 +579,11 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 { src: "/client9.png", alt: "Minuteflyer", size: "215px", country: "FR", countryName: "France" },
                 { src: "/client12.png", alt: "CDM Inc.", size: "215px", country: "US", countryName: "USA" },
                 { src: "/client14.png", alt: "myRFQ", size: "200px", country: "SG", countryName: "Singapore" },
-                { alt: "Bayonet Ventures", country: "GB", countryName: "UK" },
-                { alt: "Superior Harness", country: "US", countryName: "USA" },
-                { src: "/Preevol-Tech-Logo.png", alt: "Prevol Technics", size: "105px" },
-                { src: "/logo-aksh-white.webp", alt: "Aksh Engineering", size: "100px" },
-                { src: "/bmme-logo.png", alt: "BMM Engineering", size: "165px" },
+                { src: "/Bayonet Ventures logo.png", alt: "Bayonet Ventures", size: "165px", country: "GB", countryName: "UK" },
+                { src: "/superior harness logo.png", alt: "Superior Harness", size: "165px", country: "US", countryName: "USA" },
+                { src: "/Preevol-Tech-Logo.png", alt: "Prevol Technics", size: "105px", country: "IN", countryName: "India" },
+                { src: "/logo-aksh-white.webp", alt: "Aksh Engineering", size: "100px", country: "IN", countryName: "India" },
+                { src: "/bmme-logo.png", alt: "BMM Engineering", size: "165px", country: "IN", countryName: "India" },
               ].map((client) => (
                 <li key={client.alt}>
                   {client.country && (
