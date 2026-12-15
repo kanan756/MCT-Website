@@ -314,12 +314,34 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-auto">
               <div className="max-w-xl lg:max-w-2xl text-left space-y-3.5 sm:space-y-5">
                 
-                {/* Strategic Badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/40 text-[10px] sm:text-xs font-bold tracking-wider text-white uppercase backdrop-blur-md shadow-md">
-                  <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse" />
-                  <span className="drop-shadow-sm transition-all duration-500">
-                    {heroSlides[currentHeroSlide].badge}
-                  </span>
+                {/* Microsoft Partner Badges */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="#microsoft-mpn-products"
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white border border-white text-[10px] sm:text-xs font-bold tracking-wider text-[#0b1b3d] uppercase shadow-md hover:scale-105 transition-all cursor-pointer"
+                    title="View our Microsoft Marketplace products"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
+                      <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+                      <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+                      <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+                      <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+                    </svg>
+                    <span>Microsoft Solutions Partner</span>
+                  </a>
+                  <a
+                    href="#microsoft-mpn-products"
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white border border-white text-[10px] sm:text-xs font-bold tracking-wider text-[#0b1b3d] uppercase shadow-md hover:scale-105 transition-all cursor-pointer"
+                    title="View our Microsoft Marketplace products"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
+                      <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+                      <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+                      <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+                      <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+                    </svg>
+                    <span>Microsoft Partner Network</span>
+                  </a>
                 </div>
 
                 {/* Animated Text Slider: Bottom-to-Top Text Reveal Animation on Mount & Slide Change */}
@@ -1524,42 +1546,82 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
         </div>
       </section>
 
-      {/* 5. CLEANMAIL PRO - PORTO CLEAN PRODUCT SHOWCASE */}
-      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* 5. MICROSOFT MARKETPLACE PRODUCTS (SALESPRO & CLEANMAIL PRO) */}
+      <section id="microsoft-mpn-products" className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white scroll-mt-20">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="text-center mb-12">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#3482b9] block mb-2 font-['Montserrat',sans-serif]">
+              MICROSOFT MARKETPLACE PRODUCTS
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b1b3d] tracking-tight font-['Montserrat',sans-serif]">
+              Our Flagship Dynamics 365 Apps
+            </h2>
+          </div>
 
-            <div className="lg:col-span-5 flex justify-center">
-              <ScrollReveal direction="left" duration={800} className="w-full max-w-md">
-                <div className="w-full p-4 text-center flex items-center justify-center">
-                  <div className="relative w-full max-w-[380px] h-64 sm:h-72 mx-auto flex items-center justify-center">
-                    <Image
-                      src="/cleanmailpro.png"
-                      alt="CleanMail Pro Logo"
-                      width={400}
-                      height={300}
-                      className="object-contain w-full h-full max-h-64 scale-110 transition-transform duration-300 hover:scale-115"
-                      priority
-                    />
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {/* SalesPro Card */}
+            <div className="group bg-white border border-slate-200 hover:border-[#0042a5] rounded-none p-6 sm:p-8 lg:p-10 flex flex-col justify-between items-center text-center shadow-[0_5px_20px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-300">
+              <div>
+                <div className="w-32 h-32 sm:w-36 sm:h-36 mx-auto bg-slate-50 border border-slate-200/80 flex items-center justify-center p-3 mb-6">
+                  <Image
+                    src="/salespro.png"
+                    alt="SalesPro Logo"
+                    width={128}
+                    height={128}
+                    className="w-full h-full object-contain"
+                  />
                 </div>
-              </ScrollReveal>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ScrollReveal direction="right" duration={800}>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2 font-['Montserrat',sans-serif]">
-                  FLAGSHIP PRODUCT
-                </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-tight mb-4 font-['Montserrat',sans-serif]">
-                  CleanMail Pro
-                </h2>
-                <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-['Source_Sans_3',sans-serif]">
-                  CleanMail Pro is an easy-to-use email validation tool that integrates directly with Microsoft Dynamics 365. It automatically checks and removes invalid email addresses from your lists, helping you improve email deliverability and reduce bounce rates. With real-time validation and seamless integration, CleanMail Pro ensures your email campaigns are more effective, saving you time and improving marketing results.
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-[#0042a5] transition-colors mb-3 font-['Montserrat',sans-serif]">
+                  SalesPro
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] mb-7">
+                  Accelerate Dynamics 365 CRM data entry, email validation, and lead quality. Built for sales and marketing teams to maintain clean, actionable CRM records effortlessly.
                 </p>
-              </ScrollReveal>
+              </div>
+              <div>
+                <a
+                  href="https://marketplace.microsoft.com/en-us/product/mctitsolutionspvtltd1702303332334.salesprooffer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs font-bold uppercase tracking-wider rounded-none transition-colors shadow-sm w-full sm:w-auto font-['Montserrat',sans-serif]"
+                >
+                  <span>Free Trial on Microsoft Marketplace</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
 
+            {/* CleanMail Pro Card */}
+            <div className="group bg-white border border-slate-200 hover:border-[#0042a5] rounded-none p-6 sm:p-8 lg:p-10 flex flex-col justify-between items-center text-center shadow-[0_5px_20px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-300">
+              <div>
+                <div className="w-32 h-32 sm:w-36 sm:h-36 mx-auto bg-slate-50 border border-slate-200/80 flex items-center justify-center p-3 mb-6">
+                  <Image
+                    src="/cleanmailpro.png"
+                    alt="CleanMail Pro Logo"
+                    width={128}
+                    height={128}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-[#0042a5] transition-colors mb-3 font-['Montserrat',sans-serif]">
+                  CleanMail Pro
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif] mb-7">
+                  CleanMail Pro is an easy-to-use email validation tool that integrates directly with Microsoft Dynamics 365. It automatically checks and removes invalid email addresses from your lists, helping you improve email deliverability and reduce bounce rates.
+                </p>
+              </div>
+              <div>
+                <a
+                  href="https://marketplace.microsoft.com/en-us/product/mctitsolutionspvtltd1702303332334.cmpofferid1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#3482b9] hover:bg-[#1f6595] text-white text-xs font-bold uppercase tracking-wider rounded-none transition-colors shadow-sm w-full sm:w-auto font-['Montserrat',sans-serif]"
+                >
+                  <span>Free Trial on Microsoft Marketplace</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
