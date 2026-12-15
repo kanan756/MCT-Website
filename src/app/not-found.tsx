@@ -5,7 +5,7 @@ export default function NotFound() {
   const quickLinks = [
     { label: "Enterprise Services", href: "/services", icon: Layers },
     { label: "Software Products", href: "/products", icon: Box },
-    { label: "Case Studies", href: "/case-studies", icon: Search },
+    { label: "Industries", href: "/industries", icon: Search },
     { label: "Blog & Insights", href: "/blog", icon: BookOpen },
     { label: "Contact Us", href: "/contact", icon: Mail },
   ];
