@@ -318,7 +318,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href="#microsoft-mpn-products"
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white border border-white text-[10px] sm:text-xs font-bold tracking-wider text-[#0b1b3d] uppercase shadow-md hover:scale-105 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-white/95 hover:bg-white border border-white text-[10px] sm:text-xs font-bold tracking-wider text-[#0b1b3d] uppercase shadow-md hover:scale-105 transition-all cursor-pointer"
                     title="View our Microsoft Marketplace products"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
@@ -331,7 +331,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                   </a>
                   <a
                     href="#microsoft-mpn-products"
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white border border-white text-[10px] sm:text-xs font-bold tracking-wider text-[#0b1b3d] uppercase shadow-md hover:scale-105 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-white/95 hover:bg-white border border-white text-[10px] sm:text-xs font-bold tracking-wider text-[#0b1b3d] uppercase shadow-md hover:scale-105 transition-all cursor-pointer"
                     title="View our Microsoft Marketplace products"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
