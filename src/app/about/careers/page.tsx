@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Careers & Opportunities | Join MCT IT Solutions",
     description: "Discover career opportunities at MCT IT Solutions. Join our dynamic team of Microsoft Dynamics 365, ERP, CRM, and cloud engineering experts.",
-    url: "https://www.miracle-cloudtechnology.com" + "/about/careers",
+    url: "https://mctwebsite-theta.vercel.app" + "/about/careers",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

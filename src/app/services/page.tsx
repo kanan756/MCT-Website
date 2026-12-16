@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Enterprise Services & IT Solutions | MCT IT Solutions",
     description: "Comprehensive Microsoft Dynamics 365 consulting, ERP implementation, CRM customization, cloud architecture, and bespoke software development.",
-    url: "https://www.miracle-cloudtechnology.com" + "/services",
+    url: "https://mctwebsite-theta.vercel.app" + "/services",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

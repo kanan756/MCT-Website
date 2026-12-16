@@ -111,7 +111,7 @@ export default function MultiselectClient() {
             "provider": {
               "@type": "Organization",
               "name": "MCT IT Solutions Pvt. Ltd.",
-              "url": "https://www.miracle-cloudtechnology.com"
+              "url": "https://mctwebsite-theta.vercel.app"
             }
           })
         }}

@@ -13,7 +13,7 @@ export const metadata = {
   openGraph: {
     title: "Blog & Insights | MCT IT Solutions",
     description: "Explore the latest insights, enterprise technology case studies, and digital transformation guides from MCT IT Solutions.",
-    url: "https://www.miracle-cloudtechnology.com/blog",
+    url: "https://mctwebsite-theta.vercel.app/blog",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

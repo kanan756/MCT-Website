@@ -51,7 +51,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${post.title} | MCT IT Solutions`,
       description: post.summary || post.title,
-      url: `https://www.miracle-cloudtechnology.com/blog/${slug}`,
+      url: `https://mctwebsite-theta.vercel.app/blog/${slug}`,
       siteName: "MCT IT Solutions",
       type: "article",
     },
@@ -114,7 +114,7 @@ export default async function BlogPostDetailPage({
             "@type": "Article",
             headline: post.title,
             description: post.summary || post.title,
-            image: post.image ? [post.image] : ["https://www.miracle-cloudtechnology.com/mctlogo.png"],
+            image: post.image ? [post.image] : ["https://mctwebsite-theta.vercel.app/mctlogo.png"],
             datePublished: post.date || undefined,
             author: {
               "@type": "Person",
@@ -123,15 +123,15 @@ export default async function BlogPostDetailPage({
             publisher: {
               "@type": "Organization",
               name: "MCT IT Solutions (P) Ltd.",
-              url: "https://www.miracle-cloudtechnology.com",
+              url: "https://mctwebsite-theta.vercel.app",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.miracle-cloudtechnology.com/mctlogo.png",
+                url: "https://mctwebsite-theta.vercel.app/mctlogo.png",
               },
             },
             mainEntityOfPage: {
               "@type": "WebPage",
-              "@id": `https://www.miracle-cloudtechnology.com/blog/${slug}`,
+              "@id": `https://mctwebsite-theta.vercel.app/blog/${slug}`,
             },
           }),
         }}
@@ -324,7 +324,7 @@ export default async function BlogPostDetailPage({
               <ScrollReveal direction="up" duration={700}>
                 <SocialShare
                   title={post.title}
-                  url={`https://www.miracle-cloudtechnology.com/blog/${slug}`}
+                  url={`https://mctwebsite-theta.vercel.app/blog/${slug}`}
                   summary={post.summary || post.title}
                 />
               </ScrollReveal>
@@ -488,7 +488,7 @@ export default async function BlogPostDetailPage({
 
                     <div>
                       <span className="font-bold text-slate-900 mr-1.5">Website:</span>
-                      <a href="https://www.miracle-cloudtechnology.com" target="_blank" rel="noreferrer" className="text-[#3482b9] hover:underline font-semibold">
+                      <a href="https://mctwebsite-theta.vercel.app" target="_blank" rel="noreferrer" className="text-[#3482b9] hover:underline font-semibold">
                         www.miracle-cloudtechnology.com
                       </a>
                     </div>

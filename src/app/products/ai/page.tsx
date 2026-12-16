@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Products & Intelligent Solutions | MCT IT Solutions",
     description: "Enterprise artificial intelligence products and machine learning solutions designed to accelerate business operations and knowledge management.",
-    url: "https://www.miracle-cloudtechnology.com" + "/products/ai",
+    url: "https://mctwebsite-theta.vercel.app" + "/products/ai",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

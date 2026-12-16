@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Leadership Team | MCT IT Solutions",
     description: "Meet the executive leadership and senior technology consultants driving digital transformation and Microsoft Dynamics 365 excellence at MCT IT Solutions.",
-    url: "https://www.miracle-cloudtechnology.com" + "/about/leadership",
+    url: "https://mctwebsite-theta.vercel.app" + "/about/leadership",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "SalesPro - Smarter Data Entry for Microsoft Dynamics 365",
     description:
       "Smarter Data Entry. More Accurate Customer Records. Address autofill and email validation for Dynamics 365.",
-    url: "https://www.miracle-cloudtechnology.com/products/crm/salespro",
+    url: "https://mctwebsite-theta.vercel.app/products/crm/salespro",
     siteName: "MCT IT Solutions",
     images: [
       {

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Enterprise Products & Solutions | MCT IT Solutions",
     description: "Explore our proprietary business software including CleanMail Pro, SalesPro, MultiSelect Option Set, IntelliKB, and TaxInvoicePro.",
-    url: "https://www.miracle-cloudtechnology.com" + "/products",
+    url: "https://mctwebsite-theta.vercel.app" + "/products",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

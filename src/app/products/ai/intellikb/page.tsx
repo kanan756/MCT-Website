@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "IntelliKB - AI Knowledge Base for Enterprise | MCT IT Solutions",
     description: "Empower teams with IntelliKB: smart knowledge base management, AI-driven summarization, role-based access, and conversational document retrieval.",
-    url: "https://www.miracle-cloudtechnology.com" + "/products/ai/intellikb",
+    url: "https://mctwebsite-theta.vercel.app" + "/products/ai/intellikb",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

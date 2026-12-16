@@ -1,0 +1,13 @@
+{
+  "createdAt": "2026-12-10T09:27:55.552Z",
+  "settings": {
+    "mode": "manual",
+    "adminPath": "/aws-admin",
+    "firewallEnabled": false,
+    "firewallMode": "monitor",
+    "emergencyLockdown": false,
+    "loginMaxAttempts": 5,
+    "loginLockoutHours": 24,
+    "blockedCountries": []
+  }
+}

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "MultiSelect Option Set for Microsoft Dynamics 365 CRM",
     description:
       "Select multiple values and simplify your CRM data management. Boost productivity, reduce form clutter, and ensure data consistency in Dynamics 365.",
-    url: "https://www.miracle-cloudtechnology.com/products/crm/multiselect",
+    url: "https://mctwebsite-theta.vercel.app/products/crm/multiselect",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

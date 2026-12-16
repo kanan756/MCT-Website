@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "CleanMail Pro - Email Data Quality for Microsoft Dynamics 365",
     description:
       "Improve email data quality and support better campaign deliverability in Microsoft Dynamics 365 CRM. Identify invalid or unusable addresses and keep contact lists clean.",
-    url: "https://www.miracle-cloudtechnology.com/products/crm/cleanmail-pro",
+    url: "https://mctwebsite-theta.vercel.app/products/crm/cleanmail-pro",
     siteName: "MCT IT Solutions",
     images: [
       {

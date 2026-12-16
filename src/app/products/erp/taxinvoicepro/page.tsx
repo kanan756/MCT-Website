@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "TaxInvoicePro - UAE E-Invoicing & ERP Integration | MCT IT Solutions",
     description: "TaxInvoicePro provides seamless tax invoicing, compliant e-invoicing workflows, and enterprise ERP integration for businesses.",
-    url: "https://www.miracle-cloudtechnology.com" + "/products/erp/taxinvoicepro",
+    url: "https://mctwebsite-theta.vercel.app" + "/products/erp/taxinvoicepro",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

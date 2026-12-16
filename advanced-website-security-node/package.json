@@ -1,0 +1,8 @@
+{
+  "name": "advanced-website-security-node",
+  "version": "1.0.0",
+  "description": "Standalone modular Node.js / Express security middleware with WAF, Brute-Force Protection, Activity Logs, and Admin API.",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {}
+}

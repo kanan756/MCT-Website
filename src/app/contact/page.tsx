@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us | MCT IT Solutions Global Offices",
     description: "Get in touch with MCT IT Solutions. Connect with our offices in India, USA, and UK for inquiries, consultations, and Microsoft Dynamics 365 support.",
-    url: "https://www.miracle-cloudtechnology.com" + "/contact",
+    url: "https://mctwebsite-theta.vercel.app" + "/contact",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

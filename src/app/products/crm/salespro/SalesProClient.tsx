@@ -127,7 +127,7 @@ export default function SalesProClient() {
             "provider": {
               "@type": "Organization",
               "name": "MCT IT Solutions Pvt. Ltd.",
-              "url": "https://www.miracle-cloudtechnology.com"
+              "url": "https://mctwebsite-theta.vercel.app"
             }
           })
         }}
@@ -352,7 +352,7 @@ export default function SalesProClient() {
                 <div className="flex items-start gap-3 p-3.5 rounded-none bg-slate-50 border border-slate-200 shadow-2xs">
                   <CheckCircle2 className="w-5 h-5 text-[#3482b9] shrink-0 mt-0.5" />
                   <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed font-['Source_Sans_3',sans-serif]">
-                    Streamline address entry with fast autofill and standardize formatting
+                    Streamline address entry with fast autofill and n formatting
                   </p>
                 </div>
 
@@ -400,6 +400,8 @@ export default function SalesProClient() {
               Core productivity and data accuracy features engineered for Microsoft Dynamics 365.
             </p>
           </div>
+
+        
 
           {/* 5 Key Features Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">

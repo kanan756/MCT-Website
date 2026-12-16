@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Advanced Website Security (Node.js)</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#0f172a}
+    .shell{display:flex;min-height:100vh}
+    .side{width:270px;background:#fff;color:#475569;padding:18px 14px;flex-shrink:0;border-right:1px solid #e2e8f0}
+    .brand{font-weight:800;font-size:13px;letter-spacing:.04em;color:#0f172a;padding:6px 10px 16px;border-bottom:1px solid #e2e8f0;margin-bottom:12px}
+    .brand span{display:block;font-size:11px;color:#64748b;margin-top:2px;font-weight:500}
+    .nav button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 12px;margin:2px 0;border:0;border-radius:6px;background:transparent;cursor:pointer;text-align:left;color:#475569;font-size:13px;transition:.15s}
+    .nav button:hover{background:#f1f5f9;color:#0f172a}
+    .nav button.active{background:#eff6ff;color:#1d4ed8;font-weight:600}
+    .main{flex:1;padding:24px;max-width:1200px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+    .badge{display:inline-block;padding:4px 10px;font-size:11px;font-weight:700;border-radius:4px;background:#dbeafe;color:#1d4ed8}
+    .badge.warn{background:#fef3c7;color:#92400e}
+    .badge.danger{background:#fee2e2;color:#b91c1c}
+    .badge.ok{background:#dcfce7;color:#166534}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
+    .kpi{background:#fff;border:1px solid #e2e8f0;border-top:3px solid #3482b9;padding:16px;border-radius:4px}
+    .kpi h4{margin:0;font-size:11px;text-transform:uppercase;color:#64748b;letter-spacing:.04em}
+    .kpi .val{font-size:26px;font-weight:800;color:#0b1b3d;margin-top:6px}
+    .btn{background:#3482b9;color:#fff;border:0;border-radius:4px;padding:9px 15px;cursor:pointer;font-size:13px;font-weight:600;margin-right:8px;margin-bottom:6px}
+    .btn:hover{background:#2563eb}
+    .btn.dark{background:#0b1b3d}
+    .btn.danger{background:#dc2626}
+    .btn.green{background:#16a34a}
+    .btn.outline{background:#fff;color:#0f172a;border:1px solid #cbd5e1}
+    .toggle-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px}
+    .toggle-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:4px;background:#f8fafc;gap:10px}
+    .toggle-item label{font-size:13px;font-weight:600;color:#1e293b}
+    .toggle-item small{display:block;font-size:11px;color:#64748b;font-weight:400}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    input[type="text"],input[type="number"],select{padding:8px 10px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left}
+    th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
+    .note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:4px;font-size:12.5px;margin-bottom:14px}
+    .pill{display:inline-flex;align-items:center;gap:6px;background:#e2e8f0;padding:4px 10px;border-radius:4px;font-size:12px;margin:2px}
+    .pill button{border:0;background:transparent;cursor:pointer;color:#dc2626;font-weight:700}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">ADVANCED WEBSITE SECURITY<span>Node.js Protection Suite v1.0.0</span></div>
+    <div class="nav" id="nav"></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2 id="title" style="margin:0;color:#0b1b3d">Overview</h2>
+        <div style="font-size:12.5px;color:#64748b;margin-top:2px">Local Server Protection Console — Changes save locally without pushing to GitHub</div>
+      </div>
+      <div id="statusBadges"></div>
+    </div>
+    <div id="panel"></div>
+  </main>
+</div>
+
+<script>
+const base = location.pathname.replace(/\/$/, '');
+const pages = [
+  'Overview','Setup Wizard','Firewall','Login Security','Malware Scanner',
+  'File Integrity','IP Management','Backup & Recovery','Website Monitoring',
+  'Content Protection','Security Logs','Notifications','Reports','Security Tools','Settings'
+];
+
+const FIREWALL_ITEMS = [
+  ['wafEnabled','1. Web Application Firewall (WAF)'],
+  ['sqlInjectionProtection','2. SQL Injection Protection'],
+  ['xssProtection','3. Cross-Site Scripting (XSS) Protection'],
+  ['csrfProtection','4. Cross-Site Request Forgery (CSRF) Protection'],
+  ['ddosMitigation','5. DDoS Mitigation Integration','Requires external CDN/WAF'],
+  ['maliciousHttpBlocking','6. Malicious HTTP Request Blocking'],
+  ['directoryTraversalProtection','7. Directory Traversal Protection'],
+  ['rceDetection','8. Remote Code Execution Detection'],
+  ['lfiProtection','9. Local File Inclusion Protection'],
+  ['rfiProtection','10. Remote File Inclusion Protection'],
+  ['maliciousUaBlocking','11. Malicious User-Agent Blocking'],
+  ['suspiciousRequestDetection','12. Suspicious Request Detection'],
+  ['rateLimiting','13. Rate Limiting'],
+  ['apiSecurityProtection','14. API Security Protection'],
+  ['restApiAccessControl','15. REST API Access Control'],
+  ['xmlRpcProtection','16. XML-RPC Protection'],
+  ['securityHeaderManagement','17. Security Header Management'],
+  ['cspEnabled','18. Content Security Policy (CSP)'],
+  ['httpsEnforcement','19. HTTPS Enforcement'],
+  ['sslMonitoring','20. SSL Certificate Monitoring']
+];
+
+const LOGIN_ITEMS = [
+  ['bruteForceLoginProtection','1. Brute-Force Login Protection'],
+  ['wrongPasswordDetection','2. Wrong Password Detection'],
+  ['autoIpBlocking','3. Automatic IP Blocking'],
+  ['configurableIpBlock24h','4. Configurable IP Block Duration (24h)'],
+  ['maxFailedAttemptsLimit','5. Maximum Failed Login Attempts Limit'],
+  ['twoFactorEnabled','6. Two-Factor Authentication (2FA)'],
+  ['emailOtpVerification','7. Email OTP Verification'],
+  ['loginCaptchaEnabled','8. CAPTCHA Protection'],
+  ['customLoginUrlEnabled','9. Custom Login URL'],
+  ['hideLoginErrors','10. Hide Login Errors'],
+  ['strongPasswordEnforcement','11. Strong Password Enforcement'],
+  ['passwordExpirationPolicy','12. Password Expiration Policy'],
+  ['loginSessionManagement','13. Login Session Management'],
+  ['automaticSessionTimeout','14. Automatic Session Timeout'],
+  ['concurrentLoginRestrictions','15. Concurrent Login Restrictions'],
+  ['suspiciousLoginDetection','16. Suspicious Login Detection'],
+  ['newDeviceLoginAlerts','17. New Device Login Alerts'],
+  ['adminLoginNotifications','18. Administrator Login Notifications'],
+  ['blockUsernameEnumeration','19. Block Username Enumeration'],
+  ['disableXmlRpcAuth','20. Disable XML-RPC Authentication'],
+  ['limitLoginByIp','21. Limit Login by IP Address']
+];
+
+const MALWARE_ITEMS = [
+  ['malwareQuickScan','1. Quick Malware Scan'],
+  ['malwareFullScan','2. Full Recursive File Scan'],
+  ['malwareDbScan','3. Database & Payload Scan'],
+  ['malwareEvalDetection','4. Eval / Base64 Decode Detection'],
+  ['malwareShellExecDetection','5. Shell Exec / Proc Open Detection'],
+  ['malwareGzinflateDetection','6. Gzinflate / Obfuscated Code Scan'],
+  ['malwareUploadScan','7. Uploads Folder Scan'],
+  ['malwareCoreScan','8. Core Files Scan'],
+  ['malwareConfigScan','9. Config & Env Exposure Scan'],
+  ['malwareQuarantineAuto','10. Quarantine Before Deletion'],
+  ['malwareRestoreSupport','11. One-Click Quarantine Restore'],
+  ['malwareScheduledScan','12. Scheduled Background Scan'],
+  ['malwareEmailAlert','13. Threat Email Alerting'],
+  ['malwareFalsePositiveFilter','14. False Positive Allowlist'],
+  ['malwareSignatureUpdates','15. Threat Signature Updates'],
+  ['malwareHeuristicAnalysis','16. Heuristic Pattern Analysis'],
+  ['malwareHiddenFileScan','17. Hidden Dotfile Scanner'],
+  ['malwareLargeFileSkip','18. Large Binary Skip Optimization'],
+  ['malwareSyscallAudit','19. Child Process & Syscall Audit'],
+  ['malwareWebhookAlert','20. Threat Webhook Alert'],
+  ['malwareQuarantineLog','21. Quarantine Audit Logging'],
+  ['malwareReadOnlySafeMode','22. Read-Only Safe Scan Mode']
+];
+
+const DB_SECURITY_ITEMS = [
+  ['dbSecurityScanner','1. Database Security Scanner'],
+  ['dbSqlInjectionMonitoring','2. SQL Injection Monitoring'],
+  ['dbSuspiciousActivity','3. Suspicious Database Activity Detection'],
+  ['dbBackup','4. Database Backup'],
+  ['dbOptimization','5. Database Optimization'],
+  ['dbSpamCleanup','6. Spam Database Cleanup'],
+  ['dbSuspiciousAdmin','7. Suspicious Admin User Detection'],
+  ['dbAccessMonitoring','8. Database Access Monitoring'],
+  ['dbIntegrityChecks','9. Database Integrity Checks'],
+  ['dbRestore','10. Database Restore']
+];
+
+const BACKUP_ITEMS = [
+  ['autoWebsiteBackup','1. Automatic Website Backup'],
+  ['manualWebsiteBackup','2. Manual Website Backup'],
+  ['backupDatabase','3. Database Backup'],
+  ['backupFullWebsite','4. Full Website Backup'],
+  ['scheduledBackups','5. Scheduled Backups'],
+  ['cloudBackupIntegration','6. Cloud Backup Integration','Requires external storage'],
+  ['backupEncryption','7. Backup Encryption'],
+  ['backupIntegrityVerification','8. Backup Integrity Verification'],
+  ['autoBackupBeforeCleaning','9. Automatic Backup Before Cleaning'],
+  ['oneClickWebsiteRestore','10. One-Click Website Restore'],
+  ['fileLevelRestore','11. File-Level Restore'],
+  ['databaseLevelRestore','12. Database-Level Restore']
+];
+
+const MONITORING_ITEMS = [
+  ['realTimeMonitoring','1. Real-Time Security Monitoring'],
+  ['failedLoginMonitoring','2. Failed Login Monitoring'],
+  ['adminActivityMonitoring','3. Administrator Activity Monitoring'],
+  ['fileChangeMonitoring','4. File Change Monitoring'],
+  ['dbChangeMonitoring','5. Database Change Monitoring'],
+  ['pluginChangeMonitoring','6. Module Change Monitoring'],
+  ['themeChangeMonitoring','7. UI / Theme Change Monitoring'],
+  ['securityEventLogs','8. Security Event Logs'],
+  ['emailAlerts','9. Email Security Alerts'],
+  ['malwareDetectionAlerts','10. Malware Detection Alerts'],
+  ['ipBlockingAlerts','11. IP Blocking Alerts'],
+  ['dailySecurityReports','12. Daily Security Reports'],
+  ['weeklySecurityReports','13. Weekly Security Reports'],
+  ['securityAuditReports','14. Security Audit Reports'],
+  ['emergencySecurityNotifications','15. Emergency Security Notifications']
+];
+
+const ADV_TOOLS_ITEMS = [
+  ['toolVulnScanner','1. Vulnerability Scanner'],
+  ['toolCveIntegration','2. CVE Database Integration','External feed optional'],
+  ['toolRiskScoring','3. Security Risk Scoring'],
+  ['toolAutoRecommendations','4. Automatic Security Recommendations'],
+  ['toolConfigAudit','5. Security Configuration Audit'],
+  ['toolPermChecker','6. File Permission Checker'],
+  ['toolPermMonitoring','7. File Permission Monitoring'],
+  ['toolServerChecks','8. Server Security Checks'],
+  ['toolRuntimeMonitoring','9. Node.js Runtime Monitoring'],
+  ['toolCronDetection','10. Suspicious Scheduled Task Detection'],
+  ['toolTaskDetection','11. Unauthorized Task Detection'],
+  ['toolAdminHistory','12. Admin Activity History'],
+  ['toolIncidentHistory','13. Security Incident History'],
+  ['toolMaintenanceSecurity','14. Maintenance Mode Security'],
+  ['toolHardeningMode','15. Security Hardening Mode']
+];
+
+const MANUAL_TOOLS_ITEMS = [
+  ['manualScanAll','1. Scan Entire Website'],
+  ['manualScanFiles','2. Scan Individual Files'],
+  ['manualScanFolders','3. Scan Selected Folders'],
+  ['manualCleanMalware','4. Clean Selected Malware'],
+  ['manualQuarantine','5. Quarantine Selected Files'],
+  ['manualRestore','6. Restore Selected Files'],
+  ['manualBlockIps','7. Block Selected IPs'],
+  ['manualUnblockIps','8. Unblock Selected IPs'],
+  ['manualExportLogs','9. Export Security Logs'],
+  ['manualDownloadReports','10. Download Scan Reports'],
+  ['manualDbScan','11. Run Database Scan'],
+  ['manualIntegrityScan','12. Run File Integrity Scan'],
+  ['manualConfigAudit','13. Run Configuration Audit'],
+  ['manualResetSettings','14. Reset Security Settings']
+];
+
+const ENTERPRISE_ITEMS = [
+  ['entMultiSite','1. Multiple Website Security Management'],
+  ['entClusterSupport','2. Multi-Node Cluster Support'],
+  ['entCloudMalware','3. Cloud-Based Malware Intelligence','External service'],
+  ['entAutoThreatUpdates','4. Automatic Threat Intelligence Updates','External feed'],
+  ['entAiAnalysis','5. AI-Based Suspicious Activity Analysis'],
+  ['entHealthScore','6. Security Health Score (0-100)'],
+  ['entOneClickHarden','7. One-Click Website Hardening'],
+  ['emergencyLockdown','8. Emergency Website Lockdown'],
+  ['entAutoRecovery','9. Automatic Recovery Mode'],
+  ['testingMode','10. Security Testing Mode'],
+  ['entCompatChecker','11. Package & Dependency Compatibility Checker'],
+  ['entFalsePositive','12. False Positive Detection'],
+  ['autoBackupBeforeHardening','13. Automatic Security Configuration Backup'],
+  ['entDashboardWidget','14. Security Dashboard Widget'],
+  ['entWhiteLabel','15. White-Label Branding'],
+  ['entRestApi','16. REST API for Security Management'],
+  ['entWebhookNotifications','17. Webhook Notifications'],
+  ['entRbac','18. Role-Based Security Permissions'],
+  ['entAuditTrail','19. Multi-Administrator Audit Trail'],
+  ['performanceMonitoring','20. Performance Impact Monitoring']
+];
+
+const CONTENT_ITEMS = [
+  ['masterContentProtection','Master Content Protection'],
+  ['disableRightClick','Disable Right-Click'],
+  ['disableTextSelection','Disable Text Selection'],
+  ['disableCopyPaste','Disable Copy & Paste'],
+  ['disableImageDrag','Disable Image Dragging'],
+  ['disableDevToolsShortcuts','Disable F12, Ctrl+U, Ctrl+C, Ctrl+S & DevTools Shortcuts'],
+  ['disablePrinting','Disable Printing'],
+  ['imageWatermarkOverlay','Add Image Watermark Overlay'],
+  ['hotlinkProtection','Hotlink Protection'],
+  ['contentLogAttempts','Content Protection Notifications (Log Attempts)']
+];
+
+const IP_ITEMS = [
+  ['autoIpBlocking','1. Automatic IP Blocking'],
+  ['manualIpBlocking','2. Manual IP Blocking'],
+  ['manualIpUnblocking','3. Manual IP Unblocking'],
+  ['ipWhitelistEnabled','4. IP Whitelist'],
+  ['ipBlacklistEnabled','5. IP Blacklist'],
+  ['countryBlockingEnabled','6. Country-Based Blocking'],
+  ['suspiciousIpDetection','7. Suspicious IP Detection'],
+  ['knownMaliciousIpBlocking','8. Known Malicious IP Blocking','External threat feed optional'],
+  ['vpnProxyDetection','9. VPN & Proxy Detection','Requires external IP intel API'],
+  ['torBlocking','10. Tor Network Blocking','Requires external exit-node feed'],
+  ['tempIpBlocking','11. Temporary IP Blocking'],
+  ['permIpBlocking','12. Permanent IP Blocking'],
+  ['ipActivityTracking','13. IP Activity Tracking'],
+  ['ipReputationChecking','14. IP Reputation Checking','External reputation API'],
+  ['geoLoginRestrictions','15. Geographic Login Restrictions']
+];
+
+let state = { settings: {}, logs: [], backups: [], healthScore: 0, ips: { whitelisted: [], blacklisted: [], blockedCountries: [] } };
+let currentPage = 'Overview';
+let fwTab = 'overview';
+let loginTab = 'toggles';
+let malwareTab = 'threats';
+let monTab = 'toggles';
+let contentTab = 'deterrents';
+let notifTab = 'email';
+let reportTab = 'summary';
+let settingsTab = 'general';
+let lastScan = null;
+let lastIntegrity = null;
+
+const nav = document.getElementById('nav');
+pages.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<span>${p}</span><span style="opacity:.7;font-size:11px">${String(i+1).padStart(2,'0')}</span>`;
+  if (i === 0) b.className = 'active';
+  b.onclick = () => {
+    currentPage = p;
+    document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('title').textContent = p;
+    render();
+  };
+  nav.appendChild(b);
+});
+
+async function load() {
+  const r = await fetch(base + '/api/status');
+  state = await r.json();
+  render();
+}
+
+function showToast(msg) {
+  let t = document.getElementById('awsToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'awsToast';
+    t.style.cssText = 'position:fixed;top:18px;right:18px;background:#16a34a;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:9999;transition:opacity .25s';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+}
+
+async function savePatch(patch) {
+  const r = await fetch(base + '/api/settings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(patch)
+  });
+  const d = await r.json();
+  if (d.settings) { state.settings = d.settings; state.healthScore = d.healthScore; }
+  showToast('Saved & Active');
+  await load();
+}
+
+async function postAction(endpoint, body = {}) {
+  const r = await fetch(base + endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const d = await r.json();
+  if (endpoint === '/api/scan') lastScan = d;
+  if (endpoint === '/api/integrity') lastIntegrity = d;
+  if (d.error) alert(d.error);
+  await load();
+}
+
+function bulkToggle(items, value) {
+  const patch = {};
+  items.forEach(([key]) => { patch[key] = value; });
+  savePatch(patch);
+}
+
+function completeWizard() {
+  const email = document.getElementById('wizEmail').value.trim();
+  const mode = document.getElementById('wizMode').value;
+  const waf = document.getElementById('wizWaf').value;
+  const patch = {
+    alertEmail: email || 'admin@localhost',
+    mode,
+    firewallEnabled: waf !== 'disabled',
+    wafEnabled: waf !== 'disabled',
+    firewallMode: waf === 'monitor' ? 'monitor' : 'protect',
+    setupCompleted: true
+  };
+  if (mode === 'automatic') {
+    patch.sqlInjectionProtection = true;
+    patch.xssProtection = true;
+    patch.csrfProtection = true;
+    patch.directoryTraversalProtection = true;
+    patch.securityHeaderManagement = true;
+    patch.quarantineBeforeDelete = true;
+    patch.autoBackupBeforeHardening = true;
+  }
+  savePatch(patch);
+}
+
+function importJsonFile(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || '{}'));
+      savePatch(parsed);
+    } catch {
+      alert('Invalid JSON settings file.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function toggleGrid(items) {
+  return `<div class="toggle-list">${items.map(([key, label, note]) => {
+    const on = !!state.settings[key];
+    return `<div class="toggle-item">
+      <div><label>${label}</label>${note ? `<small>${note}</small>` : ''}</div>
+      <button class="btn ${on ? 'green' : 'outline'}" style="margin:0;min-width:68px" onclick="savePatch({'${key}': ${!on}})">${on ? 'ON' : 'OFF'}</button>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function logsTable(limit = 50) {
+  const rows = (state.logs || []).slice(0, limit);
+  return `<table><thead><tr><th>Event</th><th>Severity</th><th>Message</th><th>Time</th></tr></thead><tbody>${
+    rows.map(l => `<tr><td><strong>${l.eventType}</strong></td><td><span class="badge ${l.severity==='warning'?'warn':l.severity==='critical'?'danger':'ok'}">${l.severity}</span></td><td>${l.message}</td><td>${l.createdAt}</td></tr>`).join('')
+    || '<tr><td colspan="4">No security events logged yet.</td></tr>'
+  }</tbody></table>`;
+}
+
+function render() {
+  const s = state.settings || {};
+  document.getElementById('statusBadges').innerHTML = `
+    <span class="badge ${s.testingMode ? 'warn' : 'ok'}">${s.testingMode ? 'Testing Mode (Safe)' : 'Live Protection'}</span>
+    <span class="badge ${s.emergencyLockdown ? 'danger' : 'ok'}">${s.emergencyLockdown ? 'LOCKDOWN ACTIVE' : 'Normal Access'}</span>
+    <span class="badge">Health Score: ${state.healthScore}/100</span>
+  `;
+
+  const el = document.getElementById('panel');
+
+  if (currentPage === 'Overview') {
+    const m = state.metrics || {};
+    el.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 6px 0">Protection Center Overview</h3>
+        <p style="margin:0 0 14px 0;font-size:13px;color:#64748b">Monitor your configured security posture, recent events, and quick actions from one place.</p>
+        <button class="btn" onclick="postAction('/api/scan')">Scan Website Now</button>
+        <button class="btn outline" onclick="postAction('/api/integrity')">Run Integrity Check</button>
+        <button class="btn green" onclick="postAction('/api/harden')">One-Click Hardening</button>
+        <button class="btn dark" onclick="postAction('/api/backup')">Create Backup</button>
+      </div>
+      <div class="grid">
+        <div class="kpi"><h4>Security Score</h4><div class="val">${m.securityScore ?? state.healthScore}%</div><small style="color:#64748b;font-size:11.5px">Based on verified configuration checks</small></div>
+        <div class="kpi"><h4>Threats Detected</h4><div class="val">${m.threatsDetected ?? 0}</div><small style="color:#64748b;font-size:11.5px">Active unquarantined detections</small></div>
+        <div class="kpi"><h4>Blocked IPs</h4><div class="val">${m.blockedIpsCount ?? 0}</div><small style="color:#64748b;font-size:11.5px">Managed IP rules</small></div>
+        <div class="kpi"><h4>Malware Status</h4><div class="val">${m.malwareStatus || 'Clean'}</div><small style="color:#64748b;font-size:11.5px">Latest scan status</small></div>
+        <div class="kpi"><h4>Firewall Status</h4><div class="val">${m.firewallStatus || 'Enabled'}</div><small style="color:#64748b;font-size:11.5px">Configure in Firewall page</small></div>
+        <div class="kpi"><h4>Backup Status</h4><div class="val">${m.backupStatus ?? (state.backups||[]).length}</div><small style="color:#64748b;font-size:11.5px">Saved configuration backups</small></div>
+        <div class="kpi"><h4>Login Attempts</h4><div class="val">${m.loginAttempts ?? 0}</div><small style="color:#64748b;font-size:11.5px">Recorded login events</small></div>
+        <div class="kpi"><h4>File Integrity</h4><div class="val">${m.integrityModifiedCount ?? 0} Modified</div><small style="color:#64748b;font-size:11.5px">${m.integrityBaselinedCount ?? 0} files baselined</small></div>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Recent Security Events</h3>${logsTable(5)}</div>
+    `;
+  } else if (currentPage === 'Setup Wizard') {
+    const sys = state.system || {};
+    el.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 6px 0">Welcome to Advanced Website Security</h3>
+        <p style="margin:0 0 12px 0;font-size:13.5px;color:#475569">Configure your initial protection defaults and verify server compatibility.</p>
+        <span class="badge ${s.setupCompleted ? 'ok' : 'warn'}">${s.setupCompleted ? 'Setup Completed' : 'Ready for Setup'}</span>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px 0">Server Compatibility Check</h3>
+        <table>
+          <tbody>
+            <tr><td><strong>Node.js Runtime (18.0+)</strong></td><td>${sys.nodeVersion || 'v20+'}</td><td><span class="badge ok">Supported</span></td></tr>
+            <tr><td><strong>Next.js Framework (14.0+)</strong></td><td>${sys.nextVersion || '16.3.3'}</td><td><span class="badge ok">Compatible</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 14px 0">Quick Setup Configuration</h3>
+        <div class="grid" style="margin-bottom:14px">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Administrator Alert Email</label>
+            <input id="wizEmail" type="text" value="${s.alertEmail || 'admin@localhost'}" style="width:100%" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Security Mode</label>
+            <select id="wizMode" style="width:100%">
+              <option value="manual" ${s.mode !== 'automatic' ? 'selected' : ''}>Manual Mode</option>
+              <option value="automatic" ${s.mode === 'automatic' ? 'selected' : ''}>Automatic Mode (Safe Defaults)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Web Application Firewall</label>
+            <select id="wizWaf" style="width:100%">
+              <option value="disabled" ${!s.firewallEnabled ? 'selected' : ''}>Disabled</option>
+              <option value="monitor" ${s.firewallEnabled ? 'selected' : ''}>Enabled (Monitor First)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" onclick="completeWizard()">Complete Setup &amp; Save</button>
+      </div>`;
+  } else if (currentPage === 'Firewall') {
+    const fwTabs = [
+      ['overview', 'Firewall Overview'],
+      ['rules', 'Firewall Rules'],
+      ['attack', 'Attack Protection'],
+      ['bot', 'Bot Protection'],
+      ['advanced', 'Advanced Configuration']
+    ];
+    const tabBar = `<div class="row" style="border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px">${
+      fwTabs.map(([id, label]) => `<button class="btn ${fwTab===id?'':'outline'}" style="margin-bottom:0" onclick="fwTab='${id}';render()">${label}</button>`).join('')
+    }</div>`;
+    let tabBody = '';
+    if (fwTab === 'overview') {
+      tabBody = `
+        <h4 style="margin:0 0 12px 0">Web Application Firewall (WAF)</h4>
+        <div class="grid" style="margin-bottom:14px">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Firewall Status</label>
+            <select id="fwStatus" style="width:100%">
+              <option value="enabled" ${s.firewallEnabled ? 'selected' : ''}>Enabled</option>
+              <option value="disabled" ${!s.firewallEnabled ? 'selected' : ''}>Disabled</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Protection Mode</label>
+            <select id="fwMode" style="width:100%">
+              <option value="monitor" ${s.firewallMode === 'monitor' ? 'selected' : ''}>Monitor Only (Log without blocking)</option>
+              <option value="protect" ${s.firewallMode !== 'monitor' ? 'selected' : ''}>Active Protection (Block malicious requests with HTTP 403)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" onclick="savePatch({firewallEnabled: document.getElementById('fwStatus').value==='enabled', wafEnabled: document.getElementById('fwStatus').value==='enabled', firewallMode: document.getElementById('fwMode').value})">Save Firewall Settings</button>
+        <button class="btn outline" onclick="bulkToggle(FIREWALL_ITEMS, true)">Enable All</button>
+        <button class="btn outline" onclick="bulkToggle(FIREWALL_ITEMS, false)">Disable All</button>
+      `;
+    } else if (fwTab === 'rules') {
+      const fwEvents = (state.logs || []).filter(l => /firewall|waf|blocked|harden/i.test(l.eventType + ' ' + l.message));
+      tabBody = `
+        <h4 style="margin:0 0 12px 0">Firewall Rules &amp; Recent Events</h4>
+        <table><thead><tr><th>Rule / Event</th><th>Attack Type</th><th>IP Address</th><th>Action Taken</th><th>Timestamp</th></tr></thead><tbody>${
+          fwEvents.map(l => `<tr><td><strong>${l.eventType}</strong></td><td>${l.message}</td><td>${l.ip || '127.0.0.1'}</td><td><span class="badge ${s.firewallMode==='protect'?'danger':'warn'}">${s.firewallMode==='protect'?'HTTP 403 Blocked':'Logged (Monitor)'}</span></td><td>${l.createdAt}</td></tr>`).join('')
+          || '<tr><td colspan="5">No firewall events recorded yet.</td></tr>'
+        }</tbody></table>
+      `;
+    } else if (fwTab === 'attack') {
+      tabBody = `
+        <h4 style="margin:0 0 12px 0">Attack Protection (SQLi, XSS, Traversal, Sensitive Probes, XML-RPC)</h4>
+        ${toggleGrid(FIREWALL_ITEMS)}
+      `;
+    } else if (fwTab === 'bot') {
+      tabBody = `
+        <h4 style="margin:0 0 12px 0">Automated Scanner &amp; Bot Protection</h4>
+        <p style="font-size:13px;color:#64748b">Detects and blocks vulnerability scanners by User-Agent (<code>sqlmap</code>, <code>nikto</code>, <code>nessus</code>, <code>masscan</code>, <code>acunetix</code>) while keeping search engine crawlers allowlisted.</p>
+        ${toggleGrid([['maliciousUaBlocking','Block Malicious Scanner User-Agents'],['suspiciousRequestDetection','Suspicious Request Detection'],['crawlerAllowlist','Allow Legitimate Search Engine Crawlers (Googlebot/Bingbot)']])}
+      `;
+    } else if (fwTab === 'advanced') {
+      tabBody = `
+        <h4 style="margin:0 0 12px 0">Advanced Firewall &amp; Network Configuration</h4>
+        <div class="row" style="margin-bottom:14px">
+          <label style="font-size:13px;font-weight:600">Rule Sensitivity:
+            <select id="fwSens" onchange="savePatch({firewallSensitivity: this.value})">
+              <option value="low" ${s.firewallSensitivity==='low'?'selected':''}>Low</option>
+              <option value="medium" ${(!s.firewallSensitivity || s.firewallSensitivity==='medium')?'selected':''}>Medium (Recommended)</option>
+              <option value="high" ${s.firewallSensitivity==='high'?'selected':''}>High</option>
+            </select>
+          </label>
+        </div>
+        ${toggleGrid([['countryBlockingEnabled','Country-Based Blocking (CF-IPCountry / GEOIP)'],['ddosMitigation','Cloudflare / DDoS Network Integration (External CDN)'],['cspEnabled','Content Security Policy (CSP)'],['httpsEnforcement','HTTPS Enforcement']])}
+      `;
+    }
+    el.innerHTML = `<div class="card">${tabBar}${tabBody}</div>`;
+  } else if (currentPage === 'Login Security') {
+    const loginTabBar = `<div class="row" style="border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px">
+      <button class="btn ${loginTab==='toggles'?'':'outline'}" style="margin-bottom:0" onclick="loginTab='toggles';render()">Brute Force &amp; Toggles</button>
+      <button class="btn ${loginTab==='activity'?'':'outline'}" style="margin-bottom:0" onclick="loginTab='activity';render()">Login Activity</button>
+    </div>`;
+    let loginBody = '';
+    if (loginTab === 'toggles') {
+      loginBody = `
+        <h4 style="margin:0 0 12px 0">Login &amp; Authentication Security Toggles</h4>
+        <div class="grid" style="margin-bottom:14px">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Maximum Failed Attempts</label>
+            <input id="maxAtt" type="number" value="${s.loginMaxAttempts||5}" style="width:100%" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Lockout Duration (Hours)</label>
+            <input id="lockHrs" type="number" value="${s.loginLockoutHours||24}" style="width:100%" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Custom Login Slug (Optional)</label>
+            <input id="customSlug" type="text" placeholder="/admin" value="${s.customLoginSlug||'/admin'}" style="width:100%" />
+          </div>
+        </div>
+        ${toggleGrid(LOGIN_ITEMS)}
+        <div style="margin-top:14px">
+          <button class="btn" onclick="savePatch({loginMaxAttempts:+document.getElementById('maxAtt').value, loginLockoutHours:+document.getElementById('lockHrs').value, customLoginSlug:document.getElementById('customSlug').value})">Save Login Settings</button>
+          <button class="btn outline" onclick="bulkToggle(LOGIN_ITEMS, true)">Enable All</button>
+          <button class="btn outline" onclick="bulkToggle(LOGIN_ITEMS, false)">Disable All</button>
+        </div>
+      `;
+    } else {
+      const loginEvents = (state.logs || []).filter(l => /login|auth|lockout/i.test(l.eventType + ' ' + l.message));
+      loginBody = `
+        <h4 style="margin:0 0 12px 0">Recent Login Activity</h4>
+        <table><thead><tr><th>Event / Username</th><th>IP Address</th><th>Status</th><th>Timestamp</th></tr></thead><tbody>${
+          loginEvents.map(l => `<tr><td>${l.message}</td><td>${l.ip || '127.0.0.1'}</td><td><span class="badge ${l.severity==='warning'||l.severity==='critical'?'danger':'ok'}">${l.eventType}</span></td><td>${l.createdAt}</td></tr>`).join('')
+          || '<tr><td colspan="4">No login attempts recorded yet.</td></tr>'
+        }</tbody></table>
+      `;
+    }
+    el.innerHTML = `<div class="card">${loginTabBar}${loginBody}</div>`;
+  } else if (currentPage === 'Malware Scanner') {
+    const threats = state.scanResults || (lastScan && lastScan.threats) || [];
+    const mTabs = [
+      ['threats', 'Detected Threats'],
+      ['quarantine', 'Quarantine'],
+      ['scheduled', 'Scheduled Scan'],
+      ['toggles', 'Protection Toggles (22)']
+    ];
+    const mTabBar = `<div class="row" style="border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px">${
+      mTabs.map(([id, label]) => `<button class="btn ${malwareTab===id?'':'outline'}" style="margin-bottom:0" onclick="malwareTab='${id}';render()">${label}</button>`).join('')
+    }</div>`;
+    let mBody = '';
+    if (malwareTab === 'threats') {
+      mBody = `
+        <h4 style="margin:0 0 10px 0">Detected Threats</h4>
+        ${threats.length ? `<table><thead><tr><th>File Path</th><th>Threat</th><th>Severity</th><th>Status</th><th>Timestamp</th><th>Action</th></tr></thead><tbody>${
+          threats.map(t => `<tr><td style="font-family:monospace;font-size:11.5px">${t.file}</td><td>${t.threat}</td><td><span class="badge danger">${t.severity}</span></td><td><span class="badge ${t.status==='quarantined'?'warn':'danger'}">${t.status}</span></td><td>${t.detectedAt||''}</td><td>${
+            t.status === 'quarantined'
+              ? `<button class="btn outline" style="margin:0;padding:5px 10px" onclick="postAction('/api/quarantine',{id:'${t.id}',op:'restore'})">Restore</button>`
+              : `<button class="btn danger" style="margin:0;padding:5px 10px" onclick="postAction('/api/quarantine',{id:'${t.id}',op:'quarantine'})">Quarantine</button>`
+          }</td></tr>`).join('')
+        }</tbody></table>` : '<p style="font-size:13px;color:#64748b;margin:0">No threats detected.</p>'}
+      `;
+    } else if (malwareTab === 'quarantine') {
+      const qList = threats.filter(t => t.status === 'quarantined');
+      mBody = `
+        <h4 style="margin:0 0 8px 0">Quarantine Vault (.aws-quarantine/)</h4>
+        <p style="font-size:13px;color:#64748b">Suspicious files are safely isolated with a <code>.quarantine</code> extension before permanent deletion so you can review or restore false positives.</p>
+        ${qList.length ? `<table><thead><tr><th>File</th><th>Threat</th><th>Action</th></tr></thead><tbody>${qList.map(t=>`<tr><td>${t.file}</td><td>${t.threat}</td><td><button class="btn outline" onclick="postAction('/api/quarantine',{id:'${t.id}',op:'restore'})">Restore</button></td></tr>`).join('')}</tbody></table>` : '<p style="font-size:13px;color:#64748b">Quarantine vault is empty.</p>'}
+      `;
+    } else if (malwareTab === 'scheduled') {
+      mBody = `
+        <h4 style="margin:0 0 10px 0">Scheduled Background Malware Scan</h4>
+        <div class="row">
+          <label style="font-size:13px;font-weight:600">Scan Frequency:
+            <select onchange="savePatch({malwareScanSchedule: this.value})">
+              <option value="daily" ${(!s.malwareScanSchedule||s.malwareScanSchedule==='daily')?'selected':''}>Daily</option>
+              <option value="hourly" ${s.malwareScanSchedule==='hourly'?'selected':''}>Hourly</option>
+              <option value="weekly" ${s.malwareScanSchedule==='weekly'?'selected':''}>Weekly</option>
+            </select>
+          </label>
+        </div>
+        ${toggleGrid([['malwareScheduledScan','Enable Scheduled Background Scan'],['malwareEmailAlert','Send Email Alert When Threats Found']])}
+      `;
+    } else {
+      mBody = `
+        <div class="topbar" style="margin-bottom:12px">
+          <h4 style="margin:0">Malware Scanner Protection Toggles (22 Controls)</h4>
+          <div>
+            <button class="btn green" onclick="bulkToggle(MALWARE_ITEMS, true)">Enable All</button>
+            <button class="btn outline" onclick="bulkToggle(MALWARE_ITEMS, false)">Disable All</button>
+          </div>
+        </div>
+        ${toggleGrid(MALWARE_ITEMS)}
+      `;
+    }
+    el.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 6px 0">Malware Scanner</h3>
+        <p style="margin:0 0 14px 0;font-size:13px;color:#64748b">Scan project source, public uploads, and scripts for suspicious patterns (<code>eval</code>, <code>base64_decode</code>, <code>shell_exec</code>, <code>child_process</code>).</p>
+        <button class="btn" onclick="postAction('/api/scan')">Run Quick Scan</button>
+      </div>
+      <div class="card">${mTabBar}${mBody}</div>
+    `;
+  } else if (currentPage === 'File Integrity') {
+    const files = state.integrityFiles || (lastIntegrity && lastIntegrity.files) || [];
+    el.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 6px 0">File Integrity Monitoring</h3>
+        <p style="margin:0 0 14px 0;font-size:13px;color:#64748b">Verify core project files against stored SHA-256 baseline hashes.</p>
+        <button class="btn" onclick="postAction('/api/integrity')">Run Integrity Check</button>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px 0">Monitored Files</h3>
+        ${files.length ? `<table><thead><tr><th>File</th><th>Scope</th><th>Status</th><th>Last Checked</th></tr></thead><tbody>${
+          files.map(f => `<tr><td><code>${f.file}</code></td><td>${f.scope||'core'}</td><td><span class="badge ${f.status==='modified'?'danger':'ok'}">${f.status||'unchanged'}</span></td><td>${f.lastChecked||'—'}</td></tr>`).join('')
+        }</tbody></table>` : '<p style="font-size:13px;color:#64748b;margin:0">Click "Run Integrity Check" above to establish your SHA-256 baseline.</p>'}
+      </div>`;
+  } else if (currentPage === 'IP Management') {
+    const rules = state.ipRules || [];
+    el.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 14px 0">Add IP Rule</h3>
+        <div class="grid" style="margin-bottom:12px">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">IP Address</label>
+            <input id="ipRuleAddr" type="text" placeholder="192.0.2.10" style="width:100%" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">List Type</label>
+            <select id="ipRuleType" style="width:100%">
+              <option value="Blocked">Blocked</option>
+              <option value="Whitelisted">Whitelisted</option>
+              <option value="Blacklisted">Blacklisted</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Reason</label>
+            <input id="ipRuleReason" type="text" placeholder="Manual rule" value="Manual rule" style="width:100%" />
+          </div>
+        </div>
+        <button class="btn" onclick="postAction('/api/ips',{op:'save_rule',ip:document.getElementById('ipRuleAddr').value,listType:document.getElementById('ipRuleType').value,reason:document.getElementById('ipRuleReason').value})">Save IP Rule</button>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px 0">Managed IP Addresses</h3>
+        ${rules.length ? `<table><thead><tr><th>IP Address</th><th>List</th><th>Reason</th><th>Expires</th><th>Action</th></tr></thead><tbody>${
+          rules.map(r => `<tr><td><code>${r.ip}</code></td><td><span class="badge ${r.list==='Whitelisted'?'ok':'danger'}">${r.list}</span></td><td>${r.reason||'—'}</td><td>${r.expires||'Never'}</td><td><button class="btn outline" style="margin:0;padding:5px 10px" onclick="postAction('/api/ips',{op:'remove_rule',ip:'${r.ip}'})">Remove</button></td></tr>`).join('')
+        }</tbody></table>` : '<p style="font-size:13px;color:#64748b;margin:0">No IP rules recorded yet.</p>'}
+      </div>
+      <div class="card">
+        <div class="topbar" style="margin-bottom:12px">
+          <h3 style="margin:0">IP &amp; Country Protection Toggles (15)</h3>
+          <div>
+            <button class="btn outline" onclick="bulkToggle(IP_ITEMS, true)">Enable All</button>
+            <button class="btn outline" onclick="bulkToggle(IP_ITEMS, false)">Disable All</button>
+          </div>
+        </div>
+        ${toggleGrid(IP_ITEMS)}
+      </div>`;
+  } else if (currentPage === 'Backup & Recovery') {
+    const bList = state.backups || [];
+    el.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 6px 0">Create Backup</h3>
+        <p style="margin:0 0 12px 0;font-size:13px;color:#64748b">Backups are stored in a protected directory with SHA-256 verification.</p>
+        <div style="max-width:300px;margin-bottom:12px">
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Backup Type</label>
+          <select id="backupTypeSel" style="width:100%">
+            <option value="database">Database / Config Backup</option>
+            <option value="full">Full Website Backup</option>
+          </select>
+        </div>
+        <button class="btn" onclick="postAction('/api/backup',{type:document.getElementById('backupTypeSel').value})">Create Backup Now</button>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px 0">Backup History</h3>
+        ${bList.length ? `<table><thead><tr><th>Name</th><th>Type</th><th>Size (Bytes)</th><th>Status</th><th>Created At</th></tr></thead><tbody>${
+          bList.map(b => `<tr><td><code>${b.name||b.id||'backup.json'}</code></td><td>${b.type||'database'}</td><td>${b.sizeBytes||'—'}</td><td><span class="badge ok">${b.status||'completed'}</span></td><td>${b.createdAt||'—'}</td></tr>`).join('')
+        }</tbody></table>` : '<p style="font-size:13px;color:#64748b;margin:0">No backups created yet.</p>'}
+      </div>
+      <div class="card">
+        <div class="topbar" style="margin-bottom:12px">
+          <h3 style="margin:0">Database Security Toggles (10)</h3>
+          <div>
+            <button class="btn outline" onclick="bulkToggle(DB_SECURITY_ITEMS, true)">Enable All</button>
+            <button class="btn outline" onclick="bulkToggle(DB_SECURITY_ITEMS, false)">Disable All</button>
+          </div>
+        </div>
+        ${toggleGrid(DB_SECURITY_ITEMS)}
+      </div>
+      <div class="card">
+        <div class="topbar" style="margin-bottom:12px">
+          <h3 style="margin:0">Backup &amp; Recovery Toggles (12)</h3>
+          <div>
+            <button class="btn outline" onclick="bulkToggle(BACKUP_ITEMS, true)">Enable All</button>
+            <button class="btn outline" onclick="bulkToggle(BACKUP_ITEMS, false)">Disable All</button>
+          </div>
+        </div>
+        ${toggleGrid(BACKUP_ITEMS)}
+      </div>`;
+  } else if (currentPage === 'Website Monitoring') {
+    const monTabs = [
+      ['toggles', 'Monitoring & Alert Toggles (15)'],
+      ['overview', 'Monitoring Overview'],
+      ['activity', 'Website Activity'],
+      ['suspicious', 'Suspicious Activities'],
+      ['files', 'File Changes'],
+      ['updates', 'Security Updates'],
+      ['scheduled', 'Scheduled Monitoring']
+    ];
+    const monBar = `<div class="row" style="border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px">${
+      monTabs.map(([id, label]) => `<button class="btn ${monTab===id?'':'outline'}" style="margin-bottom:0" onclick="monTab='${id}';render()">${label}</button>`).join('')
+    }</div>`;
+    let monBody = '';
+    if (monTab === 'toggles') {
+      monBody = `
+        <h4 style="margin:0 0 12px 0">Security Monitoring &amp; Alerts Toggles (15)</h4>
+        ${toggleGrid(MONITORING_ITEMS)}
+        <div style="margin-top:14px">
+          <button class="btn" onclick="savePatch({monitoringUpdated:true})">Save Monitoring &amp; Alert Settings</button>
+          <button class="btn outline" onclick="bulkToggle(MONITORING_ITEMS, true)">Enable All</button>
+          <button class="btn outline" onclick="bulkToggle(MONITORING_ITEMS, false)">Disable All</button>
+        </div>
+      `;
+    } else if (monTab === 'overview') {
+      monBody = `<h4 style="margin:0 0 8px 0">Monitoring Overview</h4><p style="font-size:13px;color:#64748b">Event-driven and scheduled website security monitoring is active. Total logged events: <strong>${(state.logs||[]).length}</strong>.</p>${logsTable(10)}`;
+    } else if (monTab === 'activity') {
+      const act = (state.logs || []).filter(l => /settings|backup|profile|harden/i.test(l.eventType));
+      monBody = `<h4 style="margin:0 0 8px 0">Website &amp; Administrative Activity</h4><table><thead><tr><th>Event</th><th>Message</th><th>IP</th><th>Time</th></tr></thead><tbody>${act.map(l=>`<tr><td>${l.eventType}</td><td>${l.message}</td><td>${l.ip||'127.0.0.1'}</td><td>${l.createdAt}</td></tr>`).join('')||'<tr><td colspan="4">No administrative events yet.</td></tr>'}</tbody></table>`;
+    } else if (monTab === 'suspicious') {
+      const sus = (state.logs || []).filter(l => l.severity === 'warning' || l.severity === 'critical');
+      monBody = `<h4 style="margin:0 0 8px 0">Suspicious Activities</h4><table><thead><tr><th>Event</th><th>Severity</th><th>Message</th><th>Time</th></tr></thead><tbody>${sus.map(l=>`<tr><td>${l.eventType}</td><td><span class="badge danger">${l.severity}</span></td><td>${l.message}</td><td>${l.createdAt}</td></tr>`).join('')||'<tr><td colspan="4">No suspicious activities recorded.</td></tr>'}</tbody></table>`;
+    } else if (monTab === 'files') {
+      const mod = (state.integrityFiles || []).filter(f => f.status === 'modified');
+      monBody = `<h4 style="margin:0 0 8px 0">Unexpected File Changes</h4><p style="font-size:13px;color:#64748b">${mod.length} modified core files detected. Use <strong>06 File Integrity</strong> to run a fresh SHA-256 check.</p>`;
+    } else if (monTab === 'updates') {
+      const sys = state.system || {};
+      monBody = `<h4 style="margin:0 0 8px 0">Security &amp; Runtime Updates</h4><table><tbody><tr><td><strong>Node.js Runtime</strong></td><td>${sys.nodeVersion||'v20+'}</td><td><span class="badge ok">Supported</span></td></tr><tr><td><strong>Next.js Framework</strong></td><td>${sys.nextVersion||'16.3.3'}</td><td><span class="badge ok">Up to date</span></td></tr></tbody></table>`;
+    } else {
+      monBody = `<h4 style="margin:0 0 8px 0">Scheduled Monitoring</h4><p style="font-size:13px;color:#64748b">Covers scheduled background checks (<code>daily_security_check</code> and <code>scheduled_malware_scan</code>).</p>${toggleGrid([['dailySecurityReports','Daily Security Check'],['malwareScheduledScan','Scheduled Malware Scan']])}`;
+    }
+    el.innerHTML = `<div class="card">${monBar}${monBody}</div>`;
+  } else if (currentPage === 'Content Protection') {
+    const cBar = `<div class="row" style="border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px">
+      <button class="btn ${contentTab==='deterrents'?'':'outline'}" style="margin-bottom:0" onclick="contentTab='deterrents';render()">Protection Deterrents</button>
+      <button class="btn ${contentTab==='roles'?'':'outline'}" style="margin-bottom:0" onclick="contentTab='roles';render()">Pages &amp; User Roles</button>
+    </div>`;
+    let cBody = '';
+    if (contentTab === 'deterrents') {
+      cBody = `
+        <h4 style="margin:0 0 4px 0">Content Protection Toggles</h4>
+        <p style="margin:0 0 14px 0;font-size:12.5px;color:#64748b">Turn individual front-end deterrents on or off. Administrators are automatically excluded.</p>
+        ${toggleGrid(CONTENT_ITEMS)}
+        <div style="max-width:400px;margin:14px 0">
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Custom Copyright Notice</label>
+          <input id="copyNotice" type="text" value="${s.copyrightNotice||'Content is protected by copyright.'}" style="width:100%" />
+        </div>
+        <button class="btn" onclick="savePatch({copyrightNotice:document.getElementById('copyNotice').value})">Save Content Protection</button>
+        <button class="btn outline" onclick="bulkToggle(CONTENT_ITEMS, true)">Enable All</button>
+        <button class="btn outline" onclick="bulkToggle(CONTENT_ITEMS, false)">Disable All</button>
+      `;
+    } else {
+      cBody = `
+        <div class="note"><strong>Note:</strong> These are browser deterrents only and cannot prevent screenshots or direct URL access.</div>
+        ${toggleGrid([['excludeAdminContentProt','Exclude Administrators (/admin, /aws-admin)'],['crawlerAllowlist','Exclude Search Engine Crawlers']])}
+        <div style="max-width:460px;margin-top:12px">
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Protected Route Prefixes (comma-separated)</label>
+          <input id="protPages" type="text" value="${s.protectedPages||'/blog, /products, /services'}" style="width:100%" />
+        </div>
+        <button class="btn" style="margin-top:12px" onclick="savePatch({protectedPages:document.getElementById('protPages').value})">Save Page Rules</button>
+      `;
+    }
+    el.innerHTML = `<div class="card">${cBar}${cBody}</div>`;
+  } else if (currentPage === 'Security Logs') {
+    const rows = (state.logs || []).slice(0, 50);
+    el.innerHTML = `<div class="card"><h3 style="margin:0 0 12px 0">Security Activity Logs</h3><table><thead><tr><th>ID</th><th>Event Type</th><th>Severity</th><th>IP Address</th><th>Message</th><th>Timestamp</th></tr></thead><tbody>${
+      rows.map((l, idx) => `<tr><td>${l.id || (rows.length - idx)}</td><td><strong>${l.eventType}</strong></td><td><span class="badge ${l.severity==='warning'?'warn':l.severity==='critical'?'danger':'ok'}">${l.severity}</span></td><td>${l.ip||'127.0.0.1'}</td><td>${l.message}</td><td>${l.createdAt}</td></tr>`).join('')
+      || '<tr><td colspan="6">No security events logged yet.</td></tr>'
+    }</tbody></table></div>`;
+  } else if (currentPage === 'Notifications') {
+    const nTabs = [['email','Email Notifications'],['prefs','Alert Preferences'],['alerts','Security Alerts'],['history','Notification History']];
+    const nBar = `<div class="row" style="border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px">${
+      nTabs.map(([id, label]) => `<button class="btn ${notifTab===id?'':'outline'}" style="margin-bottom:0" onclick="notifTab='${id}';render()">${label}</button>`).join('')
+    }</div>`;
+    let nBody = '';
+    if (notifTab === 'email') {
+      nBody = `
+        <h4 style="margin:0 0 6px 0">Email Notifications</h4>
+        <p style="margin:0 0 14px 0;font-size:13px;color:#64748b">Configure recipient email addresses and daily security report timing.</p>
+        <div class="grid" style="margin-bottom:12px">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Recipient Email Address</label>
+            <input id="emailInput" type="text" value="${s.alertEmail||'admin@localhost'}" style="width:100%" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Daily Report Schedule</label>
+            <select id="repSched" style="width:100%">
+              <option value="daily" ${(!s.reportSchedule||s.reportSchedule==='daily')?'selected':''}>Daily (09:00 UTC)</option>
+              <option value="weekly" ${s.reportSchedule==='weekly'?'selected':''}>Weekly</option>
+              <option value="off" ${s.reportSchedule==='off'?'selected':''}>Disabled</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Webhook URL (Optional)</label>
+            <input id="whInput" type="text" placeholder="https://hooks.slack.com/..." value="${s.webhookUrl||''}" style="width:100%" />
+          </div>
+        </div>
+        <button class="btn" onclick="savePatch({alertEmail:document.getElementById('emailInput').value, reportSchedule:document.getElementById('repSched').value, webhookUrl:document.getElementById('whInput').value})">Save Notification Settings</button>
+        <button class="btn dark" onclick="postAction('/api/notify')">Send Test Alert</button>
+      `;
+    } else if (notifTab === 'prefs') {
+      nBody = `<h4 style="margin:0 0 12px 0">Alert Preferences</h4>${toggleGrid([['emailAlerts','Enable Email Alerts'],['firewallBlockAlerts','Firewall Block Alerts'],['ipBlockingAlerts','IP Lockout Alerts'],['malwareDetectionAlerts','Malware Detection Alerts'],['fileChangeMonitoring','File Modification Alerts'],['backupAlerts','Backup Status Alerts']])}`;
+    } else if (notifTab === 'alerts') {
+      const crit = (state.logs || []).filter(l => l.severity === 'warning' || l.severity === 'critical');
+      nBody = `<h4 style="margin:0 0 10px 0">Active Security Alerts</h4>${crit.length ? `<table><thead><tr><th>Event</th><th>Severity</th><th>Message</th><th>Time</th></tr></thead><tbody>${crit.map(l=>`<tr><td>${l.eventType}</td><td><span class="badge danger">${l.severity}</span></td><td>${l.message}</td><td>${l.createdAt}</td></tr>`).join('')}</tbody></table>` : '<p style="font-size:13px;color:#64748b">No active critical alerts.</p>'}`;
+    } else {
+      const sent = (state.logs || []).filter(l => /notification|alert/i.test(l.eventType));
+      nBody = `<h4 style="margin:0 0 10px 0">Notification History</h4>${sent.length ? `<table><thead><tr><th>Event</th><th>Message</th><th>Time</th></tr></thead><tbody>${sent.map(l=>`<tr><td>${l.eventType}</td><td>${l.message}</td><td>${l.createdAt}</td></tr>`).join('')}</tbody></table>` : '<p style="font-size:13px;color:#64748b">No notifications sent yet.</p>'}`;
+    }
+    el.innerHTML = `<div class="card">${nBar}${nBody}</div>`;
+  } else if (currentPage === 'Reports') {
+    const rTabs = [['summary','Security Summary'],['threat','Threat Reports'],['login','Login Reports'],['malware','Malware Reports'],['firewall','Firewall Reports'],['backup','Backup Reports'],['download','Download Reports']];
+    const rBar = `<div class="row" style="border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px">${
+      rTabs.map(([id, label]) => `<button class="btn ${reportTab===id?'':'outline'}" style="margin-bottom:0" onclick="reportTab='${id}';render()">${label}</button>`).join('')
+    }</div>`;
+    const logs = state.logs || [];
+    let rBody = '';
+    if (reportTab === 'summary') {
+      rBody = `<h4 style="margin:0 0 6px 0">Security Summary</h4><p style="font-size:13px;color:#64748b">Executive summary of security events (${logs.length}), blocked logins, and detected threats (${(state.scanResults||[]).length}). Health Score: <strong>${state.healthScore}%</strong>.</p>`;
+    } else if (reportTab === 'threat' || reportTab === 'malware') {
+      const thr = state.scanResults || [];
+      rBody = `<h4 style="margin:0 0 8px 0">${reportTab==='threat'?'Threat':'Malware'} Report</h4><p style="font-size:13px;color:#64748b">${thr.length} active detections recorded.</p>`;
+    } else if (reportTab === 'login') {
+      const lgs = logs.filter(l => /login|auth/i.test(l.eventType));
+      rBody = `<h4 style="margin:0 0 8px 0">Login Report (${lgs.length} events)</h4>${logsTable(10)}`;
+    } else if (reportTab === 'firewall') {
+      const fw = logs.filter(l => /firewall|waf|blocked/i.test(l.eventType));
+      rBody = `<h4 style="margin:0 0 8px 0">Firewall Report (${fw.length} events)</h4>`;
+    } else if (reportTab === 'backup') {
+      rBody = `<h4 style="margin:0 0 8px 0">Backup Report (${(state.backups||[]).length} saved backups)</h4>`;
+    } else {
+      rBody = `<h4 style="margin:0 0 8px 0">Download Reports</h4><p style="font-size:13px;color:#64748b">Export up to 500 recent security log entries as CSV or full JSON settings.</p>`;
+    }
+    el.innerHTML = `
+      <div class="card">${rBar}${rBody}</div>
+      <div class="card">
+        <h3 style="margin:0 0 12px 0">Export Security Report</h3>
+        <button class="btn" onclick="location.href=base+'/api/export-csv'">Download CSV Report</button>
+        <button class="btn outline" onclick="location.href=base+'/api/export'">Download JSON Security Audit</button>
+      </div>`;
+  } else if (currentPage === 'Security Tools') {
+    el.innerHTML = `
+      <div class="card">
+        <div class="topbar" style="margin-bottom:12px">
+          <h3 style="margin:0">Advanced Security Features Toggles (15)</h3>
+          <div>
+            <button class="btn outline" onclick="bulkToggle(ADV_TOOLS_ITEMS, true)">Enable All</button>
+            <button class="btn outline" onclick="bulkToggle(ADV_TOOLS_ITEMS, false)">Disable All</button>
+          </div>
+        </div>
+        ${toggleGrid(ADV_TOOLS_ITEMS)}
+        <div style="margin-top:14px">
+          <button class="btn" onclick="savePatch({toolsUpdated:true})">Save Advanced Security Settings</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="topbar" style="margin-bottom:12px">
+          <h3 style="margin:0">Manual Management Tools Toggles (14)</h3>
+          <div>
+            <button class="btn outline" onclick="bulkToggle(MANUAL_TOOLS_ITEMS, true)">Enable All</button>
+            <button class="btn outline" onclick="bulkToggle(MANUAL_TOOLS_ITEMS, false)">Disable All</button>
+          </div>
+        </div>
+        ${toggleGrid(MANUAL_TOOLS_ITEMS)}
+        <div style="margin-top:14px">
+          <button class="btn" onclick="postAction('/api/scan')">Run Malware Scan</button>
+          <button class="btn outline" onclick="postAction('/api/integrity')">Run Integrity Check</button>
+          <button class="btn outline" onclick="location.href=base+'/api/export'">Export Diagnostics JSON</button>
+        </div>
+      </div>`;
+  } else if (currentPage === 'Settings') {
+    const sTabs = [['general','General Settings'],['mode','Security Mode'],['email','Email Configuration'],['privacy','Privacy &amp; Database']];
+    const sBar = `<div class="row" style="border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px">${
+      sTabs.map(([id, label]) => `<button class="btn ${settingsTab===id?'':'outline'}" style="margin-bottom:0" onclick="settingsTab='${id}';render()">${label}</button>`).join('')
+    }</div>`;
+    let sBody = '';
+    if (settingsTab === 'general') {
+      sBody = `
+        <h4 style="margin:0 0 6px 0">General Settings &amp; Security Profiles</h4>
+        <p style="margin:0 0 12px 0;font-size:13px;color:#64748b">Configure core security behavior, profiles (Basic, Advanced, Maximum), and administrative defaults.</p>
+        <div style="max-width:320px;margin-bottom:12px">
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155">Security Profile</label>
+          <select id="profSel" style="width:100%">
+            <option value="basic" ${s.securityProfile==='basic'?'selected':''}>Basic (Safe Defaults)</option>
+            <option value="advanced" ${(!s.securityProfile||s.securityProfile==='advanced')?'selected':''}>Advanced (Recommended)</option>
+            <option value="maximum" ${s.securityProfile==='maximum'?'selected':''}>Maximum Protection</option>
+          </select>
+        </div>
+        <button class="btn" onclick="postAction('/api/profile',{profile:document.getElementById('profSel').value})">Save Settings</button>
+      `;
+    } else if (settingsTab === 'mode') {
+      sBody = `
+        <h4 style="margin:0 0 8px 0">Security Mode</h4>
+        <div class="row">
+          <button class="btn ${s.mode!=='automatic'?'':'outline'}" onclick="savePatch({mode:'manual'})">Manual Mode</button>
+          <button class="btn ${s.mode==='automatic'?'':'outline'}" onclick="savePatch({mode:'automatic'})">Automatic Mode (Safe Defaults)</button>
+        </div>
+      `;
+    } else if (settingsTab === 'email') {
+      sBody = `
+        <h4 style="margin:0 0 8px 0">Email Configuration</h4>
+        <div class="row">
+          <input id="setEmail" type="text" value="${s.alertEmail||'admin@localhost'}" style="min-width:280px" />
+          <button class="btn" onclick="savePatch({alertEmail:document.getElementById('setEmail').value})">Save Alert Email</button>
+        </div>
+      `;
+    } else {
+      sBody = `<h4 style="margin:0 0 8px 0">Privacy &amp; Local Storage</h4><p style="font-size:13px;color:#64748b">All security logs, settings, and backups are stored locally on your server inside <code>advanced-website-security-node/.security-state.json</code> and <code>.aws-data/</code> — never sent to external servers.</p>`;
+    }
+    el.innerHTML = `
+      <div class="card">${sBar}${sBody}</div>
+      <div class="card">
+        <h3 style="margin:0 0 12px 0">Export, Import &amp; Restore Defaults</h3>
+        <div class="row">
+          <button class="btn outline" onclick="location.href=base+'/api/export'">Export Settings (JSON)</button>
+          <label class="btn outline" style="margin-bottom:6px">Import Settings (JSON) <input type="file" accept=".json" style="display:none" onchange="importJsonFile(event)"/></label>
+          <button class="btn outline" onclick="postAction('/api/reset')">Restore Default Settings</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="topbar" style="margin-bottom:12px">
+          <h3 style="margin:0">Professional &amp; Enterprise Features (20)</h3>
+          <div>
+            <button class="btn outline" onclick="bulkToggle(ENTERPRISE_ITEMS, true)">Enable All</button>
+            <button class="btn outline" onclick="bulkToggle(ENTERPRISE_ITEMS, false)">Disable All</button>
+          </div>
+        </div>
+        ${toggleGrid(ENTERPRISE_ITEMS)}
+      </div>`;
+  }
+}
+
+load();
+</script>
+</body>
+</html>

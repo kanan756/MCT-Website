@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ERP Solutions & Business Central Add-Ons | MCT IT Solutions",
     description: "Enterprise ERP solutions and Microsoft Dynamics 365 Business Central extensions.",
-    url: "https://www.miracle-cloudtechnology.com/products/erp",
+    url: "https://mctwebsite-theta.vercel.app/products/erp",
     siteName: "MCT IT Solutions",
     locale: "en_US",
     type: "website",

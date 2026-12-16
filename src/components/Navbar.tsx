@@ -195,7 +195,7 @@ export default function Navbar() {
             <img
               src="/mct_icon.png"
               alt="MCT IT Solutions (P) Ltd."
-              className="h-12 min-[380px]:h-14 sm:h-16 md:h-[72px] w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              className="h-14 min-[380px]:h-16 sm:h-[72px] md:h-20 lg:h-[84px] w-auto object-contain transition-transform group-hover:scale-[1.02]"
             />
           </Link>
 

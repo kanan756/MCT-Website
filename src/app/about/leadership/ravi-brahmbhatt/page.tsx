@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Ravi Brahmbhatt — Founder, Chairman & CEO | MCT IT Solutions",
     description:
       "Public professional profile, cumulative client ratings, and Microsoft Dynamics 365 enterprise expertise of Ravi Brahmbhatt.",
-    url: "https://www.miracle-cloudtechnology.com/about/leadership/ravi-brahmbhatt",
+    url: "https://mctwebsite-theta.vercel.app/about/leadership/ravi-brahmbhatt",
     siteName: "MCT IT Solutions",
     type: "profile",
   },
