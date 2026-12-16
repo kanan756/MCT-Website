@@ -471,7 +471,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
           .mct-showcase .mct-customers { --cols: 3; }
           .mct-showcase li {
             width: calc(100% / var(--cols));
-            height: clamp(108px, 10vw, 144px);
+            height: clamp(118px, 11vw, 148px);
             display: grid;
             place-items: center;
             overflow: hidden;
@@ -494,12 +494,14 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
           }
           .mct-showcase img {
             position: absolute;
-            top: 50%;
+            top: calc(50% - 10px);
             left: 50%;
             transform: translate(-50%, -50%);
             width: min(80%, var(--size, 180px));
             height: auto;
-            max-width: none;
+            max-width: calc(100% - 20px);
+            max-height: calc(100% - 36px);
+            object-fit: contain;
             filter: grayscale(1);
             transition: filter 0.25s ease;
           }
