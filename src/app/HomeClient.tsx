@@ -601,8 +601,8 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                 { src: "/client9.png", alt: "Minuteflyer", size: "215px", country: "FR", countryName: "France" },
                 { src: "/client12.png", alt: "CDM Inc.", size: "215px", country: "US", countryName: "USA" },
                 { src: "/client14.png", alt: "myRFQ", size: "200px", country: "SG", countryName: "Singapore" },
-                { src: "/Bayonet Ventures logo.png", alt: "Bayonet Ventures", size: "165px", country: "GB", countryName: "UK" },
-                { src: "/superior harness logo.png", alt: "Superior Harness", size: "165px", country: "US", countryName: "USA" },
+                { src: "/Bayonet Ventures logo.png", alt: "Bayonet Ventures", size: "165px", country: "GB", countryName: "UK", invert: true },
+                { src: "/superior harness logo.png", alt: "Superior Harness", size: "165px", country: "US", countryName: "USA", invert: true },
                 { src: "/Preevol-Tech-Logo.png", alt: "Prevol Technics", size: "82px", country: "IN", countryName: "India" },
                 { src: "/logo-aksh-white.webp", alt: "Aksh Engineering", size: "100px", country: "IN", countryName: "India" },
                 { src: "/bmme-logo.png", alt: "BMM Engineering", size: "165px", country: "IN", countryName: "India" },
@@ -657,7 +657,10 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                       alt={client.alt}
                       width={288}
                       height={144}
-                      style={{ ["--size" as string]: client.size }}
+                      style={{
+                        ["--size" as string]: client.size,
+                        ...(client.invert ? { filter: "invert(1) grayscale(1) opacity(0.75)" } : {}),
+                      }}
                     />
                   ) : (
                     <span className="px-4 text-center text-sm sm:text-base font-bold tracking-tight text-slate-600">
