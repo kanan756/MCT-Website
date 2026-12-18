@@ -17,8 +17,8 @@ async function sendCandidateStatusEmail(application: {
   id?: string;
 }): Promise<{ sent: boolean; error?: string }> {
   const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+  const user = process.env.HR_SMTP_USER || process.env.SMTP_USER;
+  const pass = process.env.HR_SMTP_PASS || process.env.SMTP_PASS;
 
   if (!host || !user || !pass) {
     console.log("[Notice] SMTP not configured. Candidate status email logged to console:", {
