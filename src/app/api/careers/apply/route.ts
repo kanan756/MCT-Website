@@ -32,9 +32,9 @@ async function sendCareersEmails(application: {
   coverNote?: string;
 }) {
   const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  const hrEmail = process.env.HR_NOTIFICATION_EMAIL || process.env.CONTACT_NOTIFICATION_EMAIL || "hr@miraclecloud-technology.com";
+  const user = process.env.HR_SMTP_USER || process.env.SMTP_USER;
+  const pass = process.env.HR_SMTP_PASS || process.env.SMTP_PASS;
+  const hrEmail = process.env.HR_NOTIFICATION_EMAIL || "hr@miraclecloud-technology.com";
 
   if (!host || !user || !pass) {
     console.log("[Notice] SMTP not configured. Application emails logged to console:", {
