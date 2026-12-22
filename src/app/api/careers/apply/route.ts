@@ -111,7 +111,7 @@ async function sendCareersEmails(application: {
     });
 
     await transporter.sendMail({
-      from: `"MCT Careers" <${user}>`,
+      from: `"MCT Careers" <${hrEmail}>`,
       to: hrEmail,
       replyTo: application.email,
       subject: `[New Job Application] ${application.applyingFor} - ${application.fullName}`,
@@ -161,7 +161,7 @@ async function sendCareersEmails(application: {
     });
 
     await transporter.sendMail({
-      from: `"MCT Careers Team" <${user}>`,
+      from: `"MCT Careers Team" <${hrEmail}>`,
       to: application.email,
       replyTo: hrEmail,
       subject: `Application Confirmation: ${application.applyingFor} at MCT IT Solutions`,
