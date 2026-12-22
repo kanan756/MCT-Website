@@ -180,7 +180,7 @@ async function sendCandidateStatusEmail(application: {
     });
 
     await transporter.sendMail({
-      from: `"MCT Talent Acquisition" <${user}>`,
+      from: `"MCT Talent Acquisition" <${process.env.HR_NOTIFICATION_EMAIL || "hr@miraclecloud-technology.com"}>`,
       to: application.email,
       replyTo: hrReplyTo,
       subject,
