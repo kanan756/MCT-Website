@@ -123,15 +123,9 @@ export function renderExecutiveEmailTemplate({
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td class="mct-header-stack" valign="middle">
-                    <table role="presentation" border="0" cellspacing="0" cellpadding="0">
-                      <tr>
-                        <td style="background-color: #ffffff; padding: 8px 14px; border: 1px solid #e2e8f0; border-radius: 0px;">
-                          <a href="${siteUrl}" target="_blank" style="text-decoration: none; display: inline-block;">
-                            <img src="${logoSrc}" alt="MCT IT Solutions (P) Ltd." height="38" style="display: block; height: 38px; width: auto; max-width: 190px; border: 0; outline: none;" />
-                          </a>
-                        </td>
-                      </tr>
-                    </table>
+                    <a href="${siteUrl}" target="_blank" style="text-decoration: none; display: inline-block;">
+                      <img src="${logoSrc}" alt="MCT IT Solutions (P) Ltd." height="44" style="display: block; height: 44px; width: auto; max-width: 200px; border: 0; outline: none;" />
+                    </a>
                     <div style="margin-top: 10px; font-size: 11px; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 1.2px;">
                       ${headerSubtitle}
                     </div>
@@ -195,24 +189,6 @@ export function renderExecutiveEmailTemplate({
                     ${ctaButton.label} &rarr;
                   </a>
                 </div>
-              `
-                  : ""
-              }
-
-              <!-- Reference Tag -->
-              ${
-                referenceId
-                  ? `
-                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 26px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
-                  <tr>
-                    <td style="padding-top: 14px; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700;">
-                      Tracking Identifier:
-                    </td>
-                    <td align="right" style="padding-top: 14px;">
-                      <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; color: #0b1b3d; background-color: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 0px; display: inline-block;">${referenceId}</span>
-                    </td>
-                  </tr>
-                </table>
               `
                   : ""
               }
