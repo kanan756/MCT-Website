@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, ArrowRight, CheckCircle2, ChevronDown, Target, Users, ShieldCheck, Layers } from "lucide-react";
+import { ChevronRight, ArrowRight, CheckCircle2, ChevronDown, Target, Users, ShieldCheck, Layers, Play } from "lucide-react";
 
 export default function Brand360Client() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -163,6 +163,13 @@ export default function Brand360Client() {
                 <strong className="text-[#0b1b3d] block mb-1.5 font-['Montserrat',sans-serif]">Example Workflow:</strong>
                 A customer places an order on Amazon → Brand 360° reserves stock from shared warehouse → business dispatches the order → if returned, warehouse inspects and restocks or marks damaged → after delivery, business checks expected marketplace payout.
               </div>
+              <a
+                href="/contact?product=brand-360&action=demo"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#3482b9] hover:bg-[#0b1b3d] text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm font-['Montserrat',sans-serif]"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Try Yourself →</span>
+              </a>
             </div>
 
             <div className="lg:col-span-7 bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">

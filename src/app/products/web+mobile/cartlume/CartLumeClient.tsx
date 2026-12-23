@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, ArrowRight, CheckCircle2, ChevronDown, Target, Users, ShieldCheck, Layers } from "lucide-react";
+import { ChevronRight, ArrowRight, CheckCircle2, ChevronDown, Target, Users, ShieldCheck, Layers, Play } from "lucide-react";
 
 export default function CartLumeClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -159,6 +159,13 @@ export default function CartLumeClient() {
                 <strong className="text-[#0b1b3d] block mb-1.5 font-['Montserrat',sans-serif]">Unified Shopping Experience:</strong>
                 From product discovery and cart checkout to live order tracking, interactive product guides, and warranty registration — CartLume keeps your customers engaged before and after purchase.
               </div>
+              <a
+                href="/contact?product=cartlume&action=demo"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#3482b9] hover:bg-[#0b1b3d] text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm font-['Montserrat',sans-serif]"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Try Yourself →</span>
+              </a>
             </div>
 
             <div className="lg:col-span-7 bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
