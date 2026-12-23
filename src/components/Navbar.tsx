@@ -51,7 +51,9 @@ export default function Navbar() {
       id: "mobile-web",
       label: "Mobile + Web",
       items: [
-        { label: "All Digital Products", href: "/products/web+mobile" },
+        { label: "All Mobile + Web", href: "/products/web+mobile" },
+        { label: "Brand 360°", href: "/products/web+mobile#brand-360" },
+        { label: "WorkSphere", href: "/products/web+mobile#worksphere" },
       ]
     }
   ];
