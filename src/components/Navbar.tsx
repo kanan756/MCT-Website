@@ -46,6 +46,13 @@ export default function Navbar() {
       items: [
         { label: "IntelliKB", href: "/products/ai/intellikb" },
       ]
+    },
+    {
+      id: "mobile-web",
+      label: "Mobile + Web",
+      items: [
+        { label: "All Digital Products", href: "/products" },
+      ]
     }
   ];
 
