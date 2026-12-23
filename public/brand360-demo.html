@@ -87,10 +87,18 @@ init();const baseCount=orders.length
 <script>
 (function() {
   function cleanBranding() {
+    document.querySelectorAll('header img').forEach(function(img) {
+      if (img.getAttribute('src') !== '/brand360.png') {
+        img.setAttribute('src', '/brand360.png');
+        img.style.height = '32px';
+        img.style.width = 'auto';
+        img.style.objectFit = 'contain';
+      }
+    });
     document.querySelectorAll('a, button, footer, div, span, p, small').forEach(function(el) {
       if (el.children.length === 0 && el.textContent) {
         var t = el.textContent.trim();
-        if (t === 'BY MCT' || t === 'by mct' || t.indexOf('Download logo') !== -1 || t.indexOf('MCT IT Solutions Pvt. Ltd.') !== -1) {
+        if (t.toUpperCase() === 'BY MCT' || t.indexOf('Download logo') !== -1 || t.indexOf('MCT IT Solutions Pvt. Ltd.') !== -1) {
           if (el.previousElementSibling && (el.previousElementSibling.textContent.trim() === '|' || el.previousElementSibling.offsetWidth <= 2)) {
             el.previousElementSibling.style.display = 'none';
           }
