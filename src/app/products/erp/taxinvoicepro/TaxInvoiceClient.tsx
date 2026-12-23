@@ -567,9 +567,9 @@ export default function TaxInvoiceProProductPage() {
                       <Image
                         src="/mct_icon.png"
                         alt="MCT IT Solutions"
-                        width={28}
-                        height={28}
-                        className="w-7 h-7 object-contain shrink-0"
+                        width={40}
+                        height={40}
+                        className="w-10 h-10 object-contain shrink-0"
                       />
                       <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider truncate font-['Montserrat',sans-serif]">
                         TaxInvoicePro — Interactive E-Invoicing Demo
