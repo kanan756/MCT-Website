@@ -24,6 +24,13 @@ export default function WebMobileProductsPage() {
       description:
         "WorkSphere is a comprehensive project management platform for managing backlogs, epics, sprints, tasks, and team progress. With interactive sprint boards, task prioritization, progress reports, and sprint reviews across web and mobile, teams stay connected and deliver projects effectively.",
     },
+    {
+      id: "cartlume",
+      title: "CartLume",
+      logo: "/cartlume.png",
+      description:
+        "CartLume is a lightweight e-commerce platform designed to help businesses create branded online storefronts and deliver seamless shopping experiences. Showcase products, manage shopping carts, process customer orders, and keep shoppers informed with order tracking, interactive product guides, and warranty registration through a unified shopping experience.",
+    },
   ];
 
   return (
@@ -89,10 +96,10 @@ export default function WebMobileProductsPage() {
         </div>
       </section>
 
-      {/* 3. Centered 2-Card Product Grid matching /products/crm */}
+      {/* 3. Centered 3-Card Product Grid matching /products/crm */}
       <section className="py-16 sm:py-20 bg-[#fbfcfd] border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 justify-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-center">
             {products.map((product) => (
               <div
                 key={product.id}
