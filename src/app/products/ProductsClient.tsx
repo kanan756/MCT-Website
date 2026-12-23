@@ -226,8 +226,10 @@ export default function ProductsPage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 25vw"
                   />
-                  <div className="absolute top-3 left-3 bg-[#0b1b3d] text-[#f1c40f] text-[10px] font-black uppercase tracking-widest px-3 py-1 font-['Montserrat',sans-serif]">
-                    Web &amp; Mobile
+                  <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1 rounded-none text-[10px] font-bold uppercase tracking-widest bg-[#0b1b3d] text-[#f1c40f] border border-white/20 font-['Montserrat',sans-serif]">
+                      Web &amp; Mobile
+                    </span>
                   </div>
                 </Link>
 
