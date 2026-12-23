@@ -3,12 +3,88 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, ArrowRight, CheckCircle2, ChevronDown, X, ZoomIn, Play, Target, Users, ShieldCheck, Sparkles } from "lucide-react";
+import { ChevronRight, ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, X, ZoomIn, Play, Target, Users, ShieldCheck, Sparkles } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 
 export default function TaxInvoiceProProductPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedImage, setSelectedImage] = useState<{ src: string; title: string } | null>(null);
+  const [activeScreen, setActiveScreen] = useState(0);
+
+  const screens = [
+    {
+      src: "/intx1.png",
+      title: "Dashboard & Stock Overview",
+      desc: "Monitor real-time stock levels, pending invoices, and key ERP metrics from one unified dashboard.",
+      capabilities: [
+        "Live Stock Valuation",
+        "Pending Invoice Alerts",
+        "Multi-Warehouse Summary",
+        "Quick Action Shortcuts",
+      ],
+      steps: ["Open INTX Dashboard", "Review stock & tax KPIs", "Drill down into any module"],
+    },
+    {
+      src: "/intx2.png",
+      title: "Invoicing & Billing Engine",
+      desc: "Generate GST-compliant tax invoices, credit/debit notes, and automated recurring bills in seconds.",
+      capabilities: [
+        "One-Click GST Invoices",
+        "E-Invoice & IRN Ready",
+        "Auto HSN/SAC Tax Rules",
+        "PDF Export & Email Dispatch",
+      ],
+      steps: ["Select customer & items", "Auto-calculate GST & totals", "Generate & send invoice"],
+    },
+    {
+      src: "/intx3.png",
+      title: "Inventory & Material Flow",
+      desc: "Track raw materials, finished goods, batch numbers, and stock transfers across locations.",
+      capabilities: [
+        "Batch & Lot Tracking",
+        "Low-Stock Reorder Alerts",
+        "Inter-Warehouse Transfers",
+        "BOM & Consumption Logs",
+      ],
+      steps: ["Log inward/outward stock", "Track batch movement", "Sync with sales & purchase"],
+    },
+    {
+      src: "/intx4.png",
+      title: "Purchase & Order Tracking",
+      desc: "Manage vendor purchase orders, GRNs, and supplier bill reconciliation with full audit trails.",
+      capabilities: [
+        "Vendor PO Management",
+        "GRN & Quality Checks",
+        "Supplier Bill Matching",
+        "Payables Aging Reports",
+      ],
+      steps: ["Create purchase order", "Record goods receipt (GRN)", "Match & approve vendor bill"],
+    },
+    {
+      src: "/intx5.png",
+      title: "GST & Taxation Computation",
+      desc: "Automate CGST, SGST, IGST calculations, input tax credit matching, and return-ready summaries.",
+      capabilities: [
+        "Auto CGST / SGST / IGST",
+        "GSTR-1 & GSTR-3B Ready",
+        "Input Tax Credit (ITC) Sync",
+        "Zero Manual Calculation Errors",
+      ],
+      steps: ["Review tax breakdown", "Verify ITC & HSN summary", "Export return-ready reports"],
+    },
+    {
+      src: "/intx6.png",
+      title: "Financial & Ledger Analytics",
+      desc: "Get real-time P&L, balance sheet, party ledgers, and cash-flow visibility across your business.",
+      capabilities: [
+        "Party-Wise Ledgers",
+        "Real-Time P&L & Cash Flow",
+        "Receivables & Payables",
+        "Audit-Ready Financial Exports",
+      ],
+      steps: ["Open Financial Analytics", "Filter by date or party", "Export ledger or statement"],
+    },
+  ];
 
   const useCases = [
     {
@@ -290,10 +366,11 @@ export default function TaxInvoiceProProductPage() {
       {/* ============================================================== */}
       {/* 2.5 CHECK OUR INTX ERP APPLICATION IN ACTION                   */}
       {/* ============================================================== */}
-      <section className="py-20 sm:py-24 bg-[#fbfcfd] border-b border-gray-200">
+      {/* 2.5 EXPLORE INTX ERP IN ACTION (Interactive Screen Walkthrough) */}
+      {/* ============================================================== */}
+      <section className="py-16 sm:py-24 bg-[#fbfcfd] border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <div className="inline-flex items-center gap-2 justify-center">
               <span className="w-6 h-1 bg-[#f1c40f]"></span>
               <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
@@ -301,63 +378,167 @@ export default function TaxInvoiceProProductPage() {
               </span>
               <span className="w-6 h-1 bg-[#f1c40f]"></span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
-              Check Our INTX ERP application in Action
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#0b1b3d] tracking-tight font-['Montserrat',sans-serif]">
+              Explore <span className="text-[#3482b9]">TaxInvoicePro</span> in Action
             </h2>
+            <p className="text-sm sm:text-base text-slate-600 font-['Source_Sans_3',sans-serif]">
+              Browse through all working screens of TaxInvoicePro (INTX ERP) and see how it works.
+            </p>
           </div>
 
-          {/* 6 Images Grid (intx1.png to intx6.png) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {[
-              { src: "/intx1.png", title: "Dashboard & Stock Overview" },
-              { src: "/intx2.png", title: "Invoicing & Billing Engine" },
-              { src: "/intx3.png", title: "Inventory & Material Flow" },
-              { src: "/intx4.png", title: "Purchase & Order Tracking" },
-              { src: "/intx5.png", title: "GST & Taxation Computation" },
-              { src: "/intx6.png", title: "Financial & Ledger Analytics" }
-            ].map((img, idx) => (
-              <div
-                key={idx}
-                onClick={() => setSelectedImage(img)}
-                className="group rounded-none bg-white border border-slate-200 shadow-sm hover:shadow-[0_15px_35px_rgba(0,0,0,0.1)] hover:border-[#3482b9] overflow-hidden transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 cursor-pointer"
-              >
-                <div className="p-4 sm:p-5 bg-white flex items-center justify-center relative">
-                  <div className="relative w-full aspect-[16/11] rounded-none overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center">
-                    <Image
-                      src={img.src}
-                      alt={img.title}
-                      fill
-                      className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                    {/* Hover overlay with zoom icon */}
-                    <div className="absolute inset-0 bg-[#0b1b3d]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <div className="w-10 h-10 rounded-none bg-white text-[#3482b9] flex items-center justify-center shadow-md">
-                        <ZoomIn className="w-5 h-5" />
+          <div className="bg-white border border-slate-200 shadow-[0_12px_35px_rgba(11,27,61,0.06)] p-4 sm:p-6 lg:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              {/* Left: Screen Selector List */}
+              <div className="lg:col-span-4 space-y-2 order-2 lg:order-1">
+                {screens.map((screen, idx) => {
+                  const isActive = activeScreen === idx;
+                  return (
+                    <button
+                      key={screen.src}
+                      type="button"
+                      onClick={() => setActiveScreen(idx)}
+                      className={`relative w-full text-left p-2.5 sm:p-3 border transition-all flex items-center gap-3 cursor-pointer ${
+                        isActive
+                          ? "bg-[#3482b9]/10 border-[#3482b9] shadow-sm"
+                          : "bg-white border-slate-200 hover:border-[#3482b9]/50 hover:bg-slate-50"
+                      }`}
+                    >
+                      <div
+                        className={`relative w-14 h-10 shrink-0 bg-slate-100 overflow-hidden ${
+                          isActive ? "border-2 border-[#3482b9]" : "border border-slate-200"
+                        }`}
+                      >
+                        <Image
+                          src={screen.src}
+                          alt={screen.title}
+                          fill
+                          className="object-cover"
+                          sizes="56px"
+                        />
                       </div>
+                      <span
+                        className={`text-xs sm:text-sm font-bold leading-snug font-['Montserrat',sans-serif] ${
+                          isActive ? "text-[#0b1b3d]" : "text-slate-700"
+                        }`}
+                      >
+                        0{idx + 1}. {screen.title}
+                      </span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="hidden lg:flex items-center absolute -right-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                        >
+                          <span className="w-0 h-0 border-y-[6px] border-y-transparent border-l-[7px] border-l-[#3482b9]" />
+                          <span className="w-2.5 h-[2px] bg-[#3482b9]" />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Center: Active Screen Preview Frame */}
+              <div className="lg:col-span-5 order-1 lg:order-2">
+                <div
+                  onClick={() => setSelectedImage(screens[activeScreen])}
+                  className="group relative border-2 border-[#0b1b3d] bg-[#0b1b3d] shadow-xl cursor-pointer overflow-hidden"
+                >
+                  <div className="flex items-center gap-1.5 px-3 py-2 bg-[#0b1b3d] border-b border-white/10">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span className="ml-2 text-[10px] font-semibold text-slate-300 truncate">
+                      TaxInvoicePro — {screens[activeScreen].title}
+                    </span>
+                  </div>
+                  <div className="relative w-full aspect-[16/10] bg-white">
+                    <Image
+                      src={screens[activeScreen].src}
+                      alt={screens[activeScreen].title}
+                      fill
+                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-[#0b1b3d]/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-[#0b1b3d] text-xs font-bold uppercase tracking-wider shadow-md">
+                        <ZoomIn className="w-4 h-4 text-[#3482b9]" />
+                        Click to Zoom
+                      </span>
                     </div>
                   </div>
                 </div>
-                <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs sm:text-sm font-bold text-slate-800 tracking-tight group-hover:text-[#3482b9] transition-colors font-['Montserrat',sans-serif]">
-                    {img.title}
+              </div>
+
+              {/* Right: Active Screen Details, Capabilities & How It Works */}
+              <div className="lg:col-span-3 order-3 flex flex-col justify-center space-y-4 text-left">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-block px-3 py-1 bg-[#3482b9]/10 border border-[#3482b9]/30 text-[#3482b9] text-xs font-black tracking-widest font-['Montserrat',sans-serif]">
+                    0{activeScreen + 1} / 0{screens.length}
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedImage(img);
-                    }}
-                    className="text-[11px] font-extrabold uppercase tracking-wider text-white bg-[#3482b9] hover:bg-[#1f6595] px-3.5 py-1.5 rounded-none shadow-sm transition-all flex items-center gap-1 font-['Montserrat',sans-serif]"
-                  >
-                    <span>View</span>
-                    <ZoomIn className="w-3 h-3" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveScreen((prev) => (prev === 0 ? screens.length - 1 : prev - 1))
+                      }
+                      aria-label="Previous screen"
+                      className="w-8 h-8 border border-slate-300 bg-white hover:border-[#3482b9] hover:text-[#3482b9] text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveScreen((prev) => (prev === screens.length - 1 ? 0 : prev + 1))
+                      }
+                      aria-label="Next screen"
+                      className="w-8 h-8 bg-[#3482b9] hover:bg-[#0b1b3d] text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <h3 className="text-lg sm:text-xl font-extrabold text-[#0b1b3d] leading-tight font-['Montserrat',sans-serif]">
+                  {screens[activeScreen].title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  {screens[activeScreen].desc}
+                </p>
+
+                <div className="bg-slate-50 border border-slate-200 p-3 space-y-2">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                    Key Capabilities
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
+                    {screens[activeScreen].capabilities.map((cap) => (
+                      <div key={cap} className="flex items-center gap-1.5 text-xs text-slate-700">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#3482b9] shrink-0" />
+                        <span>{cap}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                    How It Works
+                  </div>
+                  <div className="space-y-1">
+                    {screens[activeScreen].steps.map((step, sIdx) => (
+                      <div key={step} className="flex items-center gap-2 text-xs text-slate-600">
+                        <span className="w-4 h-4 bg-[#0b1b3d] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                          {sIdx + 1}
+                        </span>
+                        <span>{step}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
-
         </div>
       </section>
 
