@@ -3,11 +3,50 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, ArrowRight, CheckCircle2, X, ZoomIn, Play, ChevronDown, Sparkles, Target, Users, ShieldCheck } from "lucide-react";
+import { ChevronRight, ArrowLeft, ArrowRight, CheckCircle2, X, ZoomIn, Play, ChevronDown, Sparkles, Target, Users, ShieldCheck } from "lucide-react";
 
 export default function IntelliKBProductPage() {
   const [selectedImage, setSelectedImage] = useState<{ src: string; title: string } | null>(null);
+  const [activeScreen, setActiveScreen] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const screens = [
+    {
+      src: "/IntelliKB1.png",
+      title: "Admin Panel & User Overview",
+      desc: "Manage users, monitor activity, and control access to the organizational knowledge base.",
+    },
+    {
+      src: "/IntelliKB2.png",
+      title: "Knowledge Base Management",
+      desc: "Upload, organize, and maintain enterprise documents, PDFs, and templates in one place.",
+    },
+    {
+      src: "/IntelliKB3.png",
+      title: "Role-Based Document Permissions",
+      desc: "Enforce granular role-based access so teams only see documents they are authorized for.",
+    },
+    {
+      src: "/IntelliKB4.png",
+      title: "AI Chatbot & Query Interface",
+      desc: "Ask natural-language questions and get instant, cited answers from your verified documents.",
+    },
+    {
+      src: "/IntelliKB5.png",
+      title: "Document Summarization & Tone Analysis",
+      desc: "Generate concise AI summaries and analyze or adjust document tone in seconds.",
+    },
+    {
+      src: "/IntelliKB6.png",
+      title: "User Registration & Approval Portal",
+      desc: "Streamline employee onboarding with admin-controlled registration and approval workflows.",
+    },
+    {
+      src: "/IntelliKB7.png",
+      title: "System Settings & Configuration",
+      desc: "Configure AI model parameters, security policies, and workspace preferences.",
+    },
+  ];
 
   const features = [
     { title: "Admin Panel", desc: "Manage users, approve registrations, and control access to organizational resources." },
@@ -255,12 +294,11 @@ export default function IntelliKBProductPage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 2.5 CHECK OUR INTELLIKB IN ACTION (Interactive Gallery + Zoom) */}
+      {/* 2.5 EXPLORE INTELLIKB IN ACTION (Interactive Screen Walkthrough) */}
       {/* ============================================================== */}
-      <section className="py-20 sm:py-24 bg-[#fbfcfd] border-b border-gray-200">
+      <section className="py-16 sm:py-24 bg-[#fbfcfd] border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <div className="inline-flex items-center gap-2 justify-center">
               <span className="w-6 h-1 bg-[#f1c40f]"></span>
               <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
@@ -268,64 +306,124 @@ export default function IntelliKBProductPage() {
               </span>
               <span className="w-6 h-1 bg-[#f1c40f]"></span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
-              Check Our IntelliKB AI
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#0b1b3d] tracking-tight font-['Montserrat',sans-serif]">
+              Explore <span className="text-[#3482b9]">IntelliKB</span> in Action
             </h2>
+            <p className="text-sm sm:text-base text-slate-600 font-['Source_Sans_3',sans-serif]">
+              Browse through all working screens of IntelliKB and see how it works.
+            </p>
           </div>
 
-          {/* Interactive Screen Cards with Lightbox (IntelliKB1.png to IntelliKB7.png) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {[
-              { src: "/IntelliKB1.png", title: "Admin Panel & User Overview" },
-              { src: "/IntelliKB2.png", title: "Knowledge Base Management" },
-              { src: "/IntelliKB3.png", title: "Role-Based Document Permissions" },
-              { src: "/IntelliKB4.png", title: "AI Chatbot & Query Interface" },
-              { src: "/IntelliKB5.png", title: "Document Summarization & Tone Analysis" },
-              { src: "/IntelliKB6.png", title: "User Registration & Approval Portal" },
-              { src: "/IntelliKB7.png", title: "System Settings & Configuration" }
-            ].map((img, idx) => (
-              <div
-                key={idx}
-                onClick={() => setSelectedImage(img)}
-                className="group rounded-none bg-white border border-slate-200 shadow-sm hover:shadow-[0_15px_35px_rgba(0,0,0,0.1)] hover:border-[#3482b9] overflow-hidden transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 cursor-pointer"
-              >
-                <div className="p-4 sm:p-5 bg-white flex items-center justify-center relative">
-                  <div className="relative w-full aspect-[16/11] rounded-none overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center">
-                    <Image
-                      src={img.src}
-                      alt={img.title}
-                      fill
-                      className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                    {/* Hover overlay with zoom icon */}
-                    <div className="absolute inset-0 bg-[#0b1b3d]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <div className="w-10 h-10 rounded-none bg-white text-[#3482b9] flex items-center justify-center shadow-md">
-                        <ZoomIn className="w-5 h-5" />
+          <div className="bg-white border border-slate-200 shadow-[0_12px_35px_rgba(11,27,61,0.06)] p-4 sm:p-6 lg:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              {/* Left: Screen Selector List */}
+              <div className="lg:col-span-4 space-y-2 order-2 lg:order-1">
+                {screens.map((screen, idx) => {
+                  const isActive = activeScreen === idx;
+                  return (
+                    <button
+                      key={screen.src}
+                      type="button"
+                      onClick={() => setActiveScreen(idx)}
+                      className={`w-full text-left p-2.5 sm:p-3 border transition-all flex items-center gap-3 cursor-pointer ${
+                        isActive
+                          ? "bg-[#3482b9]/10 border-[#3482b9] shadow-sm"
+                          : "bg-white border-slate-200 hover:border-[#3482b9]/50 hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="relative w-14 h-10 shrink-0 bg-slate-100 border border-slate-200 overflow-hidden">
+                        <Image
+                          src={screen.src}
+                          alt={screen.title}
+                          fill
+                          className="object-cover"
+                          sizes="56px"
+                        />
                       </div>
+                      <span
+                        className={`text-xs sm:text-sm font-bold leading-snug font-['Montserrat',sans-serif] ${
+                          isActive ? "text-[#0b1b3d]" : "text-slate-700"
+                        }`}
+                      >
+                        0{idx + 1}. {screen.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Center: Active Screen Preview Frame */}
+              <div className="lg:col-span-5 order-1 lg:order-2">
+                <div
+                  onClick={() => setSelectedImage(screens[activeScreen])}
+                  className="group relative border-2 border-[#0b1b3d] bg-[#0b1b3d] shadow-xl cursor-pointer overflow-hidden"
+                >
+                  {/* Window Top Bar */}
+                  <div className="flex items-center gap-1.5 px-3 py-2 bg-[#0b1b3d] border-b border-white/10">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span className="ml-2 text-[10px] font-semibold text-slate-300 truncate">
+                      IntelliKB — {screens[activeScreen].title}
+                    </span>
+                  </div>
+                  <div className="relative w-full aspect-[16/10] bg-white">
+                    <Image
+                      src={screens[activeScreen].src}
+                      alt={screens[activeScreen].title}
+                      fill
+                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-[#0b1b3d]/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-[#0b1b3d] text-xs font-bold uppercase tracking-wider shadow-md">
+                        <ZoomIn className="w-4 h-4 text-[#3482b9]" />
+                        Click to Zoom
+                      </span>
                     </div>
                   </div>
                 </div>
-                <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs sm:text-sm font-bold text-slate-800 tracking-tight group-hover:text-[#3482b9] transition-colors font-['Montserrat',sans-serif]">
-                    {img.title}
+              </div>
+
+              {/* Right: Active Screen Details & Prev/Next Controls */}
+              <div className="lg:col-span-3 order-3 flex flex-col justify-center space-y-4 text-center lg:text-left">
+                <div>
+                  <span className="inline-block px-3 py-1 bg-[#3482b9]/10 border border-[#3482b9]/30 text-[#3482b9] text-xs font-black tracking-widest font-['Montserrat',sans-serif]">
+                    0{activeScreen + 1} / 0{screens.length}
                   </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0b1b3d] leading-tight font-['Montserrat',sans-serif]">
+                  {screens[activeScreen].title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  {screens[activeScreen].desc}
+                </p>
+                <div className="flex items-center justify-center lg:justify-start gap-3 pt-2">
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedImage(img);
-                    }}
-                    className="text-[11px] font-extrabold uppercase tracking-wider text-white bg-[#3482b9] hover:bg-[#1f6595] px-3.5 py-1.5 rounded-none shadow-sm transition-all flex items-center gap-1 font-['Montserrat',sans-serif]"
+                    onClick={() =>
+                      setActiveScreen((prev) => (prev === 0 ? screens.length - 1 : prev - 1))
+                    }
+                    aria-label="Previous screen"
+                    className="w-10 h-10 border border-slate-300 bg-white hover:border-[#3482b9] hover:text-[#3482b9] text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
                   >
-                    <span>View</span>
-                    <ZoomIn className="w-3 h-3" />
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveScreen((prev) => (prev === screens.length - 1 ? 0 : prev + 1))
+                    }
+                    aria-label="Next screen"
+                    className="w-10 h-10 bg-[#3482b9] hover:bg-[#0b1b3d] text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                  >
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
-
         </div>
       </section>
 
