@@ -8,43 +8,129 @@ import { ChevronRight, ArrowLeft, ArrowRight, CheckCircle2, X, ZoomIn, Play, Che
 export default function IntelliKBProductPage() {
   const [selectedImage, setSelectedImage] = useState<{ src: string; title: string } | null>(null);
   const [activeScreen, setActiveScreen] = useState(0);
+  const [showDemo, setShowDemo] = useState(false);
+  const [demoInput, setDemoInput] = useState("");
+  const [demoMessages, setDemoMessages] = useState<{ role: "user" | "bot"; text: string }[]>([
+    {
+      role: "user",
+      text: "What is IntelliKB?",
+    },
+    {
+      role: "bot",
+      text: "IntelliKB is an AI-powered enterprise knowledge base that lets teams upload documents, enforce role-based access, and get instant, cited answers using natural-language queries.",
+    },
+  ]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const sampleQa: Record<string, string> = {
+    "What is IntelliKB?":
+      "IntelliKB is an AI-powered enterprise knowledge base that lets teams upload documents, enforce role-based access, and get instant, cited answers using natural-language queries.",
+    "Summarize a document.":
+      "Document Summary: Key points extracted in 3 bullets — (1) Q4 compliance policy updated for all departments, (2) Role-based approval required for external sharing, (3) Automated audit logs enabled.",
+    "How does IntelliKB work?":
+      "1) Upload your PDFs, DOCX, or XLSX files → 2) IntelliKB indexes them securely with role-based permissions → 3) Employees ask questions and receive verified, document-grounded answers.",
+    "What are its key features?":
+      "Key features include AI Chatbot with RAG, Document Summarization & Tone Analysis, Role-Based Access Control, Admin Approval Portal, and Dynamics 365 / Teams integration.",
+  };
+
+  const handleDemoAsk = (questionText: string) => {
+    const q = questionText.trim();
+    if (!q) return;
+    const matchedKey = Object.keys(sampleQa).find((k) =>
+      q.toLowerCase().includes(k.toLowerCase().replace("?", "").split(" ")[0])
+    );
+    const reply =
+      sampleQa[q] ||
+      (matchedKey ? sampleQa[matchedKey] : null) ||
+      `Based on your indexed enterprise documents for "${q}": IntelliKB retrieves verified policy sections with role-based access control and zero external data leakage.`;
+    setDemoMessages((prev) => [...prev, { role: "user", text: q }, { role: "bot", text: reply }]);
+    setDemoInput("");
+  };
 
   const screens = [
     {
       src: "/IntelliKB1.png",
       title: "Admin Panel & User Overview",
       desc: "Manage users, monitor activity, and control access to the organizational knowledge base.",
+      capabilities: [
+        "Centralized User Directory",
+        "Activity & Usage Analytics",
+        "Quick Document Shortcuts",
+        "System Health Overview",
+      ],
+      steps: ["Open Admin Dashboard", "Review user & doc stats", "Manage access in 1 click"],
     },
     {
       src: "/IntelliKB2.png",
       title: "Knowledge Base Management",
       desc: "Upload, organize, and maintain enterprise documents, PDFs, and templates in one place.",
+      capabilities: [
+        "Multi-Format Upload (PDF/DOCX)",
+        "Automated Vector Indexing",
+        "Version & Category Control",
+        "Instant Search & Filtering",
+      ],
+      steps: ["Upload company files", "Assign department tags", "AI indexes content instantly"],
     },
     {
       src: "/IntelliKB3.png",
       title: "Role-Based Document Permissions",
       desc: "Enforce granular role-based access so teams only see documents they are authorized for.",
+      capabilities: [
+        "Department-Level Permissions",
+        "Read / Edit / Admin Roles",
+        "Zero Unauthorized Leakage",
+        "Audit-Ready Access Logs",
+      ],
+      steps: ["Select user or role", "Toggle document folders", "Save & enforce immediately"],
     },
     {
       src: "/IntelliKB4.png",
       title: "AI Chatbot & Query Interface",
-      desc: "Ask natural-language questions and get instant, cited answers from your verified documents.",
+      desc: "Ask natural-language questions and get instant, accurate answers from your verified documents.",
+      capabilities: [
+        "Natural Language Queries",
+        "Document-Based Answers",
+        "Context-Aware Responses",
+        "Instant Information Retrieval",
+      ],
+      steps: ["Enter your question.", "AI processes your query.", "Get a relevant answer."],
     },
     {
       src: "/IntelliKB5.png",
       title: "Document Summarization & Tone Analysis",
       desc: "Generate concise AI summaries and analyze or adjust document tone in seconds.",
+      capabilities: [
+        "One-Click AI Summaries",
+        "Tone Detection & Scoring",
+        "Formal / Casual Rewriting",
+        "Key Action Item Extraction",
+      ],
+      steps: ["Select any document", "Choose summary or tone", "Copy or export results"],
     },
     {
       src: "/IntelliKB6.png",
       title: "User Registration & Approval Portal",
       desc: "Streamline employee onboarding with admin-controlled registration and approval workflows.",
+      capabilities: [
+        "Self-Service Sign-Up",
+        "Admin Approve / Reject",
+        "Role Assignment on Entry",
+        "Email Status Alerts",
+      ],
+      steps: ["Employee requests access", "Admin reviews profile", "Approve & assign role"],
     },
     {
       src: "/IntelliKB7.png",
       title: "System Settings & Configuration",
       desc: "Configure AI model parameters, security policies, and workspace preferences.",
+      capabilities: [
+        "AI Model & RAG Tuning",
+        "Security & Retention Rules",
+        "REST API & Webhook Keys",
+        "Workspace Branding",
+      ],
+      steps: ["Open System Settings", "Adjust AI & security rules", "Save configuration"],
     },
   ];
 
@@ -399,43 +485,179 @@ export default function IntelliKBProductPage() {
                 </div>
               </div>
 
-              {/* Right: Active Screen Details & Prev/Next Controls */}
-              <div className="lg:col-span-3 order-3 flex flex-col justify-center space-y-4 text-center lg:text-left">
-                <div>
+              {/* Right: Active Screen Details, Capabilities, How It Works & Try Yourself */}
+              <div className="lg:col-span-3 order-3 flex flex-col justify-center space-y-4 text-left">
+                <div className="flex items-center justify-between gap-2">
                   <span className="inline-block px-3 py-1 bg-[#3482b9]/10 border border-[#3482b9]/30 text-[#3482b9] text-xs font-black tracking-widest font-['Montserrat',sans-serif]">
                     0{activeScreen + 1} / 0{screens.length}
                   </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveScreen((prev) => (prev === 0 ? screens.length - 1 : prev - 1))
+                      }
+                      aria-label="Previous screen"
+                      className="w-8 h-8 border border-slate-300 bg-white hover:border-[#3482b9] hover:text-[#3482b9] text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveScreen((prev) => (prev === screens.length - 1 ? 0 : prev + 1))
+                      }
+                      aria-label="Next screen"
+                      className="w-8 h-8 bg-[#3482b9] hover:bg-[#0b1b3d] text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0b1b3d] leading-tight font-['Montserrat',sans-serif]">
+
+                <h3 className="text-lg sm:text-xl font-extrabold text-[#0b1b3d] leading-tight font-['Montserrat',sans-serif]">
                   {screens[activeScreen].title}
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
                   {screens[activeScreen].desc}
                 </p>
-                <div className="flex items-center justify-center lg:justify-start gap-3 pt-2">
+
+                {/* Key Capabilities */}
+                <div className="bg-slate-50 border border-slate-200 p-3 space-y-2">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                    Key Capabilities
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
+                    {screens[activeScreen].capabilities.map((cap) => (
+                      <div key={cap} className="flex items-center gap-1.5 text-xs text-slate-700">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#3482b9] shrink-0" />
+                        <span>{cap}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* How It Works */}
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                    How It Works
+                  </div>
+                  <div className="space-y-1">
+                    {screens[activeScreen].steps.map((step, sIdx) => (
+                      <div key={step} className="flex items-center gap-2 text-xs text-slate-600">
+                        <span className="w-4 h-4 bg-[#0b1b3d] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                          {sIdx + 1}
+                        </span>
+                        <span>{step}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Try Yourself CTA */}
+                <div className="pt-1">
                   <button
                     type="button"
-                    onClick={() =>
-                      setActiveScreen((prev) => (prev === 0 ? screens.length - 1 : prev - 1))
-                    }
-                    aria-label="Previous screen"
-                    className="w-10 h-10 border border-slate-300 bg-white hover:border-[#3482b9] hover:text-[#3482b9] text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                    onClick={() => setShowDemo((prev) => !prev)}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#3482b9] hover:bg-[#0b1b3d] text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm cursor-pointer font-['Montserrat',sans-serif]"
                   >
-                    <ArrowLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveScreen((prev) => (prev === screens.length - 1 ? 0 : prev + 1))
-                    }
-                    aria-label="Next screen"
-                    className="w-10 h-10 bg-[#3482b9] hover:bg-[#0b1b3d] text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer"
-                  >
-                    <ArrowRight className="w-4 h-4" />
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>{showDemo ? "Hide Interactive Demo" : "Try Yourself →"}</span>
                   </button>
                 </div>
               </div>
             </div>
+
+            {/* Interactive Simulated Demo Panel */}
+            {showDemo && (
+              <div className="mt-8 border-2 border-[#3482b9] bg-[#fbfcfd] p-4 sm:p-6 shadow-md">
+                <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-200 mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <Sparkles className="w-5 h-5 text-[#3482b9]" />
+                    <div>
+                      <h4 className="text-sm sm:text-base font-extrabold text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                        Try IntelliKB — AI Chatbot (Interactive Demo)
+                      </h4>
+                      <p className="text-xs text-slate-500">
+                        Simulated demo with predefined enterprise responses.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowDemo(false)}
+                    aria-label="Close demo"
+                    className="w-8 h-8 border border-slate-300 bg-white hover:border-[#0b1b3d] text-slate-600 flex items-center justify-center cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  {/* Chat Window */}
+                  <div className="lg:col-span-8 flex flex-col justify-between bg-white border border-slate-200 p-4 min-h-[220px]">
+                    <div className="space-y-3 max-h-60 overflow-y-auto pr-1 mb-4">
+                      {demoMessages.map((msg, mIdx) => (
+                        <div
+                          key={mIdx}
+                          className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                        >
+                          <div
+                            className={`max-w-[85%] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                              msg.role === "user"
+                                ? "bg-[#0b1b3d] text-white font-semibold"
+                                : "bg-slate-100 text-slate-800 border border-slate-200"
+                            }`}
+                          >
+                            {msg.text}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        handleDemoAsk(demoInput);
+                      }}
+                      className="flex gap-2"
+                    >
+                      <input
+                        type="text"
+                        value={demoInput}
+                        onChange={(e) => setDemoInput(e.target.value)}
+                        placeholder="Ask a question about IntelliKB..."
+                        className="flex-1 px-3 py-2 text-xs sm:text-sm border border-slate-300 focus:outline-none focus:border-[#3482b9]"
+                      />
+                      <button
+                        type="submit"
+                        className="px-4 py-2 bg-[#3482b9] hover:bg-[#0b1b3d] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                      >
+                        Send
+                      </button>
+                    </form>
+                  </div>
+
+                  {/* Sample Questions */}
+                  <div className="lg:col-span-4 space-y-2">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-[#0b1b3d] mb-2 font-['Montserrat',sans-serif]">
+                      Try Sample Questions
+                    </div>
+                    {Object.keys(sampleQa).map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        onClick={() => handleDemoAsk(q)}
+                        className="w-full text-left px-3 py-2.5 bg-white border border-slate-200 hover:border-[#3482b9] hover:text-[#3482b9] text-xs font-semibold text-slate-700 flex items-center justify-between transition-colors cursor-pointer"
+                      >
+                        <span>{q}</span>
+                        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
