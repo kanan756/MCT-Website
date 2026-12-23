@@ -53,7 +53,7 @@ export default function Navbar() {
       items: [
         { label: "Brand 360°", href: "/products/web+mobile/brand-360" },
         { label: "WorkSphere", href: "/products/web+mobile/worksphere" },
-        { label: "CartLume", href: "/products/web+mobile#cartlume" },
+        { label: "CartLume", href: "/products/web+mobile/cartlume" },
       ]
     }
   ];
