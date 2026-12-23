@@ -272,7 +272,9 @@ export default function Navbar() {
                                 ? "/product/prod-crm"
                                 : cat.id === "erp"
                                   ? "/product/prod-desktop"
-                                  : "/product/prod-ai";
+                                  : cat.id === "mobile-web"
+                                    ? "/products/web+mobile"
+                                    : "/product/prod-ai";
                             return (
                               <div
                                 key={cat.id}
