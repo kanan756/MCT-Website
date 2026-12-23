@@ -51,7 +51,7 @@ export default function Navbar() {
       id: "mobile-web",
       label: "Mobile + Web",
       items: [
-        { label: "All Digital Products", href: "/products" },
+        { label: "All Digital Products", href: "/products/web+mobile" },
       ]
     }
   ];

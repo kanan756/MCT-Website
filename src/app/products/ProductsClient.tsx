@@ -203,7 +203,7 @@ export default function ProductsPage() {
             {/* 4. MOBILE + WEB CARD */}
             <div id="mobile-web" className="flex flex-col rounded-none bg-white border border-slate-200 shadow-sm hover:shadow-[0_15px_45px_rgba(0,0,0,0.08)] hover:border-[#0042a5] transition-all duration-300 group overflow-hidden justify-between">
               <div>
-                <Link href="/products" className="block w-full relative aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
+                <Link href="/products/web+mobile" className="block w-full relative aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
                   <Image
                     src="/web + mobile.png"
                     alt="Mobile + Web Products"
@@ -214,7 +214,7 @@ export default function ProductsPage() {
                 </Link>
 
                 <div className="p-7 text-center flex flex-col items-center">
-                  <Link href="/products">
+                  <Link href="/products/web+mobile">
                     <h3 className="text-xl sm:text-2xl font-bold uppercase text-[#0b1b3d] mb-3 tracking-tight group-hover:text-[#0042a5] transition-colors font-['Montserrat',sans-serif]">
                       Mobile + Web
                     </h3>
@@ -228,7 +228,7 @@ export default function ProductsPage() {
 
               <div className="pb-8 pt-2 px-8 flex justify-center font-['Montserrat',sans-serif]">
                 <Link
-                  href="/products"
+                  href="/products/web+mobile"
                   className="w-full sm:w-auto text-center px-8 py-3 rounded-none border-2 border-[#0042a5] text-[#0042a5] hover:bg-[#0042a5] hover:text-white font-bold text-xs uppercase tracking-widest transition-all"
                 >
                   MORE INFO
