@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, ArrowRight, ShoppingBag, Layers, CheckCircle2 } from "lucide-react";
+import { ChevronRight, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata = {
   title: "Mobile + Web Products | Brand 360° & WorkSphere | MCT IT Solutions",
@@ -15,7 +15,7 @@ export default function WebMobileProductsPage() {
       badge: "E-Commerce Management Platform",
       title: "Brand 360°",
       subtitle: "Smart E-Commerce Operations and Multi-Marketplace Management",
-      icon: ShoppingBag,
+      logo: "/brand360.png",
       paragraphs: [
         "Brand 360° is a centralized e-commerce management platform designed to simplify and streamline online business operations. It enables businesses to manage orders, inventory, purchasing, returns, settlements, and advertising performance across multiple marketplaces, including Amazon, Flipkart, and Shopify.",
         "With a unified dashboard and intelligent business insights, Brand 360° helps businesses monitor sales performance, maintain accurate inventory, track marketplace operations, and make informed decisions. Accessible through web and mobile experiences, it provides greater visibility, operational efficiency, and control over e-commerce activities.",
@@ -32,7 +32,7 @@ export default function WebMobileProductsPage() {
       badge: "Project Management Platform",
       title: "WorkSphere",
       subtitle: "Smart Project Planning and Team Collaboration",
-      icon: Layers,
+      logo: "/worksphere.png",
       paragraphs: [
         "WorkSphere is a comprehensive project management platform designed to help organizations plan, organize, and manage projects efficiently. It provides a centralized workspace for managing project backlogs, organizing epics, planning sprints, assigning tasks, and tracking team progress throughout the project lifecycle.",
         "With features such as interactive sprint boards, task prioritization, progress tracking, project reports, and sprint reviews, WorkSphere improves team collaboration and project visibility. Accessible through web and mobile experiences, it enables project managers and team members to stay connected, manage responsibilities, and deliver projects more effectively.",
@@ -95,19 +95,23 @@ export default function WebMobileProductsPage() {
       <section className="py-16 sm:py-24 bg-[#fbfcfd] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-            {products.map((product) => {
-              const Icon = product.icon;
-              return (
-                <div
-                  key={product.id}
-                  id={product.id}
-                  className="bg-white border border-slate-200 hover:border-[#0042a5] rounded-none shadow-[0_5px_20px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-6 sm:p-8 lg:p-10"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-4 mb-6">
-                      <div className="w-14 h-14 bg-[#0b1b3d] text-[#f1c40f] flex items-center justify-center shrink-0">
-                        <Icon className="w-7 h-7" />
-                      </div>
+            {products.map((product) => (
+              <div
+                key={product.id}
+                id={product.id}
+                className="bg-white border border-slate-200 hover:border-[#0042a5] rounded-none shadow-[0_5px_20px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-6 sm:p-8 lg:p-10"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-6">
+                    <div className="w-20 h-20 bg-slate-50 border border-slate-200/80 flex items-center justify-center p-2 shrink-0">
+                      <Image
+                        src={product.logo}
+                        alt={product.title}
+                        width={64}
+                        height={64}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
                       <span className="px-3 py-1 bg-sky-50 border border-sky-100 text-[#3482b9] text-[10px] font-black uppercase tracking-widest font-['Montserrat',sans-serif]">
                         {product.badge}
                       </span>
@@ -151,8 +155,7 @@ export default function WebMobileProductsPage() {
                     </Link>
                   </div>
                 </div>
-              );
-            })}
+            ))}
           </div>
         </div>
       </section>
