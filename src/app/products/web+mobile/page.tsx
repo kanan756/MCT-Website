@@ -30,17 +30,26 @@ export default function WebMobileProductsPage() {
     <div className="min-h-screen bg-white text-slate-900">
       {/* 1. Centered Hero Banner matching /products/crm */}
       <section className="relative py-20 sm:py-24 bg-[#0b1b3d] text-white overflow-hidden border-b-4 border-[#3482b9]">
-        <Image
-          src="/bg-contact.png"
-          alt="Mobile + Web Products"
-          fill
-          className="object-cover opacity-20"
-          priority
-        />
-        <div
-          className="absolute inset-0 opacity-10 pointer-events-none bg-repeat"
-          style={{ backgroundImage: "url('/puzzle-and-dots.png')" }}
-        />
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/bg-product.png"
+            alt="Mobile + Web Background"
+            fill
+            priority
+            className="object-cover object-center opacity-30 mix-blend-overlay"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b3d] via-[#0b1b3d]/90 to-[#0b1b3d]/80" />
+        </div>
+
+        {/* Ambient Puzzle Watermark */}
+        <div className="absolute -right-20 -bottom-20 w-[450px] h-[450px] opacity-10 pointer-events-none select-none">
+          <Image
+            src="/puzzle-and-dots.png"
+            alt="Watermark"
+            fill
+            className="object-contain"
+          />
+        </div>
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <nav className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300 mb-5 font-['Montserrat',sans-serif]">
             <Link href="/" className="hover:text-white transition-colors">
