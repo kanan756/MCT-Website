@@ -568,93 +568,43 @@ export default function IntelliKBProductPage() {
               </div>
             </div>
 
-            {/* Interactive Simulated Demo Panel */}
+            {/* Interactive IntelliKB SLM Demo Modal */}
             {showDemo && (
-              <div className="mt-8 border-2 border-[#3482b9] bg-[#fbfcfd] p-4 sm:p-6 shadow-md">
-                <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-200 mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <Sparkles className="w-5 h-5 text-[#3482b9]" />
-                    <div>
-                      <h4 className="text-sm sm:text-base font-extrabold text-[#0b1b3d] font-['Montserrat',sans-serif]">
-                        Try IntelliKB — AI Chatbot (Interactive Demo)
-                      </h4>
-                      <p className="text-xs text-slate-500">
-                        Simulated demo with predefined enterprise responses.
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowDemo(false)}
-                    aria-label="Close demo"
-                    className="w-8 h-8 border border-slate-300 bg-white hover:border-[#0b1b3d] text-slate-600 flex items-center justify-center cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  {/* Chat Window */}
-                  <div className="lg:col-span-8 flex flex-col justify-between bg-white border border-slate-200 p-4 min-h-[220px]">
-                    <div className="space-y-3 max-h-60 overflow-y-auto pr-1 mb-4">
-                      {demoMessages.map((msg, mIdx) => (
-                        <div
-                          key={mIdx}
-                          className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-                        >
-                          <div
-                            className={`max-w-[85%] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
-                              msg.role === "user"
-                                ? "bg-[#0b1b3d] text-white font-semibold"
-                                : "bg-slate-100 text-slate-800 border border-slate-200"
-                            }`}
-                          >
-                            {msg.text}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        handleDemoAsk(demoInput);
-                      }}
-                      className="flex gap-2"
-                    >
-                      <input
-                        type="text"
-                        value={demoInput}
-                        onChange={(e) => setDemoInput(e.target.value)}
-                        placeholder="Ask a question about IntelliKB..."
-                        className="flex-1 px-3 py-2 text-xs sm:text-sm border border-slate-300 focus:outline-none focus:border-[#3482b9]"
+              <div
+                className="fixed inset-0 z-50 bg-[#0b1b3d]/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 md:p-6"
+                onClick={() => setShowDemo(false)}
+              >
+                <div
+                  className="relative w-full max-w-6xl h-[90vh] bg-white border-2 border-[#3482b9] shadow-2xl flex flex-col overflow-hidden"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-center justify-between gap-4 px-4 py-3 bg-[#0b1b3d] text-white border-b border-white/10">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Image
+                        src="/mct_icon.png"
+                        alt="MCT IT Solutions"
+                        width={28}
+                        height={28}
+                        className="w-7 h-7 object-contain shrink-0"
                       />
-                      <button
-                        type="submit"
-                        className="px-4 py-2 bg-[#3482b9] hover:bg-[#0b1b3d] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                      >
-                        Send
-                      </button>
-                    </form>
-                  </div>
-
-                  {/* Sample Questions */}
-                  <div className="lg:col-span-4 space-y-2">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-[#0b1b3d] mb-2 font-['Montserrat',sans-serif]">
-                      Try Sample Questions
+                      <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider truncate font-['Montserrat',sans-serif]">
+                        IntelliKB — Interactive SLM Demo
+                      </span>
                     </div>
-                    {Object.keys(sampleQa).map((q) => (
-                      <button
-                        key={q}
-                        type="button"
-                        onClick={() => handleDemoAsk(q)}
-                        className="w-full text-left px-3 py-2.5 bg-white border border-slate-200 hover:border-[#3482b9] hover:text-[#3482b9] text-xs font-semibold text-slate-700 flex items-center justify-between transition-colors cursor-pointer"
-                      >
-                        <span>{q}</span>
-                        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-                      </button>
-                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setShowDemo(false)}
+                      aria-label="Close demo"
+                      className="w-8 h-8 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
                   </div>
+                  <iframe
+                    src="/intellikb-demo.html"
+                    title="IntelliKB Interactive SLM Demo"
+                    className="w-full flex-1 border-0 bg-white"
+                  />
                 </div>
               </div>
             )}
