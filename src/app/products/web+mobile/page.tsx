@@ -121,7 +121,7 @@ export default function WebMobileProductsPage() {
 
                 <div className="pb-8 pt-2 px-7 flex justify-center font-['Montserrat',sans-serif]">
                   <Link
-                    href={`/contact?product=${product.id}&action=demo`}
+                    href={`/products/web+mobile/${product.id}`}
                     className="inline-flex items-center gap-2 px-6 py-2.5 border-2 border-[#0b1b3d] text-[#0b1b3d] hover:bg-[#0b1b3d] hover:text-white text-xs font-extrabold uppercase tracking-widest rounded-none transition-colors"
                   >
                     <span>MORE INFO</span>
