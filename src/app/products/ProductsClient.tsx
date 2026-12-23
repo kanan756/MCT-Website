@@ -103,11 +103,6 @@ export default function ProductsPage() {
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-none text-[10px] font-bold uppercase tracking-widest bg-[#0b1b3d] text-[#f1c40f] border border-white/20 font-['Montserrat',sans-serif]">
-                      Dynamics 365
-                    </span>
-                  </div>
                 </Link>
 
                 <div className="p-7 text-center flex flex-col items-center">
@@ -144,11 +139,6 @@ export default function ProductsPage() {
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-none text-[10px] font-bold uppercase tracking-widest bg-[#0b1b3d] text-[#f1c40f] border border-white/20 font-['Montserrat',sans-serif]">
-                      Business Central
-                    </span>
-                  </div>
                 </Link>
 
                 <div className="p-7 text-center flex flex-col items-center">
@@ -185,11 +175,6 @@ export default function ProductsPage() {
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-none text-[10px] font-bold uppercase tracking-widest bg-[#0b1b3d] text-[#f1c40f] border border-white/20 font-['Montserrat',sans-serif]">
-                      Intelligent Automation
-                    </span>
-                  </div>
                 </Link>
 
                 <div className="p-7 text-center flex flex-col items-center">
@@ -226,11 +211,6 @@ export default function ProductsPage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 25vw"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-none text-[10px] font-bold uppercase tracking-widest bg-[#0b1b3d] text-[#f1c40f] border border-white/20 font-['Montserrat',sans-serif]">
-                      Web &amp; Mobile
-                    </span>
-                  </div>
                 </Link>
 
                 <div className="p-7 text-center flex flex-col items-center">
