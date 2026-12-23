@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ChevronRight,
+  ArrowLeft,
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
@@ -25,7 +26,71 @@ import {
 
 export default function SalesProClient() {
   const [selectedImage, setSelectedImage] = useState<{ src: string; title: string } | null>(null);
+  const [activeScreen, setActiveScreen] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const screens = [
+    {
+      src: "/salespro-screen-1.png",
+      title: "SalesPro Interactive CRM Dashboard",
+      desc: "View lead quality scores, address verification status, and email hygiene metrics inside Dynamics 365.",
+      capabilities: [
+        "Live CRM Data Quality Score",
+        "Lead & Account Hygiene Alerts",
+        "One-Click Record Cleanup",
+        "Native Dynamics 365 UI",
+      ],
+      steps: ["Open SalesPro Dashboard", "Review record health", "Clean & verify in 1 click"],
+    },
+    {
+      src: "/salespro-screen-2.png",
+      title: "Smart Address Autofill Verification",
+      desc: "Eliminate manual address typos with real-time postal autofill and standardized formatting.",
+      capabilities: [
+        "Global Postal Autofill",
+        "City, State & ZIP Sync",
+        "Zero Manual Typing Errors",
+        "Faster Lead Onboarding",
+      ],
+      steps: ["Start typing an address", "Select verified suggestion", "Auto-fill all CRM fields"],
+    },
+    {
+      src: "/salespro-screen-3.png",
+      title: "Real-Time Email Address Validation",
+      desc: "Validate syntax, MX records, and mailbox deliverability before saving leads or contacts.",
+      capabilities: [
+        "Instant Syntax & MX Check",
+        "Disposable Email Blocking",
+        "Bounce Rate Reduction",
+        "Deliverability Status Badge",
+      ],
+      steps: ["Enter contact email", "SalesPro checks domain/MX", "Save verified contact"],
+    },
+    {
+      src: "/salespro-screen-4.png",
+      title: "Account & Lead Record Hygiene View",
+      desc: "Spot incomplete or unverified CRM records at a glance and standardize them effortlessly.",
+      capabilities: [
+        "Duplicate & Gap Detection",
+        "Standardized Field Rules",
+        "Bulk Hygiene Filtering",
+        "Higher Sales Productivity",
+      ],
+      steps: ["Open Accounts or Leads", "Filter unverified records", "Update & validate inline"],
+    },
+    {
+      src: "/salespro-screen-5.png",
+      title: "Data Accuracy & Completion Reports",
+      desc: "Track team-wide CRM data completion and validation trends with executive reporting.",
+      capabilities: [
+        "Team Completion Metrics",
+        "Validation Audit History",
+        "Exportable CRM Reports",
+        "Continuous Data Governance",
+      ],
+      steps: ["Open Accuracy Reports", "Filter by team or date", "Track CRM data ROI"],
+    },
+  ];
 
   const keyFeatures = [
     {
@@ -557,65 +622,177 @@ export default function SalesProClient() {
       {/* ============================================================== */}
       {/* 5. EXPLORE SCREENS WALKTHROUGH                                 */}
       {/* ============================================================== */}
-      <section id="screens" aria-label="Explore Screens" className="py-20 sm:py-24 bg-[#fbfcfd] scroll-mt-24 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] bg-sky-50 px-4 py-1.5 rounded-none border border-sky-100 inline-block font-['Montserrat',sans-serif]">
-              Screen Walkthroughs
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
-              Explore SalesPro Screens
+      <section id="screens" aria-label="Explore Screens" className="py-16 sm:py-24 bg-[#fbfcfd] scroll-mt-24 border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <div className="inline-flex items-center gap-2 justify-center">
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+              <span className="text-xs font-black uppercase tracking-widest text-[#3482b9] font-['Montserrat',sans-serif]">
+                Screen Walkthroughs
+              </span>
+              <span className="w-6 h-1 bg-[#f1c40f]"></span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#0b1b3d] tracking-tight font-['Montserrat',sans-serif]">
+              Explore <span className="text-[#3482b9]">SalesPro</span> in Action
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 font-normal font-['Source_Sans_3',sans-serif]">
-              Click any screenshot below to inspect the interactive address capture, validation badges, and CRM UI.
+            <p className="text-sm sm:text-base text-slate-600 font-['Source_Sans_3',sans-serif]">
+              Browse through all working screens of SalesPro and see how it works inside Dynamics 365.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-            {screenWalkthroughs.map((img, idx) => (
-              <div
-                key={idx}
-                onClick={() => setSelectedImage({ src: img.src, title: img.title })}
-                className="group rounded-none bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#3482b9] overflow-hidden transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 cursor-pointer"
-              >
-                <div className="p-4 sm:p-5 bg-white flex items-center justify-center relative">
-                  <div className="relative w-full aspect-[16/11] rounded-none overflow-hidden bg-slate-50 border border-slate-200 flex items-center justify-center">
-                    <Image
-                      src={img.src}
-                      alt={img.title}
-                      fill
-                      className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-[#0b1b3d]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <div className="w-10 h-10 rounded-none bg-white/90 text-[#3482b9] flex items-center justify-center shadow-lg">
-                        <ZoomIn className="w-5 h-5" />
+          <div className="bg-white border border-slate-200 shadow-[0_12px_35px_rgba(11,27,61,0.06)] p-4 sm:p-6 lg:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              {/* Left: Screen Selector List */}
+              <div className="lg:col-span-4 space-y-2 order-2 lg:order-1">
+                {screens.map((screen, idx) => {
+                  const isActive = activeScreen === idx;
+                  return (
+                    <button
+                      key={screen.src}
+                      type="button"
+                      onClick={() => setActiveScreen(idx)}
+                      className={`relative w-full text-left p-2.5 sm:p-3 border transition-all flex items-center gap-3 cursor-pointer ${
+                        isActive
+                          ? "bg-[#3482b9]/10 border-[#3482b9] shadow-sm"
+                          : "bg-white border-slate-200 hover:border-[#3482b9]/50 hover:bg-slate-50"
+                      }`}
+                    >
+                      <div
+                        className={`relative w-14 h-10 shrink-0 bg-slate-100 overflow-hidden ${
+                          isActive ? "border-2 border-[#3482b9]" : "border border-slate-200"
+                        }`}
+                      >
+                        <Image
+                          src={screen.src}
+                          alt={screen.title}
+                          fill
+                          className="object-cover"
+                          sizes="56px"
+                        />
                       </div>
+                      <span
+                        className={`text-xs sm:text-sm font-bold leading-snug font-['Montserrat',sans-serif] ${
+                          isActive ? "text-[#0b1b3d]" : "text-slate-700"
+                        }`}
+                      >
+                        0{idx + 1}. {screen.title}
+                      </span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="hidden lg:flex items-center absolute -right-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                        >
+                          <span className="w-0 h-0 border-y-[6px] border-y-transparent border-l-[7px] border-l-[#3482b9]" />
+                          <span className="w-2.5 h-[2px] bg-[#3482b9]" />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Center: Active Screen Preview Frame */}
+              <div className="lg:col-span-5 order-1 lg:order-2">
+                <div
+                  onClick={() => setSelectedImage(screens[activeScreen])}
+                  className="group relative border-2 border-[#0b1b3d] bg-[#0b1b3d] shadow-xl cursor-pointer overflow-hidden"
+                >
+                  <div className="flex items-center gap-1.5 px-3 py-2 bg-[#0b1b3d] border-b border-white/10">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span className="ml-2 text-[10px] font-semibold text-slate-300 truncate">
+                      SalesPro — {screens[activeScreen].title}
+                    </span>
+                  </div>
+                  <div className="relative w-full aspect-[16/10] bg-white">
+                    <Image
+                      src={screens[activeScreen].src}
+                      alt={screens[activeScreen].title}
+                      fill
+                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-[#0b1b3d]/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-[#0b1b3d] text-xs font-bold uppercase tracking-wider shadow-md">
+                        <ZoomIn className="w-4 h-4 text-[#3482b9]" />
+                        Click to Zoom
+                      </span>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-                  <span className="text-xs sm:text-sm font-bold text-slate-800 tracking-tight group-hover:text-[#3482b9] transition-colors">
-                    {img.title}
+              {/* Right: Active Screen Details, Capabilities & How It Works */}
+              <div className="lg:col-span-3 order-3 flex flex-col justify-center space-y-4 text-left">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-block px-3 py-1 bg-[#3482b9]/10 border border-[#3482b9]/30 text-[#3482b9] text-xs font-black tracking-widest font-['Montserrat',sans-serif]">
+                    0{activeScreen + 1} / 0{screens.length}
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedImage({ src: img.src, title: img.title });
-                    }}
-                    className="text-[11px] font-extrabold uppercase tracking-wider text-white bg-[#3482b9] hover:bg-[#1f6595] px-3.5 py-1.5 rounded-none shadow-sm transition-all flex items-center gap-1 hover:scale-105 shrink-0"
-                  >
-                    <span>VIEW</span>
-                    <ZoomIn className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveScreen((prev) => (prev === 0 ? screens.length - 1 : prev - 1))
+                      }
+                      aria-label="Previous screen"
+                      className="w-8 h-8 border border-slate-300 bg-white hover:border-[#3482b9] hover:text-[#3482b9] text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveScreen((prev) => (prev === screens.length - 1 ? 0 : prev + 1))
+                      }
+                      aria-label="Next screen"
+                      className="w-8 h-8 bg-[#3482b9] hover:bg-[#0b1b3d] text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <h3 className="text-lg sm:text-xl font-extrabold text-[#0b1b3d] leading-tight font-['Montserrat',sans-serif]">
+                  {screens[activeScreen].title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-['Source_Sans_3',sans-serif]">
+                  {screens[activeScreen].desc}
+                </p>
+
+                <div className="bg-slate-50 border border-slate-200 p-3 space-y-2">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                    Key Capabilities
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
+                    {screens[activeScreen].capabilities.map((cap) => (
+                      <div key={cap} className="flex items-center gap-1.5 text-xs text-slate-700">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#3482b9] shrink-0" />
+                        <span>{cap}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0b1b3d] font-['Montserrat',sans-serif]">
+                    How It Works
+                  </div>
+                  <div className="space-y-1">
+                    {screens[activeScreen].steps.map((step, sIdx) => (
+                      <div key={step} className="flex items-center gap-2 text-xs text-slate-600">
+                        <span className="w-4 h-4 bg-[#0b1b3d] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                          {sIdx + 1}
+                        </span>
+                        <span>{step}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
-
         </div>
       </section>
 
