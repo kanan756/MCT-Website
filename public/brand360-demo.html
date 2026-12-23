@@ -90,22 +90,26 @@ init();const baseCount=orders.length
     document.querySelectorAll('header img').forEach(function(img) {
       if (img.getAttribute('src') !== '/brand360.png') {
         img.setAttribute('src', '/brand360.png');
-        img.style.height = '32px';
-        img.style.width = 'auto';
-        img.style.objectFit = 'contain';
       }
+      img.style.height = '48px';
+      img.style.width = 'auto';
+      img.style.objectFit = 'contain';
     });
-    document.querySelectorAll('a, button, footer, div, span, p, small').forEach(function(el) {
-      if (el.children.length === 0 && el.textContent) {
-        var t = el.textContent.trim();
-        if (t.toUpperCase() === 'BY MCT' || t.indexOf('Download logo') !== -1 || t.indexOf('MCT IT Solutions Pvt. Ltd.') !== -1) {
-          if (el.previousElementSibling && (el.previousElementSibling.textContent.trim() === '|' || el.previousElementSibling.offsetWidth <= 2)) {
-            el.previousElementSibling.style.display = 'none';
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var p = node.parentElement;
+      if (p && p.tagName !== 'SCRIPT' && p.tagName !== 'STYLE' && node.nodeValue) {
+        var upper = node.nodeValue.trim().toUpperCase();
+        if (upper === 'BY MCT' || upper.indexOf('DOWNLOAD LOGO') !== -1 || upper.indexOf('MCT IT SOLUTIONS PVT. LTD.') !== -1) {
+          if (p.previousElementSibling && (p.previousElementSibling.textContent.trim() === '|' || p.previousElementSibling.offsetWidth <= 2)) {
+            p.previousElementSibling.style.display = 'none';
           }
-          el.style.display = 'none';
+          p.style.display = 'none';
+          node.nodeValue = '';
         }
       }
-    });
+    }
     document.querySelectorAll('footer').forEach(function(f) {
       if (f.textContent && (f.textContent.indexOf('Download logo') !== -1 || f.textContent.indexOf('MCT IT Solutions') !== -1)) {
         f.style.display = 'none';
