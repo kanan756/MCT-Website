@@ -325,13 +325,17 @@ export default function IntelliKBProductPage() {
                       key={screen.src}
                       type="button"
                       onClick={() => setActiveScreen(idx)}
-                      className={`w-full text-left p-2.5 sm:p-3 border transition-all flex items-center gap-3 cursor-pointer ${
+                      className={`relative w-full text-left p-2.5 sm:p-3 border transition-all flex items-center gap-3 cursor-pointer ${
                         isActive
                           ? "bg-[#3482b9]/10 border-[#3482b9] shadow-sm"
                           : "bg-white border-slate-200 hover:border-[#3482b9]/50 hover:bg-slate-50"
                       }`}
                     >
-                      <div className="relative w-14 h-10 shrink-0 bg-slate-100 border border-slate-200 overflow-hidden">
+                      <div
+                        className={`relative w-14 h-10 shrink-0 bg-slate-100 overflow-hidden ${
+                          isActive ? "border-2 border-[#3482b9]" : "border border-slate-200"
+                        }`}
+                      >
                         <Image
                           src={screen.src}
                           alt={screen.title}
@@ -347,6 +351,15 @@ export default function IntelliKBProductPage() {
                       >
                         0{idx + 1}. {screen.title}
                       </span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="hidden lg:flex items-center absolute -right-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                        >
+                          <span className="w-0 h-0 border-y-[6px] border-y-transparent border-l-[7px] border-l-[#3482b9]" />
+                          <span className="w-2.5 h-[2px] bg-[#3482b9]" />
+                        </span>
+                      )}
                     </button>
                   );
                 })}
