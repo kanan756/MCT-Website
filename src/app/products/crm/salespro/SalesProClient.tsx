@@ -27,6 +27,7 @@ import {
 export default function SalesProClient() {
   const [selectedImage, setSelectedImage] = useState<{ src: string; title: string } | null>(null);
   const [activeScreen, setActiveScreen] = useState(0);
+  const [showDemo, setShowDemo] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const screens = [
@@ -790,8 +791,61 @@ export default function SalesProClient() {
                     ))}
                   </div>
                 </div>
+
+                {/* Try Yourself CTA */}
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowDemo(true)}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#3482b9] hover:bg-[#0b1b3d] text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm cursor-pointer font-['Montserrat',sans-serif]"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Try Yourself →</span>
+                  </button>
+                </div>
               </div>
             </div>
+
+            {/* Interactive SalesPro Demo Modal */}
+            {showDemo && (
+              <div
+                className="fixed inset-0 z-50 bg-[#0b1b3d]/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 md:p-6"
+                onClick={() => setShowDemo(false)}
+              >
+                <div
+                  className="relative w-full max-w-6xl h-[90vh] bg-white border-2 border-[#3482b9] shadow-2xl flex flex-col overflow-hidden"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-center justify-between gap-4 px-4 py-3 bg-[#0b1b3d] text-white border-b border-white/10">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Image
+                        src="/mct_icon.png"
+                        alt="MCT IT Solutions"
+                        width={40}
+                        height={40}
+                        className="w-10 h-10 object-contain shrink-0"
+                      />
+                      <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider truncate font-['Montserrat',sans-serif]">
+                        SalesPro — Interactive CRM Demo
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowDemo(false)}
+                      aria-label="Close demo"
+                      className="w-8 h-8 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <iframe
+                    src="/salespro-demo.html"
+                    title="SalesPro Interactive CRM Demo"
+                    className="w-full flex-1 border-0 bg-white"
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
