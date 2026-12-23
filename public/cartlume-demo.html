@@ -160,10 +160,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>
 (function() {
   function cleanBranding() {
-    document.querySelectorAll('a, button, footer, div, span').forEach(function(el) {
+    document.querySelectorAll('a, button, footer, div, span, p').forEach(function(el) {
       if (el.children.length === 0 && el.textContent) {
         var t = el.textContent.trim();
-        if (t === 'BY MCT' || t.indexOf('Download logo') !== -1 || t.indexOf('MCT IT Solutions Pvt. Ltd.') !== -1) {
+        if (t === 'BY MCT' || t === 'by mct' || t.indexOf('Download logo') !== -1 || t.indexOf('MCT IT Solutions Pvt. Ltd.') !== -1) {
           if (el.previousElementSibling && (el.previousElementSibling.textContent.trim() === '|' || el.previousElementSibling.offsetWidth <= 2)) {
             el.previousElementSibling.style.display = 'none';
           }
@@ -177,10 +177,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', cleanBranding);
-  } else {
+  var observer = new MutationObserver(cleanBranding);
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
     cleanBranding();
+  } else {
+    document.addEventListener('DOMContentLoaded', function() {
+      observer.observe(document.body, { childList: true, subtree: true });
+      cleanBranding();
+    });
   }
 })();
 </script>
