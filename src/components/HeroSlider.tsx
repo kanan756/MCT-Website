@@ -494,7 +494,7 @@ export default function HeroSlider() {
             max-width: calc(100% - 140px);
           }
           .mct-controls {
-            margin-left: auto;
+            margin: 0 auto;
           }
           .mct-control {
             width: 40px;
@@ -552,7 +552,7 @@ export default function HeroSlider() {
                   </button>
                 )}
               </div>
-              <div className="mct-brandbar" aria-label="Company and partner branding">
+              <div className="mct-brandbar" aria-label="Company and partner branding" style={{ justifyContent: "center" }}>
                 {/* Commented out per request: by MCT badge
                 {slide.byMct ? (
                   <span className="mct-by-mct" aria-label="Product by MCT">
@@ -562,7 +562,6 @@ export default function HeroSlider() {
                   <span className="mct-brand-spacer" aria-hidden="true" />
                 )}
                 */}
-                <span className="mct-brand-spacer" aria-hidden="true" />
                 <span className="mct-ms-partner" aria-label="MCT IT Solutions, Microsoft Partner">
                   <span className="mct-ms-mark" aria-hidden="true">
                     <i />
@@ -581,7 +580,7 @@ export default function HeroSlider() {
         })}
       </div>
 
-      <div className="mct-nav" style={{ justifyContent: "flex-end" }}>
+      <div className="mct-nav" style={{ justifyContent: "center" }}>
         {/* Commented out per request: slider dashes/dots
         <div className="mct-dots" aria-label="Choose slider">
           {SLIDES.map((slide, idx) => (
