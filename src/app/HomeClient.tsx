@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
+import HeroSlider from "@/components/HeroSlider";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -273,147 +274,8 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
   return (
     <div id="page" className="flex flex-col w-full bg-[#fbfcfd] text-slate-800 antialiased selection:bg-[#3482b9] selection:text-white">
 
-      {/* 1. HERO / BANNER SECTION - EXACT PORTO IT SERVICES JIGSAW CUTOUT HERO */}
-      <section className="relative w-full overflow-hidden bg-[#0042a5]">
-        <div className="porto-hero-svg-wrapper relative w-full flex items-center justify-center">
-          {/* SVG with background image & precision jigsaw puzzle mask path */}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 481.54166 222.25"
-            preserveAspectRatio="xMidYMid slice"
-            className="w-full h-[720px] sm:h-[760px] md:h-[800px] lg:h-[860px] xl:h-[900px] object-cover pointer-events-none"
-            style={{
-              backgroundImage: "url(/solutions-perspective.jpg)",
-              backgroundSize: "cover",
-              backgroundPosition: "center"
-            }}
-          >
-            <g transform="translate(0,-74.749984)">
-              {/* Deeper Rich Royal Blue (#0042a5) with Puzzle Cutout revealing the tech visual underneath */}
-              <path
-                fill="#0042a5"
-                fillOpacity="0.91"
-                strokeWidth="0.26458332"
-                d="M -37.41942,65.027063 V 297.04648 h 555.625 V 65.027063 Z m 385.24418,26.073343 c 5.16568,-0.06559 10.30682,1.828283 14.17588,5.697327 l 22.51077,22.510767 c 2.81369,2.8137 7.10706,1.33438 7.86464,-2.23708 2.21908,-6.43973 5.15977,-13.60111 8.76741,-17.208757 10.10198,-10.101963 25.7768,-10.300582 35.62522,-0.452167 9.84843,9.848414 9.64978,25.523244 -0.45217,35.625204 -3.60765,3.60766 -10.76936,6.54852 -17.20929,8.76743 -3.57201,0.75699 -4.34764,5.75355 -2.23655,7.86463 l 29.54549,29.54549 c 7.73808,7.73808 7.57481,20.56352 -0.36227,28.50058 l -17.31727,17.31729 c -4.32922,4.32922 -12.15765,3.7166 -14.93552,-1.94717 -2.07338,-4.96117 -4.86992,-9.19938 -6.98047,-11.3099 -9.8484,-9.84841 -25.52375,-9.64979 -35.62572,0.45217 -10.10177,10.10177 -10.3006,25.77732 -0.45218,35.62573 2.11053,2.11053 6.34937,4.90595 11.30941,6.98045 4.94276,3.49888 6.27689,10.60629 1.94767,14.93552 l -17.31729,17.31729 c -7.93724,7.93726 -20.76249,8.09984 -28.50057,0.36174 l -84.41553,-84.41552 c -7.7381,-7.7381 -7.57482,-20.56301 0.36225,-28.50007 l 79.37139,-79.371375 v -5.16e-4 c 3.96862,-3.968627 9.15901,-5.993473 14.3247,-6.059063 z"
-              />
-              {/* Bottom White Cutout Path */}
-              <path
-                fill="#ffffff"
-                fillOpacity="1"
-                stroke="none"
-                d="m 314.90636,266.1817 0.0512,0.0512 h 71.61114 v 0 c -23.89724,-0.003 -47.7139,0.007 -71.61114,0 z m 71.66229,0.0512 c 0,0 -0.0376,2.36455 -1.54522,4.09644 -5.94783,6.83282 -18.34141,18.62228 -18.34141,18.62228 -7.93727,7.93727 -20.76199,8.23348 -28.50007,0.49537 L 314.95751,266.23286 H -43.089358 v 31.34279 H 521.98518 v -31.34279 z"
-              />
-            </g>
-          </svg>
-
-          {/* Mobile Backplate */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#002d73]/95 via-[#0042a5]/80 to-transparent sm:hidden pointer-events-none z-1" />
-
-          {/* Foreground Hero Content: Centered safely in the blue zone */}
-          <div className="absolute inset-0 flex items-center z-10 pointer-events-none py-6 sm:py-10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-auto">
-              <div className="max-w-xl lg:max-w-2xl text-left space-y-3.5 sm:space-y-5">
-                
-                {/* Microsoft Partner Badges */}
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <a
-                    href="#microsoft-mpn-products"
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-white/95 hover:bg-white border border-white text-[10px] sm:text-xs font-bold tracking-wider text-[#0b1b3d] uppercase shadow-md hover:scale-105 transition-all cursor-pointer"
-                    title="View our Microsoft Marketplace products"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
-                      <rect x="1" y="1" width="9" height="9" fill="#F25022" />
-                      <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
-                      <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
-                      <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
-                    </svg>
-                    <span>Microsoft Solutions Partner</span>
-                  </a>
-                  <a
-                    href="#microsoft-mpn-products"
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-white/95 hover:bg-white border border-white text-[10px] sm:text-xs font-bold tracking-wider text-[#0b1b3d] uppercase shadow-md hover:scale-105 transition-all cursor-pointer"
-                    title="View our Microsoft Marketplace products"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
-                      <rect x="1" y="1" width="9" height="9" fill="#F25022" />
-                      <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
-                      <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
-                      <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
-                    </svg>
-                    <span>Microsoft Partner Network</span>
-                  </a>
-                </div>
-
-                {/* Animated Text Slider: Bottom-to-Top Text Reveal Animation on Mount & Slide Change */}
-                <div className="min-h-[140px] sm:min-h-[170px] md:min-h-[190px] flex flex-col justify-center overflow-hidden">
-                  <div
-                    key={`hero-slide-${currentHeroSlide}-${slideMounted}`}
-                    className="animate-fade-in-up"
-                  >
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.12] tracking-tight font-['Montserrat',sans-serif] uppercase [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">
-                      {heroSlides[currentHeroSlide].heading}
-                    </h1>
-
-                    <p className="mt-3 text-xs sm:text-sm md:text-base text-white sm:text-blue-100 leading-relaxed font-medium font-['Source_Sans_3',sans-serif] max-w-lg [text-shadow:_0_1px_6px_rgba(0,0,0,0.55)]">
-                      {heroSlides[currentHeroSlide].description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Slider Dot Indicators */}
-                <div className="flex items-center gap-2 pt-1">
-                  {heroSlides.map((_, dotIdx) => (
-                    <button
-                      key={dotIdx}
-                      onClick={() => setCurrentHeroSlide(dotIdx)}
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        currentHeroSlide === dotIdx ? "w-7 bg-white shadow-md" : "w-2 bg-white/40 hover:bg-white/70"
-                      }`}
-                      aria-label={`Slide ${dotIdx + 1}`}
-                    />
-                  ))}
-                </div>
-
-                {/* CTAs */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <Link
-                    href="/services"
-                    className="group inline-flex items-center gap-2.5 bg-white text-[#0053ce] hover:bg-slate-100 px-6 sm:px-7 py-3 sm:py-3.5 rounded-none font-black text-xs sm:text-sm tracking-wider uppercase shadow-2xl transition-all hover:scale-105 font-['Montserrat',sans-serif]"
-                  >
-                    <span>Get Started Now</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#0053ce]" />
-                  </Link>
-
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 bg-[#00388c]/70 hover:bg-[#00388c]/90 border-2 border-white/60 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-none font-black text-xs sm:text-sm tracking-wider uppercase transition-all backdrop-blur-md font-['Montserrat',sans-serif] shadow-md"
-                  >
-                    <Users className="w-4 h-4 text-sky-200" />
-                    <span>Talk to Our Experts</span>
-                  </Link>
-                </div>
-
-                {/* Responsive Trust Indicators */}
-                <div className="pt-4 border-t border-white/30 grid grid-cols-3 gap-4 sm:gap-8 max-w-md sm:max-w-xl bg-[#002f75]/60 sm:bg-transparent p-3 sm:p-0 rounded-none backdrop-blur-sm sm:backdrop-blur-none border border-white/15 sm:border-0">
-                  <div className="text-left pr-2 sm:pr-4">
-                    <div className="text-lg sm:text-2xl font-black text-white font-mono tracking-normal leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">10 +</div>
-                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1.5">Years Experience</div>
-                  </div>
-                  <div className="text-left border-l border-white/25 pl-4 sm:pl-8 pr-2 sm:pr-4">
-                    <div className="text-lg sm:text-2xl font-black text-white font-mono tracking-normal leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">50 +</div>
-                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1.5">Global Clients</div>
-                  </div>
-                  <div className="text-left border-l border-white/25 pl-4 sm:pl-8">
-                    <div className="text-lg sm:text-2xl font-black text-sky-300 font-mono tracking-normal leading-none [text-shadow:_0_1px_4px_rgba(0,0,0,0.5)]">&lt; 4h</div>
-                    <div className="text-[10px] sm:text-xs text-white sm:text-blue-100 font-bold tracking-wide mt-1.5">P0/P1 SLA</div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. HERO / BANNER SECTION */}
+      <HeroSlider />
 
       {/* ============================================================== */}
       {/* 1.1 OUR PARTNERS & CUSTOMERS - B2B & B2C SHOWCASE              */}
