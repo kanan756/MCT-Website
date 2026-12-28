@@ -421,12 +421,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                       </svg>
                     )}
                     {client.country === "IN" && (
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
-                        <rect width="24" height="5.33" y="0" fill="#FF9933" />
-                        <rect width="24" height="5.33" y="5.33" fill="#FFF" />
-                        <rect width="24" height="5.34" y="10.66" fill="#138808" />
-                        <circle cx="12" cy="8" r="2" fill="none" stroke="#000080" strokeWidth="0.6" />
-                      </svg>
+                      <img src="/Flag_of_India.png" alt="India" width={20} height={14} className="w-5 h-3.5 object-contain" />
                     )}
                     {client.country === "CA" && (
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
@@ -482,12 +477,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                         </svg>
                       )}
                       {client.country === "IN" && (
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
-                          <rect width="24" height="5.33" y="0" fill="#FF9933" />
-                          <rect width="24" height="5.33" y="5.33" fill="#FFF" />
-                          <rect width="24" height="5.34" y="10.66" fill="#138808" />
-                          <circle cx="12" cy="8" r="2" fill="none" stroke="#000080" strokeWidth="0.6" />
-                        </svg>
+                        <img src="/Flag_of_India.png" alt="India" width={20} height={14} className="w-5 h-3.5 object-contain" />
                       )}
                       {client.country === "FR" && (
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
