@@ -284,10 +284,10 @@ export default function HeroSlider() {
         }
         .mct-ms-banner-logo {
           position: absolute;
-          left: 50%;
-          top: 6%;
+          left: 18%;
+          top: 14%;
           transform: translateX(-50%);
-          height: clamp(26px, 3vw, 48px);
+          height: clamp(24px, 2.8vw, 44px);
           width: auto;
           object-fit: contain;
           pointer-events: none;
@@ -295,7 +295,8 @@ export default function HeroSlider() {
         }
         @media (max-width: 700px) {
           .mct-ms-banner-logo {
-            top: 4.5%;
+            left: 50%;
+            top: 5.5%;
             height: clamp(20px, 5.5vw, 30px);
           }
         }
@@ -486,10 +487,10 @@ export default function HeroSlider() {
           }
           .mct-ms-banner-logo {
           position: absolute;
-          left: 50%;
-          top: 6%;
+          left: 18%;
+          top: 14%;
           transform: translateX(-50%);
-          height: clamp(26px, 3vw, 48px);
+          height: clamp(24px, 2.8vw, 44px);
           width: auto;
           object-fit: contain;
           pointer-events: none;
@@ -497,7 +498,8 @@ export default function HeroSlider() {
         }
         @media (max-width: 700px) {
           .mct-ms-banner-logo {
-            top: 4.5%;
+            left: 50%;
+            top: 5.5%;
             height: clamp(20px, 5.5vw, 30px);
           }
         }
