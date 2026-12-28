@@ -177,19 +177,11 @@ export default function Navbar() {
               title="India"
               aria-label="India"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 36 24"
-                className="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0"
-                role="img"
-                aria-label="India Flag"
-              >
-                <rect width="36" height="8" y="0" fill="#FF9933" />
-                <rect width="36" height="8" y="8" fill="#FFFFFF" />
-                <rect width="36" height="8" y="16" fill="#138808" />
-                <circle cx="18" cy="12" r="3.2" fill="none" stroke="#000080" strokeWidth="0.7" />
-                <circle cx="18" cy="12" r="0.6" fill="#000080" />
-              </svg>
+              <img
+                src="/Flag_of_India.png"
+                alt="India Flag"
+                className="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0 object-cover"
+              />
             </span>
           </div>
         </div>
