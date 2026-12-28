@@ -178,7 +178,7 @@ export default function Navbar() {
               aria-label="India"
             >
               <img
-                src="/Flag_of_India.png"
+                src="/flag-for-flag-india.svg"
                 alt="India Flag"
                 className="w-6 h-4 rounded-[2px] shadow-sm shrink-0 object-contain"
               />

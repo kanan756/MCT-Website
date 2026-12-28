@@ -433,7 +433,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                       </svg>
                     )}
                     {client.country === "IN" && (
-                      <img src="/Flag_of_India.png" alt="India" width={20} height={14} className="w-5 h-3.5 object-contain" />
+                      <img src="/flag-for-flag-india.svg" alt="India" width={20} height={14} className="w-5 h-3.5 object-contain" />
                     )}
                     {client.country === "CA" && (
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
@@ -489,7 +489,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
                         </svg>
                       )}
                       {client.country === "IN" && (
-                        <img src="/Flag_of_India.png" alt="India" width={20} height={14} className="w-5 h-3.5 object-contain" />
+                        <img src="/flag-for-flag-india.svg" alt="India" width={20} height={14} className="w-5 h-3.5 object-contain" />
                       )}
                       {client.country === "FR" && (
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
