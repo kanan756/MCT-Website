@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import HeroSlider from "@/components/HeroSlider";
@@ -353,6 +353,14 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
             border-radius: 2px;
             overflow: hidden;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
+          }
+          .mct-showcase .mct-flag img {
+            position: static;
+            transform: none;
+            width: 20px;
+            height: 14px;
+            object-fit: contain;
+            display: block;
           }
           .mct-showcase img {
             position: absolute;
