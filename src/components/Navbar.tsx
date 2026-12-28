@@ -180,7 +180,7 @@ export default function Navbar() {
               <img
                 src="/Flag_of_India.png"
                 alt="India Flag"
-                className="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0 object-cover"
+                className="w-6 h-4 rounded-[2px] shadow-sm shrink-0 object-contain"
               />
             </span>
           </div>
