@@ -284,19 +284,19 @@ export default function HeroSlider() {
         }
         .mct-ms-banner-logo {
           position: absolute;
-          left: 5.5%;
-          top: 13%;
-          height: clamp(22px, 2.8vw, 44px);
+          left: 50%;
+          top: 6%;
+          transform: translateX(-50%);
+          height: clamp(26px, 3vw, 48px);
           width: auto;
           object-fit: contain;
-          mix-blend-mode: multiply;
           pointer-events: none;
+          z-index: 2;
         }
         @media (max-width: 700px) {
           .mct-ms-banner-logo {
-            left: 7%;
-            top: 5.5%;
-            height: clamp(18px, 5vw, 28px);
+            top: 4.5%;
+            height: clamp(20px, 5.5vw, 30px);
           }
         }
         .mct-brand360-phone {
@@ -486,19 +486,19 @@ export default function HeroSlider() {
           }
           .mct-ms-banner-logo {
           position: absolute;
-          left: 5.5%;
-          top: 13%;
-          height: clamp(22px, 2.8vw, 44px);
+          left: 50%;
+          top: 6%;
+          transform: translateX(-50%);
+          height: clamp(26px, 3vw, 48px);
           width: auto;
           object-fit: contain;
-          mix-blend-mode: multiply;
           pointer-events: none;
+          z-index: 2;
         }
         @media (max-width: 700px) {
           .mct-ms-banner-logo {
-            left: 7%;
-            top: 5.5%;
-            height: clamp(18px, 5vw, 28px);
+            top: 4.5%;
+            height: clamp(20px, 5.5vw, 30px);
           }
         }
         .mct-brand360-phone {
@@ -627,7 +627,7 @@ export default function HeroSlider() {
                 </picture>
                 {!slide.byMct && (
                   <img
-                    src="/microsoft logo.jpg"
+                    src="/sliders/logos/microsoft-logo.png"
                     alt="Microsoft"
                     className="mct-ms-banner-logo"
                   />
