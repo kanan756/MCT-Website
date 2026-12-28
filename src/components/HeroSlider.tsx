@@ -282,6 +282,23 @@ export default function HeroSlider() {
           height: 100%;
           object-fit: cover;
         }
+        .mct-ms-banner-logo {
+          position: absolute;
+          left: 5.5%;
+          top: 13%;
+          height: clamp(22px, 2.8vw, 44px);
+          width: auto;
+          object-fit: contain;
+          mix-blend-mode: multiply;
+          pointer-events: none;
+        }
+        @media (max-width: 700px) {
+          .mct-ms-banner-logo {
+            left: 7%;
+            top: 5.5%;
+            height: clamp(18px, 5vw, 28px);
+          }
+        }
         .mct-try {
           position: absolute;
           left: var(--dl, 5.5%);
@@ -449,7 +466,24 @@ export default function HeroSlider() {
           .mct-stage::before {
             aspect-ratio: 4 / 5;
           }
-          .mct-try {
+          .mct-ms-banner-logo {
+          position: absolute;
+          left: 5.5%;
+          top: 13%;
+          height: clamp(22px, 2.8vw, 44px);
+          width: auto;
+          object-fit: contain;
+          mix-blend-mode: multiply;
+          pointer-events: none;
+        }
+        @media (max-width: 700px) {
+          .mct-ms-banner-logo {
+            left: 7%;
+            top: 5.5%;
+            height: clamp(18px, 5vw, 28px);
+          }
+        }
+        .mct-try {
             left: var(--ml);
             top: var(--mt);
             width: var(--mw);
@@ -555,6 +589,13 @@ export default function HeroSlider() {
                     fetchPriority={idx === 0 ? "high" : "auto"}
                   />
                 </picture>
+                {!slide.byMct && (
+                  <img
+                    src="/microsoft logo.jpg"
+                    alt="Microsoft"
+                    className="mct-ms-banner-logo"
+                  />
+                )}
                 {slide.demoFile && (
                   <button
                     type="button"
