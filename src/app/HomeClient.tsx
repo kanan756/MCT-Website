@@ -366,6 +366,12 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
             object-fit: cover !important;
             display: block !important;
           }
+          .mct-showcase img[alt="Claspo"] {
+            opacity: 0.55;
+          }
+          .mct-showcase li:hover img[alt="Claspo"] {
+            opacity: 1;
+          }
           .mct-showcase img {
             position: absolute;
             top: calc(50% - 10px);
