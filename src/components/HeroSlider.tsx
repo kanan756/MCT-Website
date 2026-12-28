@@ -299,6 +299,25 @@ export default function HeroSlider() {
             height: clamp(18px, 5vw, 28px);
           }
         }
+        .mct-brand360-phone {
+          position: absolute;
+          left: 37%;
+          bottom: 5%;
+          height: 68%;
+          width: auto;
+          object-fit: contain;
+          mix-blend-mode: multiply;
+          filter: drop-shadow(0 12px 24px rgba(11, 27, 61, 0.22));
+          pointer-events: none;
+          z-index: 2;
+        }
+        @media (max-width: 700px) {
+          .mct-brand360-phone {
+            left: 5%;
+            bottom: 4%;
+            height: 36%;
+          }
+        }
         .mct-try {
           position: absolute;
           left: var(--dl, 5.5%);
@@ -483,6 +502,25 @@ export default function HeroSlider() {
             height: clamp(18px, 5vw, 28px);
           }
         }
+        .mct-brand360-phone {
+          position: absolute;
+          left: 37%;
+          bottom: 5%;
+          height: 68%;
+          width: auto;
+          object-fit: contain;
+          mix-blend-mode: multiply;
+          filter: drop-shadow(0 12px 24px rgba(11, 27, 61, 0.22));
+          pointer-events: none;
+          z-index: 2;
+        }
+        @media (max-width: 700px) {
+          .mct-brand360-phone {
+            left: 5%;
+            bottom: 4%;
+            height: 36%;
+          }
+        }
         .mct-try {
             left: var(--ml);
             top: var(--mt);
@@ -594,6 +632,13 @@ export default function HeroSlider() {
                     src="/microsoft logo.jpg"
                     alt="Microsoft"
                     className="mct-ms-banner-logo"
+                  />
+                )}
+                {slide.id === "brand360" && (
+                  <img
+                    src="/sliders/brand360-mobile-mockup.jpg"
+                    alt="Brand 360° Mobile App"
+                    className="mct-brand360-phone"
                   />
                 )}
                 {slide.demoFile && (
