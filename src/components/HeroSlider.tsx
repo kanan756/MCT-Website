@@ -199,7 +199,7 @@ export default function HeroSlider() {
       if (!document.hidden) {
         setIndex((prev) => (prev + 1) % SLIDES.length);
       }
-    }, 5000);
+    }, 7000);
     return () => clearInterval(timer);
   }, [paused, activeDemo]);
 
@@ -553,27 +553,24 @@ export default function HeroSlider() {
                 )}
               </div>
               <div className="mct-brandbar" aria-label="Company and partner branding" style={{ justifyContent: "center" }}>
-                {/* Commented out per request: by MCT badge
                 {slide.byMct ? (
-                  <span className="mct-by-mct" aria-label="Product by MCT">
-                    by <strong>MCT</strong>
+                  <span className="mct-by-mct" aria-label={`${slide.label} by MCT`}>
+                    {slide.label} · by <strong>MCT</strong>
                   </span>
                 ) : (
-                  <span className="mct-brand-spacer" aria-hidden="true" />
+                  <span className="mct-ms-partner" aria-label="MCT IT Solutions, Microsoft Partner">
+                    <span className="mct-ms-mark" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span>
+                      Microsoft Partner
+                      <small>MCT IT Solutions</small>
+                    </span>
+                  </span>
                 )}
-                */}
-                <span className="mct-ms-partner" aria-label="MCT IT Solutions, Microsoft Partner">
-                  <span className="mct-ms-mark" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>
-                    Microsoft Partner
-                    <small>MCT IT Solutions</small>
-                  </span>
-                </span>
               </div>
             </article>
           );
