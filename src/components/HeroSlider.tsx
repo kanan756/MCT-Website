@@ -290,13 +290,15 @@ export default function HeroSlider() {
           background: var(--cta);
           color: var(--ctafg);
           border: 0;
-          border-radius: 9px;
+          border-radius: 0;
           padding: 0.75em 1.4em;
           line-height: 1.05;
           white-space: nowrap;
-          font-size: clamp(15px, 1.5vw, 26px);
+          font-family: "Montserrat", sans-serif;
+          font-size: clamp(14px, 1.4vw, 24px);
           font-weight: 800;
-          box-shadow: 0 5px 15px rgba(20, 44, 84, 0.16);
+          letter-spacing: 0.03em;
+          box-shadow: 0 5px 15px rgba(11, 27, 61, 0.2);
           transition: filter 0.2s ease, box-shadow 0.2s ease;
           min-height: 44px;
           cursor: pointer;
@@ -310,33 +312,36 @@ export default function HeroSlider() {
         }
         .mct-brandbar {
           height: var(--brandbar-h);
-          background: #fff;
+          background: #ffffff;
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 16px;
           padding: 10px clamp(20px, 5.1vw, 98px);
-          border-top: 1px solid #dfe8f3;
+          border-top: 1px solid #e2e8f0;
         }
         .mct-by-mct {
           display: inline-flex;
-          align-items: baseline;
+          align-items: center;
           gap: 6px;
-          padding: 7px 13px;
-          border-radius: 7px;
-          background: #eaf2ff;
-          border: 1px solid #c6d9f8;
-          color: #18416e;
+          padding: 7px 14px;
+          border-radius: 0;
+          background: #f8fafc;
+          border: 1px solid #cbd5e1;
+          border-left: 3px solid #f1c40f;
+          color: #0b1b3d;
           white-space: nowrap;
-          font-size: 13px;
-          letter-spacing: 0.01em;
-          font-weight: 500;
+          font-family: "Montserrat", sans-serif;
+          font-size: 12px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          font-weight: 700;
         }
         .mct-by-mct strong {
-          font-size: 18px;
-          font-weight: 800;
-          letter-spacing: -0.04em;
-          color: #125ebf;
+          font-size: 13px;
+          font-weight: 900;
+          letter-spacing: 0.02em;
+          color: #3482b9;
         }
         .mct-ms-partner {
           display: inline-flex;
@@ -373,9 +378,9 @@ export default function HeroSlider() {
           align-items: center;
           justify-content: space-between;
           gap: 15px;
-          padding: 14px clamp(15px, 4vw, 65px);
-          background: #eef3fa;
-          border-top: 1px solid #d9e2ee;
+          padding: 12px clamp(15px, 4vw, 65px);
+          background: #fbfcfd;
+          border-top: 1px solid #e2e8f0;
         }
         .mct-dots {
           display: flex;
@@ -407,15 +412,21 @@ export default function HeroSlider() {
         .mct-control {
           display: grid;
           place-items: center;
-          width: 43px;
-          height: 43px;
-          color: #1d477a;
-          background: #fff;
-          border: 1px solid #b8cadf;
-          border-radius: 50%;
-          font-size: 22px;
+          width: 40px;
+          height: 40px;
+          color: #0b1b3d;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 0;
+          font-size: 20px;
           padding: 0;
           cursor: pointer;
+          transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .mct-control:hover {
+          background: #0b1b3d;
+          color: #ffffff;
+          border-color: #0b1b3d;
         }
         .mct-control.pause {
           font-size: 14px;
