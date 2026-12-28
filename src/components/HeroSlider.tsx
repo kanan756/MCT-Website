@@ -238,7 +238,7 @@ export default function HeroSlider() {
           --brandbar-h: 62px;
           position: relative;
           width: 100%;
-          max-width: 1920px;
+          max-width: 100%;
           margin: 0 auto;
           background: #f4f7fb;
           color: #101d32;
@@ -280,7 +280,7 @@ export default function HeroSlider() {
           display: block;
           width: 100%;
           height: 100%;
-          object-fit: contain;
+          object-fit: cover;
         }
         .mct-try {
           position: absolute;
