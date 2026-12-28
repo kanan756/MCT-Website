@@ -573,7 +573,7 @@ export default function HeroSlider() {
                     </span>
                     {slide.appSource && (
                       <img
-                        src="/sliders/logos/microsoft-appsource.png"
+                        src="/appsource logo.png"
                         alt="Microsoft AppSource"
                         className="h-7 sm:h-8 w-auto object-contain"
                       />
