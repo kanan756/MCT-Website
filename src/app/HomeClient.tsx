@@ -355,12 +355,16 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
           }
           .mct-showcase .mct-flag img {
-            position: static;
-            transform: none;
-            width: 20px;
-            height: 14px;
-            object-fit: contain;
-            display: block;
+            position: static !important;
+            transform: none !important;
+            width: 20px !important;
+            height: 14px !important;
+            max-width: none !important;
+            max-height: none !important;
+            filter: none !important;
+            opacity: 1 !important;
+            object-fit: cover !important;
+            display: block !important;
           }
           .mct-showcase img {
             position: absolute;
