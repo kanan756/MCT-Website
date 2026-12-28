@@ -10,6 +10,7 @@ interface SlideItem {
   mobileImg: string;
   alt: string;
   byMct?: boolean;
+  appSource?: boolean;
   demoFile?: string;
   ctaStyle?: Record<string, string>;
 }
@@ -81,6 +82,7 @@ const SLIDES: SlideItem[] = [
     mobileImg: "/sliders/mobile/06-salespro.webp",
     alt: "SalesPro — Cleaner leads. Less typing. CleanMail Pro · FillEasy",
     byMct: true,
+    appSource: true,
     demoFile: "/sliders/demos/SalesPro-Interactive-Demo.html",
     ctaStyle: {
       "--cta": "#087bbd",
@@ -552,11 +554,20 @@ export default function HeroSlider() {
                   </button>
                 )}
               </div>
-              <div className="mct-brandbar" aria-label="Company and partner branding" style={{ justifyContent: "center" }}>
+              <div className="mct-brandbar" aria-label="Company and partner branding" style={{ justifyContent: "center", gap: "16px" }}>
                 {slide.byMct ? (
-                  <span className="mct-by-mct" aria-label={`${slide.label} by MCT`}>
-                    {slide.label} · by <strong>MCT</strong>
-                  </span>
+                  <>
+                    <span className="mct-by-mct" aria-label={`${slide.label} by MCT`}>
+                      {slide.label} · by <strong>MCT</strong>
+                    </span>
+                    {slide.appSource && (
+                      <img
+                        src="/sliders/logos/microsoft-appsource.png"
+                        alt="Microsoft AppSource"
+                        className="h-7 sm:h-8 w-auto object-contain"
+                      />
+                    )}
+                  </>
                 ) : (
                   <span className="mct-ms-partner" aria-label="MCT IT Solutions, Microsoft Partner">
                     <span className="mct-ms-mark" aria-hidden="true">
