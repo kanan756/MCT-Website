@@ -290,7 +290,7 @@ export default function Home({ latestBlogs }: { latestBlogs: BlogPost[] }) {
             font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
             padding: clamp(32px, 4vw, 64px) 5%;
           }
-          .mct-showcase .mct-wrap { max-width: 1240px; margin: auto; }
+          .mct-showcase .mct-wrap { max-width: min(92vw, 1680px); margin: auto; }
           .mct-showcase h2 {
             font-size: clamp(30px, 3.5vw, 48px);
             font-weight: 800;

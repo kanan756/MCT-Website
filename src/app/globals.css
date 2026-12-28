@@ -20,6 +20,12 @@
   }
 }
 
+@media (min-width: 1440px) {
+  .max-w-7xl {
+    max-width: min(92vw, 1680px);
+  }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
