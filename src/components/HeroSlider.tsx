@@ -301,21 +301,20 @@ export default function HeroSlider() {
         }
         .mct-brand360-phone {
           position: absolute;
-          left: 37%;
-          bottom: 5%;
-          height: 68%;
+          right: 2.5%;
+          bottom: 4%;
+          height: 64%;
           width: auto;
           object-fit: contain;
-          mix-blend-mode: multiply;
           filter: drop-shadow(0 12px 24px rgba(11, 27, 61, 0.22));
           pointer-events: none;
           z-index: 2;
         }
         @media (max-width: 700px) {
           .mct-brand360-phone {
-            left: 5%;
-            bottom: 4%;
-            height: 36%;
+            right: 4%;
+            bottom: 3%;
+            height: 34%;
           }
         }
         .mct-try {
@@ -504,21 +503,20 @@ export default function HeroSlider() {
         }
         .mct-brand360-phone {
           position: absolute;
-          left: 37%;
-          bottom: 5%;
-          height: 68%;
+          right: 2.5%;
+          bottom: 4%;
+          height: 64%;
           width: auto;
           object-fit: contain;
-          mix-blend-mode: multiply;
           filter: drop-shadow(0 12px 24px rgba(11, 27, 61, 0.22));
           pointer-events: none;
           z-index: 2;
         }
         @media (max-width: 700px) {
           .mct-brand360-phone {
-            left: 5%;
-            bottom: 4%;
-            height: 36%;
+            right: 4%;
+            bottom: 3%;
+            height: 34%;
           }
         }
         .mct-try {
@@ -636,7 +634,7 @@ export default function HeroSlider() {
                 )}
                 {slide.id === "brand360" && (
                   <img
-                    src="/sliders/brand360-mobile-mockup.jpg"
+                    src="/sliders/brand360-mobile-mockup.png"
                     alt="Brand 360° Mobile App"
                     className="mct-brand360-phone"
                   />
